@@ -85,7 +85,13 @@ SD = SD.replace('href="/assortiment" data-page="Assortiment"', 'href="index.html
 BIG = ('<div class="ghd-big"><h3>Grote maten</h3><p>Voor projecten die meteen volume vragen, hebben wij ook grote maten, '
        'van 120 tot 225&nbsp;cm. Die leveren wij op aanvraag. U kunt ze zelf uitzoeken op ons veld.</p></div>')
 assert SD.count('<div class="sd-ft">') == 1
-VAR = SD.replace('<div class="sd-ft">', BIG + '<div class="sd-ft">', 1)
+# the link "Alle maten en prijzen" moves into the large-sizes row (label, text, link in one row on desktop; reviewer, 28 Nov)
+_ft = re.search(r'<div class="sd-ft">.*?</div>', SD, flags=re.S).group(0)
+BIG = BIG.replace('</p></div>', '</p>' + _ft + '</div>', 1)
+VAR = SD.replace(_ft, BIG, 1)
+# "met kluit" is said in the lead line above and in "U koopt bij de kweker zelf."; the cards keep the size range only
+VAR = VAR.replace('&nbsp;cm, met kluit</span>', '&nbsp;cm</span>')
+assert 'met kluit</span>' not in VAR
 # no prices on the wholesale page (owner, 28 Nov): the cards keep the name, the bloom and the size line; the lot price is in the quote
 _n = VAR.count('<span class="sd-v">vanaf</span>')
 VAR = re.sub(r'<span class="sd-v">vanaf</span><b>[^<]*</b>', '', VAR)

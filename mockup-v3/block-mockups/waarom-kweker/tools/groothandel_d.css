@@ -22,19 +22,28 @@
 @media (max-width:767px){
   .ghm .ghd-head h1{font-size:min(34px,calc((100vw - 2 * var(--gut)) / 13.1));letter-spacing:-.018em;line-height:1.08}
   .ghm .ghd-head h1 span{white-space:nowrap}
-  .ghd h2{font-size:clamp(18px,5.4vw,22px)}
+  /* one size for all five section headings (the varieties heading too) and the step titles a step under them (reviewer) */
+  .ghd{--d-h2:clamp(19px,5.9vw,24px)}
+  .ghd .ghd-steps h3{font-size:clamp(17px,4.7vw,19px)}
 }
 @media (max-width:640px){ .ghd-head .ghd-photo{border-radius:20px} }
 /* small phones: the head button full width, the same shape as the bottom bar's */
 @media (max-width:560px){ .ghd-head .gh-cta .gh-btn{flex:1 1 100%;justify-content:center} }
 @media (min-width:768px) and (max-width:1023px){ .ghd-head .ghd-photo{aspect-ratio:2/1} }
 @media (min-width:1024px){
-  .ghd-head{padding-top:calc(80px + clamp(20px,1.8vw,30px))}
-  .ghm .ghd-head h1{font-size:clamp(40px,4vw,60px)}
-  /* the truck large across the width, 21:9 (the whole truck stays in the frame) */
-  .ghd-head .ghd-photo{aspect-ratio:21/9;border-radius:28px}
-  .ghd-head .ghd-photo img{object-position:50% 52%}
+  .ghd-head{padding-top:calc(80px + clamp(14px,1.2vw,22px))}
+  .ghd-head .gh-crumb{margin-bottom:clamp(10px,1vw,16px)}
+  .ghm .ghd-head h1{font-size:clamp(38px,3.4vw,52px)}
+  /* the line and the button come into the first screen on common laptops (reviewer, 28 Nov): tighter gaps, the line on
+     one row from 1280 px, and the photo capped by the screen height; never lower than 37 % of its width, so the whole truck
+     (about 65 % of the photo's height) stays in the frame; full width as decided */
+  .ghd-head .ghd-photo{aspect-ratio:auto;margin-top:clamp(18px,1.7vw,24px);border-radius:28px;
+    height:clamp(calc((min(100vw, 1440px) - 2 * var(--gut)) * .37), calc(100svh - 390px), calc((min(100vw, 1440px) - 2 * var(--gut)) * .43))}
+  .ghd-head .ghd-photo img{object-position:50% 50%}
+  .ghd-head .gh-lead{margin-top:clamp(16px,1.4vw,20px)}
+  .ghd-head .gh-cta{margin-top:clamp(16px,1.4vw,20px)}
 }
+@media (min-width:1280px){ .ghd-head .gh-lead{max-width:none} }
 
 /* ---------- 2. what you get: six points, 3 x 2 on desktop, 2 columns on tablets, one on the phone; each a hairline, label over value ---------- */
 .ghd-get{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--d-gap);row-gap:0;margin:clamp(24px,2.6vw,36px) 0 0}
@@ -63,11 +72,19 @@
 .ghd .ghd-sd .sd-hd h2{font-size:var(--d-h2)!important;line-height:1.12}
 .ghd .ghd-sd .sd-hd h2 span{display:block}
 .ghd-sd .ghd-big{position:relative;z-index:1}
+/* the cards' bottom padding was the price row's room (prices removed on this page): about 56 px to the hairline now */
+.ghd .ghd-sd .sd-it > a{padding-bottom:clamp(16px,1.4vw,20px)}
+.ghd-sd .ghd-big{margin-top:clamp(24px,2.6vw,36px)}
+.ghd-sd .ghd-big .sd-ft{margin-top:24px}
+@media (max-width:1023px){ .ghd-sd .ghd-big .sd-more{width:auto;padding:0 24px} }
 .ghd-big{display:grid;grid-template-columns:minmax(0,1fr);row-gap:6px;margin-top:clamp(28px,3vw,44px);padding-top:clamp(16px,1.6vw,20px);border-top:1px solid var(--d-line)}
 .ghd-big h3{font-size:var(--t-small);font-weight:600;color:#3f4a37}
 .ghd-big p{font-size:var(--t-body);line-height:1.55;font-weight:500;color:#141413;max-width:44em;text-wrap:pretty}
 @media (min-width:1024px){
-  .ghd-big{grid-template-columns:minmax(0,9.5em) minmax(0,1fr);column-gap:20px;align-items:start}
+  .ghd-big{grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;column-gap:20px;align-items:center}
+  .ghd-big h3{align-self:start;padding-top:2px}
+  .ghd-sd .ghd-big .sd-ft{margin:0 0 0 clamp(20px,3vw,56px)}
+  .ghd-sd .ghd-big .sd-more{width:auto}
   }
 
 
@@ -88,6 +105,10 @@
   .ghd-formcard [data-f=wijze]{grid-area:wijze} .ghd-formcard [data-f=plaats]{grid-area:plaats} .ghd-formcard .gh-send{grid-area:send;margin-top:0;align-self:end}
   .ghd-formcard [data-f=soorten] textarea{flex:1;min-height:150px}
 }
+/* the two choices side by side where the column holds them (about 373 px), each on one line */
+.ghd-formcard .gh-pick span{white-space:nowrap}
+@media (min-width:1400px){ .ghd-formcard .gh-pick{flex-wrap:nowrap} .ghd-formcard .gh-pick span{padding:0 14px} }
+@media (min-width:561px) and (max-width:1023px){ .ghd-formcard :is([data-f=email],[data-f=wijze]){grid-column:1 / -1} .ghd-formcard .gh-pick{flex-wrap:nowrap} }
 .ghd-formcard .gh-form :is(input,textarea){scroll-margin-top:120px}
 @media (min-width:1024px){ .ghd-formcard .gh-form :is(input,textarea){scroll-margin-top:150px} }
 @media (max-width:860px){ .ghd-formcard{padding:26px 20px 30px} .ghd-req{padding-bottom:60px} }
@@ -102,3 +123,8 @@
 .ghd-bar-in{display:flex;justify-content:center}
 .ghd-bar .gh-btn{flex:1;min-width:0;max-width:420px;padding:0 16px}
 
+
+/* the current page in the header and the phone menu (reviewer, 28 Nov) */
+header a[aria-current="page"],.mm a[aria-current="page"]{color:#141413!important;font-weight:600}
+/* after sending, the confirmation stands alone (the intro above it goes) */
+.ghd-req:has(.gh-sent) .ghd-intro .gh-p{display:none}
