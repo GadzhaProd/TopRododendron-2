@@ -142,13 +142,7 @@ header a[aria-current="page"],.mm a[aria-current="page"]{color:#141413!important
 }
 @media (max-width:359px){ .pam .pa-pill{padding:0 16px} }
 @media (min-width:560px){ .pam .pa-pill{display:inline-flex;min-width:300px} }
-/* from 700 px the action stands in the facts' last column, level with the middle of the heading and its line */
-@media (min-width:700px){
-  .pa-close > .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,3.4vw,56px);align-items:center}
-  .pa-act{margin-top:0}
-}
-@media (min-width:1100px){
-  .pa-close > .in{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .pa-ct{grid-column:span 2}
-}
+/* the action stands under the heading and its line at every width, as on the other pages (owner, 29 Nov: the pill on the
+   right, in the facts' last column, read as foreign next to the rest of the site) */
+@media (min-width:700px){ .pa-act{margin-top:28px} }
 @media (prefers-reduced-motion:reduce){ .pa-ph img,.pa-chev,.pa-sizes a{transition:none} }

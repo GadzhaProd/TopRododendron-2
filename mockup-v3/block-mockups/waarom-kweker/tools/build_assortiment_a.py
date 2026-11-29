@@ -104,7 +104,7 @@ ROWS = [('Hoogte', 'Bij levering, gemeten vanaf de bovenkant van de kluit'),
 INFO = ('<section class="pa-info" aria-labelledby="h-pi"><div class="in"><div class="pa-ih"><h2 id="h-pi">Goed om te weten.</h2>'
         '<p class="pa-il">Dit geldt voor alle soorten en maten.</p></div>'
         '<dl class="pa-ken">' + ''.join(f'<div><dt>{l}</dt><dd>{t}</dd></div>' for l, t in ROWS) + '</dl></div></section>')
-# the closing step: the calculator (homepage #haag) and, quieter, the wholesale page
+# the closing step: the calculator (homepage #haag) and, quieter, the wholesale page; the pill under the heading, as elsewhere
 CLOSE = ('<section class="pa-close" aria-labelledby="h-pc"><div class="in"><div class="pa-ct"><h2 id="h-pc">Een haag of een groep?</h2>'
          '<p>Vul de maten in en zie hoeveel planten u nodig heeft.</p></div>'
          '<div class="pa-act"><a class="pa-pill" href="index.html#haag">Reken het aantal planten uit</a>'
