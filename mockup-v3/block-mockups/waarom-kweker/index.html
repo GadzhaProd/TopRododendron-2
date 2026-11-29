@@ -1511,14 +1511,17 @@ html.fz-js .fz6 .fz-word.is-in text{stroke-dashoffset:0}
 .sx-sizes em{font-style:normal;font-size:var(--t-small);font-variant-numeric:tabular-nums;color:var(--sx-2)}
 .sx-sizes input:checked + span::after{position:absolute;right:10px;bottom:9px}
 
-/* a measure: minus, the figure with its unit, plus, on one tile. The figure is as wide as its text (set by the script) */
+/* a measure: minus, the figure with its unit, plus, on one tile. The figure is as wide as its text (set by the script).
+   29 Nov (owner, phone: "fix the pill where the number goes in"): the same calm figure as the quantity on the variety pages
+   (Manrope 17 px medium, the unit in the soft ink, the minus and plus a step quieter) instead of a 28 px Newsreader figure
+   beside a 16 px unit; the total below stays the only large number */
 .sx-step{display:inline-flex;align-items:center;border-radius:14px;background:var(--sx-paper)}
 .sx-step button{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:14px;background:none;cursor:pointer;transition:background-color .2s ease}
-.sx-step svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
-.sx-val{display:flex;align-items:baseline;justify-content:center;gap:4px;padding:0 6px;height:44px;line-height:44px}
+.sx-step svg{width:14px;height:14px;fill:none;stroke:var(--sx-2);stroke-width:1.5;stroke-linecap:round}
+.sx-val{display:flex;align-items:center;justify-content:center;gap:4px;padding:0 4px;height:44px}
 .sx-val input{box-sizing:content-box;width:2ch;min-width:24px;height:44px;padding:0;border:0;border-radius:0;background:none;text-align:center;
-  font-family:'Newsreader',Georgia,serif;font-optical-sizing:auto;font-variant-numeric:lining-nums;font-weight:500;font-size:28px;line-height:44px}
-.sx-val i{font-style:normal;font-size:var(--t-body);color:var(--sx-2)}
+  font-family:Manrope,system-ui,sans-serif;font-variant-numeric:tabular-nums;font-weight:500;font-size:17px;line-height:44px;color:var(--color-fg)}
+.sx-val i{font-style:normal;font-size:15px;line-height:44px;color:var(--sx-2)}
 /* the figure in focus: no ring on the figure itself; the whole tile takes a fine moss line */
 .sx .sx-val input:focus,.sx .sx-val input:focus-visible{outline:0!important;box-shadow:none!important}
 .sx-step:has(input:focus-visible){box-shadow:inset 0 0 0 1.5px rgba(63,74,55,.7)}
