@@ -104,11 +104,18 @@ ROWS = [('Hoogte', 'Bij levering, gemeten vanaf de bovenkant van de kluit'),
 INFO = ('<section class="pa-info" aria-labelledby="h-pi"><div class="in"><div class="pa-ih"><h2 id="h-pi">Goed om te weten.</h2>'
         '<p class="pa-il">Dit geldt voor alle soorten en maten.</p></div>'
         '<dl class="pa-ken">' + ''.join(f'<div><dt>{l}</dt><dd>{t}</dd></div>' for l, t in ROWS) + '</dl></div></section>')
-# the closing step: the calculator (homepage #haag) and, quieter, the wholesale page; the pill under the heading, as elsewhere
-CLOSE = ('<section class="pa-close" aria-labelledby="h-pc"><div class="in"><div class="pa-ct"><h2 id="h-pc">Een haag of een groep?</h2>'
-         '<p>Vul de maten in en zie hoeveel planten u nodig heeft.</p></div>'
-         '<div class="pa-act"><a class="pa-pill" href="index.html#haag">Reken het aantal planten uit</a>'
-         '<p>Hovenier of grootverbruiker? <a href="groothandel.html">Vraag een prijsopgave aan</a></p></div></div></section>')
+# the closing step: two next steps side by side, each action under its own heading (owner, 29 Nov: the pill on the right
+# read as foreign, and with it under the heading the right side was empty; option 1 of assortiment-close-1/-2.html): the
+# calculator for a hedge or a group, and the wholesale page with a quiet text link (the hero's "Groothandel" link). No
+# "Vanaf 25 planten" here: 25 plants is about one private hedge, next to the hedge calculator it would read as theirs.
+ARROW = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" '
+         'aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>')
+CLOSE = ('<section class="pa-close" aria-label="Verder"><div class="in">'
+         '<div class="pa-step"><h2>Een haag of een groep?</h2><p>Vul de maten in en zie hoeveel planten u nodig heeft.</p>'
+         '<div class="pa-do"><a class="pa-pill" href="index.html#haag">Reken het aantal planten uit</a></div></div>'
+         '<div class="pa-step"><h2>Hovenier of grootverbruiker?</h2><p>Een offerte per partij, binnen één werkdag.</p>'
+         '<div class="pa-do"><a class="pa-go" href="groothandel.html"><span>Vraag een prijsopgave aan</span>' + ARROW + '</a></div></div>'
+         '</div></section>')
 
 MAIN = '<main id="main" tabindex="-1" class="pam">' + HEAD + LIST + INFO + CLOSE + '</main>'
 assert 'srcset' not in MAIN and 'veld-L2' not in MAIN

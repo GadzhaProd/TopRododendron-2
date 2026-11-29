@@ -109,7 +109,7 @@ header a[aria-current="page"],.mm a[aria-current="page"]{color:#141413!important
 .pa-ken dt{font-size:var(--t-body);line-height:1.45;color:var(--pa-2)}
 .pa-ken dd{font-size:var(--t-body);line-height:1.45;font-weight:500;text-wrap:pretty}
 .pam .nb{white-space:nowrap}
-.pa-ken a,.pa-act p a{padding-block:13px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(63,74,55,.55)}
+.pa-ken a{padding-block:13px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(63,74,55,.55)}
 @media (max-width:359px){ .pa-ken > div{grid-template-columns:minmax(0,38%) minmax(0,1fr)} }
 /* tablets: two columns of facts; from 1100 px three, the label above the value */
 @media (min-width:700px){
@@ -126,23 +126,31 @@ header a[aria-current="page"],.mm a[aria-current="page"]{color:#141413!important
   .pa-ken > div:nth-last-child(-n+3){border-bottom:1px solid var(--pa-ln)}
 }
 
-/* ---------- the closing step: the calculator, one heading step below "Goed om te weten." ---------- */
+/* ---------- the closing step: two next steps side by side (calculator, wholesale), each action under its own heading ---------- */
 .pa-close{margin-top:clamp(64px,7vw,104px)}
 .pa-close h2{font-size:clamp(26px,2.5vw,36px);line-height:1.1;text-wrap:balance}
-.pa-ct p{margin-top:10px;font-size:var(--t-lead);line-height:1.5;color:var(--pa-2);text-wrap:pretty}
-.pa-act{margin-top:24px}
-.pa-act p{margin-top:14px;font-size:var(--t-small);line-height:1.5;color:var(--pa-2)}
-.pa-act p a{color:var(--color-fg);white-space:nowrap}
+.pa-step p{margin-top:10px;font-size:var(--t-lead);line-height:1.5;color:var(--pa-2);text-wrap:pretty}
+.pa-step + .pa-step{margin-top:clamp(44px,10vw,56px)}
+.pa-do{display:flex;align-items:center;min-height:52px;margin-top:24px}
 /* the glowing pill (the cart button of the calculator and of the variety pages); full width only on the phone */
-.pam .pa-pill{display:flex;align-items:center;justify-content:center;height:52px;padding:0 28px;border-radius:999px;color:#2f3829;font-size:var(--t-body);font-weight:600;white-space:nowrap;
+.pam .pa-pill{display:flex;flex:1;align-items:center;justify-content:center;height:52px;padding:0 28px;border-radius:999px;color:#2f3829;font-size:var(--t-body);font-weight:600;white-space:nowrap;
   background:radial-gradient(ellipse 46% 160% at 6% 50%,#b3c39b 0%,transparent 72%),radial-gradient(ellipse 50% 170% at 98% 50%,#e6dcb0 0%,transparent 72%),#d3ddc2;box-shadow:inset 0 0 0 1px rgba(63,74,55,.28)}
 .pam .pa-pill:active{filter:brightness(.97)}
+/* the quiet second action: the hero's text link with an arrow */
+.pa-go{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:var(--t-body);font-weight:600;color:var(--color-fg)}
+.pa-go span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(63,74,55,.55)}
+.pa-go svg{flex:none;width:16px;height:16px;transition:transform .3s}
 @media (hover:hover){
   .pam .pa-pill:hover{background:radial-gradient(ellipse 46% 160% at 6% 50%,#a9bb90 0%,transparent 72%),radial-gradient(ellipse 50% 170% at 98% 50%,#e0d5a4 0%,transparent 72%),#c8d3b6;box-shadow:inset 0 0 0 1px rgba(63,74,55,.5)}
+  .pa-go:hover span{text-decoration-color:currentColor}
+  .pa-go:hover svg{transform:translateX(4px)}
 }
 @media (max-width:359px){ .pam .pa-pill{padding:0 16px} }
-@media (min-width:560px){ .pam .pa-pill{display:inline-flex;min-width:300px} }
-/* the action stands under the heading and its line at every width, as on the other pages (owner, 29 Nov: the pill on the
-   right, in the facts' last column, read as foreign next to the rest of the site) */
-@media (min-width:700px){ .pa-act{margin-top:28px} }
-@media (prefers-reduced-motion:reduce){ .pa-ph img,.pa-chev,.pa-sizes a{transition:none} }
+@media (min-width:560px){ .pam .pa-pill{display:inline-flex;flex:none;min-width:300px} }
+/* from 700 px the two steps stand side by side, in two equal halves */
+@media (min-width:700px){
+  .pa-close > .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,3.4vw,56px)}
+  .pa-step + .pa-step{margin-top:0}
+  .pa-do{margin-top:28px}
+}
+@media (prefers-reduced-motion:reduce){ .pa-ph img,.pa-chev,.pa-sizes a,.pa-go svg{transition:none} }

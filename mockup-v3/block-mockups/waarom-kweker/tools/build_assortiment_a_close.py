@@ -10,6 +10,8 @@
 #   assortiment-close-2.html  2 · Фото: the closing step as it is, with a garden photo beside it (img/hw-tuin.webp, a
 #                             Cunningham's White in a garden, 1200 x 804, not used elsewhere on the site) in the facts' last
 #                             column; on the phone the photo comes first, full width
+# Frozen (29 Nov): the owner took option 1, now in tools/build_assortiment_a.py; the review pages stay as snapshots and this
+# script no longer matches the built assortiment.html.
 # Usage: python3 tools/build_assortiment_a_close.py [dir]
 import re, pathlib, sys
 D = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')
