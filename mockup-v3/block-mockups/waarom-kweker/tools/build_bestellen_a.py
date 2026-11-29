@@ -90,6 +90,19 @@ def address(pre=''):
             + '</div>')
 
 
+# small line icons. The van, the plant and the spade are drawn for this page; the phone is the Lucide "phone" path the
+# homepage's cart drawer already uses (Lucide, ISC licence), read from index.html.
+PHONE = re.search(r'<path d="(M22 16\.92[^"]+)"', s).group(1)
+IC = {'van': '<path d="M2.5 6.5h11v10h-11z"/><path d="M13.5 10h4.2l3.3 3.4v3.1h-7.5z"/><circle cx="7" cy="17.3" r="1.9"/><circle cx="17" cy="17.3" r="1.9"/>',
+      'plant': '<path d="M8 15h8l-1 6H9z"/><path d="M12 15V9"/><path d="M12 11.5c-3 0-4.8-1.6-4.8-4.3 2.8 0 4.8 1.4 4.8 4.3z"/><path d="M12 9c0-2.7 1.7-4.3 4.8-4.3 0 2.7-1.7 4.3-4.8 4.3z"/>',
+      'spade': '<path d="M9.5 3h5"/><path d="M12 3v10"/><path d="M8 13h8v3c0 2.4-1.8 4.3-4 5.4-2.2-1.1-4-3-4-5.4z"/>',
+      'phone': f'<path d="{PHONE}"/>'}
+
+
+def ic(n):
+    return f'<svg class="bs-ic bs-ic-{n}" viewBox="0 0 24 24" aria-hidden="true">{IC[n]}</svg>'
+
+
 TELA = '<a class="bs-u nb" href="tel:+31620104312">06&nbsp;20&nbsp;10&nbsp;43&nbsp;12</a>'
 WAA = f'<a class="bs-u" {calc3.WA}>WhatsApp</a>'
 OFFERTE = 'groothandel.html#offerte'
@@ -102,18 +115,22 @@ HEAD = ('<section class="bs-head" aria-labelledby="h-bs"><div class="in">'
         # the empty cart (the drawer's own words)
         '<div class="bs-say bs-empty" hidden><p>Kies een soort en een maat. U&nbsp;bestelt vanaf 1&nbsp;plant.</p>'
         '<div class="bs-do"><a class="bs-pill" href="assortiment.html">Bekijk de planten</a></div></div>'
-        # the confirmation: number and e-mail, the next step, the payment, the nursery
-        '<div class="bs-say bs-done" role="status" hidden><p>Bestelnummer TR-10482. U&nbsp;krijgt een bevestiging op <b data-o="email"></b>.</p>'
-        '<p data-o="next"></p><p data-o="paid"></p>'
-        f'<p>Een vraag over uw bestelling? Bel {TELA} of stuur een {WAA}.</p>'
-        '<div class="bs-do"><a class="bs-go" href="index.html"><span>Terug naar de homepage</span>' + ARROW + '</a></div>'
-        '<p class="bs-mock">Dit is een voorbeeld: er is niets verstuurd en niets betaald.</p></div>'
         '</div></section>')
+# the confirmation (the receipt idea of 21st.dev 30337, in our language): number, e-mail and the next step; then the order
+# card as the receipt (its lines, two small cards for the address or the pick-up and for the payment, the total); then the
+# nursery, the way home and the mock note. On desktop the words stand left of the receipt.
+DONE1 = ('<div class="bs-say bs-done" role="status" hidden><p>Bestelnummer TR-10482. U&nbsp;krijgt een bevestiging op <b data-o="email"></b>.</p>'
+         '<p data-o="next"></p></div>')
+DONE2 = (f'<div class="bs-say bs-done2" hidden><p>Een vraag over uw bestelling? Bel {TELA} of stuur een {WAA}.</p>'
+         '<div class="bs-do"><a class="bs-go" href="index.html"><span>Terug naar de homepage</span>' + ARROW + '</a></div>'
+         '<p class="bs-mock">Dit is een voorbeeld: er is niets verstuurd en niets betaald.</p></div>')
+RC = ('<div class="bs-rc" hidden><div><h3 data-o="rcwt"></h3><p data-o="rcw1"></p><p data-o="rcw2"></p><p data-o="rcw3"></p></div>'
+      '<div><h3>Betaling</h3><p data-o="rcp"></p><p data-o="paid"></p></div></div>')
 
 SUM = ('<aside class="bs-sum" aria-labelledby="h-sum"><div class="bs-card">'
        '<div class="bs-sh"><div><h2 id="h-sum">Uw bestelling.</h2><span class="bs-cnt" data-o="count"></span></div>'
        '<button class="bs-tg" type="button" aria-expanded="false" aria-controls="bs-body"><b data-o="total"></b>' + CHEV + '</button></div>'
-       '<div class="bs-body" id="bs-body"><ul class="bs-lines"></ul>'
+       '<div class="bs-body" id="bs-body"><ul class="bs-lines"></ul>' + RC +
        '<dl class="bs-tot"><div><dt data-o="subl"></dt><dd data-o="sub"></dd></div>'
        '<div><dt data-o="wayl"></dt><dd data-o="wayp"></dd></div>'
        '<div class="bs-total"><dt>Totaal<i>inclusief btw</i></dt><dd data-o="total"></dd></div></dl>'
@@ -141,9 +158,9 @@ S1 = ('<div class="bs-fs">'
       '<div data-inv hidden>' + address('f-') + '</div></div>')
 
 S2 = ('<div class="bs-way" role="radiogroup" aria-labelledby="h-s2" aria-describedby="e-wijze">'
-      '<label><input type="radio" name="wijze" value="bezorgen"><span><i class="bs-dot"></i><span><b>Bezorgen</b>'
+      '<label><input type="radio" name="wijze" value="bezorgen"><span><i class="bs-dot"></i><i class="bs-bd">' + ic('van') + '</i><span><b>Bezorgen</b>'
       '<small>In heel Nederland, met eigen transport</small></span><em>€&nbsp;75</em></span></label>'
-      '<label><input type="radio" name="wijze" value="afhalen"><span><i class="bs-dot"></i><span><b>Afhalen</b>'
+      '<label><input type="radio" name="wijze" value="afhalen"><span><i class="bs-dot"></i><i class="bs-bd">' + ic('plant') + '</i><span><b>Afhalen</b>'
       '<small>Op ons veld in Wekerom</small></span><em>Gratis</em></span></label></div>'
       '<p class="bs-err" id="e-wijze" aria-live="polite"></p>'
       '<div data-way="bezorgen" hidden>' + address()
@@ -174,9 +191,11 @@ END = ('<div class="bs-end"><dl><div><dt>Totaal<i>inclusief btw</i></dt><dd data
        '<p class="bs-err" id="e-send" aria-live="polite"></p></div>')
 
 # what follows the order, once on the page (variant C's idea): three short steps, worded for the choice
-NEXT = ('<section class="bs-next" aria-labelledby="h-next"><div class="in"><h2 id="h-next">Na uw bestelling.</h2><ol class="bs-steps">'
-        '<li><h3>Afspreken</h3><p data-o="st1"></p></li><li><h3>Rooien</h3><p data-o="st2"></p></li>'
-        '<li><h3>Ontvangen</h3><p data-o="st3"></p></li></ol></div></section>')
+# as the order's path (the idea of 21st.dev 641 "Order tracking"): three small circles on a thin line, an icon in each
+NEXT = ('<section class="bs-next" aria-labelledby="h-next"><div class="in"><h2 id="h-next">Na uw bestelling.</h2><ol class="bs-path">'
+        '<li><i class="bs-nd">' + ic('phone') + '</i><div><h3>Afspreken</h3><p data-o="st1"></p></div></li>'
+        '<li><i class="bs-nd">' + ic('spade') + '</i><div><h3>Rooien</h3><p data-o="st2"></p></div></li>'
+        '<li><i class="bs-nd">' + ic('van') + ic('plant') + '</i><div><h3>Ontvangen</h3><p data-o="st3"></p></div></li></ol></div></section>')
 
 
 
@@ -191,9 +210,9 @@ def step(n, hid, title, body):
 
 
 # one DOM order for every width: the choice, the details, the payment (with the note and the button)
-FLOW = ('<section class="bs-flow" aria-label="Bestelling" hidden><div class="in bs-grid">' + SUM
+FLOW = ('<section class="bs-flow" aria-label="Bestelling" hidden><div class="in bs-grid">' + DONE1 + SUM
         + '<form class="bs-form" novalidate>' + step(1, 'h-s2', 'Bezorgen of afhalen.', S2) + step(2, 'h-s1', 'Uw gegevens.', S1)
-        + step(3, 'h-s3', 'Betalen.', S3 + S4 + END) + '</form></div></section>')
+        + step(3, 'h-s3', 'Betalen.', S3 + S4 + END) + '</form>' + DONE2 + '</div></section>')
 
 MAIN = '<main id="main" tabindex="-1" class="bsm" data-state="load">' + HEAD + FLOW + NEXT + '</main>'
 assert 'srcset' not in MAIN
@@ -234,7 +253,7 @@ var total=0;
 function draw(){
  if(m.getAttribute('data-state')==='done')return;
  var c=read(),plants=0,sum=0,any=c.lines.length>0||c.bags>0;
- m.setAttribute('data-state',any?'order':'empty');flow.hidden=!any;empty.hidden=any;
+ m.setAttribute('data-state',any?'order':'empty');m.setAttribute('data-w',way());flow.hidden=!any;empty.hidden=any;
  h1.textContent=any?'Bestellen.':'Uw winkelwagen is nog leeg.';
  if(!any)return;
  list.textContent='';
@@ -345,7 +364,11 @@ f.addEventListener('submit',function(e){e.preventDefault();
   'afhalen af te spreken. U haalt uw planten af op ons veld aan de Apeldoornseweg in Wekerom.'));
  out('paid',pay==='ideal'?'U heeft '+t+' betaald met iDEAL.':pay==='overschrijving'?'U betaalt '+t+' per overschrijving. De rekeninggegevens staan in uw bevestiging.':
   'U betaalt '+t+' bij ontvangst, met pin of contant.');
- m.setAttribute('data-state','done');h1.textContent='Dank u. Uw bestelling is ontvangen.';done.hidden=false;
+  var v=function(k){return E[k].value.trim()};
+ out('rcwt',del?'Bezorgadres':'Afhalen');out('rcw1',del?v('naam'):'Apeldoornseweg, Wekerom');
+ out('rcw2',del?v('straat')+' '+v('huisnr')+(v('toev')?' '+v('toev'):''):'');out('rcw3',del?v('postcode')+' '+v('plaats'):'');
+ out('rcp',pay==='ideal'?'iDEAL | Wero':pay==='overschrijving'?'Per overschrijving':'Bij ontvangst');
+ m.setAttribute('data-state','done');h1.textContent='Dank u. Uw bestelling is ontvangen.';done.hidden=false;m.querySelector('.bs-done2').hidden=false;m.querySelector('.bs-rc').hidden=false;
  document.title='Bestelling ontvangen | Top Rhododendrons';
  try{sessionStorage.removeItem(KEY);history.replaceState(null,'',location.pathname+location.search)}catch(e){}
  if(cd){var rm,guard=200;while((rm=cd.querySelector('[data-rm]'))&&guard--)rm.click()}   /* the cart's own buttons empty it */
@@ -361,7 +384,16 @@ head = re.sub(r'<title>[^<]*</title>', '<title>' + html.escape(TITLE) + '</title
               + html.escape(DESC, quote=True) + '">', head, count=1)
 head = head.replace('</head>', '<style id="bestellen-a-css">' + (D / 'tools' / 'bestellen_a.css').read_text() + '</style></head>')
 tail = tail.replace('</body>', JS + '</body>')
-page = head + MAIN + tail
-assert page.count('name="description"') == 1
-(D / 'bestellen.html').write_text(page)
-print('bestellen.html', len(page))
+# two versions that differ only in the payment block: 1 = the hairline list; 2 = the methods in one soft card (the idea of
+# 21st.dev 28339 "Radio Group in Card with Separators")
+for ver, name in ((1, 'bestellen.html'), (2, 'bestellen-2.html')):
+    main = MAIN
+    if ver == 2:
+        assert main.count('<div class="bs-pay" ') == 1
+        main = main.replace('<div class="bs-pay" ', '<div class="bs-pay bs-payc" ')
+    page = head + main + tail
+    if ver == 2:
+        page = page.replace('<a class="cd-btn" href="bestellen.html">', '<a class="cd-btn" href="bestellen-2.html">')
+    assert page.count('name="description"') == 1
+    (D / name).write_text(page)
+    print(name, len(page))
