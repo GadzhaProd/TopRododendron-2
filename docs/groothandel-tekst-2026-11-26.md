@@ -59,8 +59,8 @@
 > |---|---|
 > | **Partij** | Vanaf 25 planten krijgt u een partijprijs. Hoe groter de partij, hoe lager de prijs per plant. |
 > | **Rooien** | Pas vlak voor de levering, met kluit. |
-> | **Bezorgen** | Met eigen transport door heel Nederland, vanaf € 75 per bestelling. |
-> | **Afhalen** | Gratis, op ons veld in Wekerom. |
+> | **Bezorgen** | Met eigen transport door heel Nederland, vanaf € 75. Bij grotere partijen staat de bezorgprijs in de offerte. |
+> | **Afhalen** | Gratis met uw eigen transport, op ons veld in Wekerom. |
 > | **Betalen** | Zakelijk op factuur. |
 > | **Plantenpaspoort** | Bij elke partij. |
 
@@ -68,8 +68,8 @@
 - Заголовок: «Вы покупаете у самого производителя.»
 - Партия: «От 25 растений вы получаете оптовую цену. Чем больше партия, тем ниже цена за растение.»
 - Выкопка: «Только перед самой поставкой, с комом.»
-- Доставка: «Собственным транспортом по всем Нидерландам, от € 75 за заказ.»
-- Самовывоз: «Бесплатно, с нашего поля в Wekerom.»
+- Доставка: «Собственным транспортом по всем Нидерландам, от € 75. Для крупных партий цена доставки указана в предложении.» (29.11, руководитель проекта: партии возят фургоны или грузовик, цена зависит от количества)
+- Самовывоз: «Бесплатно, своим транспортом, с нашего поля в Wekerom.» (29.11: партнёры забирают своим транспортом)
 - Оплата: «Для компаний — по счёту.»
 - Паспорт растений: «С каждой партией.»
 

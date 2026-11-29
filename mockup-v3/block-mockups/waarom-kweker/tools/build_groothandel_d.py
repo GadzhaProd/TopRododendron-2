@@ -50,10 +50,12 @@ HEAD = ('<section class="in gh-head ghd-head" aria-labelledby="h-gh">' + CRUMB +
         + LEAD + CTA + '</section>')
 
 # ---------- 2. what you get | how it works ----------
+# Bezorgen and Afhalen (owner, 29 Nov): lots go by van or lorry and the delivery price depends on the quantity, so the price for
+# larger lots is in the quote; partners can collect with their own transport
 ROWS = [('Partij', 'Vanaf 25 planten krijgt u een partijprijs. Hoe groter de partij, hoe lager de prijs per plant.'),
         ('Rooien', 'Pas vlak voor de levering, met kluit.'),
-        ('Bezorgen', 'Met eigen transport door heel Nederland, vanaf €&nbsp;75 per bestelling.'),
-        ('Afhalen', 'Gratis, op ons veld in Wekerom.'),
+        ('Bezorgen', 'Met eigen transport door heel Nederland, vanaf €&nbsp;75. Bij grotere partijen staat de bezorgprijs in de offerte.'),
+        ('Afhalen', 'Gratis met uw eigen transport, op ons veld in Wekerom.'),
         ('Betalen', 'Zakelijk op factuur.'),
         ('Plantenpaspoort', 'Bij elke partij.')]
 STEPS = [('Aanvragen', 'U stuurt ons de soorten, maten en aantallen, en de week waarin u de planten nodig heeft.'),
