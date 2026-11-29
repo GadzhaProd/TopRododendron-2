@@ -162,3 +162,5 @@ input:checked + * .bs-dot::after{opacity:1;transform:rotate(45deg) scale(1)}
 .bs-band img{display:block;width:100%;height:auto;aspect-ratio:2048/615;border-radius:clamp(14px,1.8vw,26px);background:#dcd9d0}
 
 @media (prefers-reduced-motion:reduce){ .bs-form:not([hidden]){animation:none} .bs-ph img,.bs-go svg,.bs-dot,.bs-dot::after,.bs-card{transition:none} }
+/* phone: a step's title over its text, so the text keeps the full line */
+@media (max-width:559px){ .bs-steps li{grid-template-columns:minmax(0,1fr);row-gap:3px} }
