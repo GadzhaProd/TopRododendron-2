@@ -1,0 +1,87 @@
+/* ===== Assortiment, variant B · «Galerij met maten» (tools/build_assortiment_b.py) =====
+   The homepage's assortment cards on its gradient field (.sd-field, from the homepage styles), larger: three columns
+   from 1024 px, two from 600 px, one on the phone. Under each photo the name, one line with colour and bloom, and the
+   sizes with their prices as soft tiles without borders (the size tiles of the variety page). No shadows, text of
+   13 px or more, every target 44 px or more. */
+.abm{background:var(--page);color:var(--ink);overflow-x:clip}
+.abm :where(h1,h2,p,ul,li){margin:0;padding:0}
+.abm ul{list-style:none}
+.abm ::selection{background:#d3dcc2;color:#141413}
+.ab > .in{position:relative;isolation:isolate;padding-top:calc(80px + clamp(28px,3.6vw,60px));padding-bottom:var(--sec)}
+.ab .sd-field{bottom:0}
+.abm a{color:inherit;text-decoration:none}
+.abm a:focus-visible{outline:2px solid var(--moss);outline-offset:3px;border-radius:4px}
+
+/* the head: breadcrumb, the heading, one short line, then the shared facts as one calm line between hairlines */
+.ab-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:clamp(14px,1.6vw,24px);font-size:var(--t-small);line-height:1.4;color:var(--ink2)}
+.ab-crumb a{display:inline-block;min-width:44px;padding-block:13px;margin-block:-13px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(20,20,19,.3)}
+.ab-crumb [aria-current]{color:var(--ink)}
+.ab h1{font-size:var(--t-display);line-height:1.04;text-wrap:balance}
+.ab-lead{margin-top:clamp(12px,1.2vw,18px);font-size:var(--t-lead);line-height:1.55;color:var(--ink2);text-wrap:pretty}
+.ab-facts{margin-top:clamp(22px,2.4vw,36px);padding:14px 0;border-top:1px solid rgba(20,20,19,.14);border-bottom:1px solid rgba(20,20,19,.14);
+  font-size:var(--t-small);line-height:1.7;color:var(--ink2)}
+.ab-facts li{display:inline}
+.ab-facts li:not(:last-child)::after{content:"·";margin:0 .7em;color:var(--moss)}
+
+/* the gallery */
+.ab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(20px,2.4vw,40px);row-gap:clamp(48px,5vw,76px);margin-top:clamp(28px,3.2vw,48px)}
+.ab-card,.ab-help{position:relative;grid-row:span 4;display:grid;grid-template-rows:subgrid;row-gap:0;min-width:0}
+.ab-ph{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#dcd9d0}
+.ab-ph img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.abm .ab-n{margin-top:18px;font-size:var(--t-sub);line-height:1.15;text-wrap:balance}
+/* the whole card opens the variety page: the name's link is stretched over it; the chips lie above it */
+.ab-card .ab-n a::after{content:"";position:absolute;inset:0;border-radius:20px}
+.ab-card .ab-n a:focus-visible{outline:0}
+.ab-card .ab-n a:focus-visible::after{outline:2px solid var(--moss);outline-offset:4px}
+.ab-b{margin-top:6px;font-size:var(--t-small);line-height:1.45;color:var(--ink2)}
+.ab-b i{display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(20,20,19,.16)}
+
+/* the sizes: two rows, never a hole. Four sizes two by two; five as two above and three below (the variety page's rule) */
+.ab-sizes{position:relative;z-index:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:16px;align-self:start}
+.ab-sizes li{grid-column:span 3;min-width:0}
+.ab-sizes[data-n="5"] li:nth-child(n+3){grid-column:span 2}
+.ab-chip{display:flex;flex-direction:column;justify-content:center;gap:1px;min-height:52px;padding:0 12px;border-radius:14px;background:rgba(251,250,248,.74);
+  font-size:15px;line-height:1.2;transition:background-color .2s ease}
+.ab-sizes[data-n="5"] li:nth-child(n+3) .ab-chip{padding:0 8px}
+.ab-chip b{font-weight:500;white-space:nowrap}
+.ab-chip em{font-style:normal;font-size:var(--t-small);font-variant-numeric:tabular-nums;color:var(--ink2);white-space:nowrap}
+.abm .ab-chip:focus-visible{border-radius:14px}
+.ab-chip:active{background:radial-gradient(ellipse 70% 130% at 4% 40%,#c3cfae 0%,transparent 70%),radial-gradient(ellipse 60% 130% at 100% 70%,#eae1bf 0%,transparent 72%),#e4e9d8}
+
+/* the last cells: the way to the calculator of the homepage, built like a card (a photo, a line, the main action) */
+.ab-help{grid-column:span 2}
+.ab-help .ab-ph{aspect-ratio:auto;min-height:0}
+.ab-help .ab-ph img{object-position:50% 62%}
+.ab-act{display:flex;flex-wrap:wrap;align-items:center;gap:6px clamp(18px,2vw,32px);margin-top:16px;align-self:start}
+.ab-pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 28px;border-radius:999px;color:#2f3829;font-size:var(--t-body);font-weight:600;white-space:nowrap;
+  background:radial-gradient(ellipse 46% 160% at 6% 50%,#b3c39b 0%,transparent 72%),radial-gradient(ellipse 50% 170% at 98% 50%,#e6dcb0 0%,transparent 72%),#d3ddc2;box-shadow:inset 0 0 0 1px rgba(63,74,55,.28)}
+.abm .ab-pill:focus-visible{border-radius:999px}
+.ab-arw{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s ease}
+.ab-link{display:inline-block;padding-block:13px;font-size:var(--t-small);line-height:18px;color:var(--ink);text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:3px;text-decoration-color:rgba(63,74,55,.55)!important}
+
+@media (hover:hover){
+  .ab-card:has(.ab-n a:hover) .ab-ph img{transform:scale(1.03)}
+  .ab-card .ab-n a:hover{color:var(--moss)}
+  .ab-chip:hover{background:#fff}
+  .ab-pill:hover{background:radial-gradient(ellipse 46% 160% at 6% 50%,#a9bb90 0%,transparent 72%),radial-gradient(ellipse 50% 170% at 98% 50%,#e0d5a4 0%,transparent 72%),#c8d3b6;box-shadow:inset 0 0 0 1px rgba(63,74,55,.5)}
+  .ab-pill:hover .ab-arw{transform:translateX(3px)}
+}
+
+/* two columns: the calculator card is the eighth cell */
+@media (max-width:1023.98px){
+  .ab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ab-help{grid-column:auto}
+}
+/* the phone: one column, the photo a little lower so a card and its sizes fit one screen */
+@media (max-width:599.98px){
+  .ab > .in{padding-top:calc(64px + 22px)}
+  .ab-grid{grid-template-columns:minmax(0,1fr);row-gap:44px;margin-top:26px}
+  .ab-card,.ab-help{display:block}
+  .ab-ph{aspect-ratio:1/1;border-radius:18px}
+  .ab-help .ab-ph{aspect-ratio:3/2}
+  .abm .ab-n{margin-top:14px}
+  .ab-sizes{margin-top:14px}
+  .ab-pill{width:100%}
+  .ab-act{gap:4px}
+}
+@media (prefers-reduced-motion:reduce){ .ab-ph img,.ab-arw{transition:none} }
