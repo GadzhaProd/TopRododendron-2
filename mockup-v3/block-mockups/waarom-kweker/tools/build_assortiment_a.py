@@ -32,12 +32,14 @@ def links(t):
         for a in ['#waarom', '#kweker', '#assortiment', '#hoe']:
             parts[k] = re.sub(r'href="' + a + r'"(?![^>]*data-page)', f'href="index.html{a}"', parts[k])
         parts[k] = parts[k].replace('<a href="/" data-home ', '<a href="index.html" ')
+        # "Planten" is this page (marked as current, as groothandel.html does); "Bestellen" leads here too
+        parts[k] = re.sub(r'href="/assortiment" data-page="Assortiment"([^>]*>Planten)', r'href="assortiment.html" aria-current="page"\1', parts[k])
         parts[k] = parts[k].replace('href="/assortiment" data-page="Assortiment"', 'href="assortiment.html"')
     return ''.join(parts)
 
 
 head, tail = links(head), links(tail)
-assert (head + tail).count('href="assortiment.html"') >= 4
+assert (head + tail).count('href="assortiment.html"') >= 4 and (head + tail).count('aria-current="page"') == 3
 
 nb = lambda t: t.replace(' ', '&nbsp;')
 CHEV = '<svg class="pa-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>'
