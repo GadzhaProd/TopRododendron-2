@@ -302,6 +302,7 @@ function confirm_(push){
   done=true;main.classList.add('is-done');
   $('[data-ok=email]').textContent=val('email');
   $('[data-ok=bezorgen]').hidden=wijze()==='afhalen';$('[data-ok=afhalen]').hidden=wijze()!=='afhalen';
+  $('.bb-sum').classList.add('open');tog.setAttribute('aria-expanded','true');
   if(push!==false){try{history.pushState({bb:'ok'},'','#bevestiging')}catch(e){}}
   land($('#h-ok'));
 }

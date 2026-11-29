@@ -223,6 +223,8 @@
 .bbm.is-done :is(.bb-prog,.bb-steps,.bb-head h1){display:none}
 .bbm:not(.is-done) .bb-ok{display:none}
 .bbm.is-done .bb-grid{margin-top:0}
+/* after the order: the cart is no longer to change, and ordering by phone no longer the question */
+.bbm.is-done :is(.bb-sumf,.bb-more p + p){display:none}
 @media (max-width:1023px){ .bbm.is-done .bb-sum{order:3;margin-top:36px} .bbm.is-done .bb-more.m{order:4} }
 
 @media (prefers-reduced-motion:reduce){ .bb-step{animation:none} .bbm *{transition:none!important} }
