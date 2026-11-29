@@ -67,6 +67,13 @@ def _on(c):
     return '#fff' if w > k else INK
 
 
+def _tint(c, k=.4):
+    # the same hue, lighter: the bars of the three facts stand back behind the bloom calendar; their text is ink
+    t = '#' + ''.join('%02x' % round(255 - (255 - int(c[n:n + 2], 16)) * k) for n in (1, 3, 5))
+    assert _on(t) == INK
+    return t
+
+
 def _months(text):
     # "Mei–juni" -> (2, 3): the first and the last column of the calendar
     a, b = (MONTHS.index(m.strip().capitalize()) + 1 for m in text.split('–'))
@@ -109,14 +116,13 @@ def row(r):
              + cell('hoogte', bar('ac-t4 ac-p', f'width:{r["h"] / HMAX * 100:g}%', f'Tot {r["hoog"]}&nbsp;m'))
              + cell('winter', bar('ac-t3 ac-p', f'width:{r["winter"] / WMAX * 100:.4g}%', f'Tot −{r["winter"]}&nbsp;°C'))
              + cell('plek', bar('ac-t3', f'grid-column:{pa}/{pb + 1}', place)))
-    return (f'<li><a class="ac-row" href="soort-{slug}.html" aria-label="{esc(label)}" style="--c:{c};--ct:{_on(c)}">'
+    return (f'<li><a class="ac-row" href="soort-{slug}.html" aria-label="{esc(label)}" style="--c:{c};--ct:{_on(c)};--c2:{_tint(c)}">'
             f'<span class="ac-ph"><img src="img/{slug}-sm.webp" alt="" loading="lazy" width="{s_["w"][0][0]}" height="900"></span>'
             f'<span class="ac-n">{name}</span>{cells}</a></li>')
 
 
 def axis():
     tick = lambda cls, items: f'<span class="ac-tk {cls}">' + ''.join(f'<i>{t}</i>' for t in items) + '</span>'
-    ic = lambda k, t: soort._icon(k).replace('class="so-ic"', 'class="ac-ic"') + f'<span class="ac-vh">{t}</span>'
     cols = [('bloei', 'bloei', 'Bloei en kleur', tick('ac-t3 ac-mid', MONTHS)),
             ('hoogte', 'hoogte', 'Hoogte, volgroeid', tick('ac-t4', [f'{k}&nbsp;m' for k in range(1, HMAX + 1)])),
             ('winter', 'winter', 'Winterhard', tick('ac-t3', [f'−{k}&nbsp;°C' for k in (10, 20, 30)])),
@@ -162,7 +168,7 @@ MAIN = ('<main id="main" tabindex="-1" class="acm">'
         '<section class="ac" aria-labelledby="h-ac" data-view="bloei"><div class="in">'
         '<div class="sd-field" aria-hidden="true"><span class="sd-fbg"></span><span class="wh-grain"></span></div>'
         '<div class="ac-hd"><h1 id="h-ac">Zeven soorten, naast elkaar.</h1>'
-        '<p class="ac-lead">Vergelijk bloei, hoogte, winterhardheid en standplaats. Elke soort opent haar eigen pagina.</p></div>'
+        '<p class="ac-lead">Vergelijk bloei, hoogte, winterhardheid en standplaats. Kies daarna uw soort.</p></div>'
         + pick() + '<div class="ac-cmp">' + axis() + '<ol class="ac-rows">' + ''.join(row(r) for r in ROWS) + '</ol></div>'
         '</div></section>'
         '<section class="ap" id="prijzen" aria-labelledby="h-ap"><div class="in"><div class="ap-grid">'

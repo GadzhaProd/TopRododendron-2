@@ -1,0 +1,172 @@
+/* ===== Assortiment, variant C · «Vergelijken» (tools/build_assortiment_c.py) =====
+   One spread like a printed nursery catalogue: the seven varieties as rows, each fact a small chart with a calm bar in the
+   variety's own flower colour; then one price list. The language of the homepage and the variety pages: Newsreader
+   headings, Manrope text, hairline rows, soft tiles without borders, the homepage's gradient field, the glowing pill.
+   No shadows, text of 13 px or more, every target 44 px or more. */
+.acm{background:var(--page,#f1efea);color:var(--ink,#141413);overflow-x:clip;
+  --ac-ln:rgba(20,20,19,.14);--ac-2:var(--ink2,#45443f);--ac-paper:#f9f8f5;
+  --ac-tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%233f4a37' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E");
+  --ac-on:radial-gradient(ellipse 70% 130% at 4% 40%,#c3cfae 0%,transparent 70%),radial-gradient(ellipse 60% 130% at 100% 70%,#eae1bf 0%,transparent 72%),#e4e9d8}
+.acm :where(h1,h2,h3,p,dl,dt,dd,ul,ol,li,fieldset,legend){margin:0;padding:0;border:0;min-width:0}
+.acm :is(ul,ol){list-style:none}
+.acm a{color:inherit;text-decoration:none}
+.acm i{font-style:normal}
+.acm ::selection{background:#d3dcc2;color:#141413}
+.acm :is(a,button):focus-visible,.ac-pick label:has(input:focus-visible) > span{outline:2px solid var(--moss);outline-offset:3px}
+.ac-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ac-ic{flex:none;width:18px;height:18px;color:var(--moss);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ac-arw{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- 1 · the comparison, on the homepage's field ---------- */
+.ac > .in{position:relative;isolation:isolate;padding-top:calc(80px + clamp(28px,3.6vw,60px));padding-bottom:clamp(36px,4vw,64px)}
+.ac .sd-field{top:clamp(24px,3vw,48px);bottom:calc(var(--f)*-.2)}
+.ac-hd{padding-bottom:clamp(24px,3vw,44px)}
+.ac h1{font-size:var(--t-display);line-height:1.02;text-wrap:balance}
+.ac-lead{margin-top:clamp(12px,1.2vw,18px);max-width:44em;font-size:var(--t-lead);line-height:1.55;color:var(--ac-2);text-wrap:pretty}
+
+/* the four tiles (below 1280 px): which chart the rows show. The variety page's tiles: soft, the chosen one glows */
+.ac-pick{margin-bottom:clamp(20px,2.4vw,28px)}
+.ac-pick > div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.ac-pick label{position:relative;display:block;cursor:pointer}
+.ac-pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.ac-pick label > span{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:0 14px;border-radius:14px;background:var(--ac-paper);
+  font-size:15px;line-height:1.2;font-weight:500;white-space:nowrap;transition:background-color .2s ease}
+.ac-pick input:checked + span{background:var(--ac-on)}
+.ac-pick input:checked + span::after{content:"";flex:none;width:14px;height:14px;background:var(--ac-tick) center/contain no-repeat}
+.ac-pick label:active > span{filter:brightness(.97)}
+@media (hover:hover){ .ac-pick label:hover > input:not(:checked) + span{background:#fff} }
+@media (min-width:600px){ .ac-pick > div{display:flex;flex-wrap:wrap} .ac-pick label > span{padding:0 18px;gap:10px} }
+
+/* the grid the axis and every row share: photo · name · chart */
+.ac-cmp{--cols:60px minmax(0,1fr);--cg:14px;--bh:30px}
+.ac-ax,.ac-row{display:grid;grid-template-columns:var(--cols);column-gap:var(--cg)}
+/* the axis: once, above the rows */
+.ac-ax{padding-bottom:8px}
+.ac-axc{grid-column:2;display:none}
+.ac-axc b{display:none}
+.ac-tk{display:grid;font-size:13px;line-height:1.3;color:var(--ac-2);font-variant-numeric:tabular-nums}
+.ac-t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ac-t4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ac-tk i{text-align:right;padding-right:3px;white-space:nowrap}
+.ac-tk.ac-mid i{text-align:center;padding:0}
+
+/* a row: the flower, the name and its bar; one link to the variety page */
+.ac-rows{border-bottom:1px solid var(--ac-ln)}
+.ac-row{grid-template-rows:auto auto;align-items:center;padding:12px 0;border-top:1px solid var(--ac-ln)}
+.ac-ph{grid-row:1 / span 2;display:block;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:#dcd9d0}
+.ac-ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.ac-n{grid-column:2;align-self:end;font-size:16.5px;line-height:1.2;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.ac-cell{grid-column:2;grid-row:2;align-self:start;margin-top:9px;display:none}
+.ac[data-view="bloei"] [data-v="bloei"],.ac[data-view="hoogte"] [data-v="hoogte"],
+.ac[data-view="winter"] [data-v="winter"],.ac[data-view="plek"] [data-v="plek"]{display:block}
+/* the track: a pale pill with a faint line at each step; the bar on it in the flower's colour, its value in words */
+.ac-tr{display:grid;height:var(--bh);border-radius:999px;
+  background:linear-gradient(to right,transparent calc(100% - 1px),rgba(20,20,19,.09) 0) 0 0/calc(100% / 3) 100%,rgba(255,255,255,.46)}
+.ac-tr.ac-t4{background-size:calc(100% / 4) 100%,auto}
+.ac-tr.ac-p{display:block}
+.ac-bar{display:flex;align-items:center;justify-content:center;box-sizing:border-box;height:var(--bh);padding:0 10px;border-radius:999px;background:var(--c);color:var(--ct);
+  font-size:13px;line-height:1;font-weight:600;white-space:nowrap}
+.ac-cell:not([data-v="bloei"]) .ac-bar{background:var(--c2);color:var(--ink)}
+.ac-p .ac-bar{justify-content:flex-end;padding:0 12px}
+.ac-edge{box-shadow:inset 0 0 0 1px rgba(20,20,19,.16)}
+@media (prefers-reduced-motion:no-preference){
+  .ac-cell .ac-bar{animation:ac-in .55s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes ac-in{from{clip-path:inset(0 100% 0 0 round 999px)}to{clip-path:inset(0 0 0 0 round 999px)}}
+}
+@media (hover:hover){ .ac-row:hover .ac-ph img{transform:scale(1.05)} .ac-row:hover .ac-n{color:var(--moss)} }
+@media (max-width:359.98px){ .ac-cmp{--cols:46px minmax(0,1fr);--cg:12px} .ac-tk{letter-spacing:-.03em} .ac-n{font-size:16px} .ac-bar{padding:0 3px;letter-spacing:-.015em} .ac-pick label > span{padding:0 9px;gap:3px;font-size:13.5px;letter-spacing:-.02em} }
+
+/* 768–1279 px: photo · name · the chosen chart, on one line */
+@media (min-width:768px){
+  .ac-cmp{--cols:64px minmax(0,220px) minmax(0,1fr);--cg:clamp(18px,2.2vw,28px);--bh:32px}
+  .ac-axc{grid-column:3}
+  .ac-row{grid-template-rows:auto;padding:13px 0}
+  .ac-ph{grid-row:1}
+  .ac-n{align-self:center;font-size:17px}
+  .ac-cell{grid-column:3;grid-row:1;align-self:center;margin-top:0}
+}
+/* from 1280 px: the four charts side by side, each with its title and axis; the tiles are not needed */
+@media (min-width:1280px){
+  .ac-pick{display:none}
+  .ac-cmp{--cols:68px minmax(0,1fr) minmax(0,1.3fr) minmax(0,.85fr) minmax(0,.9fr) minmax(0,1.55fr);--cg:clamp(22px,2vw,34px)}
+  .ac-ax{align-items:end;padding-bottom:12px}
+  .ac .ac-axc,.ac .ac-cell{display:block}
+  .ac-axc b{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:var(--t-small);line-height:1.3;font-weight:600;color:var(--ink)}
+  .ac-ax [data-v="bloei"],.ac-row [data-v="bloei"]{grid-column:3}
+  .ac-ax [data-v="hoogte"],.ac-row [data-v="hoogte"]{grid-column:4}
+  .ac-ax [data-v="winter"],.ac-row [data-v="winter"]{grid-column:5}
+  .ac-ax [data-v="plek"],.ac-row [data-v="plek"]{grid-column:6}
+  .ac-row{padding:14px 0}
+}
+
+/* ---------- 2 · sizes and prices ---------- */
+.ap{scroll-margin-top:96px}
+.ap > .in{padding-top:clamp(40px,5vw,84px);padding-bottom:clamp(48px,5.4vw,84px)}
+.ap h2,.az h2{font-size:var(--t-h2);line-height:1.04;text-wrap:balance}
+.ap-lead{margin-top:clamp(12px,1.2vw,18px);max-width:26em;font-size:var(--t-lead);line-height:1.55;color:var(--ac-2);text-wrap:pretty}
+.ap-tb{margin-top:clamp(22px,2.6vw,32px)}
+/* the list: the name with the variety's range of sizes, then its prices under the five sizes; a price is a link to the
+   variety page with that size chosen */
+.ap-hd,.ap-list li{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:4px}
+.ap-hd{padding-bottom:8px;font-size:13px;line-height:1.3;color:var(--ac-2);text-align:center;white-space:nowrap}
+.ap-hd span{grid-column:var(--k)}
+.ap-hd i{display:none}
+.ap-list{border-bottom:0}
+.ap-list li{padding:4px 0 14px;border-top:1px solid var(--ac-ln)}
+.ap-n{grid-column:1 / -1;display:flex;align-items:center;gap:10px;min-height:46px}
+.ap-dot{flex:none;width:11px;height:11px;border-radius:50%;background:var(--c)}
+.ap-n b{font-size:16.5px;line-height:1.2;font-weight:600;letter-spacing:-.02em}
+.ap-n span{margin-left:auto;padding-left:8px;font-size:var(--t-small);line-height:1.3;color:var(--ac-2);white-space:nowrap}
+.ap-c{grid-column:var(--k);display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;background:var(--ac-paper);
+  font-size:15px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;color:#2f3829;transition:background-color .2s ease}
+.ap-c span{font-weight:500}
+.ap-c:active{filter:brightness(.97)}
+@media (hover:hover){ .ap-c:hover{background:var(--ac-on)} .ap-n:hover b{color:var(--moss)} }
+@media (max-width:379.98px){ .ap-c{font-size:14px} .ap-c span{display:none} .ap-n b{font-size:16px} }
+
+/* what all varieties share, once: hairline rows */
+.ap-ken{margin-top:clamp(28px,3.4vw,40px)}
+.ap-ken > div{display:grid;grid-template-columns:minmax(0,7.6em) minmax(0,1fr);column-gap:16px;padding:12px 0;border-top:1px solid var(--ac-ln)}
+.ap-ken > div:last-child{border-bottom:1px solid var(--ac-ln)}
+.ap-ken dt{font-size:15px;line-height:1.45;color:var(--ac-2)}
+.ap-ken dd{font-size:15px;line-height:1.45;font-weight:500;text-wrap:pretty}
+.ap-ken a{padding-block:13px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(63,74,55,.55)}
+
+@media (min-width:700px){
+  .ap-hd,.ap-list li{grid-template-columns:minmax(0,2fr) repeat(5,minmax(0,1fr));column-gap:6px;align-items:center}
+  .ap-hd span{grid-column:calc(var(--k) + 1)}
+  .ap-hd i{display:inline}
+  .ap-list li{padding:9px 0}
+  .ap-n{grid-column:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-content:center;min-height:52px}
+  .ap-n span{grid-column:2;margin:0;padding:0}
+  .ap-c{grid-column:calc(var(--k) + 1);min-height:46px}
+}
+@media (min-width:700px) and (max-width:1099.98px){
+  .ap-ken{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,4vw,56px)}
+  .ap-ken > div:nth-last-child(2){border-bottom:1px solid var(--ac-ln)}
+}
+/* from 1100 px a spread: the heading and the shared rows on the left, the list on the right */
+@media (min-width:1100px){
+  .ap-grid{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.6fr);grid-template-rows:auto 1fr;column-gap:clamp(48px,6vw,112px);align-items:start}
+  .ap-tx{grid-column:1;grid-row:1}
+  .ap-tb{grid-column:2;grid-row:1 / span 2;margin-top:6px}
+  .ap-list{border-bottom:1px solid var(--ac-ln)}
+  .ap-ken{grid-column:1;grid-row:2;align-self:end;margin-top:clamp(32px,3.6vw,56px)}
+}
+
+/* ---------- 3 · the way on: the calculator, behind the glowing pill ---------- */
+.az > .in{padding-top:0;padding-bottom:var(--sec)}
+.az-row{display:flex;flex-direction:column;gap:22px}
+.az p{margin-top:10px;font-size:var(--t-lead);line-height:1.55;color:var(--ac-2)}
+.az-pill{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 28px;border-radius:999px;color:#2f3829;font-size:var(--t-body);font-weight:600;white-space:nowrap;
+  background:radial-gradient(ellipse 46% 160% at 6% 50%,#b3c39b 0%,transparent 72%),radial-gradient(ellipse 50% 170% at 98% 50%,#e6dcb0 0%,transparent 72%),#d3ddc2;box-shadow:inset 0 0 0 1px rgba(63,74,55,.28)}
+.az-pill:active{filter:brightness(.97)}
+.az-pill .ac-arw{transition:transform .3s ease}
+@media (hover:hover){
+  .az-pill:hover{background:radial-gradient(ellipse 46% 160% at 6% 50%,#a9bb90 0%,transparent 72%),radial-gradient(ellipse 50% 170% at 98% 50%,#e0d5a4 0%,transparent 72%),#c8d3b6;box-shadow:inset 0 0 0 1px rgba(63,74,55,.5)}
+  .az-pill:hover .ac-arw{transform:translateX(3px)}
+}
+@media (min-width:700px){
+  .az-row{flex-direction:row;align-items:center;justify-content:space-between;gap:32px}
+  .az-pill{flex:none;min-width:300px}
+}
