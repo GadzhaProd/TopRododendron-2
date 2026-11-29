@@ -1,0 +1,164 @@
+/* ===== bestellen-c.html, variant C «Eerst de keuze» (tools/build_bestellen_c.py) =====
+   The checkout in the site's own language: Newsreader headings as sentences, Manrope text, hairline rows, the glowing pill
+   as the one main action, under its heading on the left. The one decision that shapes the rest comes first: two large
+   choices, each with its whole photo and its cost. The form, the summary and the three steps follow that choice.
+   No shadows, text of 14 px or more, every target 44 px or more. */
+.bsc{background:var(--page,#f1efea);color:var(--color-fg,#141413);overflow-x:clip;padding-bottom:var(--sec);
+  --bs-ln:rgba(20,20,19,.14);--bs-2:var(--color-fg-2,#45443f);--bs-moss:var(--moss,#3f4a37);--bs-h2:clamp(26px,2.5vw,36px);--bs-red:#9b3b2f}
+.bsc :where(h1,h2,h3,p,dl,dt,dd,ul,ol,li,fieldset,legend){margin:0;padding:0;min-width:0;border:0}
+.bsc :where(ul,ol){list-style:none}
+.bsc a{color:inherit}
+.bsc :is(a,button):focus-visible{outline:2px solid var(--bs-moss);outline-offset:3px}
+.bsc ::selection{background:#d3dcc2;color:#141413}
+.bsc .in{padding-top:0;padding-bottom:0}
+.bsc :is(h1,h2){font-family:'Newsreader',Georgia,serif;font-weight:500;letter-spacing:-.012em;text-wrap:balance}
+.bsc h2{font-size:var(--bs-h2);line-height:1.12}
+.bsc [hidden]{display:none!important}
+.bs-a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(63,74,55,.55)}
+.bs-a:hover{text-decoration-color:currentColor}
+
+/* ---------- the head: the breadcrumb, the question, one line ---------- */
+.bs-head > .in{padding-top:calc(80px + clamp(20px,2.4vw,36px))}
+.bs-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:clamp(16px,1.8vw,24px);font-size:var(--t-small);line-height:1.4;color:var(--bs-2)}
+.bs-crumb a{display:inline-block;min-width:44px;padding-block:13px;margin-block:-13px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(20,20,19,.3)}
+.bs-crumb [aria-current]{color:var(--color-fg,#141413)}
+.bs-head h1{font-size:var(--t-h2);line-height:1.05}
+.bs-lead{margin-top:clamp(10px,1.1vw,16px);font-size:var(--t-lead);line-height:1.5;color:var(--bs-2);text-wrap:pretty}
+
+/* ---------- 1. the choice: two cards, each a whole photo (the files' own 2000 : 1116), the name and the cost ---------- */
+.bs-choice{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:clamp(22px,2.6vw,36px)}
+.bs-opt{position:relative;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bs-opt input{position:absolute;opacity:0;width:1px;height:1px}
+.bs-card{display:block;height:100%;padding:8px 8px 16px;border-radius:22px;background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 1px rgba(63,74,55,.26);transition:background .25s,box-shadow .25s}
+.bs-ph{display:block;aspect-ratio:2000/1116;border-radius:15px;overflow:hidden;background:#dcd9d0}
+.bs-ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.bs-ot{display:flex;align-items:center;gap:12px;margin-top:14px;padding:0 8px}
+.bs-on{flex:1 1 auto;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:var(--t-sub);line-height:1.15;letter-spacing:-.01em}
+.bs-pr{flex:none;font-size:var(--t-lead);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bs-os{display:block;margin-top:4px;padding:0 8px 0 42px;font-size:var(--t-body);line-height:1.45;color:var(--bs-2)}
+/* the mark of a choice: a ring, filled with a tick once chosen (the cards and the payment rows) */
+.bs-dot{flex:none;position:relative;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(63,74,55,.55);background:rgba(255,255,255,.7);transition:background .2s,box-shadow .2s}
+.bs-dot::after{content:"";position:absolute;left:7.5px;top:4.5px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) scale(.4);opacity:0;transition:transform .2s,opacity .2s}
+input:checked + * .bs-dot{background:var(--bs-moss);box-shadow:inset 0 0 0 1.5px var(--bs-moss)}
+input:checked + * .bs-dot::after{opacity:1;transform:rotate(45deg) scale(1)}
+.bs-opt input:checked + .bs-card{background:#e3ead6;box-shadow:inset 0 0 0 2px var(--bs-moss)}
+.bs-opt input:focus-visible + .bs-card{outline:2px solid var(--bs-moss);outline-offset:3px}
+.bs-choice[aria-invalid="true"] .bs-card{box-shadow:inset 0 0 0 1.5px var(--bs-red)}
+@media (hover:hover){ .bs-opt:hover .bs-ph img{transform:scale(1.025)} .bs-opt:hover input:not(:checked) + .bs-card{background:rgba(255,255,255,.78)} }
+@media (min-width:640px){
+  .bs-choice{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+  .bs-card{padding:10px 10px 20px;border-radius:26px}
+  .bs-ph{border-radius:17px}
+  .bs-ot{margin-top:16px;padding:0 10px}
+  .bs-os{padding:0 10px 0 44px}
+}
+@media (min-width:640px) and (max-width:899px){ .bs-ot{flex-wrap:wrap;row-gap:2px} .bs-on{flex-basis:calc(100% - 34px)} .bs-pr{margin-left:34px} }
+
+/* ---------- 2. the form that follows the choice ---------- */
+.bs-sec{margin-top:calc(var(--sec) * .62)}
+.bs-form:not([hidden]){animation:bs-in .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes bs-in{from{opacity:0;transform:translateY(10px)}}
+.bs-cols{display:grid;grid-template-columns:minmax(0,1fr);row-gap:36px;margin-top:clamp(20px,2.2vw,30px)}
+.bs-col h3{font-size:var(--t-small);line-height:1.4;font-weight:600;color:var(--bs-moss);padding-bottom:12px;border-bottom:1px solid var(--bs-ln)}
+.bs-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;row-gap:16px;margin-top:18px}
+.bs-f{display:flex;flex-direction:column;grid-column:1 / -1}
+.bs-f.h{grid-column:auto}
+.bs-f label{margin-bottom:7px;font-size:var(--t-small);line-height:1.4;font-weight:600}
+.bs-f input{width:100%;min-height:52px;padding:13px 16px;border:1px solid rgba(63,74,55,.5);border-radius:14px;background:rgba(255,255,255,.62);color:#141413;font:inherit;font-size:16px;line-height:1.45;transition:border-color .2s,background .2s;scroll-margin-top:130px}
+.bs-f input:focus{background:#fff;border-color:var(--bs-moss);outline:2px solid rgba(63,74,55,.25);outline-offset:0}
+.bs-f [aria-invalid="true"]{border-color:var(--bs-red)}
+.bs-err{margin-top:7px;font-size:var(--t-small);line-height:1.45;font-weight:500;color:var(--bs-red)}
+.bs-err:empty{display:none}
+/* pick-up: the place, the hours and the route instead of an address */
+.bs-place > div{display:grid;grid-template-columns:minmax(0,5.2em) minmax(0,1fr);column-gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--bs-ln);font-size:var(--t-body);line-height:1.5}
+.bs-place dt{font-size:var(--t-small);color:var(--bs-2)}
+.bs-place dd{font-weight:500}
+.bs-place dd span{display:block}
+.bs-go{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-top:6px;font-size:var(--t-body);font-weight:600;text-decoration:none}
+.bs-go span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(63,74,55,.55)}
+.bs-go svg{flex:none;width:16px;height:16px;transition:transform .3s}
+@media (hover:hover){ .bs-go:hover span{text-decoration-color:currentColor} .bs-go:hover svg{transform:translateX(4px)} }
+/* payment: hairline rows, the mark on the left, the method's own icon on the right */
+.bs-pay{position:relative;display:block;cursor:pointer;border-bottom:1px solid var(--bs-ln);-webkit-tap-highlight-color:transparent}
+.bs-pay input{position:absolute;opacity:0;width:1px;height:1px}
+.bs-pay > span{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 0}
+.bs-pt{flex:1 1 auto;font-size:var(--t-body);line-height:1.3;font-weight:500}
+.bs-pt i{display:block;margin-top:1px;font-style:normal;font-weight:400;font-size:var(--t-small);color:var(--bs-2)}
+.bs-pi{flex:none;display:flex;gap:6px}
+.bs-pi :is(img,svg){display:block;width:38px;height:24px}
+.bs-pay input:checked + span .bs-pt{font-weight:600}
+.bs-pay input:focus-visible + span{outline:2px solid var(--bs-moss);outline-offset:2px;border-radius:8px}
+.bs-pays[aria-invalid="true"] .bs-dot{box-shadow:inset 0 0 0 1.5px var(--bs-red)}
+.bs-biz{margin-top:14px;font-size:var(--t-small);line-height:1.5;color:var(--bs-2)}
+.bs-biz a,.bs-legal a,.bs-steps a,.bs-done a{display:inline-block;padding-block:13px;margin-block:-13px}
+@media (min-width:700px){
+  .bs-cols{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,3.4vw,56px)}
+  .bs-col.pay{grid-column:1 / -1}
+  .bs-pays{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,3.4vw,56px)}
+}
+@media (min-width:1100px){
+  .bs-cols{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bs-col.pay{grid-column:auto}
+  .bs-pays{display:block}
+}
+
+/* ---------- 3. the order, the button under it on the left; beside it (from 1000 px) what happens next ---------- */
+.bs-end{display:grid;grid-template-columns:minmax(0,1fr);row-gap:calc(var(--sec) * .62)}
+.bs-lines{margin-top:clamp(18px,2vw,26px);border-top:1px solid var(--bs-ln)}
+.bs-lines li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;column-gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--bs-ln)}
+.bs-th{width:44px;height:55px;border-radius:9px;overflow:hidden;background:#dcd9d0}
+.bs-th img{display:block;width:100%;height:100%;object-fit:cover}
+.bs-lt b{display:block;font-size:var(--t-body);line-height:1.35;font-weight:600}
+.bs-lt span{display:block;margin-top:2px;font-size:var(--t-small);line-height:1.4;color:var(--bs-2)}
+.bs-am{font-size:var(--t-body);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bs-rows > div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--bs-ln);font-size:var(--t-body);line-height:1.4}
+.bs-rows dd{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bs-rows .q dd{font-weight:400;color:var(--bs-2)}
+.bs-rows .tot{border-bottom:0;padding:18px 0 0;align-items:baseline}
+.bs-rows .tot dt{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:var(--t-sub);letter-spacing:-.01em;line-height:1.2}
+.bs-rows .tot dt i{font-family:Manrope,system-ui,sans-serif;font-style:normal;font-size:var(--t-small);letter-spacing:0;color:var(--bs-2);margin-left:8px}
+.bs-rows .tot dd{font-size:var(--t-sub);font-weight:600}
+.bs-edit{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0;border:0;background:none;color:var(--bs-2);font:inherit;font-size:var(--t-small);cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(20,20,19,.3)}
+.bs-do{display:flex;margin-top:18px}
+/* the glowing pill (tools/assortiment_a.css, .pa-pill) */
+.bsc .bs-pill{display:flex;flex:1;align-items:center;justify-content:center;height:54px;padding:0 28px;border:0;border-radius:999px;color:#2f3829;font:inherit;font-size:var(--t-body);font-weight:600;white-space:nowrap;cursor:pointer;text-decoration:none;
+  background:radial-gradient(ellipse 46% 160% at 6% 50%,#b3c39b 0%,transparent 72%),radial-gradient(ellipse 50% 170% at 98% 50%,#e6dcb0 0%,transparent 72%),#d3ddc2;box-shadow:inset 0 0 0 1px rgba(63,74,55,.28)}
+.bsc .bs-pill:active{filter:brightness(.97)}
+.bsc .bs-pill[disabled]{opacity:.7;cursor:default}
+@media (hover:hover){ .bsc .bs-pill:hover{background:radial-gradient(ellipse 46% 160% at 6% 50%,#a9bb90 0%,transparent 72%),radial-gradient(ellipse 50% 170% at 98% 50%,#e0d5a4 0%,transparent 72%),#c8d3b6;box-shadow:inset 0 0 0 1px rgba(63,74,55,.5)} }
+@media (max-width:359px){ .bsc .bs-pill{padding:0 16px} }
+@media (min-width:560px){ .bsc .bs-pill{display:inline-flex;flex:none;min-width:300px} }
+.bs-legal{margin-top:14px;font-size:var(--t-small);line-height:1.55;color:var(--bs-2);max-width:36em;text-wrap:pretty}
+/* "Na uw bestelling.": quiet, three short steps, number and title on a hairline (as Hoe het werkt) */
+.bs-next h2{color:var(--bs-2)}
+.bs-steps{margin-top:clamp(18px,2vw,26px);counter-reset:s}
+.bs-steps li{counter-increment:s;display:grid;grid-template-columns:minmax(0,7.4em) minmax(0,1fr);column-gap:14px;align-items:baseline;padding:14px 0;border-top:1px solid var(--bs-ln)}
+.bs-steps li:last-child{border-bottom:1px solid var(--bs-ln)}
+.bs-steps h3{font-size:var(--t-body);line-height:1.4;font-weight:600}
+.bs-steps h3::before{content:counter(s);display:inline-block;width:1.5em;font-weight:600;color:var(--bs-moss)}
+.bs-steps p{font-size:var(--t-body);line-height:1.5;color:var(--bs-2);text-wrap:pretty}
+@media (max-width:999px){ .bs-next h2{font-size:var(--t-sub)} }
+@media (min-width:1000px){
+  .bs-end{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);column-gap:clamp(48px,6vw,104px);align-items:start}
+}
+
+/* ---------- the confirmation (as the wholesale form: nothing is sent) ---------- */
+.bs-done{display:none}
+.bs-sent .bs-live{display:none}
+.bs-sent .bs-done{display:block}
+.bs-done > .in{padding-top:calc(80px + clamp(28px,4vw,64px))}
+.bs-done h1{font-size:var(--t-h2);line-height:1.05}
+.bs-done:focus{outline:0}
+.bs-dp{margin-top:14px;font-size:var(--t-lead);line-height:1.55;color:var(--bs-2);max-width:36em;text-wrap:pretty}
+.bs-recap{margin-top:clamp(22px,2.6vw,34px);max-width:640px;border-top:1px solid var(--bs-ln)}
+.bs-recap > div{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr);column-gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--bs-ln);font-size:var(--t-body);line-height:1.5}
+.bs-recap dt{font-size:var(--t-small);color:var(--bs-2)}
+.bs-recap dd{font-weight:500}
+.bs-done .bs-do{margin-top:28px}
+
+/* ---------- the empty cart ---------- */
+.bs-empty .bs-do{margin-top:24px}
+.bs-band{margin-top:clamp(32px,4vw,56px)}
+.bs-band img{display:block;width:100%;height:auto;aspect-ratio:2048/615;border-radius:clamp(14px,1.8vw,26px);background:#dcd9d0}
+
+@media (prefers-reduced-motion:reduce){ .bs-form:not([hidden]){animation:none} .bs-ph img,.bs-go svg,.bs-dot,.bs-dot::after,.bs-card{transition:none} }
