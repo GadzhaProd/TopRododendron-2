@@ -24,13 +24,14 @@
 .ab-facts li:not(:last-child)::after{content:"·";margin:0 .7em;color:var(--moss)}
 
 /* the gallery */
-.ab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(20px,2.4vw,40px);row-gap:clamp(48px,5vw,76px);margin-top:clamp(28px,3.2vw,48px)}
-.ab-card,.ab-help{position:relative;grid-row:span 4;display:grid;grid-template-rows:subgrid;row-gap:0;min-width:0}
+.ab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(20px,2.4vw,40px);--rg:clamp(48px,5vw,76px);row-gap:0;margin-top:clamp(28px,3.2vw,48px);margin-bottom:calc(var(--rg)*-1)}
+/* (the space between the rows is the cards' own bottom padding, as on the homepage: a row gap would also open the subgrid's rows) */
+.ab-card,.ab-help{position:relative;grid-row:span 4;display:grid;grid-template-rows:subgrid;row-gap:0;min-width:0;padding-bottom:var(--rg)}
 .ab-ph{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#dcd9d0}
 .ab-ph img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .abm .ab-n{margin-top:18px;font-size:var(--t-sub);line-height:1.15;text-wrap:balance}
 /* the whole card opens the variety page: the name's link is stretched over it; the chips lie above it */
-.ab-card .ab-n a::after{content:"";position:absolute;inset:0;border-radius:20px}
+.ab-card .ab-n a::after{content:"";position:absolute;inset:0 0 var(--rg);border-radius:20px}
 .ab-card .ab-n a:focus-visible{outline:0}
 .ab-card .ab-n a:focus-visible::after{outline:2px solid var(--moss);outline-offset:4px}
 .ab-b{margin-top:6px;font-size:var(--t-small);line-height:1.45;color:var(--ink2)}
@@ -75,7 +76,7 @@
 /* the phone: one column, the photo a little lower so a card and its sizes fit one screen */
 @media (max-width:599.98px){
   .ab > .in{padding-top:calc(64px + 22px)}
-  .ab-grid{grid-template-columns:minmax(0,1fr);row-gap:44px;margin-top:26px}
+  .ab-grid{--rg:44px;grid-template-columns:minmax(0,1fr);margin-top:26px}
   .ab-card,.ab-help{display:block}
   .ab-ph{aspect-ratio:1/1;border-radius:18px}
   .ab-help .ab-ph{aspect-ratio:3/2}

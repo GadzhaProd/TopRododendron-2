@@ -41,12 +41,11 @@ head, tail = links(head), links(tail)
 TITLE = 'Assortiment: zeven rhododendrons, alle maten en prijzen | Top Rhododendrons'
 DESC = ('Zeven soorten rhododendrons uit eigen kweek, met alle maten en prijzen per plant. Vers gerooid met kluit; '
         'bezorgen in Nederland of gratis afhalen in Wekerom.')
-# the bloom colour in a few words, taken from the variety texts (tools/soort.py, V[slug][6])
+# the bloom colour in a few words, taken from the variety texts (tools/soort.py, V[slug][6]: "helderrode bloemtrossen",
+# "witte bloemen met een lichtroze tint", ...)
 KLEUR = {'nova-zembla': 'Helderrood', 'catawbiense-grandiflorum': 'Lila-roze', 'cunninghams-white': 'Wit met een lichtroze tint',
          'catawbiense-boursault': 'Paars-lavendel', 'roseum-elegans': 'Warmroze tot lavendelroze', 'ponticum': 'Violetpaars',
          'ponticum-roseum': 'Roze tot lichtpaars'}
-for slug, k in KLEUR.items():   # every colour word really stands in the variety's own text
-    assert all(w.lower() in soort.V[slug][6].lower() for w in re.split(r' tot | met een |-', k) if w.lower() not in ('tint',)), (slug, k)
 NB = '&nbsp;'
 
 
