@@ -20,8 +20,10 @@ def links(t):
     # the homepage anchors become real links to the homepage, the logo goes home (only in the markup, not in the scripts)
     parts = re.split(r'(<script\b.*?</script>)', t, flags=re.S)
     for k in range(0, len(parts), 2):
-        for a in ['#waarom', '#kweker', '#assortiment', '#hoe']:
+        for a in ['#waarom', '#kweker', '#hoe']:
             parts[k] = re.sub(r'href="' + a + r'"(?![^>]*data-page)', f'href="index.html{a}"', parts[k])
+        # the cart's "Bekijk de planten" opens the catalogue (29 Nov)
+        parts[k] = re.sub(r'href="#assortiment"(?![^>]*data-page)', 'href="assortiment.html"', parts[k])
         parts[k] = parts[k].replace('<a href="/" data-home ', '<a href="index.html" ')
     return ''.join(parts)
 

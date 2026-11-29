@@ -184,7 +184,7 @@ def main_html(slug, layout='galerij', sfx=''):
     # what the script needs for the sums: the prices of this variety, the size slots and the bag price (all from calc3)
     data = _html.escape(json.dumps({'name': s['n'], 'p': s['p'], 'lows': calc3.LOWS, 'tops': calc3.TOPS, 'bag': calc3.BAG}, ensure_ascii=False), quote=True)
     crumb = ('<nav class="so-crumb" aria-label="Kruimelpad"><a href="index.html">Home</a><span aria-hidden="true">›</span>'
-             f'<a href="index.html#assortiment">Assortiment</a><span aria-hidden="true">›</span><span aria-current="page">{name}</span></nav>')
+             f'<a href="assortiment.html">Assortiment</a><span aria-hidden="true">›</span><span aria-current="page">{name}</span></nav>')
     head = f'<div class="so-head"><h1>{name}</h1>' + facts(slug) + '</div>'
     bar = '<div class="so-bar" data-bar><span><b data-o="total"></b><i data-o="barline"></i></span><button type="button" class="so-add" data-add>In winkelwagen</button></div>'
     if layout == 'galerij':

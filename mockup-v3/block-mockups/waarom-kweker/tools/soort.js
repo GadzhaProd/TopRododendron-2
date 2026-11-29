@@ -106,14 +106,26 @@
     mark();
   }
 
-  // a page that comes back from the browser's memory starts fresh: one plant, no substrate, the first size
+  // the size chosen in the catalogue (assortiment.html links here with ?maat=60-80): that size, if this variety has it
+  function asked() {
+    var m = /[?&]maat=(\d+)-(\d+)(?:&|$)/.exec(location.search);
+    if (!m) return null;
+    for (var k = 0; k < d.lows.length; k++) {
+      if (d.lows[k] === +m[1] && d.tops[k] === +m[2]) return main.querySelector('[data-c="size"][value="' + k + '"]');
+    }
+    return null;
+  }
+  // a page that comes back from the browser's memory starts fresh: one plant, no substrate, the size from the catalogue
+  // or else the first size
   window.addEventListener('pageshow', function (e) {
     if (!e.persisted) return;
     st.q = 1; st.sub = false; main.querySelector('[data-c="sub"][value="0"]').checked = true;
-    var one = main.querySelector('[data-c="size"]'); one.checked = true; st.s = parseInt(one.value, 10);
+    var one = asked() || main.querySelector('[data-c="size"]'); one.checked = true; st.s = parseInt(one.value, 10);
     update(false);
   });
-  // (a reload may bring back the form's old choices: read them once, so the sum always matches what is shown)
+  // the catalogue's size wins over the first size; (a reload may bring back the form's old choices: read them once, so the
+  // sum always matches what is shown)
+  var pick = asked(); if (pick) pick.checked = true;
   var r = main.querySelector('[data-c="size"]:checked'); st.s = parseInt(r.value, 10);
   st.sub = main.querySelector('[data-c="sub"]:checked').value === '1'; st.q = parseQ(qty.value);
   update(false); ask();

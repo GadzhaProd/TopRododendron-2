@@ -30,12 +30,12 @@ def links(t):
     # On this page the links to the catalogue ("Planten", "Bestellen") are real: they point here.
     parts = re.split(r'(<script\b.*?</script>)', t, flags=re.S)
     for k in range(0, len(parts), 2):
-        for a in ['#waarom', '#kweker', '#assortiment', '#hoe']:
+        for a in ['#waarom', '#kweker', '#hoe']:
             parts[k] = re.sub(r'href="' + a + r'"(?![^>]*data-page)', f'href="index.html{a}"', parts[k])
+        parts[k] = re.sub(r'href="#assortiment"(?![^>]*data-page)', 'href="assortiment.html"', parts[k])   # the cart's "Bekijk de planten"
         parts[k] = parts[k].replace('<a href="/" data-home ', '<a href="index.html" ')
-        # "Planten" is this page (marked as current, as groothandel.html does); "Bestellen" leads here too
-        parts[k] = re.sub(r'href="/assortiment" data-page="Assortiment"([^>]*>Planten)', r'href="assortiment.html" aria-current="page"\1', parts[k])
-        parts[k] = parts[k].replace('href="/assortiment" data-page="Assortiment"', 'href="assortiment.html"')
+        # "Planten" is this page (marked as current, as groothandel.html does); "Bestellen" leads here too (finalize_main.py)
+        parts[k] = re.sub(r'href="assortiment.html"([^>]*>Planten)', r'href="assortiment.html" aria-current="page"\1', parts[k])
     return ''.join(parts)
 
 

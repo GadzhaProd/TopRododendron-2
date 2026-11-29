@@ -83,7 +83,7 @@ _hd0 = SD.index('<h2 id="h-sd">'); _hd1 = SD.index('</p>', SD.index('<p class="s
 SD = (SD[:_hd0] + '<h2 id="h-var"><span>Zeven soorten rhododendrons,</span> <span>van 40 tot 225&nbsp;cm.</span></h2>'
       '<p class="sd-lead">Alle planten groeien in de volle grond. Welke maten er zijn, verschilt per soort.</p>' + SD[_hd1:])
 SD = SD.replace('<section class="sd" aria-labelledby="h-sd">', '<section class="sd ghd-sd" aria-labelledby="h-var">', 1)
-SD = SD.replace('href="/assortiment" data-page="Assortiment"', 'href="index.html#assortiment"', 1)
+assert SD.count('href="assortiment.html"') == 1   # "Alle maten en prijzen" opens the catalogue (finalize_main.py, 29 Nov)
 BIG = ('<div class="ghd-big"><h3>Grote maten</h3><p>Voor projecten die meteen volume vragen, hebben wij ook grote maten, '
        'van 120 tot 225&nbsp;cm. Die leveren wij op aanvraag. U kunt ze zelf uitzoeken op ons veld.</p></div>')
 assert SD.count('<div class="sd-ft">') == 1
@@ -122,7 +122,7 @@ REQ = ('<section class="ghd-band" aria-labelledby="h-faq"><div class="in">'
        '<section class="ghd-band ghd-req" id="offerte" aria-labelledby="h-req"><div class="in">'
        '<div class="ghd-intro"><h2 id="h-req">Vraag een offerte aan.</h2>'
        '<p class="gh-p">Vertel ons wat u nodig heeft. U krijgt een offerte met de prijs per soort en maat, rechtstreeks van de kwekerij. '
-       'Minder dan 25 planten nodig? Die bestelt u <a href="index.html#assortiment">direct via de site</a>. '
+       'Minder dan 25 planten nodig? Die bestelt u <a href="assortiment.html">direct via de site</a>. '
        '<span class="gh-tel">Of bel ' + TEL + '.</span></p></div>'
        '<div class="gh-card ghd-formcard">' + FORMBOX.replace('class="gh-r gh-req"', 'class="gh-req"') + '</div>'
        '</div></section>')

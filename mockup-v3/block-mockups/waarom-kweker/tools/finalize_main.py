@@ -205,6 +205,11 @@ s = handtekening.apply(s)
 _n = s.count('href="/groothandel" data-page="Groothandel"')
 assert _n == 4, _n
 s = s.replace('href="/groothandel" data-page="Groothandel"', 'href="groothandel.html"')
+# the catalogue is in the mockup now (owner approved variant A of assortiment.html, 29 Nov): "Planten" (header, phone menu,
+# footer), "Bestellen" (header, phone menu) and "Alle maten en prijzen" (the assortment block) lead to it (tools/build_assortiment_a.py)
+_n = s.count('href="/assortiment" data-page="Assortiment"')
+assert _n == 6, _n
+s = s.replace('href="/assortiment" data-page="Assortiment"', 'href="assortiment.html"')
 # the hero photo shows the field, which is in Wekerom (owner, 19 Nov); Otterlo is the office address
 assert s.count('alt="Ons rhododendronveld in Otterlo, in bloei"') == 1
 s = s.replace('alt="Ons rhododendronveld in Otterlo, in bloei"', 'alt="Ons rhododendronveld in Wekerom, in bloei"')

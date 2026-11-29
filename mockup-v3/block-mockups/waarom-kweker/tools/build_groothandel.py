@@ -48,7 +48,7 @@ SORTS = [('nova-zembla', 'Nova Zembla'), ('catawbiense-grandiflorum', 'Catawbien
 SORTS_UL = ('<ul class="gh-sorts" aria-label="De zeven soorten">' + ''.join(
     f'<li><a href="soort-{sl}.html"><img src="img/{sl}-sm.webp" alt="" width="900" height="900" loading="lazy" decoding="async"><span>{n}</span></a></li>'
     for sl, n in SORTS) + '</ul>')
-MORE = ('<p class="gh-more"><a href="index.html#assortiment">Alle maten en prijzen<svg viewBox="0 0 24 24" aria-hidden="true">'
+MORE = ('<p class="gh-more"><a href="assortiment.html">Alle maten en prijzen<svg viewBox="0 0 24 24" aria-hidden="true">'
         '<path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>')
 # the heading spans the block (in the left column it ran to three lines), the line and the large sizes under it
 VAR = ('<section class="gh-sec" aria-labelledby="h-var"><div class="in"><h2 id="h-var" class="gh-hb"><span>Zeven soorten rhododendrons,</span> '
@@ -74,7 +74,7 @@ QA = [('Kan ik de planten vooraf bekijken?',
        'U krijgt de soort en de maat die u bestelt: gezonde planten, vers gerooid en met een stevige kluit. Controleer de partij bij ontvangst. '
        'Klopt er iets niet, meld het dan binnen 8 dagen; wij vervangen de planten. De <a href="garantie.html">aangroeigarantie</a> op deze site geldt voor particuliere kopers.'),
       ('Kan ik ook een klein aantal bestellen?',
-       'Ja. U bestelt vanaf 1 plant, gewoon <a href="index.html#assortiment">via de site</a>. Een offerte maken wij vanaf 25 planten.'),
+       'Ja. U bestelt vanaf 1 plant, gewoon <a href="assortiment.html">via de site</a>. Een offerte maken wij vanaf 25 planten.'),
       ('Bezorgt u ook buiten Nederland?', 'Nee, wij bezorgen alleen in Nederland. Afhalen in Wekerom kan wel.')]
 FAQ = ('<section class="gh-sec" aria-labelledby="h-faq"><div class="in gh-two"><div class="gh-l"><h2 id="h-faq">Veelgestelde vragen.</h2></div>'
        '<div class="gh-r gh-faq">' + ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in QA) + '</div></div></section>')
@@ -110,7 +110,7 @@ FORM = ('<form class="gh-form" novalidate>'
 REQ = ('<section class="gh-sec" id="offerte" aria-labelledby="h-req"><div class="in"><div class="gh-card gh-two">'
        '<div class="gh-l"><h2 id="h-req">Vraag een offerte aan.</h2>'
        '<p class="gh-p">Vertel ons wat u nodig heeft. U krijgt een offerte met de prijs per soort en maat, rechtstreeks van de kwekerij. '
-       'Minder dan 25 planten nodig? Die bestelt u <a href="index.html#assortiment">direct via de site</a>.</p>'
+       'Minder dan 25 planten nodig? Die bestelt u <a href="assortiment.html">direct via de site</a>.</p>'
        '<p class="gh-tel">Of bel ' + TEL + '</p></div>'
        '<div class="gh-r gh-req">' + FORM + '</div></div></div></section>')
 
@@ -143,8 +143,10 @@ def rep(a, b, n=1):
 # this page (in the header the current page)
 parts = re.split(r'(<script\b.*?</script>)', s, flags=re.S)
 for k in range(0, len(parts), 2):
-    for a in ['#waarom', '#kweker', '#assortiment', '#hoe', '#haag']:
+    for a in ['#waarom', '#kweker', '#hoe', '#haag']:
         parts[k] = re.sub(r'href="' + a + r'"(?![^>]*data-page)', f'href="index.html{a}"', parts[k])
+    # the cart's "Bekijk de planten" opens the catalogue (29 Nov)
+    parts[k] = re.sub(r'href="#assortiment"(?![^>]*data-page)', 'href="assortiment.html"', parts[k])
     parts[k] = parts[k].replace('<a href="/" data-home ', '<a href="index.html" ')
     parts[k] = parts[k].replace('href="groothandel.html"', 'href="groothandel-a.html" aria-current="page"')
 s = ''.join(parts)
