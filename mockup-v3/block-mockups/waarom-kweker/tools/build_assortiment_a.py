@@ -5,7 +5,8 @@
 #   from 1100 px: one ledger. The size classes stand once, as the column heads; a row per variety, so prices compare down a column
 #   700–1099 px:  a row per variety: photo, name and facts on the left, its sizes as hairline rows on the right
 #   phone:        photo, name and facts, then the sizes as hairline rows (one tap target per size)
-# What holds for every variety stands once: "per plant, inclusief btw" in the head's line, the rest under "Goed om te weten."
+# What holds for every variety stands once: "per plant, inclusief btw" in the head's line, the rest under "Goed om te weten.";
+# the page closes with the calculator as its own step.
 # Nothing here buys or calculates: the variety page does the buying, the homepage calculator the counting.
 # Built from the finished index.html like the variety pages (tools/build_soorten.py): header, cart, phone menu and footer are
 # kept, <main> is replaced, the homepage anchors become links, the calculator's style and script are dropped.
@@ -90,19 +91,26 @@ HEAD = ('<section class="pa-head" aria-labelledby="h-pa"><div class="in">'
         '<h1 id="h-pa">Alle soorten, maten en prijzen.</h1>'
         '<p class="pa-lead">Prijzen per plant, inclusief btw. Kies een maat om te bestellen.</p></div></section>')
 
-# what holds for every variety, once (the rows of the variety page and of the calculator, tools/calc3.py)
+# what holds for every variety, once (the rows of the variety page and of the calculator, tools/calc3.py).
+# Owner, 29 Nov: the end of the page "lacks a step"; he took option 2 (reviewed on assortiment-info-1/-2.html, Fable agreed)
+# with Fable's fixes: the facts under their heading with a lead, in columns as wide as the list; the calculator closes the
+# page as its own step with a smaller heading; "Grotere maten" keeps only the action (the table already says "op aanvraag").
 BAG = nb(calc3.euro(calc3.BAG))
 ROWS = [('Hoogte', 'Bij levering, gemeten vanaf de bovenkant van de kluit'),
         ('Vers', 'Gerooid vlak voor levering, met kluit'),
         calc3.BEZORGEN, calc3.AFHALEN,
-        ('Substraat', f'Tuinturf-substraat, {BAG} per zak van 40&nbsp;L; 1&nbsp;zak per plant'),
-        ('Grotere maten', f'Boven {TOP}&nbsp;cm op aanvraag: <a {calc3.WA}>WhatsApp</a> of bel {soort.TEL}')]
+        ('Substraat', f'Tuinturf-substraat, {BAG} per zak van 40&nbsp;L; <span class="nb">1 zak per plant</span>'),
+        ('Grotere maten', f'Stuur een <a {calc3.WA}>WhatsApp</a> of <span class="nb">bel {soort.TEL}</span>')]
 INFO = ('<section class="pa-info" aria-labelledby="h-pi"><div class="in"><div class="pa-ih"><h2 id="h-pi">Goed om te weten.</h2>'
-        '<div class="pa-act"><a class="pa-pill" href="index.html#haag">Reken het aantal planten uit</a>'
-        '<p>Hovenier of grootverbruiker? <a href="groothandel.html">Vraag een prijsopgave aan</a></p></div></div>'
+        '<p class="pa-il">Dit geldt voor alle soorten en maten.</p></div>'
         '<dl class="pa-ken">' + ''.join(f'<div><dt>{l}</dt><dd>{t}</dd></div>' for l, t in ROWS) + '</dl></div></section>')
+# the closing step: the calculator (homepage #haag) and, quieter, the wholesale page
+CLOSE = ('<section class="pa-close" aria-labelledby="h-pc"><div class="in"><div class="pa-ct"><h2 id="h-pc">Een haag of een groep?</h2>'
+         '<p>Vul de maten in en zie hoeveel planten u nodig heeft.</p></div>'
+         '<div class="pa-act"><a class="pa-pill" href="index.html#haag">Reken het aantal planten uit</a>'
+         '<p>Hovenier of grootverbruiker? <a href="groothandel.html">Vraag een prijsopgave aan</a></p></div></div></section>')
 
-MAIN = '<main id="main" tabindex="-1" class="pam">' + HEAD + LIST + INFO + '</main>'
+MAIN = '<main id="main" tabindex="-1" class="pam">' + HEAD + LIST + INFO + CLOSE + '</main>'
 assert 'srcset' not in MAIN and 'veld-L2' not in MAIN
 TITLE = 'Assortiment: alle maten en prijzen | Top Rhododendrons'
 DESC = ('De prijslijst van Top Rhododendrons: zeven soorten rhododendrons met alle maten en prijzen per plant, inclusief btw. '

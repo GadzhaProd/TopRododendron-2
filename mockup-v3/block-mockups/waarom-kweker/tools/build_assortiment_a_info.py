@@ -8,6 +8,8 @@
 #                            columns on desktop (two on tablets, one list on the phone); the calculator closes the page as
 #                            its own band below a hairline: heading and line on the left, the pill and the wholesale link right
 # Copy: the lead is new; the calculator line paraphrases the homepage calculator's own lead. All Dutch copy is a draft.
+# Frozen (29 Nov): the owner took option 2 with Fable's fixes, now in tools/build_assortiment_a.py; the two review pages stay as
+# snapshots and this script no longer matches the built assortiment.html.
 # Usage: python3 tools/build_assortiment_a_info.py [dir]
 import re, pathlib, sys
 D = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')
