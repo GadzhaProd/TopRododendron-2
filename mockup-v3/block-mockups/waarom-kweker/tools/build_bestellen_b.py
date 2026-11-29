@@ -273,7 +273,7 @@ function review(){
 function paint(){
   $$('.bb-prog button').forEach(function(b){
     var n=+b.getAttribute('data-go'),max=reach();
-    b.removeAttribute('aria-current');b.removeAttribute('data-s');b.disabled=false;
+    b.removeAttribute('aria-current');b.removeAttribute('data-s');b.toggleAttribute('data-past',n<step);b.disabled=false;
     if(n===step)b.setAttribute('aria-current','step');
     else if(n<step||n<=max){b.setAttribute('data-s','done');b.setAttribute('aria-label',b.querySelector('.l').textContent+', terug naar deze stap')}
     else b.disabled=true;
