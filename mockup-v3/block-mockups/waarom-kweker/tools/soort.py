@@ -112,7 +112,7 @@ def info(slug):
 
 
 LINKS = ('<p class="so-links"><span>Haag of groep? <a href="index.html#haag">Reken het aantal planten uit</a></span>'
-         '<span>Hovenier of grootverbruiker? <a href="index.html#kweker">Vraag een prijsopgave aan</a></span></p>')
+         '<span>Hovenier of grootverbruiker? <a href="groothandel.html">Vraag een prijsopgave aan</a></span></p>')
 
 
 def about(slug, links=True):
@@ -142,7 +142,7 @@ def pair(slug):
     return ('<h2 class="so-dh so-dh-k" id="so-hk">Kenmerken</h2>' + _dl(plant, 'so-kd')
             + '<h2 class="so-dh so-dh-l" id="so-hl">Levering en garantie</h2>' + _dl(lev, 'so-ld')
             + '<p class="so-q so-qk">Haag of groep? <a href="index.html#haag">Reken het aantal planten uit</a></p>'
-            + '<p class="so-q so-ql"><span>' + big + '</span><span>Hovenier of grootverbruiker? <a href="index.html#kweker">Vraag een prijsopgave aan</a></span></p>')
+            + '<p class="so-q so-ql"><span>' + big + '</span><span>Hovenier of grootverbruiker? <a href="groothandel.html">Vraag een prijsopgave aan</a></span></p>')
 
 
 # the photos of a variety, in the order of the gallery: (file suffix, what it shows). A third one (the dug shrub with its

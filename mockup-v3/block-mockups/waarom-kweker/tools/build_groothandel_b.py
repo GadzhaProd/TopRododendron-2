@@ -289,7 +289,7 @@ for k in range(0, len(parts), 2):
     for a in ['#waarom', '#kweker', '#assortiment', '#hoe', '#haag']:
         parts[k] = re.sub(r'href="' + a + r'"(?![^>]*data-page)', f'href="index.html{a}"', parts[k])
     parts[k] = parts[k].replace('<a href="/" data-home ', '<a href="index.html" ')
-    parts[k] = parts[k].replace('href="/groothandel" data-page="Groothandel"', 'href="groothandel-b.html" aria-current="page"')
+    parts[k] = parts[k].replace('href="groothandel.html"', 'href="groothandel-b.html" aria-current="page"')
 s = ''.join(parts)
 noise = re.search(r'url\("data:image/svg\+xml;utf8,[^"]+"\)', (D / 'tools' / 'fd-podpis.css').read_text()).group(0)
 rep('</head>', '<style id="groothandel-css">.ghm{--gh-noise:' + noise + '}\n' + (D / 'tools' / 'groothandel.css').read_text() + '</style>'

@@ -1,4 +1,4 @@
-# Mockup tool (not site code): groothandel-d.html, variant D of the wholesale page: the compact page (owner, 27 Nov:
+# Mockup tool (not site code): groothandel.html, the wholesale page (variant D, chosen by the owner; groothandel-d.html until 29 Nov): the compact page (owner, 27 Nov:
 # variant A reads long and scattered: six blocks of a heading and a few short lines, each in 2 x --sec of air).
 # Since 28 Nov (owner: the photo small on desktop, the side-by-side tables foreign, no step-by-step flow) one section after
 # the other, each heading over its own content; formerly four bands with two halves each, 1 x --sec between them:
@@ -16,7 +16,7 @@
 # Usage: python3 tools/build_groothandel.py && python3 tools/build_groothandel_d.py [dir]
 import pathlib, re, sys
 D = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')
-s = (D / 'groothandel.html').read_text()
+s = (D / 'groothandel-a.html').read_text()
 i = s.index('<main id="main"'); j = s.index('</main>') + len('</main>')
 head, old, tail = s[:i], s[i:j], s[j:]
 
@@ -156,8 +156,8 @@ def rep(a, b, n=1):
 s = s.replace("btn.firstChild.textContent='Vraag een offerte aan'", "btn.firstChild.textContent='Verstuur aanvraag'")
 rep('</head>', '<style id="groothandel-d-css">' + (D / 'tools' / 'groothandel_d.css').read_text() + '</style></head>')
 rep('</body>', JS + '</body>')
-rep('href="groothandel.html" aria-current="page"', 'href="groothandel-d.html" aria-current="page"', s.count('href="groothandel.html" aria-current="page"'))
+rep('href="groothandel-a.html" aria-current="page"', 'href="groothandel.html" aria-current="page"', s.count('href="groothandel-a.html" aria-current="page"'))
 assert 'gen/veld-L2' not in MAIN
 # (the call card, tools/belpop.py, was removed on 28 Nov: the header already carries the contact; owner)
-(D / 'groothandel-d.html').write_text(s)
+(D / 'groothandel.html').write_text(s)
 print('ok', len(s))

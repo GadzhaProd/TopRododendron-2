@@ -1,4 +1,5 @@
-# Mockup tool (not site code): groothandel.html, the wholesale page in the new design (plan 2.6, 27 Nov).
+# Mockup tool (not site code): groothandel-a.html, variant A of the wholesale page (plan 2.6, 27 Nov); since 29 Nov the base
+# that tools/build_groothandel_d.py turns into the wholesale page groothandel.html (variant D, the owner's choice).
 # Copy: docs/groothandel-tekst-2026-11-26.md, Fable's final text (the B2B answers of 27 Nov by the project lead on the owner's
 # behalf; docs/b2b-besluiten-2026-11-26.md). The company owner still confirms the business guarantee wording (lawyer) and VAT
 # (accountant). Header, cart, phone menu and footer come from the main mockup (index.html), as on garantie.html.
@@ -145,7 +146,7 @@ for k in range(0, len(parts), 2):
     for a in ['#waarom', '#kweker', '#assortiment', '#hoe', '#haag']:
         parts[k] = re.sub(r'href="' + a + r'"(?![^>]*data-page)', f'href="index.html{a}"', parts[k])
     parts[k] = parts[k].replace('<a href="/" data-home ', '<a href="index.html" ')
-    parts[k] = parts[k].replace('href="/groothandel" data-page="Groothandel"', 'href="groothandel.html" aria-current="page"')
+    parts[k] = parts[k].replace('href="groothandel.html"', 'href="groothandel-a.html" aria-current="page"')
 s = ''.join(parts)
 noise = re.search(r'url\("data:image/svg\+xml;utf8,[^"]+"\)', (D / 'tools' / 'fd-podpis.css').read_text()).group(0)
 rep('</head>', '<style id="groothandel-css">.ghm{--gh-noise:' + noise + '}\n' + (D / 'tools' / 'groothandel.css').read_text() + '</style></head>')
@@ -153,5 +154,5 @@ rep('</body>', JS + '</body>')
 s = re.sub(r'<title>[^<]*</title>', '<title>Groothandel rhododendrons van de kweker | Top Rhododendrons</title>'
            '<meta name="description" content="Groothandel in rhododendrons, rechtstreeks van de kweker in Otterlo. Zeven soorten, '
            '40 tot 225 cm, vers gerooid met kluit. Vraag een offerte aan.">', s, count=1)
-(D / 'groothandel.html').write_text(s)
+(D / 'groothandel-a.html').write_text(s)
 print('ok', len(s))

@@ -199,5 +199,11 @@ s = calc3.apply(s)
 # 26 Nov; reviewed on handtekening.html, independently reviewed by Fable; tools/handtekening.py)
 import handtekening
 s = handtekening.apply(s)
+# the wholesale page is in the mockup now (owner, 29 Nov): "Groothandel" in the header, the phone menu, the hero and the footer
+# leads to groothandel.html (tools/build_groothandel_d.py) instead of the mockup's note for pages that are not here; no extra
+# block on the homepage (owner: B2B buyers come in at the top, not at the bottom)
+_n = s.count('href="/groothandel" data-page="Groothandel"')
+assert _n == 4, _n
+s = s.replace('href="/groothandel" data-page="Groothandel"', 'href="groothandel.html"')
 (D / 'index.html').write_text(s)
 print('ok', len(s))

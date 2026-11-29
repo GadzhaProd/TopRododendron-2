@@ -14,7 +14,7 @@
 # Usage: python3 tools/build_groothandel.py && python3 tools/build_groothandel_a_foto.py [dir]
 import pathlib, re, sys
 D = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')
-s = (D / 'groothandel.html').read_text()
+s = (D / 'groothandel-a.html').read_text()
 
 
 def rep(a, b, n=1):
@@ -119,7 +119,7 @@ window.addEventListener('scroll',q,{passive:true});window.addEventListener('resi
 
 rep('</head>', '<style id="groothandel-foto-css">' + CSS + '</style></head>')
 rep('</body>', JS + '</body>')
-rep('href="groothandel.html" aria-current="page"', 'href="groothandel-a-foto.html" aria-current="page"', s.count('href="groothandel.html" aria-current="page"'))
+rep('href="groothandel-a.html" aria-current="page"', 'href="groothandel-a-foto.html" aria-current="page"', s.count('href="groothandel-a.html" aria-current="page"'))
 assert 'gen/veld-L2' not in s[s.index('<main'):s.index('</main>')]
 (D / 'groothandel-a-foto.html').write_text(s)
 print('ok', len(s))
