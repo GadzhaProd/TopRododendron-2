@@ -1,0 +1,131 @@
+/* ===== assortiment.html, variant A «Prijslijst» (tools/build_assortiment_a.py) =====
+   The nursery's price list in the site's own language: Newsreader names, Manrope figures (tabular), hairline rows, the
+   homepage's gradient field behind the list, the glowing pill as the one action at the end. No shadows, no boxes round a
+   variety, text of 14 px or more, every target 44 px or more.
+   From 1100 px a ledger: the size classes once as column heads, one row per variety. Below it each variety carries its own
+   sizes as hairline rows (beside the photo and name from 700 px, under them on the phone). */
+.pam{background:var(--page,#f1efea);color:var(--color-fg,#141413);overflow-x:clip;padding-bottom:var(--sec);
+  --pa-ln:rgba(20,20,19,.14);--pa-2:var(--color-fg-2,#45443f);--pa-moss:var(--moss,#3f4a37);--pa-paper:#f9f8f5}
+.pam :where(h1,h2,p,dl,dt,dd,ul,li){margin:0;padding:0;min-width:0}
+.pam ul{list-style:none}
+.pam a{color:inherit;text-decoration:none}
+.pam a:focus-visible{outline:2px solid var(--pa-moss);outline-offset:3px}
+.pam ::selection{background:#d3dcc2;color:#141413}
+.pam .in{padding-top:0;padding-bottom:0}
+
+/* ---------- the head: the breadcrumb, the H1 and one line ---------- */
+.pa-head > .in{padding-top:calc(80px + clamp(20px,2.4vw,36px))}
+.pa-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:clamp(18px,2vw,28px);font-size:var(--t-small);line-height:1.4;color:var(--pa-2)}
+.pa-crumb a{display:inline-block;min-width:44px;padding-block:13px;margin-block:-13px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(20,20,19,.3)}
+.pa-crumb [aria-current]{color:var(--color-fg)}
+.pa-head h1{font-size:var(--t-display);line-height:1.02;text-wrap:balance}
+.pa-lead{margin-top:clamp(12px,1.2vw,18px);font-size:var(--t-lead);line-height:1.55;color:var(--pa-2);text-wrap:pretty}
+
+/* ---------- the list on the homepage's field ---------- */
+.pa-list{margin-top:clamp(28px,3.4vw,52px)}
+.pa-list > .in{position:relative;isolation:isolate}
+.pa-list .sd-field{top:calc(var(--f)*-.42)}
+.pa-cols{display:none}
+
+/* a variety: the photo (portrait, 4:5, cover), the name, the three facts */
+.pa-it{display:grid;grid-template-columns:clamp(88px,26vw,104px) minmax(0,1fr);column-gap:16px;align-items:center;padding:clamp(22px,6vw,28px) 0 clamp(6px,2vw,10px)}
+.pa-it + .pa-it{margin-top:clamp(10px,3vw,16px)}
+.pa-ph{display:block;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#dcd9d0}
+.pa-ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.pa-id h2{font-size:var(--t-sub);line-height:1.12;text-wrap:balance}
+.pa-id h2 a{display:inline-block;padding-block:10px;margin-block:-10px}
+.pa-facts{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:9px;font-size:var(--t-small);line-height:1.4;color:var(--pa-2)}
+.pa-facts li{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.pa-facts .so-ic{flex:none;width:17px;height:17px;color:var(--pa-moss);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* its sizes: hairline rows, the size on the left, the price on the right, a small arrow; the whole row is the link */
+.pa-sizes{grid-column:1 / -1;margin-top:16px;border-bottom:1px solid var(--pa-ln)}
+.pa-sizes li{border-top:1px solid var(--pa-ln)}
+.pa-sizes li.pa-no{display:none}
+.pa-sizes a{display:flex;align-items:center;gap:12px;min-height:48px;font-size:var(--t-body);line-height:1.3}
+.pa-m{flex:1 1 auto;white-space:nowrap}
+.pa-sizes b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pa-sizes em{font-style:normal;color:var(--pa-2);white-space:nowrap}
+.pa-tot{display:none}
+.pa-chev{flex:none;width:14px;height:14px;fill:none;stroke:var(--pa-moss);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.7;transition:transform .25s ease}
+.pa-sizes a:active{background:rgba(255,255,255,.5)}
+@media (hover:hover){
+  .pa-it:has(.pa-ph:hover,h2 a:hover) .pa-ph img{transform:scale(1.03)}
+  .pa-id h2 a:hover{color:var(--pa-moss)}
+  .pa-sizes a:hover .pa-chev{transform:translateX(3px);opacity:1}
+}
+
+/* 700–1099 px: photo, name and facts on the left, the sizes on the right; a hairline between the varieties */
+@media (min-width:700px){
+  .pa-rows{border-bottom:1px solid var(--pa-ln)}
+  .pa-it{grid-template-columns:clamp(104px,13vw,132px) minmax(0,1fr) minmax(0,1.15fr);column-gap:clamp(20px,2.6vw,32px);align-items:start;
+    padding:clamp(24px,3vw,32px) 0;border-top:1px solid var(--pa-ln)}
+  .pa-it + .pa-it{margin-top:0}
+  .pa-id{align-self:center}
+  .pa-facts{flex-direction:column;gap:5px}
+  .pa-sizes{grid-column:3;margin-top:0;border-bottom:0}
+  .pa-sizes li:first-child,.pa-sizes li.pa-no + li:not(.pa-no){border-top:0}
+  .pa-sizes li.pa-no:first-child + li{border-top:0}
+  .pa-sizes a{min-height:46px}
+}
+
+/* from 1100 px: the ledger. One grid for the head and every row: photo, name, the five size classes, the large sizes */
+@media (min-width:1100px){
+  .pa-list{--cw:clamp(92px,7.6vw,118px);--cb:clamp(112px,9.4vw,140px);--ph:clamp(80px,6.4vw,96px);--cg:8px;
+    --grid:var(--ph) minmax(0,1fr) repeat(5,var(--cw)) var(--cb)}
+  .pa-cols,.pa-it{display:grid;grid-template-columns:var(--grid);column-gap:var(--cg);align-items:center}
+  .pa-cols{padding-bottom:14px;border-bottom:1px solid var(--color-fg,#141413);font-size:var(--t-small);line-height:1.4;color:var(--pa-2)}
+  .pa-cols span{grid-column:calc(var(--k) + 3);text-align:center;white-space:nowrap}
+  .pa-cols .pa-cl{grid-column:1 / span 2;text-align:left;color:var(--color-fg);font-weight:600}
+  .pa-rows{border-bottom:1px solid var(--pa-ln)}
+  .pa-it{padding:18px 0}
+  .pa-it:first-child{border-top:0}
+  .pa-id{padding-left:clamp(12px,1.4vw,20px);padding-right:12px}
+  .pa-facts{flex-direction:row;gap:4px 14px}
+  .pa-sizes{display:contents}
+  .pa-sizes li,.pa-sizes li.pa-no{display:block;grid-column:calc(var(--k) + 3);grid-row:1;border:0}
+  /* a size: a soft tile with its price; under the pointer it takes the flower's own soft colour (the calculator's glow) */
+  .pa-sizes a{justify-content:center;min-height:52px;border-radius:14px;background:rgba(249,248,245,.62);font-size:17px;transition:background-color .2s ease}
+  .pa-m{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .pa-chev{display:none}
+  .pa-big a{font-size:var(--t-small)}
+  .pa-big em{display:flex;flex-direction:column;align-items:center;line-height:1.35}
+  .pa-tot{display:block;color:var(--color-fg);font-weight:500}
+  .pa-no i{display:block;width:10px;height:1px;margin:0 auto;background:rgba(20,20,19,.28)}
+  .pa-sizes a:active{background:#fff}
+}
+@media (min-width:1100px) and (hover:hover){
+  .pa-sizes a:hover{background:radial-gradient(ellipse 90% 140% at 0% 40%,var(--g,#e4e9d8) 0%,transparent 78%),var(--pa-paper)}
+}
+
+/* ---------- what holds for every variety, once: the heading and the action on the left, hairline rows on the right ---------- */
+.pa-info{margin-top:var(--sec)}
+.pa-info h2{font-size:var(--t-h2);line-height:1.08;text-wrap:balance}
+.pa-ken{margin-top:clamp(20px,2.4vw,28px)}
+.pa-ken > div{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);column-gap:16px;padding:13px 0;border-top:1px solid var(--pa-ln)}
+.pa-ken > div:last-child{border-bottom:1px solid var(--pa-ln)}
+.pa-ken dt{font-size:var(--t-body);line-height:1.45;color:var(--pa-2)}
+.pa-ken dd{font-size:var(--t-body);line-height:1.45;font-weight:500;text-wrap:pretty}
+.pa-ken a,.pa-act p a{padding-block:13px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(63,74,55,.55)}
+.pa-info > .in{display:flex;flex-direction:column}
+.pa-ih{display:contents}
+.pa-info h2{order:0}.pa-ken{order:1}.pa-act{order:2}
+.pa-act{margin-top:clamp(28px,3vw,36px)}
+.pa-act p{margin-top:16px;font-size:var(--t-small);line-height:1.5;color:var(--pa-2)}
+.pa-act p a{color:var(--color-fg);white-space:nowrap}
+/* the glowing pill (the cart button of the calculator and of the variety pages) */
+.pam .pa-pill{display:flex;align-items:center;justify-content:center;height:52px;padding:0 28px;border-radius:999px;color:#2f3829;font-size:var(--t-body);font-weight:600;white-space:nowrap;
+  background:radial-gradient(ellipse 46% 160% at 6% 50%,#b3c39b 0%,transparent 72%),radial-gradient(ellipse 50% 170% at 98% 50%,#e6dcb0 0%,transparent 72%),#d3ddc2;box-shadow:inset 0 0 0 1px rgba(63,74,55,.28)}
+.pam .pa-pill:active{filter:brightness(.97)}
+@media (hover:hover){
+  .pam .pa-pill:hover{background:radial-gradient(ellipse 46% 160% at 6% 50%,#a9bb90 0%,transparent 72%),radial-gradient(ellipse 50% 170% at 98% 50%,#e0d5a4 0%,transparent 72%),#c8d3b6;box-shadow:inset 0 0 0 1px rgba(63,74,55,.5)}
+}
+@media (max-width:359px){ .pam .pa-pill{padding:0 16px} .pa-ken > div{grid-template-columns:minmax(0,38%) minmax(0,1fr)} }
+@media (min-width:900px){
+  .pa-info > .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);column-gap:clamp(40px,5.5vw,96px);align-items:start}
+  .pa-ih{display:block}
+  .pa-ken{margin-top:6px}
+  .pa-ken > div{grid-template-columns:9.5em minmax(0,1fr)}
+  .pam .pa-pill{display:inline-flex}
+}
+@media (prefers-reduced-motion:reduce){ .pa-ph img,.pa-chev,.pa-sizes a{transition:none} }
