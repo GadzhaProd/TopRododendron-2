@@ -3,7 +3,8 @@
 # Reads the built assortiment.html (tools/build_assortiment_a.py) and writes:
 #   assortiment-close-1.html  1 · Два пути: two next steps side by side, each with its action under its own heading:
 #                             "Een haag of een groep?" with the pill to the calculator, and "Hovenier of grootverbruiker?"
-#                             with "Vanaf 25 planten krijgt u een partijprijs." (the approved wholesale copy) and the hero's
+#                             with "Een offerte per partij, binnen één werkdag." (facts from the approved wholesale copy; owner, 29 Nov: not
+#                             "Vanaf 25 planten krijgt u een partijprijs.", since 25 plants is about one private hedge) and the hero's
 #                             text link with an arrow to groothandel.html. From 700 px two equal halves (in the facts' third
 #                             column the wholesale heading broke in two); stacked on the phone
 #   assortiment-close-2.html  2 · Фото: the closing step as it is, with a garden photo beside it (img/hw-tuin.webp, a
@@ -23,7 +24,7 @@ ARROW = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 ONE = ('<section class="pa-close pc1" aria-labelledby="h-pc"><div class="in">'
        '<div class="pc-s"><h2 id="h-pc">Een haag of een groep?</h2><p class="pc-p">Vul de maten in en zie hoeveel planten u nodig heeft.</p>'
        '<div class="pc-do">' + PILL + '</div></div>'
-       '<div class="pc-s"><h2 id="h-pg">Hovenier of grootverbruiker?</h2><p class="pc-p">Vanaf 25 planten krijgt u een partijprijs.</p>'
+       '<div class="pc-s"><h2 id="h-pg">Hovenier of grootverbruiker?</h2><p class="pc-p">Een offerte per partij, binnen één werkdag.</p>'
        '<div class="pc-do"><a class="pc-link" href="groothandel.html"><span>Vraag een prijsopgave aan</span>' + ARROW + '</a></div></div>'
        '</div></section>')
 TWO = old.replace('<section class="pa-close"', '<section class="pa-close pc2"', 1).replace(
