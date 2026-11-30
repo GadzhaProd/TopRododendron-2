@@ -1,0 +1,382 @@
+# Mockup tool (not site code): bestellen-d3.html, direction D3 «Rustig en compact»: the checkout of tools/build_bestellen_a.py
+# (version 2) with the same content and behaviour, drawn as the calmest and shortest page.
+#   the order:   below 1024 px one slim line under the H1 (the plants' photos, the count, the total) that opens into the
+#                lines; from 1024 px an open ledger beside the form, resting on the page's one soft field
+#   the choices: bezorgen or afhalen, and the payment methods, as full-width ledger rows between hairlines; the chosen
+#                row carries a soft sage-to-linen tint and a fine moss mark
+#   the fields:  a label and one line, no boxes
+#   the phone:   the three sections stay steps on the page; after "Verder" the page lands on the top of the form, so the
+#                finished steps (one line each, with "Wijzig") stand above the open one and a step fits about one screen
+#   desktop:     the form and the order as one centred pair
+# Dropped against version 2: the total above the button below 1024 px (the payment line directly above the button already
+# names the amount, and the order line carries it). Everything else (copy, validation, steps, confirmation) is unchanged.
+# Copy and decisions: docs/bestellen-besluiten-2026-11-29.md. Styles: tools/bestellen_d3.css.
+# Usage: python3 tools/build_bestellen_d3.py [dir]
+import re, pathlib, sys, html, json
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import calc3, soort
+D = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')
+s = (D / 'index.html').read_text()
+i = s.index('<main id="main"'); j = s.index('</main>') + len('</main>')
+head, tail = s[:i], s[j:]
+head, n1 = re.subn(r'<style id="calc3-css">.*?</style>', '', head, count=1, flags=re.S)
+tail, n2 = re.subn(r'<script id="calc3-js">.*?</script>', '', tail, count=1, flags=re.S)
+assert n1 == 1 and n2 == 1
+assert head.count('</head>') == 1 and tail.count('</body>') == 1 and 'name="description"' not in head
+
+
+def links(t):
+    # as in tools/build_assortiment_a.py: the homepage anchors become links to the homepage, the logo goes home (markup only)
+    parts = re.split(r'(<script\b.*?</script>)', t, flags=re.S)
+    for k in range(0, len(parts), 2):
+        for a in ['#waarom', '#kweker', '#hoe']:
+            parts[k] = re.sub(r'href="' + a + r'"(?![^>]*data-page)', f'href="index.html{a}"', parts[k])
+        parts[k] = re.sub(r'href="#assortiment"(?![^>]*data-page)', 'href="assortiment.html"', parts[k])   # the cart's "Bekijk de planten"
+        parts[k] = parts[k].replace('<a href="/" data-home ', '<a href="index.html" ')
+    return ''.join(parts)
+
+
+head, tail = links(head), links(tail)
+# the cart's own button leads to this page; here it closes the drawer (the script below)
+a = '<a class="cd-btn" href="/bestellen" data-page="Bestellen">'
+assert tail.count(a) == 1
+tail = tail.replace(a, '<a class="cd-btn" href="bestellen-d3.html">')
+
+DELIVERY = 75
+assert '75' in calc3.BEZORGEN[1] and calc3.BAG == 16.5
+ROUTE = 'https://www.google.com/maps/dir/?api=1&destination=52.0914891%2C5.7283254'
+assert ROUTE.replace('&', '&amp;') in s or ROUTE in s
+ARROW = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" '
+         'aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>')
+CHEV = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6"/></svg>'
+EXT = ' target="_blank" rel="noopener noreferrer"'
+
+
+def field(k, label, typ='text', req=True, auto='', w=False, hint='', extra=''):
+    opt = '' if req else ' <i>(optioneel)</i>'
+    desc = (f'h-{k} ' if hint else '') + f'e-{k}'
+    h = f'<p class="bs-hint" id="h-{k}">{hint}</p>' if hint else ''
+    return (f'<div class="bs-f{" w" if w else ""}" data-f="{k}"><label for="{k}">{label}{opt}</label>'
+            f'<input id="{k}" name="{k}" type="{typ}"{" required" if req else ""} aria-describedby="{desc}"'
+            f'{f" autocomplete={chr(34)}{auto}{chr(34)}" if auto else ""}{extra}>{h}<p class="bs-err" id="e-{k}" aria-live="polite"></p></div>')
+
+
+def pay(v, title, line, sub='', icons=(), checked=False):
+    # a method and, when chosen, its own line (when and how the customer pays)
+    ic = ''.join(f'<img src="img/pay/{n}.svg" alt="" width="38" height="24">' for n in icons)
+    return (f'<label><input type="radio" name="betalen" value="{v}"{" checked" if checked else ""}><span><i class="bs-dot"></i>'
+            f'<span class="bs-pt"><b>{title}</b>' + (f'<small>{sub}</small>' if sub else '') + f'<small class="bs-pl">{line}</small></span>'
+            + (f'<span class="bs-pi" aria-hidden="true">{ic}</span>' if ic else '') + '</span></label>')
+
+
+def tick(k, label):
+    return (f'<label class="bs-ck"><input type="checkbox" name="{k}" id="{k}"><span><i class="bs-box" aria-hidden="true">'
+            f'<svg viewBox="0 0 16 16"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></i>{label}</span></label>')
+
+
+def address(pre=''):
+    # postcode, house number, addition; then street and town (the live site fills these two from the postcode; here they are
+    # plain fields, and only the sample postcode 6731 DB fills them, as mock behaviour)
+    return ('<div class="bs-fs bs-pc">'
+            + field(pre + 'postcode', 'Postcode', auto='postal-code', extra=' maxlength="7" autocapitalize="characters"')
+            + field(pre + 'huisnr', 'Huisnummer', extra=' maxlength="6" inputmode="numeric"')
+            + field(pre + 'toev', 'Toevoeging', req=False, extra=' maxlength="6"')
+            + '</div><div class="bs-fs">'
+            + field(pre + 'straat', 'Straat', auto='address-line1')
+            + field(pre + 'plaats', 'Plaats', auto='address-level2')
+            + '</div>')
+
+
+TELA = '<a class="bs-u nb" href="tel:+31620104312">06&nbsp;20&nbsp;10&nbsp;43&nbsp;12</a>'
+WAA = f'<a class="bs-u" {calc3.WA}>WhatsApp</a>'
+OFFERTE = 'groothandel.html#offerte'
+assert 'id="offerte"' in (D / 'groothandel.html').read_text()
+
+FIELD = '<div class="sd-field{}" aria-hidden="true"><span class="sd-fbg"></span><span class="wh-grain"></span></div>'   # the homepage's field
+HEAD = ('<section class="bs-head" aria-labelledby="h-bs"><div class="in">' + FIELD.format(' d3-hf') +
+        '<nav class="bs-crumb" aria-label="Kruimelpad"><a href="index.html">Home</a><span aria-hidden="true">›</span>'
+        '<a href="assortiment.html">Assortiment</a><span aria-hidden="true">›</span><span aria-current="page">Bestellen</span></nav>'
+        '<h1 id="h-bs" tabindex="-1">Bestellen.</h1>'
+        # the empty cart (the drawer's own words)
+        '<div class="bs-say bs-empty" hidden><p>Kies een soort en een maat. U&nbsp;bestelt vanaf 1&nbsp;plant.</p>'
+        '<div class="bs-do"><a class="bs-pill" href="assortiment.html">Bekijk de planten</a></div></div>'
+        '</div></section>')
+# the confirmation (the receipt idea of 21st.dev 30337, in our language): number, e-mail and the next step; then the order
+# card as the receipt (its lines, two small cards for the address or the pick-up and for the payment, the total); then the
+# nursery, the way home and the mock note. On desktop the words stand left of the receipt.
+DONE1 = ('<div class="bs-say bs-done" role="status" hidden><p>Bestelnummer TR-10482. U&nbsp;krijgt een bevestiging op <b data-o="email"></b>.</p>'
+         '<p data-o="next"></p></div>')
+assert (D / 'img' / 'owner-portrait-m.webp').exists()
+DONE2 = ('<div class="bs-say bs-done2" hidden><div class="bs-q"><img src="img/owner-portrait-m.webp" alt="Gert Top, oprichter en kweker" '
+         f'width="56" height="56" loading="lazy"><p>Een vraag over uw bestelling? Bel {TELA} of stuur een {WAA}.</p></div>'
+         '<div class="bs-do"><a class="bs-go" href="index.html"><span>Terug naar de homepage</span>' + ARROW + '</a></div>'
+         '<p class="bs-mock">Dit is een voorbeeld: er is niets verstuurd en niets betaald.</p></div>')
+RC = ('<div class="bs-rc" hidden><div><h3 data-o="rcwt"></h3><p data-o="rcw1"></p><p data-o="rcw2"></p><p data-o="rcw3"></p></div>'
+      '<div><h3>Betaling</h3><p data-o="rcp"></p><p data-o="paid"></p></div></div>')
+
+SUM = ('<aside class="bs-sum" aria-labelledby="h-sum">' + FIELD.format(' d3-sf') + '<div class="bs-card">'
+       '<div class="bs-sh"><div><h2 id="h-sum">Uw bestelling.</h2><span class="bs-cnt"><span class="bs-th" aria-hidden="true"></span><span data-o="count"></span></span></div>'
+       '<button class="bs-tg" type="button" aria-expanded="false" aria-controls="bs-body"><b data-o="total"></b>' + CHEV + '</button></div>'
+       '<div class="bs-body" id="bs-body"><ul class="bs-lines"></ul>' + RC +
+       '<dl class="bs-tot"><div><dt data-o="subl"></dt><dd data-o="sub"></dd></div>'
+       '<div><dt data-o="wayl"></dt><dd data-o="wayp"></dd></div>'
+       '<div class="bs-total"><dt>Totaal<i>inclusief btw</i></dt><dd data-o="total"></dd></div></dl>'
+       # a private order: the guarantee and the withdrawal right; hidden for a business order
+       '<p class="bs-gar" data-private>Met 3&nbsp;maanden <a class="bs-u" href="garantie.html">aangroeigarantie</a>.</p>'
+       '<p class="bs-gar" data-private>U&nbsp;kunt uw bestelling kosteloos annuleren. Na ontvangst heeft u '
+       '<a class="bs-u" href="/bedenktijd" data-page="Bedenktijd en retour">14&nbsp;dagen bedenktijd</a>.</p>'
+       # from 25 plants: a price for the whole batch
+       '<p class="bs-gar bs-25" hidden>Bestelt u 25 planten of meer, bijvoorbeeld voor een haag? Dan maken wij een prijs voor de hele partij. '
+       f'<a class="bs-u" href="{OFFERTE}">Vraag een offerte aan</a>.</p>'
+       '<button class="bs-edit bs-u" type="button" data-cart>Winkelwagen wijzigen</button>'
+       '</div></div></aside>')
+
+S1 = ('<div class="bs-fs">'
+      + field('naam', 'Naam', auto='name', w=True)
+      + field('email', 'E-mailadres', 'email', auto='email')
+      + field('tel', 'Telefoonnummer', 'tel', auto='tel', hint='Wij bellen u om de dag af te spreken.')
+      + '</div>' + tick('zakelijk', 'Ik bestel zakelijk')
+      + '<div class="bs-biz" data-biz hidden><p class="bs-hint">U&nbsp;krijgt een factuur op naam van uw bedrijf. De aangroeigarantie geldt voor '
+      'particuliere kopers; controleer de planten bij ontvangst en meld het binnen 8&nbsp;dagen als er iets niet klopt.</p>'
+      '<div class="bs-fs">' + field('bedrijf', 'Bedrijfsnaam', auto='organization', w=True)
+      + field('kvk', 'KvK-nummer', req=False, extra=' inputmode="numeric" maxlength="8"')
+      + field('btw', 'Btw-nummer', req=False, extra=' maxlength="14"') + '</div>'
+      '<div data-inv-ask hidden>' + tick('factuuradres', 'Factuuradres wijkt af van het bezorgadres') + '</div>'
+      '<div data-inv hidden>' + address('f-') + '</div></div>')
+
+S2 = ('<div class="bs-way" role="radiogroup" aria-labelledby="h-s2" aria-describedby="e-wijze">'
+      '<label><input type="radio" name="wijze" value="bezorgen"><span><i class="bs-dot"></i><span><b>Bezorgen</b>'
+      '<small>In heel Nederland, met eigen transport</small></span><em>€&nbsp;75</em></span></label>'
+      '<label><input type="radio" name="wijze" value="afhalen"><span><i class="bs-dot"></i><span><b>Afhalen</b>'
+      '<small>Op ons veld in Wekerom</small></span><em>Gratis</em></span></label></div>'
+      '<p class="bs-err" id="e-wijze" aria-live="polite"></p>'
+      '<div data-way="bezorgen" hidden>' + address()
+      # the Wadden islands (postcode ranges to be confirmed): delivery is agreed by phone
+      + f'<p class="bs-isl" id="n-isl" role="status" hidden>Bezorgen op de Waddeneilanden spreken wij persoonlijk af. Bel {TELA} of stuur een {WAA}.</p></div>'
+      '<dl class="bs-pick" data-way="afhalen" hidden>'
+      '<div><dt>Waar</dt><dd><span>Apeldoornseweg, Wekerom</span>'
+      f'<a class="bs-go" href="{html.escape(ROUTE)}"{EXT}><span>Route</span>' + ARROW + '</a></dd></div>'
+      '<div><dt>Open</dt><dd><span>ma–vr 08:00–17:00</span><span>za 09:00–13:00</span></dd></div></dl>')
+
+S3 = ('<div class="bs-pay" role="radiogroup" aria-labelledby="h-s3">'
+      + pay('ideal', 'iDEAL | Wero', 'U&nbsp;betaalt direct, in de omgeving van uw eigen bank.', icons=('ideal',), checked=True)
+      + pay('overschrijving', 'Per overschrijving', 'U&nbsp;krijgt onze rekeninggegevens in de bevestiging. Wij rooien zodra uw betaling binnen is.')
+      + pay('ontvangst', 'Bij ontvangst', 'U&nbsp;betaalt met pin of contant, bij bezorgen of afhalen.', 'pin of contant')
+      + f'</div><p class="bs-hint bs-b2b">Zakelijk vanaf 25 planten, of op rekening? <a class="bs-u" href="{OFFERTE}">Vraag een offerte aan</a>.</p>')
+
+S4 = ('<div class="bs-note"><div class="bs-fs"><div class="bs-f w" data-f="opmerking">'
+      '<label for="opmerking">Opmerking <i>(optioneel)</i></label>'
+      '<textarea id="opmerking" name="opmerking" rows="1" aria-describedby="h-opmerking"></textarea>'
+      '<p class="bs-hint" id="h-opmerking">Bijvoorbeeld een week die u goed uitkomt, of een smalle straat.</p></div></div></div>')
+
+# the end: the total (below 1024 px), when and how the customer pays, the terms, then the button
+END = ('<div class="bs-end">'
+       '<p class="bs-paid" data-o="pay" aria-live="polite"></p>'
+       '<p class="bs-legal">Met uw bestelling gaat u akkoord met onze <a class="bs-u" href="/voorwaarden" data-page="Algemene voorwaarden">algemene voorwaarden</a>. '
+       'Uw gegevens gebruiken wij voor uw bestelling en de garantie; lees onze <a class="bs-u" href="/privacy" data-page="Privacy">privacyverklaring</a>.</p>'
+       '<div class="bs-send"><button class="bs-pill" type="submit">Bestellen en betalen</button></div>'
+       '<p class="bs-err" id="e-send" aria-live="polite"></p></div>')
+
+# what follows the order, once on the page (variant C's idea): three short steps, worded for the choice
+# as the order's path (the idea of 21st.dev 641 "Order tracking"), without pictograms (owner, 30 Nov): three small moss
+# dots on a thin line, the title and its line beside each
+NEXT = ('<section class="bs-next" aria-labelledby="h-next"><div class="in"><h2 id="h-next">Na uw bestelling.</h2><ol class="bs-path">'
+        '<li><h3>Afspreken</h3><p data-o="st1"></p></li><li><h3>Rooien</h3><p data-o="st2"></p></li>'
+        '<li><h3>Ontvangen</h3><p data-o="st3"></p></li></ol></div></section>')
+
+
+
+def step(n, hid, title, body):
+    # one section on desktop; below 1024 px a step: open (its content and "Verder"), done (one line and "Wijzig") or not
+    # reached yet (its heading only). The last step ends with the order button, so it has no line and no "Verder".
+    line = (f'<div class="bs-sl"><p data-o="sum{n}"></p><button class="bs-wz bs-u" type="button" data-wz="{n}" '
+            f'aria-label="Wijzig: {title}">Wijzig</button></div>') if n < 3 else ''
+    more = '<div class="bs-vd"><button class="bs-pill" type="button" data-verder>Verder</button></div>' if n < 3 else ''
+    return (f'<section class="bs-sec bs-step" data-step="{n}" data-st="{"open" if n == 1 else "todo"}" aria-labelledby="{hid}">'
+            f'<h2 id="{hid}" tabindex="-1">{title}</h2>{line}<div class="bs-sb">{body}{more}</div></section>')
+
+
+# one DOM order for every width: the choice, the details, the payment (with the note and the button)
+FLOW = ('<section class="bs-flow" aria-label="Bestelling" hidden><div class="in bs-grid">' + DONE1 + SUM
+        + '<form class="bs-form" novalidate>' + step(1, 'h-s2', 'Bezorgen of afhalen.', S2) + step(2, 'h-s1', 'Uw gegevens.', S1)
+        + step(3, 'h-s3', 'Betalen.', S3 + S4 + END) + '</form>' + DONE2 + '</div></section>')
+
+MAIN = '<main id="main" tabindex="-1" class="bsm" data-state="load">' + HEAD + FLOW + NEXT + '</main>'
+assert 'srcset' not in MAIN
+
+# name -> photo (the catalogue's small portrait) and its focus point
+PH = {v['n']: [f'img/{v["slug"]}-2-sm.webp', soort.V[v['slug']][7]] for v in soort.SOORTEN}
+for p, _ in PH.values():
+    assert (D / p).exists(), p
+SAMPLE = [{'name': 'Catawbiense Boursault', 'size': '40–50 cm', 'qty': 1, 'price': 19.5},
+          {'name': 'Nova Zembla', 'size': '60–80 cm', 'qty': 18, 'price': 31.5}]
+assert all(l['name'] in PH for l in SAMPLE)
+
+JS = r"""<script id="bestellen-d3-js">(function(){
+var PH=__PH__,SAMPLE=__SAMPLE__,DELIVERY=__DELIVERY__;
+var m=document.querySelector('.bsm');if(!m)return;
+var h1=m.querySelector('h1'),flow=m.querySelector('.bs-flow'),empty=m.querySelector('.bs-empty'),done=m.querySelector('.bs-done'),
+ f=m.querySelector('.bs-form'),list=m.querySelector('.bs-lines'),tg=m.querySelector('.bs-tg'),cd=document.getElementById('winkelwagen'),
+ ways=m.querySelector('.bs-way'),isl=document.getElementById('n-isl'),E=f.elements;
+var eur=new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR'});
+function all(q){return [].slice.call(m.querySelectorAll(q))}
+function out(k,t){all('[data-o="'+k+'"]').forEach(function(e){e.textContent=t})}
+function read(){try{var c=JSON.parse(sessionStorage.getItem('tb-cart'));if(c&&c.lines)return c}catch(e){}return{lines:[],bags:0,bagPrice:0}}
+/* review: ?voorbeeld=1 fills an empty cart with a sample, through the cart's own function */
+var c0=read();
+if(/[?&]voorbeeld=1\b/.test(location.search)&&!c0.lines.length&&!c0.bags&&typeof window.tbCartAdd==='function')SAMPLE.forEach(function(l){window.tbCartAdd(l)});
+function way(){return E.wijze.value}
+/* the Wadden islands, by postcode (ranges from memory, TO BE CONFIRMED against the official table before launch):
+   Texel 1791-1797, Terschelling 8881-8897, Vlieland 8899, Ameland 9161-9164, Schiermonnikoog 9166 */
+var PC=/^[1-9][0-9]{3} ?[A-Za-z]{2}$/;
+function island(v){if(!PC.test(v))return false;var n=+v.slice(0,4);return(n>=1791&&n<=1797)||(n>=8881&&n<=8897)||n===8899||(n>=9161&&n<=9164)||n===9166}
+function row(title,sub,amount,ph){
+ var li=document.createElement('li'),p=document.createElement('p'),b=document.createElement('b'),s=document.createElement('span'),a=document.createElement('p'),pic;
+ if(ph){pic=document.createElement('img');pic.src=ph[0];pic.alt='';pic.width=64;pic.height=80;pic.style.objectPosition=ph[1]}
+ else{pic=document.createElement('i');pic.setAttribute('aria-hidden','true');pic.innerHTML='<svg viewBox="0 0 24 24"><path d="M7 8h10l1.5 12h-13L7 8Z"/><path d="M9 8c0-2 1-4 3-4s3 2 3 4"/></svg>'}
+ b.textContent=title;s.textContent=sub;p.appendChild(b);p.appendChild(s);a.className='bs-am';a.textContent=eur.format(amount);
+ li.appendChild(pic);li.appendChild(p);li.appendChild(a);list.appendChild(li)}
+var total=0;
+function draw(){
+ if(m.getAttribute('data-state')==='done')return;
+ var c=read(),plants=0,sum=0,any=c.lines.length>0||c.bags>0;
+ m.setAttribute('data-state',any?'order':'empty');m.setAttribute('data-w',way());flow.hidden=!any;empty.hidden=any;
+ h1.textContent=any?'Bestellen.':'Uw winkelwagen is nog leeg.';
+ if(!any)return;
+ list.textContent='';
+ var th=m.querySelector('.bs-th');th.textContent='';c.lines.slice(0,4).forEach(function(l){var ph=PH[l.name];if(!ph)return;var im=document.createElement('img');im.src=ph[0];im.alt='';im.width=44;im.height=44;im.style.objectPosition=ph[1];th.appendChild(im)});
+ c.lines.forEach(function(l){plants+=l.qty;sum+=l.qty*l.price;row(l.qty+' × '+l.name,l.size+', '+eur.format(l.price)+' per plant',l.qty*l.price,PH[l.name])});
+ if(c.bags){sum+=c.bags*c.bagPrice;row(c.bags+' × Tuinturf-substraat','zak van 40 L, '+eur.format(c.bagPrice)+' per zak',c.bags*c.bagPrice,null)}
+ var w=way(),del=w==='bezorgen',pick=w==='afhalen',biz=E.zakelijk.checked,pay=E.betalen.value,t;
+ total=sum+(del?DELIVERY:0);t=eur.format(total);
+ out('count',plants+(plants===1?' plant':' planten')+(c.bags?', '+c.bags+(c.bags===1?' zak':' zakken')+' substraat':''));
+ out('sub',eur.format(sum));out('subl',c.bags?'Planten en substraat':'Planten');
+ out('wayl',del?'Bezorgen':pick?'Afhalen in Wekerom':'Bezorgen of afhalen');out('wayp',del?eur.format(DELIVERY):pick?'Gratis':'nog te kiezen');out('total',t);
+ tg.setAttribute('aria-label','Uw bestelling '+(tg.getAttribute('aria-expanded')==='true'?'verbergen':'tonen')+', totaal '+t);
+ all('[data-way]').forEach(function(e){e.hidden=e.getAttribute('data-way')!==w});
+ /* a business order: its fields; the guarantee and the withdrawal lines are for private buyers */
+ m.querySelector('[data-biz]').hidden=!biz;all('[data-private]').forEach(function(e){e.hidden=biz});
+ m.querySelector('[data-inv-ask]').hidden=!del;m.querySelector('[data-inv]').hidden=!(del&&E.factuuradres.checked);
+ m.querySelector('.bs-25').hidden=plants<25;
+ isl.hidden=!(del&&island(E.postcode.value.trim()));
+ /* when and how the customer pays, directly above the button (once the way is chosen) */
+ out('pay',!w?'':pay==='ideal'?'U betaalt nu '+t+' met iDEAL.':pay==='overschrijving'?'U betaalt '+t+' per overschrijving, binnen 7 dagen.':
+  'U betaalt '+t+(del?' bij bezorging':' bij het afhalen')+', met pin of contant.');
+ /* "Na uw bestelling.": worded for the choice */
+ out('st1','Wij bellen u binnen één werkdag om de dag '+(del?'van bezorgen ':pick?'van afhalen ':'')+'af te spreken.');
+ out('st2',pick?'Wij rooien uw planten en zetten ze voor u klaar.':'Wij rooien uw planten vlak voor de levering, met kluit.');
+ sums();
+ out('st3',del?'Meestal bezorgen wij binnen een week.':pick?'Meestal haalt u ze binnen een week af, op ons veld in Wekerom.':'Meestal binnen een week: bezorgd, of afgehaald in Wekerom.');
+}
+/* the form is kept for this tab, so a reload keeps what was filled in (and with it the step) */
+var KEY='tb-bestel';
+function save(){var o={};[].forEach.call(E,function(el){if(!el.name)return;if(el.type==='radio'){if(el.checked)o[el.name]=el.value}else if(el.type==='checkbox')o[el.name]=el.checked;else o[el.name]=el.value});
+ try{sessionStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+try{var o0=JSON.parse(sessionStorage.getItem(KEY))||{};Object.keys(o0).forEach(function(k){var el=E[k];if(!el)return;
+ if(!el.tagName)[].forEach.call(el,function(r){r.checked=r.value===o0[k]});else if(el.type==='checkbox')el.checked=!!o0[k];else el.value=o0[k]})}catch(e){}
+f.addEventListener('input',save);f.addEventListener('change',save);
+draw();
+/* the drawer changes the cart: follow it */
+var tot=cd&&cd.querySelector('[data-cd-total]');
+if(tot&&'MutationObserver' in window)new MutationObserver(draw).observe(tot,{childList:true,characterData:true,subtree:true});
+/* on this page the drawer's "Verder naar bestellen" closes the drawer */
+if(cd)cd.addEventListener('click',function(e){var a=e.target.closest('.cd-btn');if(a){e.preventDefault();var x=cd.querySelector('.cd-x');if(x)x.click()}});
+tg.addEventListener('click',function(){tg.setAttribute('aria-expanded',tg.getAttribute('aria-expanded')==='true'?'false':'true');draw()});
+f.addEventListener('change',function(e){var n=e.target.name;
+ if(n==='wijze'){ways.removeAttribute('aria-invalid');document.getElementById('e-wijze').textContent=''}
+ if(n==='wijze'||n==='betalen'||n==='zakelijk'||n==='factuuradres')draw()});
+
+/* the form: required fields, e-mail, phone, Dutch postcode; an error line clears while typing */
+var REQ=function(v){return v.length>0},NUM=function(v){return /^\d+$/.test(v)},PCR=function(v){return PC.test(v)},
+ PCM='Wij bezorgen alleen in Nederland. Vul een Nederlandse postcode in, bijvoorbeeld 6731 DB.';
+var RULES={naam:['Vul uw naam in.',REQ],email:['Vul een geldig e-mailadres in.',function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}],
+ tel:['Vul een telefoonnummer in.',function(v){return v.replace(/\D/g,'').length>=9}],bedrijf:['Vul een bedrijfsnaam in.',REQ],
+ postcode:[PCM,PCR],huisnr:['Vul een huisnummer in.',NUM],straat:['Vul een straat in.',REQ],plaats:['Vul een plaats in.',REQ],
+ 'f-postcode':['Vul een Nederlandse postcode in, bijvoorbeeld 6731 DB.',PCR],'f-huisnr':['Vul een huisnummer in.',NUM],'f-straat':['Vul een straat in.',REQ],'f-plaats':['Vul een plaats in.',REQ]};
+var STEP={1:['postcode','huisnr','straat','plaats'],2:['naam','email','tel','bedrijf','f-postcode','f-huisnr','f-straat','f-plaats'],3:[]};
+function ok(k){var el=E[k];return el.closest('[hidden]')?true:RULES[k][1](el.value.trim())}
+function check(k){var el=E[k],g=ok(k);el.setAttribute('aria-invalid',g?'false':'true');document.getElementById('e-'+k).textContent=g?'':RULES[k][0];return g}
+/* a step's wrong fields, in order; mark shows the errors. Step 1 also wants a choice, and no Wadden postcode for delivery
+   (that is agreed by phone; pick-up stays possible) */
+function bad(n,mark){var r=[];
+ if(n===1&&!way()){r.push(E.wijze[0]);if(mark){ways.setAttribute('aria-invalid','true');document.getElementById('e-wijze').textContent='Kies bezorgen of afhalen.'}}
+ STEP[n].forEach(function(k){if(!(mark?check(k):ok(k)))r.push(E[k])});
+ if(n===1&&!r.length&&way()==='bezorgen'&&island(E.postcode.value.trim())){r.push(E.postcode);if(mark){isl.hidden=false;E.postcode.setAttribute('aria-invalid','true')}}
+ return r}
+/* the mockup has no address service: only the sample postcode 6731 DB (the nursery's office) fills street and town */
+function lookup(pre){var pc=E[pre+'postcode'].value.replace(/\s/g,'').toUpperCase(),st=E[pre+'straat'],pl=E[pre+'plaats'];
+ if(document.activeElement===st||document.activeElement===pl)return;   /* never write into a field the customer is typing in */
+ if(pc==='6731DB'&&E[pre+'huisnr'].value.trim()&&!st.value&&!pl.value){st.value='Esserbroekweg';pl.value='Otterlo';check(pre+'straat');check(pre+'plaats');save()}}
+Object.keys(RULES).forEach(function(k){var el=E[k];
+ el.addEventListener('input',function(){if(el.getAttribute('aria-invalid')==='true')check(k);if(k==='postcode')isl.hidden=!island(el.value.trim())});
+ el.addEventListener('blur',function(){if(/postcode$/.test(k)){var v=el.value.trim();if(PC.test(v)){el.value=v.slice(0,4)+' '+v.slice(-2).toUpperCase();save()}}
+  if(/(postcode|huisnr)$/.test(k)){var pre=k.slice(0,k.indexOf('-')+1);setTimeout(function(){lookup(pre)},0)}
+  if(el.value.trim()||el.getAttribute('aria-invalid')==='true')check(k)})});
+
+/* below 1024 px the three sections are three steps on this page: the open one, the finished ones as one line with "Wijzig",
+   the ones not reached as a heading. The step is in the address (#stap-2), so the browser's back goes one step back.
+   From 1024 px the same attributes are simply not styled: everything is open, nothing is lost when the window is resized. */
+var mq=matchMedia('(max-width:1023.98px)'),secs=all('.bs-step'),cur=1,maxR=1;
+function sums(){var v=function(k){return E[k].value.trim()};
+ out('sum1',way()==='bezorgen'?['Bezorgen',v('straat')+' '+v('huisnr')+(v('toev')?' '+v('toev'):'')+', '+v('postcode')+' '+v('plaats'),'€ '+DELIVERY].join(' · '):'Afhalen in Wekerom · gratis');
+ out('sum2',[v('naam'),v('email'),v('tel')].concat(E.zakelijk.checked?['zakelijk: '+v('bedrijf')]:[]).join(' · '))}
+function render(){secs.forEach(function(s){var n=+s.getAttribute('data-step');s.setAttribute('data-st',n===cur?'open':(n<3&&n<=maxR)?'done':'todo')});sums()}
+function hashN(){var x=/^#stap-([123])$/.exec(location.hash);return x?+x[1]:1}
+function show(n,move){
+ for(var k=1;k<n;k++)if(bad(k,false).length){n=k;break}          /* never past a step that is not right yet */
+ if(n!==hashN())try{history.replaceState(null,'',location.pathname+location.search+'#stap-'+n)}catch(e){}
+ cur=n;if(n>maxR)maxR=n;render();
+ /* D3: the page lands on the top of the form, so the finished steps stand above the open one */
+ if(move&&mq.matches){var h=secs[n-1].querySelector('h2'),land=function(){f.scrollIntoView({block:'start',behavior:'instant'})},
+  sm=function(){return parseFloat(getComputedStyle(f).scrollMarginTop)||0};
+  land();h.focus({preventScroll:true});setTimeout(function(){if(cur===n&&Math.abs(f.getBoundingClientRect().top-sm())>24)land()},160)}}   /* once more if a scroll was still running */
+function to(n){if(n!==cur)location.hash='stap-'+n}                /* the hashchange below shows it */
+window.addEventListener('hashchange',function(){if(m.getAttribute('data-state')!=='order')return;var n=hashN();if(n!==cur)show(n,true)});
+function next(){var r=bad(cur,true);if(r.length){r[0].focus();return}
+ var t=Math.max(maxR,cur+1);maxR=t;to(t)}                          /* after "Wijzig": straight back to where the customer was */
+f.addEventListener('click',function(e){var z=e.target.closest('[data-wz]');
+ if(e.target.closest('[data-verder]'))next();else if(z)to(+z.getAttribute('data-wz'))});
+if(m.getAttribute('data-state')==='order'){var n0=hashN();show(n0,false);
+ if(cur>1&&mq.matches)setTimeout(function(){f.scrollIntoView({block:'start',behavior:'instant'})},0)}
+/* the note is one line that grows with what is written */
+var ta=E.opmerking,grow=function(){ta.style.height='auto';ta.style.height=ta.scrollHeight+'px'};ta.addEventListener('input',grow);if(ta.value)grow();
+
+f.addEventListener('submit',function(e){e.preventDefault();
+ if(mq.matches&&cur<3){next();return}                             /* Enter in a field of step 1 or 2: "Verder" */
+ var w=way(),send=document.getElementById('e-send'),r=bad(1,true).concat(bad(2,true)),n=r.length;
+ if(n){send.textContent=n===1&&r[0]===E.wijze[0]?'Kies bezorgen of afhalen.':n===1&&r[0]===E.postcode&&PC.test(E.postcode.value.trim())?'Bezorgen op de Waddeneilanden gaat niet via de site.':
+   n===1?'Nog 1 veld om in te vullen.':'Nog '+n+' velden om in te vullen.';
+  var st=+r[0].closest('.bs-step').getAttribute('data-step');if(mq.matches&&st!==cur)show(st,false);
+  r[0].focus();return}
+ send.textContent='';
+ /* the mockup sends nothing: the confirmation, the order as it was placed, and an emptied cart */
+ var del=w==='bezorgen',pay=E.betalen.value,t=eur.format(total);
+ out('email',E.email.value.trim());
+ out('next','Wij bellen u binnen één werkdag om de dag van '+(del?'bezorgen af te spreken. Wij rooien uw planten vlak voor de levering.':
+  'afhalen af te spreken. U haalt uw planten af op ons veld aan de Apeldoornseweg in Wekerom.'));
+ out('paid',pay==='ideal'?'U heeft '+t+' betaald met iDEAL.':pay==='overschrijving'?'U betaalt '+t+' per overschrijving. De rekeninggegevens staan in uw bevestiging.':
+  'U betaalt '+t+' bij ontvangst, met pin of contant.');
+  var v=function(k){return E[k].value.trim()};
+ out('rcwt',del?'Bezorgadres':'Afhalen');out('rcw1',del?v('naam'):'Apeldoornseweg, Wekerom');
+ out('rcw2',del?v('straat')+' '+v('huisnr')+(v('toev')?' '+v('toev'):''):'');out('rcw3',del?v('postcode')+' '+v('plaats'):'');
+ out('rcp',pay==='ideal'?'iDEAL | Wero':pay==='overschrijving'?'Per overschrijving':'Bij ontvangst');
+ m.setAttribute('data-state','done');h1.textContent='Dank u. Uw bestelling is ontvangen.';done.hidden=false;m.querySelector('.bs-done2').hidden=false;m.querySelector('.bs-rc').hidden=false;
+ document.title='Bestelling ontvangen | Top Rhododendrons';
+ try{sessionStorage.removeItem(KEY);history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ if(cd){var rm,guard=200;while((rm=cd.querySelector('[data-rm]'))&&guard--)rm.click()}   /* the cart's own buttons empty it */
+ window.scrollTo(0,0);h1.focus({preventScroll:true})});
+})();</script>"""
+JS = (JS.replace('__PH__', json.dumps(PH, ensure_ascii=False)).replace('__SAMPLE__', json.dumps(SAMPLE, ensure_ascii=False))
+      .replace('__DELIVERY__', str(DELIVERY)))
+
+TITLE = 'Bestellen | Top Rhododendrons'
+DESC = ('Rond uw bestelling bij Top Rhododendrons af: bezorgen in Nederland voor € 75 per bestelling of gratis afhalen in Wekerom. '
+        'Prijzen inclusief btw; de dag kiezen we samen.')
+head = re.sub(r'<title>[^<]*</title>', '<title>' + html.escape(TITLE) + '</title><meta name="description" content="'
+              + html.escape(DESC, quote=True) + '">', head, count=1)
+head = head.replace('</head>', '<style id="bestellen-d3-css">' + (D / 'tools' / 'bestellen_d3.css').read_text() + '</style></head>')
+tail = tail.replace('</body>', JS + '</body>')
+page = head + MAIN + tail
+assert page.count('name="description"') == 1 and 'srcset' not in MAIN
+(D / 'bestellen-d3.html').write_text(page)
+print('bestellen-d3.html', len(page))

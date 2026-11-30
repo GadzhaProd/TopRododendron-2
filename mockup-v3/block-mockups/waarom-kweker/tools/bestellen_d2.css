@@ -1,0 +1,286 @@
+/* ===== bestellen-d2.html, direction D2 «Brief van de kweker» (tools/build_bestellen_d2.py) =====
+   The checkout as a letter from the nursery. One sheet of warm paper on the homepage's gradient field: the grower's
+   letterhead, the H1, then the form as a printed order form (fields are lines, choices are hairline rows, the typed text in
+   Newsreader). The order is a note beside it (a linen slip: small photos, serif amounts, dotted leaders, a double rule above
+   the total). The confirmation is the letter itself, closed by Gert's signature.
+   Newsreader carries headings, choices, amounts, what the customer types and (in italic) the side notes; Manrope the labels.
+   Text of 14 px or more, every target 44 px or more. The action is the site's glowing pill, under its section, on the left.
+   From 1024 px: the sheet left, the note right and in view. Below it: one paper, the note between the H1 and the three steps. */
+.bsm{background:var(--page,#f1efea);color:var(--color-fg,#141413);overflow-x:clip;padding-bottom:var(--sec);
+  --bs-ln:rgba(63,74,55,.24);--bs-ln2:rgba(63,74,55,.55);--bs-2:#45443f;--bs-3:#3a3934;--bs-moss:var(--moss,#3f4a37);--bs-err:#8f2f24;
+  --bl-paper:#fbf9f2;--bl-note:#f4eedb;--bl-pad:20px;
+  --bl-serif:'Newsreader',Georgia,serif;
+  --bs-on:radial-gradient(ellipse 62% 150% at 0% 50%,#cfdbb9 0%,transparent 72%),radial-gradient(ellipse 60% 160% at 100% 50%,#efe4bd 0%,transparent 72%),#e1e8d0}
+.bsm :where(h1,h2,h3,p,dl,dt,dd,ul,ol,li,fieldset,legend){margin:0;padding:0;border:0;min-width:0}
+.bsm :where(ul,ol){list-style:none}
+.bsm [hidden]{display:none!important}
+.bsm a{color:inherit}
+.bsm :is(a,button,input,textarea):focus-visible{outline:2px solid var(--bs-moss);outline-offset:3px}
+.bsm ::selection{background:#d3dcc2;color:#141413}
+.bsm .in{padding-top:0;padding-bottom:0}
+.bsm .nb{white-space:nowrap}
+.bs-u{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(63,74,55,.5)}
+.bsm p .bs-u{display:inline-block;padding-block:12px;margin-block:-12px}
+@media (hover:hover){ .bs-u:hover{text-decoration-color:currentColor} }
+.bl-ser,.bsm :is(h1,h2,h3){font-family:var(--bl-serif);font-optical-sizing:auto;font-weight:500;letter-spacing:-.012em}
+
+/* ---------- the page: the breadcrumb on the field, then the paper ---------- */
+.bl-wrap{position:relative;isolation:isolate;padding-top:calc(80px + clamp(14px,1.8vw,28px))!important}
+.bl-wrap .sd-field{top:0;bottom:calc(var(--f)*-.45)}
+.bs-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:clamp(12px,1.4vw,20px);font-size:var(--t-small);line-height:1.4;color:var(--bs-2)}
+.bs-crumb a{display:inline-block;min-width:44px;padding-block:13px;margin-block:-13px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(20,20,19,.3)}
+.bs-crumb [aria-current]{color:var(--color-fg)}
+
+/* the paper: below 1024 px the grid is the sheet (its parts and the note lie on it in one column); from 1024 px the sheet
+   and the note are two papers */
+.bl-grid,.bl-sheet,.bs-card{border-radius:4px}
+.bl-grid{display:grid;grid-template-columns:minmax(0,1fr);margin-inline:-12px;padding:22px var(--bl-pad) 26px;background:var(--bl-paper);
+  box-shadow:0 0 0 1px rgba(63,74,55,.1),0 1px 2px rgba(45,50,35,.06),0 26px 50px -30px rgba(45,50,35,.34)}
+.bl-grid > *,.bl-sheet > *{min-width:0}
+.bl-sheet{display:contents}
+.bl-lh{order:1}
+.bsm h1{order:2}
+.bs-say{order:3}
+.bs-sum{order:4}
+.bs-form{order:5}
+.bs-done2{order:6}
+@media (max-width:359px){ .bsm{--bl-pad:16px} .bl-grid{margin-inline:-14px} }
+@media (min-width:600px) and (max-width:1023px){ .bsm{--bl-pad:clamp(28px,5vw,48px)} .bl-grid{margin-inline:0;padding-block:clamp(28px,4.4vw,44px) clamp(32px,5vw,48px)} }
+
+/* the letterhead: Gert's portrait, whole (the box keeps the photo's own proportions), and who he is */
+.bl-lh{display:flex;align-items:center;gap:14px;padding-bottom:16px;border-bottom:1px solid var(--bs-ln)}
+.bl-lh img{flex:none;display:block;width:48px;height:auto;aspect-ratio:1200 / 1628;border-radius:3px;object-fit:cover;background:#d9dccf}
+.bl-lh p{font-size:var(--t-small);line-height:1.4;color:var(--bs-2)}
+.bl-lh b{display:block;font-family:var(--bl-serif);font-optical-sizing:auto;font-weight:500;font-size:21px;line-height:1.2;letter-spacing:-.01em;color:var(--color-fg)}
+.bl-lh b + span{display:block}
+.bl-lh i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}   /* the comma joins the two for a screen reader; on the sheet they are two lines */
+.bsm h1{margin-top:clamp(20px,2.2vw,30px);font-size:clamp(38px,3.8vw,56px);line-height:1.04;text-wrap:balance}
+.bsm h1:focus{outline:0}
+.bsm[data-state="done"] h1,.bsm[data-state="empty"] h1{font-size:clamp(32px,3.4vw,50px);line-height:1.08}
+.bs-say{max-width:34em}
+.bs-say p{margin-top:12px;font-family:var(--bl-serif);font-optical-sizing:auto;font-weight:500;font-size:clamp(19px,1.5vw,21px);line-height:1.45;color:var(--bs-3);text-wrap:pretty}
+.bs-say p + p{margin-top:8px}
+.bs-say b{font-weight:500;color:var(--color-fg);overflow-wrap:anywhere}
+.bs-do{display:flex;align-items:center;margin-top:24px}
+.bsm[data-state="load"] .bl-grid{min-height:50svh}
+
+/* the glowing pill (the site's one action); full width only on the phone */
+.bs-pill{display:flex;flex:1;align-items:center;justify-content:center;height:54px;padding:0 30px;border:0;border-radius:999px;color:#2f3829;font:inherit;font-size:var(--t-body);font-weight:600;
+  text-decoration:none;white-space:nowrap;cursor:pointer;
+  background:radial-gradient(ellipse 46% 160% at 6% 50%,#b3c39b 0%,transparent 72%),radial-gradient(ellipse 50% 170% at 98% 50%,#e6dcb0 0%,transparent 72%),#d3ddc2;box-shadow:inset 0 0 0 1px rgba(63,74,55,.28);transition:box-shadow .3s}
+.bs-pill:active{filter:brightness(.97)}
+@media (hover:hover){ .bs-pill:hover{background:radial-gradient(ellipse 46% 160% at 6% 50%,#a9bb90 0%,transparent 72%),radial-gradient(ellipse 50% 170% at 98% 50%,#e0d5a4 0%,transparent 72%),#c8d3b6;box-shadow:inset 0 0 0 1px rgba(63,74,55,.5)} }
+@media (max-width:359px){ .bs-pill{padding:0 16px} }
+@media (min-width:560px){ .bs-pill{display:inline-flex;flex:none;min-width:300px} }
+.bs-go{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:var(--t-body);font-weight:600;text-decoration:none}
+.bs-go span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(63,74,55,.55)}
+.bs-go svg{flex:none;width:16px;height:16px;transition:transform .3s}
+@media (hover:hover){ .bs-go:hover svg{transform:translateX(4px)} }
+
+/* ---------- the order: a note from the nursery, on linen ---------- */
+.bs-sum{margin:20px calc(var(--bl-pad)*-1) 0}
+.bs-card{padding:4px var(--bl-pad);border-radius:0;background:var(--bl-note);box-shadow:inset 0 1px 0 var(--bs-ln),inset 0 -1px 0 var(--bs-ln)}
+.bs-sh{position:relative;display:flex;align-items:center;justify-content:space-between;column-gap:14px;min-height:72px}
+.bs-sh h2{font-size:24px;line-height:1.15}
+.bs-cnt{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:var(--t-small);line-height:1.4;color:var(--bs-3)}
+.bs-th{display:flex;gap:3px}
+.bs-th img{display:block;width:22px;height:28px;border-radius:2px;object-fit:cover;background:#d9dccf}
+.bs-th:empty{display:none}
+.bs-card:has(.bs-tg[aria-expanded="true"]) .bs-th,.bsm[data-state="done"] .bs-th{display:none}
+.bs-tg{display:flex;align-items:center;gap:10px;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.bs-tg::before{content:"";position:absolute;inset:0 -8px}
+.bs-tg:focus-visible{outline:0}
+.bs-tg:focus-visible::before{outline:2px solid var(--bs-moss);outline-offset:-2px}
+.bs-tg b,.bs-am,.bs-tot dd,.bs-total dd,.bs-end dd,.bs-lines b,.bs-way em{font-family:var(--bl-serif);font-optical-sizing:auto;font-variant-numeric:lining-nums tabular-nums;font-weight:500;letter-spacing:-.008em}
+.bs-tg b{font-size:28px;line-height:1;white-space:nowrap}
+.bs-tg svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--bs-moss);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.bs-tg[aria-expanded="true"] svg{transform:rotate(180deg)}
+.bs-tg[aria-expanded="true"] b{display:none}
+.bs-body{padding-bottom:14px}
+.bs-card:has(.bs-tg[aria-expanded="false"]) .bs-body{display:none}
+.bs-lines li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;column-gap:14px;align-items:center;padding:13px 0;border-top:1px solid var(--bs-ln)}
+.bs-lines img,.bs-lines i{display:block;width:48px;height:60px;border-radius:3px;object-fit:cover;background:#e2dcc6}
+.bs-lines i{display:grid;place-items:center}
+.bs-lines i svg{width:22px;height:22px;fill:none;stroke:var(--bs-moss);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.bs-lines b{display:block;font-size:19px;line-height:1.25;text-wrap:balance}
+.bs-lines span{display:block;margin-top:2px;font-size:var(--t-small);line-height:1.45;color:var(--bs-3)}
+.bs-am{font-size:19px;line-height:1.25;white-space:nowrap}
+/* the sums: a dotted leader from the word to the amount, a double rule above the total */
+.bs-tot{border-top:1px solid var(--bs-ln);padding-top:10px}
+.bs-tot > div{display:flex;align-items:baseline;column-gap:8px;padding:4px 0;font-size:var(--t-body);line-height:1.45}
+.bs-tot > div:not(.bs-total)::after{content:"";order:1;flex:1;min-width:16px;border-bottom:1.5px dotted rgba(63,74,55,.45);transform:translateY(-4px)}
+.bs-tot dt{color:var(--bs-3)}
+.bs-tot dd{order:2;font-size:18px;white-space:nowrap}
+.bs-tot > .bs-total{justify-content:space-between;align-items:flex-end;margin-top:12px;padding:16px 0 4px;border-top:3px double var(--bs-ln2)}
+.bs-total dt,.bs-end dt{color:var(--color-fg);font-weight:600}
+.bs-total dt i,.bs-end dt i{display:block;font-style:normal;font-weight:400;font-size:var(--t-small);color:var(--bs-3)}
+.bs-total dd,.bs-end dd{font-size:clamp(34px,2.9vw,40px);line-height:1;letter-spacing:-.014em;white-space:nowrap}
+.bs-gar{margin-top:8px;font-size:var(--t-small);line-height:1.55;color:var(--bs-3);text-wrap:pretty}
+.bs-tot + .bs-gar{margin-top:14px}
+.bs-25{margin-top:12px;padding-top:12px;border-top:1px solid var(--bs-ln)}
+.bs-edit{display:block;min-height:44px;margin:4px 0 0;padding:0;border:0;background:none;color:var(--color-fg);font:inherit;font-size:var(--t-small);font-weight:600;cursor:pointer}
+
+/* ---------- the form: a printed order form ---------- */
+.bs-sec + .bs-sec{margin-top:clamp(36px,4vw,52px);padding-top:clamp(30px,3.4vw,44px);border-top:1px solid var(--bs-ln)}
+.bs-sec > h2,.bs-next h2{font-size:clamp(28px,2.7vw,38px);line-height:1.1;text-wrap:balance}
+.bs-sec > h2:focus{outline:0}
+.bs-step > h2{scroll-margin-top:88px}
+.bs-sb{margin-top:clamp(16px,1.8vw,22px)}
+.bs-sl,.bs-vd{display:none}
+.bs-fs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;row-gap:20px}
+.bs-f{display:flex;flex-direction:column;min-width:0}
+.bs-f.w{grid-column:1 / -1}
+@media (max-width:519px){ .bs-fs{grid-template-columns:minmax(0,1fr)} .bs-fs.bs-pc{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px} .bs-pc > :first-child{grid-column:1 / -1} }
+@media (min-width:520px){ .bs-fs.bs-pc{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr)} }
+.bs-f label{font-size:var(--t-small);line-height:1.4;font-weight:600;color:var(--bs-3)}
+.bs-f label i{font-style:normal;font-weight:400;color:var(--bs-2)}
+/* a field is a line to write on: the label above it, the typed text in the serif. Focus: the line turns ink and doubles,
+   the field lights softly; an error: the line and its message in the red */
+.bs-f input,.bs-f textarea{width:100%;min-height:48px;margin:0;padding:8px 2px 7px;border:0;border-bottom:1px solid var(--bs-ln2);border-radius:0;background:transparent;color:#141413;
+  font-family:var(--bl-serif);font-optical-sizing:auto;font-weight:500;font-size:21px;line-height:1.4;letter-spacing:-.005em;
+  transition:background .2s,box-shadow .2s,border-color .2s;scroll-margin-top:150px;-webkit-appearance:none;appearance:none}
+.bs-f :is(input,textarea):focus{outline:0;border-bottom-color:#2f3829;box-shadow:0 1px 0 #2f3829;background:linear-gradient(to top,rgba(211,221,194,.6),rgba(211,221,194,0) 90%)}
+@media (hover:hover){ .bs-f :is(input,textarea):hover{border-bottom-color:#2f3829} }
+.bs-f [aria-invalid="true"]{border-bottom-color:var(--bs-err);box-shadow:0 1px 0 var(--bs-err)}
+/* the remark: ruled lines, as on writing paper */
+.bs-f textarea{min-height:108px;padding:0 2px;line-height:36px;resize:vertical;border-bottom:0;
+  background:repeating-linear-gradient(to bottom,transparent 0,transparent 35px,var(--bs-ln2) 35px,var(--bs-ln2) 36px) local}
+.bs-f textarea:focus{box-shadow:none;background:repeating-linear-gradient(to bottom,transparent 0,transparent 34px,#2f3829 34px,#2f3829 36px) local,linear-gradient(rgba(211,221,194,.35),rgba(211,221,194,.35))}
+.bs-hint{margin-top:8px;font-family:var(--bl-serif);font-optical-sizing:auto;font-style:italic;font-weight:500;font-size:17px;line-height:1.4;color:var(--bs-2);text-wrap:pretty}
+.bs-err{margin-top:8px;font-size:var(--t-small);line-height:1.45;font-weight:600;color:var(--bs-err)}
+.bs-err:empty{display:none}
+
+/* a choice (bezorgen or afhalen; how to pay): hairline rows, the chosen one in the pill's light */
+.bs-way,.bs-pay{border-top:1px solid var(--bs-ln)}
+.bsm :is(.bs-way,.bs-pay) label{position:relative;display:block;border-bottom:1px solid var(--bs-ln)}
+.bsm :is(.bs-way,.bs-pay) input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.bsm :is(.bs-way,.bs-pay) label > span{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr) auto;column-gap:14px;align-items:center;min-height:64px;margin:-1px -12px;padding:13px 12px;border-radius:10px;cursor:pointer;transition:background .2s}
+.bs-dot{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(63,74,55,.65);background:#fffefb;transition:box-shadow .2s}
+.bsm :is(.bs-way,.bs-pay) b{display:block;font-family:var(--bl-serif);font-optical-sizing:auto;font-weight:500;font-size:22px;line-height:1.2;letter-spacing:-.01em}
+.bsm :is(.bs-way,.bs-pay) small{display:block;margin-top:2px;font-size:var(--t-small);line-height:1.45;color:var(--bs-3)}
+.bs-way em{font-style:normal;font-size:22px;line-height:1.2;white-space:nowrap}
+.bsm :is(.bs-way,.bs-pay) input:checked + span{background:var(--bs-on);box-shadow:inset 0 0 0 1px rgba(63,74,55,.3)}
+.bsm :is(.bs-way,.bs-pay) input:checked + span .bs-dot{box-shadow:inset 0 0 0 7px #3f4a37}
+.bsm :is(.bs-way,.bs-pay) input:focus-visible + span{outline:2px solid var(--bs-moss);outline-offset:1px}
+.bs-way[aria-invalid="true"]{border-top-color:var(--bs-err)}
+.bs-way[aria-invalid="true"] label{border-bottom-color:var(--bs-err)}
+@media (hover:hover){ .bsm :is(.bs-way,.bs-pay) input:not(:checked) + span:hover{background:rgba(211,221,194,.3)} }
+.bsm [data-way]{margin-top:24px}
+.bs-fs + .bs-fs{margin-top:20px}
+.bs-isl{margin-top:18px;padding:12px 0 12px 16px;border-left:2px solid var(--bs-moss);font-family:var(--bl-serif);font-optical-sizing:auto;font-weight:500;font-size:19px;line-height:1.45;text-wrap:pretty}
+/* a tick ("Ik bestel zakelijk", the invoice address) and what it opens */
+.bs-ck{position:relative;display:block;margin-top:14px}
+.bs-ck input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.bs-ck > span{display:inline-flex;align-items:center;gap:12px;min-height:48px;font-family:var(--bl-serif);font-optical-sizing:auto;font-weight:500;font-size:20px;line-height:1.3;cursor:pointer}
+.bs-box{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:3px;background:#fffefb;box-shadow:inset 0 0 0 1.5px rgba(63,74,55,.65);transition:background .2s,box-shadow .2s}
+.bs-box svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.bs-ck input:checked + span .bs-box{background:#3f4a37;box-shadow:none}
+.bs-ck input:checked + span .bs-box svg{opacity:1}
+.bs-ck input:focus-visible + span{outline:2px solid var(--bs-moss);outline-offset:3px}
+.bs-biz > .bs-hint{margin:2px 0 20px;max-width:36em}
+.bs-biz [data-inv]{margin-top:10px}
+/* afhalen: the place and the hours, as hairline rows */
+.bs-pick > div{display:grid;grid-template-columns:minmax(0,5.5em) minmax(0,1fr);column-gap:16px;padding:13px 0;border-bottom:1px solid var(--bs-ln);font-size:var(--t-body);line-height:1.5}
+.bs-pick > div:first-child{padding-top:0}
+.bs-pick dt{padding-top:3px;font-size:var(--t-small);font-weight:600;color:var(--bs-3)}
+.bs-pick dd{font-family:var(--bl-serif);font-optical-sizing:auto;font-weight:500;font-size:20px;line-height:1.35;font-variant-numeric:lining-nums;text-wrap:pretty}
+.bs-pick dd span{display:block}
+.bs-pick .bs-go{margin-block:0 -8px;font-family:'Manrope',sans-serif}
+
+/* betalen */
+.bs-pt{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px}
+.bs-pi{display:flex;gap:6px}
+.bs-pi img{display:block;width:38px;height:24px;border-radius:4px}
+.bsm .bs-pay .bs-pl{display:none;flex-basis:100%}
+.bsm .bs-pay input:checked + span .bs-pl{display:block}
+.bs-b2b{margin-top:14px}
+.bs-note{margin-top:28px}
+.bs-note label{margin-bottom:2px}
+
+/* the end: the total once more below 1024 px, when and how the customer pays, the terms, then the button */
+.bs-end{margin-top:clamp(30px,3.4vw,44px)}
+.bs-end dl > div{display:flex;align-items:flex-end;justify-content:space-between;column-gap:16px;padding:16px 0 18px;border-top:3px double var(--bs-ln2);font-size:var(--t-body);line-height:1.45}
+.bs-paid{font-family:var(--bl-serif);font-optical-sizing:auto;font-weight:500;font-size:clamp(21px,1.7vw,24px);line-height:1.3;letter-spacing:-.01em;font-variant-numeric:lining-nums;text-wrap:pretty}
+.bs-paid:empty{display:none}
+.bs-legal{margin-top:8px;max-width:40em;font-size:var(--t-small);line-height:1.55;color:var(--bs-2);text-wrap:pretty}
+.bs-send{display:flex;align-items:center;margin-top:20px}
+.bs-mock{font-family:'Manrope',sans-serif!important;font-size:var(--t-small)!important;color:var(--bs-2)!important}
+
+/* ---------- "Na uw bestelling.": three short entries under one rule, on the page below the paper ---------- */
+.bs-next{margin-top:clamp(56px,6vw,88px)}
+.bsm:not([data-state="order"]) .bs-next{display:none}
+.bs-path{display:grid;grid-template-columns:minmax(0,1fr);margin-top:clamp(18px,2vw,28px);border-top:1px solid var(--bs-ln2)}
+.bs-path li{padding:16px 0 18px;border-bottom:1px solid var(--bs-ln)}
+.bs-path li:last-child{border-bottom:0;padding-bottom:0}
+.bs-path h3{font-size:var(--t-sub);line-height:1.2}
+.bs-path p{margin-top:4px;font-size:var(--t-body);line-height:1.55;color:var(--bs-2);text-wrap:pretty}
+@media (min-width:768px){
+  .bs-path{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,3vw,56px)}
+  .bs-path li{padding:20px 0 0;border-bottom:0}
+  .bs-path p{max-width:26em}
+}
+
+/* ---------- after ordering: the letter (number, next step), the note as the receipt, the question line and the signature ---------- */
+.bsm[data-state="done"] :is(.bs-form,.bs-edit,.bs-tg,.bs-25){display:none}
+.bsm[data-state="done"] .bs-body{display:block!important}
+.bsm[data-state="done"] .bs-sum{margin-top:26px}
+.bs-done2{margin-top:10px}
+.bs-done2 > p:first-child{margin-top:16px}
+.bl-sig{display:block;width:150px;height:auto;margin:20px 0 0 -6px}
+.bs-done2 .bs-do{margin-top:14px}
+.bs-done2 .bs-mock{margin-top:6px}
+.bs-rc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;row-gap:14px;padding:14px 0 16px;border-top:1px solid var(--bs-ln)}
+.bs-rc h3{margin-bottom:3px;font-family:'Manrope',sans-serif;font-size:var(--t-small);line-height:1.4;font-weight:600;letter-spacing:0;color:var(--bs-moss)}
+.bs-rc p{font-size:var(--t-body);line-height:1.5;overflow-wrap:anywhere;text-wrap:pretty}
+.bs-rc p:empty{display:none}
+.bs-rc p + p{color:var(--bs-3)}
+.bs-rc [data-o="rcp"],.bs-rc [data-o="rcw1"]{font-family:var(--bl-serif);font-optical-sizing:auto;font-weight:500;font-size:19px;line-height:1.3;color:var(--color-fg)}
+@media (max-width:519px){ .bs-rc{grid-template-columns:minmax(0,1fr)} }
+
+/* ---------- below 1024 px: three steps on the same paper. The open one with "Verder" under it, on the left; a finished one
+   as its heading with a small moss tick, one line and "Wijzig"; one not reached yet as its quiet heading ---------- */
+@media (max-width:1023px){
+  .bs-form{margin-top:0}
+  .bs-step,.bs-sec + .bs-sec.bs-step{margin-top:0;padding:16px 0;border-top:1px solid var(--bs-ln)}
+  .bs-step:first-child{border-top:0}
+  .bs-step:last-child:not([data-st="open"]){padding-bottom:0}
+  .bs-step[data-st="open"]{padding:clamp(24px,5vw,34px) 0 clamp(28px,6vw,38px)}
+  .bs-step[data-st="open"]:last-child{padding-bottom:0}
+  .bs-step:not([data-st="open"]) > h2{font-size:24px;line-height:1.25}
+  .bs-step[data-st="todo"] > h2{color:#55544e}
+  .bs-step:not([data-st="open"]) > .bs-sb{display:none}
+  .bs-step[data-st="done"]{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
+  .bs-step[data-st="done"] > .bs-sl{display:contents}
+  .bs-step[data-st="done"] > h2{grid-column:1;grid-row:1}
+  .bs-step[data-st="done"] > h2::after{content:"";display:inline-block;width:16px;height:16px;margin-left:10px;vertical-align:-1px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.6l3.4 3.4 7.6-8.4' fill='none' stroke='%233f4a37' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px 16px no-repeat}
+  .bs-wz{grid-column:2;grid-row:1;min-width:44px;min-height:44px;margin:-11px 0;padding:0;border:0;background:none;color:var(--color-fg);font:inherit;font-size:var(--t-small);font-weight:600;cursor:pointer}
+  .bs-sl p{grid-column:1 / -1;grid-row:2;padding:4px 0 0;font-family:var(--bl-serif);font-optical-sizing:auto;font-style:italic;font-weight:500;font-size:17px;line-height:1.4;font-variant-numeric:lining-nums proportional-nums;color:var(--bs-3);overflow-wrap:anywhere;text-wrap:pretty}
+  .bs-vd{display:flex;align-items:center;margin-top:26px}
+}
+
+/* ---------- from 1024 px: the sheet left, the note right and in view ---------- */
+@media (min-width:1024px){
+  .bl-grid{grid-template-columns:minmax(0,7fr) minmax(340px,4.4fr);column-gap:clamp(28px,3.2vw,56px);align-items:start;margin-inline:0;padding:0;background:none;box-shadow:none;border-radius:0}
+  .bl-sheet{display:block;grid-column:1;grid-row:1;padding:clamp(32px,3.4vw,52px) clamp(36px,4.6vw,76px) clamp(40px,4vw,60px);background:var(--bl-paper);
+    box-shadow:0 0 0 1px rgba(63,74,55,.1),0 1px 2px rgba(45,50,35,.06),0 30px 60px -34px rgba(45,50,35,.36)}
+  .bl-lh{padding-bottom:20px}
+  .bl-lh img{width:54px}
+  .bs-form{margin-top:clamp(28px,3vw,40px)}
+  .bs-sum{grid-column:2;grid-row:1;position:sticky;top:104px;margin:0}
+  .bs-card{padding:clamp(18px,1.8vw,26px) clamp(22px,2.2vw,32px) clamp(14px,1.4vw,20px);border-radius:4px;
+    box-shadow:0 0 0 1px rgba(63,74,55,.12),0 1px 2px rgba(45,50,35,.06),0 26px 50px -30px rgba(45,50,35,.36)}
+  .bs-sh{min-height:0;align-items:baseline;padding-bottom:16px}
+  .bs-sh > div{display:flex;flex:1;align-items:baseline;justify-content:space-between;column-gap:16px}
+  .bs-sh h2{font-size:clamp(26px,2.2vw,32px)}
+  .bs-th,.bs-tg{display:none}
+  .bs-body{display:block!important;padding-bottom:0}
+  .bs-lines li{grid-template-columns:56px minmax(0,1fr) auto;column-gap:16px}
+  .bs-lines img,.bs-lines i{width:56px;height:70px}
+  .bs-end dl{display:none}
+  .bs-end{margin-top:clamp(32px,3.4vw,44px)}
+  .bsm[data-state="done"] .bs-sum{margin-top:0}
+  .bsm[data-state="empty"] .bl-grid{grid-template-columns:minmax(0,7fr) minmax(0,4.4fr)}
+}
+/* a low desktop window: the order scrolls inside itself rather than losing its total */
+@media (min-width:1024px) and (max-height:760px){ .bs-lines{max-height:calc(100svh - 470px);min-height:84px;overflow-y:auto} }
