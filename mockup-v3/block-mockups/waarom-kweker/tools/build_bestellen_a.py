@@ -44,6 +44,12 @@ head, tail = links(head), links(tail)
 a = '<a class="cd-btn" href="bestellen.html">'   # wired in finalize_main.py (30 Nov)
 assert tail.count(a) == 1
 
+# on the checkout the header's "Bestellen" (it leads to the catalogue) is confusing: out of the header and the phone menu
+head, n3 = re.subn(r'<div class="hb-slot"><div class="hb-in"><a class="[^"]*" href="assortiment.html">Bestellen</a></div></div>', '', head, count=1)
+head, n4 = re.subn(r'<a class="mm-cta" href="assortiment.html">Bestellen</a>', '', head, count=1)
+tail, n5 = re.subn(r'<a class="mm-cta" href="assortiment.html">Bestellen</a>', '', tail, count=1)
+assert n3 == 1 and n4 + n5 == 1 and '>Bestellen</a>' not in head + tail
+
 DELIVERY = 75
 assert '75' in calc3.BEZORGEN[1] and calc3.BAG == 16.5
 ROUTE = 'https://www.google.com/maps/dir/?api=1&destination=52.0914891%2C5.7283254'
@@ -107,9 +113,11 @@ HEAD = ('<section class="bs-head" aria-labelledby="h-bs"><div class="in">'
 # nursery, the way home and the mock note. On desktop the words stand left of the receipt.
 DONE1 = ('<div class="bs-say bs-done" role="status" hidden><p>Bestelnummer TR-10482. U&nbsp;krijgt een bevestiging op <b data-o="email"></b>.</p>'
          '<p data-o="next"></p></div>')
-assert (D / 'img' / 'owner-portrait-m.webp').exists()
+assert all((D / 'img' / n).exists() for n in ('owner-portrait-m.webp', 'handtekening-gert-top.svg', 'hero-field.jpg'))
 DONE2 = ('<div class="bs-say bs-done2" hidden><div class="bs-q"><img src="img/owner-portrait-m.webp" alt="Gert Top, oprichter en kweker" '
          f'width="56" height="56" loading="lazy"><p>Een vraag over uw bestelling? Bel {TELA} of stuur een {WAA}.</p></div>'
+         # his signature under it, whole and modest, as in the homepage's founder card (tools/handtekening.py)
+         '<img class="bs-sig" src="img/handtekening-gert-top.svg" alt="Handtekening van Gert Top" width="4804" height="1700" loading="lazy" decoding="async">'
          '<div class="bs-do"><a class="bs-go" href="index.html"><span>Terug naar de homepage</span>' + ARROW + '</a></div>'
          '<p class="bs-mock">Dit is een voorbeeld: er is niets verstuurd en niets betaald.</p></div>')
 RC = ('<div class="bs-rc" hidden><div><h3 data-o="rcwt"></h3><p data-o="rcw1"></p><p data-o="rcw2"></p><p data-o="rcw3"></p></div>'
@@ -118,7 +126,7 @@ RC = ('<div class="bs-rc" hidden><div><h3 data-o="rcwt"></h3><p data-o="rcw1"></
 SUM = ('<aside class="bs-sum" aria-labelledby="h-sum"><div class="bs-card">'
        '<div class="bs-sh"><div><h2 id="h-sum">Uw bestelling.</h2><span class="bs-cnt"><span class="bs-th" aria-hidden="true"></span><span data-o="count"></span></span></div>'
        '<button class="bs-tg" type="button" aria-expanded="false" aria-controls="bs-body"><b data-o="total"></b>' + CHEV + '</button></div>'
-       '<div class="bs-body" id="bs-body"><ul class="bs-lines"></ul>' + RC +
+       '<div class="bs-body" id="bs-body"><div class="bs-strip" aria-hidden="true" hidden></div><ul class="bs-lines"></ul>' + RC +
        '<dl class="bs-tot"><div><dt data-o="subl"></dt><dd data-o="sub"></dd></div>'
        '<div><dt data-o="wayl"></dt><dd data-o="wayp"></dd></div>'
        '<div class="bs-total"><dt>Totaal<i>inclusief btw</i></dt><dd data-o="total"></dd></div></dl>'
@@ -154,10 +162,12 @@ S2 = ('<div class="bs-way" role="radiogroup" aria-labelledby="h-s2" aria-describ
       '<div data-way="bezorgen" hidden>' + address()
       # the Wadden islands (postcode ranges to be confirmed): delivery is agreed by phone
       + f'<p class="bs-isl" id="n-isl" role="status" hidden>Bezorgen op de Waddeneilanden spreken wij persoonlijk af. Bel {TELA} of stuur een {WAA}.</p></div>'
-      '<dl class="bs-pick" data-way="afhalen" hidden>'
+      # pick-up: the field itself, whole, beside the place and the hours (loaded only when chosen)
+      '<div class="bs-pk" data-way="afhalen" hidden><img src="img/hero-field.jpg" alt="Ons rhododendronveld in Wekerom, in bloei" '
+      'width="2048" height="1143" loading="lazy" decoding="async"><dl class="bs-pick">'
       '<div><dt>Waar</dt><dd><span>Apeldoornseweg, Wekerom</span>'
       f'<a class="bs-go" href="{html.escape(ROUTE)}"{EXT}><span>Route</span>' + ARROW + '</a></dd></div>'
-      '<div><dt>Open</dt><dd><span>ma–vr 08:00–17:00</span><span>za 09:00–13:00</span></dd></div></dl>')
+      '<div><dt>Open</dt><dd><span>ma–vr 08:00–17:00</span><span>za 09:00–13:00</span></dd></div></dl></div>')
 
 S3 = ('<div class="bs-pay" role="radiogroup" aria-labelledby="h-s3">'
       + pay('ideal', 'iDEAL | Wero', 'U&nbsp;betaalt direct, in de omgeving van uw eigen bank.', icons=('ideal',), checked=True)
@@ -165,7 +175,8 @@ S3 = ('<div class="bs-pay" role="radiogroup" aria-labelledby="h-s3">'
       + pay('ontvangst', 'Bij ontvangst', 'U&nbsp;betaalt met pin of contant, bij bezorgen of afhalen.', 'pin of contant')
       + f'</div><p class="bs-hint bs-b2b">Zakelijk vanaf 25 planten, of op rekening? <a class="bs-u" href="{OFFERTE}">Vraag een offerte aan</a>.</p>')
 
-S4 = ('<div class="bs-note"><div class="bs-fs"><div class="bs-f w" data-f="opmerking">'
+S4 = ('<div class="bs-note"><button class="bs-nt bs-u" type="button" aria-expanded="false" aria-controls="bs-nf">Opmerking toevoegen</button>'
+      '<div class="bs-fs" id="bs-nf" hidden><div class="bs-f w" data-f="opmerking">'
       '<label for="opmerking">Opmerking <i>(optioneel)</i></label>'
       '<textarea id="opmerking" name="opmerking" rows="3" aria-describedby="h-opmerking"></textarea>'
       '<p class="bs-hint" id="h-opmerking">Bijvoorbeeld een week die u goed uitkomt, of een smalle straat.</p></div></div></div>')
@@ -232,12 +243,10 @@ function way(){return E.wijze.value}
    Texel 1791-1797, Terschelling 8881-8897, Vlieland 8899, Ameland 9161-9164, Schiermonnikoog 9166 */
 var PC=/^[1-9][0-9]{3} ?[A-Za-z]{2}$/;
 function island(v){if(!PC.test(v))return false;var n=+v.slice(0,4);return(n>=1791&&n<=1797)||(n>=8881&&n<=8897)||n===8899||(n>=9161&&n<=9164)||n===9166}
-function row(title,sub,amount,ph){
- var li=document.createElement('li'),p=document.createElement('p'),b=document.createElement('b'),s=document.createElement('span'),a=document.createElement('p'),pic;
- if(ph){pic=document.createElement('img');pic.src=ph[0];pic.alt='';pic.width=64;pic.height=80;pic.style.objectPosition=ph[1]}
- else{pic=document.createElement('i');pic.setAttribute('aria-hidden','true');pic.innerHTML='<svg viewBox="0 0 24 24"><path d="M7 8h10l1.5 12h-13L7 8Z"/><path d="M9 8c0-2 1-4 3-4s3 2 3 4"/></svg>'}
+function row(title,sub,amount){
+ var li=document.createElement('li'),p=document.createElement('p'),b=document.createElement('b'),s=document.createElement('span'),a=document.createElement('p');
  b.textContent=title;s.textContent=sub;p.appendChild(b);p.appendChild(s);a.className='bs-am';a.textContent=eur.format(amount);
- li.appendChild(pic);li.appendChild(p);li.appendChild(a);list.appendChild(li)}
+ li.appendChild(p);li.appendChild(a);list.appendChild(li)}
 var total=0;
 function draw(){
  if(m.getAttribute('data-state')==='done')return;
@@ -246,9 +255,16 @@ function draw(){
  h1.textContent=any?'Bestellen.':'Uw winkelwagen is nog leeg.';
  if(!any)return;
  list.textContent='';
- var th=m.querySelector('.bs-th');th.textContent='';c.lines.slice(0,4).forEach(function(l){var ph=PH[l.name];if(!ph)return;var im=document.createElement('img');im.src=ph[0];im.alt='';im.width=30;im.height=30;im.style.objectPosition=ph[1];th.appendChild(im)});
- c.lines.forEach(function(l){plants+=l.qty;sum+=l.qty*l.price;row(l.qty+' × '+l.name,l.size+', '+eur.format(l.price)+' per plant',l.qty*l.price,PH[l.name])});
- if(c.bags){sum+=c.bags*c.bagPrice;row(c.bags+' × Tuinturf-substraat','zak van 40 L, '+eur.format(c.bagPrice)+' per zak',c.bags*c.bagPrice,null)}
+ /* the plants lead the order: one photo per variety, the largest batch first (and widest in the strip), at most four;
+    small and round in the closed line on the phone, a strip edge to edge in the open card */
+ var q={},names=[];c.lines.forEach(function(l){if(!PH[l.name])return;if(!(l.name in q)){q[l.name]=0;names.push(l.name)}q[l.name]+=l.qty});
+ names.sort(function(a,b){return q[b]-q[a]});names=names.slice(0,4);
+ var th=m.querySelector('.bs-th'),strip=m.querySelector('.bs-strip');
+ if(strip.getAttribute('data-k')!==names.join('|')){strip.setAttribute('data-k',names.join('|'));th.textContent='';strip.textContent='';
+  names.forEach(function(n){[[th,30,30],[strip,672,900]].forEach(function(t){var im=document.createElement('img');im.src=PH[n][0];im.alt='';im.width=t[1];im.height=t[2];im.decoding='async';im.style.objectPosition=PH[n][1];t[0].appendChild(im)})})}
+ strip.hidden=!names.length;
+ c.lines.forEach(function(l){plants+=l.qty;sum+=l.qty*l.price;row(l.qty+' × '+l.name,l.size+', '+eur.format(l.price)+' per plant',l.qty*l.price)});
+ if(c.bags){sum+=c.bags*c.bagPrice;row(c.bags+' × Tuinturf-substraat','zak van 40 L, '+eur.format(c.bagPrice)+' per zak',c.bags*c.bagPrice)}
  var w=way(),del=w==='bezorgen',pick=w==='afhalen',biz=E.zakelijk.checked,pay=E.betalen.value,t;
  total=sum+(del?DELIVERY:0);t=eur.format(total);
  out('count',plants+(plants===1?' plant':' planten')+(c.bags?', '+c.bags+(c.bags===1?' zak':' zakken')+' substraat':''));
@@ -277,6 +293,10 @@ function save(){var o={};[].forEach.call(E,function(el){if(!el.name)return;if(el
 try{var o0=JSON.parse(sessionStorage.getItem(KEY))||{};Object.keys(o0).forEach(function(k){var el=E[k];if(!el)return;
  if(!el.tagName)[].forEach.call(el,function(r){r.checked=r.value===o0[k]});else if(el.type==='checkbox')el.checked=!!o0[k];else el.value=o0[k]})}catch(e){}
 f.addEventListener('input',save);f.addEventListener('change',save);
+/* the note waits behind a quiet link; it is open when it already has text */
+var nt=m.querySelector('.bs-nt'),nf=document.getElementById('bs-nf');
+function note(on,go){nf.hidden=!on;nt.hidden=on;nt.setAttribute('aria-expanded',on?'true':'false');if(on&&go)E.opmerking.focus()}
+nt.addEventListener('click',function(){note(true,true)});note(!!E.opmerking.value.trim(),false);
 draw();
 /* the drawer changes the cart: follow it */
 var tot=cd&&cd.querySelector('[data-cd-total]');
@@ -322,7 +342,7 @@ var mq=matchMedia('(max-width:1023.98px)'),secs=all('.bs-step'),cur=1,maxR=1;
 function sums(){var v=function(k){return E[k].value.trim()};
  out('sum1',way()==='bezorgen'?['Bezorgen',v('straat')+' '+v('huisnr')+(v('toev')?' '+v('toev'):'')+', '+v('postcode')+' '+v('plaats'),'€ '+DELIVERY].join(' · '):'Afhalen in Wekerom · gratis');
  out('sum2',[v('naam'),v('email'),v('tel')].concat(E.zakelijk.checked?['zakelijk: '+v('bedrijf')]:[]).join(' · '))}
-function render(){secs.forEach(function(s){var n=+s.getAttribute('data-step');s.setAttribute('data-st',n===cur?'open':(n<3&&n<=maxR)?'done':'todo')});sums()}
+function render(){m.setAttribute('data-cur',cur);secs.forEach(function(s){var n=+s.getAttribute('data-step');s.setAttribute('data-st',n===cur?'open':(n<3&&n<=maxR)?'done':'todo')});sums()}
 function hashN(){var x=/^#stap-([123])$/.exec(location.hash);return x?+x[1]:1}
 function show(n,move){
  for(var k=1;k<n;k++)if(bad(k,false).length){n=k;break}          /* never past a step that is not right yet */
