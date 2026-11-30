@@ -254,13 +254,19 @@ function draw(){
  h1.textContent=any?'Bestellen.':'Uw winkelwagen is nog leeg.';
  if(!any)return;
  list.textContent='';
- /* the plants lead the order: one photo per variety, the largest batch first (and widest in the strip), at most four;
-    small and round in the closed line on the phone, a strip edge to edge in the open card */
+ /* the plants lead the order: one photo per variety, the largest batch first, all of equal width (owner, 30 Nov: with
+    one wider photo the strip stood uneven); at most four places in the strip and three round photos in the closed phone
+    line: with more varieties the last place says how many more ("+3 soorten", "+2"), so no variety goes unmentioned */
  var q={},names=[];c.lines.forEach(function(l){if(!PH[l.name])return;if(!(l.name in q)){q[l.name]=0;names.push(l.name)}q[l.name]+=l.qty});
- names.sort(function(a,b){return q[b]-q[a]});names=names.slice(0,4);
+ names.sort(function(a,b){return q[b]-q[a]});
  var th=m.querySelector('.bs-th'),strip=m.querySelector('.bs-strip');
  if(strip.getAttribute('data-k')!==names.join('|')){strip.setAttribute('data-k',names.join('|'));th.textContent='';strip.textContent='';
-  names.forEach(function(n){[[th,30,30],[strip,672,900]].forEach(function(t){var im=document.createElement('img');im.src=PH[n][0];im.alt='';im.width=t[1];im.height=t[2];im.decoding='async';im.style.objectPosition=PH[n][1];t[0].appendChild(im)})})}
+  var pic=function(box,n,w,h){var im=document.createElement('img');im.src=PH[n][0];im.alt='';im.width=w;im.height=h;im.decoding='async';im.style.objectPosition=PH[n][1];box.appendChild(im)};
+  var inS=names.length>4?names.slice(0,3):names,inT=names.length>3?names.slice(0,2):names;
+  inS.forEach(function(n){pic(strip,n,672,900)});inT.forEach(function(n){pic(th,n,30,30)});
+  if(names.length>inS.length){var r=names.length-inS.length,mo=document.createElement('span');mo.className='bs-more';
+   mo.innerHTML='<b>+'+r+'</b><span>soorten</span>';strip.appendChild(mo)}
+  if(names.length>inT.length){var t=document.createElement('span');t.className='bs-thm';t.textContent='+'+(names.length-inT.length);th.appendChild(t)}}
  strip.hidden=!names.length;
  c.lines.forEach(function(l){plants+=l.qty;sum+=l.qty*l.price;row(l.qty+' × '+l.name,l.size+', '+eur.format(l.price)+' per plant',l.qty*l.price)});
  if(c.bags){sum+=c.bags*c.bagPrice;row(c.bags+' × Tuinturf-substraat','zak van 40 L, '+eur.format(c.bagPrice)+' per zak',c.bags*c.bagPrice)}
