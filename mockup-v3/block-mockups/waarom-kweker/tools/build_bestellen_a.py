@@ -95,19 +95,6 @@ def address(pre=''):
             + '</div>')
 
 
-# small line icons. The van, the plant and the spade are drawn for this page; the phone is the Lucide "phone" path the
-# homepage's cart drawer already uses (Lucide, ISC licence), read from index.html.
-PHONE = re.search(r'<path d="(M22 16\.92[^"]+)"', s).group(1)
-IC = {'van': '<path d="M2.5 6.5h11v10h-11z"/><path d="M13.5 10h4.2l3.3 3.4v3.1h-7.5z"/><circle cx="7" cy="17.3" r="1.9"/><circle cx="17" cy="17.3" r="1.9"/>',
-      'plant': '<path d="M8 15h8l-1 6H9z"/><path d="M12 15V9"/><path d="M12 11.5c-3 0-4.8-1.6-4.8-4.3 2.8 0 4.8 1.4 4.8 4.3z"/><path d="M12 9c0-2.7 1.7-4.3 4.8-4.3 0 2.7-1.7 4.3-4.8 4.3z"/>',
-      'spade': '<path d="M9.5 3h5"/><path d="M12 3v10"/><path d="M8 13h8v3c0 2.4-1.8 4.3-4 5.4-2.2-1.1-4-3-4-5.4z"/>',
-      'phone': f'<path d="{PHONE}"/>'}
-
-
-def ic(n):
-    return f'<svg class="bs-ic bs-ic-{n}" viewBox="0 0 24 24" aria-hidden="true">{IC[n]}</svg>'
-
-
 TELA = '<a class="bs-u nb" href="tel:+31620104312">06&nbsp;20&nbsp;10&nbsp;43&nbsp;12</a>'
 WAA = f'<a class="bs-u" {calc3.WA}>WhatsApp</a>'
 OFFERTE = 'groothandel.html#offerte'
@@ -167,9 +154,9 @@ S1 = ('<div class="bs-fs">'
       '<div data-inv hidden>' + address('f-') + '</div></div>')
 
 S2 = ('<div class="bs-way" role="radiogroup" aria-labelledby="h-s2" aria-describedby="e-wijze">'
-      '<label><input type="radio" name="wijze" value="bezorgen"><span><i class="bs-dot"></i><i class="bs-bd">' + ic('van') + '</i><span><b>Bezorgen</b>'
+      '<label><input type="radio" name="wijze" value="bezorgen"><span><i class="bs-dot"></i><span><b>Bezorgen</b>'
       '<small>In heel Nederland, met eigen transport</small></span><em>€&nbsp;75</em></span></label>'
-      '<label><input type="radio" name="wijze" value="afhalen"><span><i class="bs-dot"></i><i class="bs-bd">' + ic('plant') + '</i><span><b>Afhalen</b>'
+      '<label><input type="radio" name="wijze" value="afhalen"><span><i class="bs-dot"></i><span><b>Afhalen</b>'
       '<small>Op ons veld in Wekerom</small></span><em>Gratis</em></span></label></div>'
       '<p class="bs-err" id="e-wijze" aria-live="polite"></p>'
       '<div data-way="bezorgen" hidden>' + address()
@@ -203,11 +190,11 @@ END = ('<div class="bs-end"><dl><div><dt>Totaal<i>inclusief btw</i></dt><dd data
        '<p class="bs-err" id="e-send" aria-live="polite"></p></div>')
 
 # what follows the order, once on the page (variant C's idea): three short steps, worded for the choice
-# as the order's path (the idea of 21st.dev 641 "Order tracking"): three small circles on a thin line, an icon in each
+# as the order's path (the idea of 21st.dev 641 "Order tracking"), without pictograms (owner): three small moss dots on a
+# thin line, the title and its line beside each
 NEXT = ('<section class="bs-next" aria-labelledby="h-next"><div class="in"><h2 id="h-next">Na uw bestelling.</h2><ol class="bs-path">'
-        '<li><i class="bs-nd">' + ic('phone') + '</i><div><h3>Afspreken</h3><p data-o="st1"></p></div></li>'
-        '<li><i class="bs-nd">' + ic('spade') + '</i><div><h3>Rooien</h3><p data-o="st2"></p></div></li>'
-        '<li><i class="bs-nd">' + ic('van') + ic('plant') + '</i><div><h3>Ontvangen</h3><p data-o="st3"></p></div></li></ol></div></section>')
+        '<li><h3>Afspreken</h3><p data-o="st1"></p></li><li><h3>Rooien</h3><p data-o="st2"></p></li>'
+        '<li><h3>Ontvangen</h3><p data-o="st3"></p></li></ol></div></section>')
 
 
 
