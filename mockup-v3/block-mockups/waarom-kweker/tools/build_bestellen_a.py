@@ -125,19 +125,19 @@ RC = ('<div class="bs-rc" hidden><div><h3 data-o="rcwt"></h3><p data-o="rcw1"></
 
 SUM = ('<aside class="bs-sum" aria-labelledby="h-sum"><div class="bs-card">'
        '<div class="bs-sh"><div><h2 id="h-sum">Uw bestelling.</h2><span class="bs-cnt"><span data-o="count"></span></span></div>'
+       # "Wijzigen" opens the cart drawer (on the phone it shows once the bar is opened)
+       '<button class="bs-edit bs-u" type="button" data-cart>Wijzigen</button>'
        '<button class="bs-tg" type="button" aria-expanded="false" aria-controls="bs-body"><b data-o="total"></b>' + CHEV + '</button></div>'
        '<div class="bs-body" id="bs-body"><ul class="bs-lines"></ul>' + RC +
        '<dl class="bs-tot"><div><dt data-o="subl"></dt><dd data-o="sub"></dd></div>'
        '<div><dt data-o="wayl"></dt><dd data-o="wayp"></dd></div>'
        '<div class="bs-total"><dt>Totaal<i>inclusief btw</i></dt><dd data-o="total"></dd></div></dl>'
        # a private order: the guarantee and the withdrawal right; hidden for a business order
-       '<p class="bs-gar" data-private>Met 3&nbsp;maanden <a class="bs-u" href="garantie.html">aangroeigarantie</a>.</p>'
-       '<p class="bs-gar" data-private>U&nbsp;kunt uw bestelling kosteloos annuleren. Na ontvangst heeft u '
-       '<a class="bs-u" href="/bedenktijd" data-page="Bedenktijd en retour">14&nbsp;dagen bedenktijd</a>.</p>'
+       '<p class="bs-gar" data-private>Met 3&nbsp;maanden <a class="bs-u" href="garantie.html">aangroeigarantie</a>. U&nbsp;kunt kosteloos annuleren; '
+       'na ontvangst heeft u <a class="bs-u" href="/bedenktijd" data-page="Bedenktijd en retour">14&nbsp;dagen bedenktijd</a>.</p>'
        # from 25 plants: a price for the whole batch
        '<p class="bs-gar bs-25" hidden>Bestelt u 25 planten of meer, bijvoorbeeld voor een haag? Dan maken wij een prijs voor de hele partij. '
        f'<a class="bs-u" href="{OFFERTE}">Vraag een offerte aan</a>.</p>'
-       '<button class="bs-edit bs-u" type="button" data-cart>Winkelwagen wijzigen</button>'
        '</div></div></aside>')
 
 S1 = ('<div class="bs-fs">'
@@ -182,7 +182,14 @@ S4 = ('<div class="bs-note"><button class="bs-nt bs-u" type="button" aria-expand
       '<p class="bs-hint" id="h-opmerking">Bijvoorbeeld een week die u goed uitkomt, of een smalle straat.</p></div></div></div>')
 
 # the end: the total (below 1024 px), when and how the customer pays, the terms, then the button
-END = ('<div class="bs-end"><dl><div><dt>Totaal<i>inclusief btw</i></dt><dd data-o="total"></dd></div></dl>'
+# below 1024 px the order stands here once more as an open receipt, directly above the button (BW 6:230v lid 2: the main
+# characteristics and the total price directly before ordering); from 1024 px the card beside the button is that receipt
+END = ('<div class="bs-end"><div class="bs-rcp"><div class="bs-rh"><span>U bestelt</span>'
+       '<button class="bs-edit bs-u" type="button" data-cart>Wijzigen</button></div><ul class="bs-lines"></ul>'
+       '<dl class="bs-tot"><div><dt data-o="subl"></dt><dd data-o="sub"></dd></div>'
+       '<div><dt data-o="wayl"></dt><dd data-o="wayp"></dd></div>'
+       '<div class="bs-total"><dt>Totaal<i>inclusief btw</i></dt><dd data-o="total"></dd></div></dl>'
+       '</div>'
        '<p class="bs-paid" data-o="pay" aria-live="polite"></p>'
        '<p class="bs-legal">Met uw bestelling gaat u akkoord met onze <a class="bs-u" href="/voorwaarden" data-page="Algemene voorwaarden">algemene voorwaarden</a>. '
        'Uw gegevens gebruiken wij voor uw bestelling en de garantie; lees onze <a class="bs-u" href="/privacy" data-page="Privacy">privacyverklaring</a>.</p>'
@@ -225,10 +232,10 @@ SAMPLE = [{'name': 'Catawbiense Boursault', 'size': '40–50 cm', 'qty': 1, 'pri
 assert all(l['name'] in PH for l in SAMPLE)
 
 JS = r"""<script id="bestellen-a-js">(function(){
-var PH=__PH__,SAMPLE=__SAMPLE__,DELIVERY=__DELIVERY__,BAGPH=['img/tuinturf-sm.webp','50% 50%'];
+var SAMPLE=__SAMPLE__,DELIVERY=__DELIVERY__;
 var m=document.querySelector('.bsm');if(!m)return;
 var h1=m.querySelector('h1'),flow=m.querySelector('.bs-flow'),empty=m.querySelector('.bs-empty'),done=m.querySelector('.bs-done'),
- f=m.querySelector('.bs-form'),list=m.querySelector('.bs-lines'),tg=m.querySelector('.bs-tg'),cd=document.getElementById('winkelwagen'),
+ f=m.querySelector('.bs-form'),lists=all('.bs-lines'),tg=m.querySelector('.bs-tg'),cd=document.getElementById('winkelwagen'),
  ways=m.querySelector('.bs-way'),isl=document.getElementById('n-isl'),E=f.elements;
 var eur=new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR'});
 function all(q){return [].slice.call(m.querySelectorAll(q))}
@@ -242,11 +249,11 @@ function way(){return E.wijze.value}
    Texel 1791-1797, Terschelling 8881-8897, Vlieland 8899, Ameland 9161-9164, Schiermonnikoog 9166 */
 var PC=/^[1-9][0-9]{3} ?[A-Za-z]{2}$/;
 function island(v){if(!PC.test(v))return false;var n=+v.slice(0,4);return(n>=1791&&n<=1797)||(n>=8881&&n<=8897)||n===8899||(n>=9161&&n<=9164)||n===9166}
-function row(title,sub,amount,ph){
- var li=document.createElement('li'),p=document.createElement('p'),b=document.createElement('b'),s=document.createElement('span'),a=document.createElement('p'),pic=document.createElement('img');
- pic.src=ph[0];pic.alt='';pic.width=48;pic.height=60;pic.decoding='async';pic.style.objectPosition=ph[1];
- b.textContent=title;s.textContent=sub;p.appendChild(b);p.appendChild(s);a.className='bs-am';a.textContent=eur.format(amount);
- li.appendChild(pic);li.appendChild(p);li.appendChild(a);list.appendChild(li)}
+/* a line of the receipt, no photo: the quantity (muted, tabular), the name with its size, the amount; in every receipt */
+function row(qty,name,size,amount){
+ lists.forEach(function(list){var li=document.createElement('li'),q=document.createElement('span'),p=document.createElement('p'),b=document.createElement('b'),s=document.createElement('span'),a=document.createElement('p');
+ q.className='bs-q';q.textContent=qty+'\u00a0×';b.textContent=name;s.textContent=size;p.appendChild(b);p.appendChild(document.createTextNode(' '));p.appendChild(s);a.className='bs-am';a.textContent=eur.format(amount);
+ li.appendChild(q);li.appendChild(p);li.appendChild(a);list.appendChild(li)})}
 var total=0;
 function draw(){
  if(m.getAttribute('data-state')==='done')return;
@@ -254,11 +261,9 @@ function draw(){
  m.setAttribute('data-state',any?'order':'empty');m.setAttribute('data-w',way());flow.hidden=!any;empty.hidden=any;
  h1.textContent=any?'Bestellen.':'Uw winkelwagen is nog leeg.';
  if(!any)return;
- list.textContent='';
- /* owner, 30 Nov: the strip of photos (any widths) looked disordered; every line has its own small photo of one size
-    again, as in the version he chose, which keeps its order with one variety or seven */
- c.lines.forEach(function(l){plants+=l.qty;sum+=l.qty*l.price;row(l.qty+'\u00a0×\u00a0'+l.name,l.size+', '+eur.format(l.price)+' per plant',l.qty*l.price,PH[l.name]||BAGPH)});
- if(c.bags){sum+=c.bags*c.bagPrice;row(c.bags+'\u00a0×\u00a0Tuinturf-substraat','zak van 40 L, '+eur.format(c.bagPrice)+' per zak',c.bags*c.bagPrice,BAGPH)}
+ lists.forEach(function(l){l.textContent=''});
+ c.lines.forEach(function(l){plants+=l.qty;sum+=l.qty*l.price;row(l.qty,l.name,l.size,l.qty*l.price)});
+ if(c.bags){sum+=c.bags*c.bagPrice;row(c.bags,'Tuinturf-substraat','40 L',c.bags*c.bagPrice)}
  var w=way(),del=w==='bezorgen',pick=w==='afhalen',biz=E.zakelijk.checked,pay=E.betalen.value,t;
  total=sum+(del?DELIVERY:0);t=eur.format(total);
  out('count',plants+(plants===1?' plant':' planten')+(c.bags?', '+c.bags+(c.bags===1?' zak':' zakken')+' substraat':''));
