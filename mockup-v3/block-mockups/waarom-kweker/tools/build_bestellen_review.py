@@ -11,7 +11,7 @@
 import pathlib, re, sys
 D = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')
 # (owner, 30 Nov: Fable designed the page in three directions; the switch now holds the current page, version 2, and D1–D3)
-V = {'2': (D / 'bestellen-2.html', 'Сейчас'), 'd1': (D / 'bestellen-d1.html', 'Поле'),
+V = {'2': (D / 'bestellen.html', 'Сейчас'), 'd1': (D / 'bestellen-d1.html', 'Поле'),
      'd2': (D / 'bestellen-d2.html', 'Письмо'), 'd3': (D / 'bestellen-d3.html', 'Тихо')}
 
 # the sample order of ?voorbeeld=1 (tools/build_bestellen_a.py), in the cart's own shape (tools/fase1c.js, sessionStorage "tb-cart")

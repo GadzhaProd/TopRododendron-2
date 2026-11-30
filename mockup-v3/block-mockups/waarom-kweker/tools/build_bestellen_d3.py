@@ -38,7 +38,7 @@ def links(t):
 
 head, tail = links(head), links(tail)
 # the cart's own button leads to this page; here it closes the drawer (the script below)
-a = '<a class="cd-btn" href="/bestellen" data-page="Bestellen">'
+a = '<a class="cd-btn" href="bestellen.html">' if '<a class="cd-btn" href="bestellen.html">' in tail else '<a class="cd-btn" href="/bestellen" data-page="Bestellen">'   # wired 30 Nov
 assert tail.count(a) == 1
 tail = tail.replace(a, '<a class="cd-btn" href="bestellen-d3.html">')
 

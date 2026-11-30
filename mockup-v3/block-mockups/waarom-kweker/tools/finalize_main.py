@@ -210,6 +210,11 @@ s = s.replace('href="/groothandel" data-page="Groothandel"', 'href="groothandel.
 _n = s.count('href="/assortiment" data-page="Assortiment"')
 assert _n == 6, _n
 s = s.replace('href="/assortiment" data-page="Assortiment"', 'href="assortiment.html"')
+# the checkout is in the mockup now (owner chose version 2, the payment methods in one card, 30 Nov): the cart's
+# "Verder naar bestellen" opens bestellen.html (tools/build_bestellen_a.py) on every page built from this one
+_b = '<a class="cd-btn" href="/bestellen" data-page="Bestellen">'
+assert s.count(_b) == 1
+s = s.replace(_b, '<a class="cd-btn" href="bestellen.html">')
 # the hero photo shows the field, which is in Wekerom (owner, 19 Nov); Otterlo is the office address
 assert s.count('alt="Ons rhododendronveld in Otterlo, in bloei"') == 1
 s = s.replace('alt="Ons rhododendronveld in Otterlo, in bloei"', 'alt="Ons rhododendronveld in Wekerom, in bloei"')

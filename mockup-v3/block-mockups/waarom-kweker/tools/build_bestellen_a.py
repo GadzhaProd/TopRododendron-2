@@ -41,9 +41,8 @@ def links(t):
 
 head, tail = links(head), links(tail)
 # the cart's own button leads to this page; here it closes the drawer (the script below)
-a = '<a class="cd-btn" href="/bestellen" data-page="Bestellen">'
+a = '<a class="cd-btn" href="bestellen.html">'   # wired in finalize_main.py (30 Nov)
 assert tail.count(a) == 1
-tail = tail.replace(a, '<a class="cd-btn" href="bestellen.html">')
 
 DELIVERY = 75
 assert '75' in calc3.BEZORGEN[1] and calc3.BAG == 16.5
@@ -377,14 +376,15 @@ head = head.replace('</head>', '<style id="bestellen-a-css">' + (D / 'tools' / '
 tail = tail.replace('</body>', JS + '</body>')
 # two versions that differ only in the payment block: 1 = the hairline list; 2 = the methods in one soft card (the idea of
 # 21st.dev 28339 "Radio Group in Card with Separators")
-for ver, name in ((1, 'bestellen.html'), (2, 'bestellen-2.html')):
+# owner, 30 Nov: version 2 is the checkout; it is written as bestellen.html (version 1, the hairline list, is in the history)
+for ver, name in ((2, 'bestellen.html'),):
     main = MAIN
     if ver == 2:
         assert main.count('<div class="bs-pay" ') == 1
         main = main.replace('<div class="bs-pay" ', '<div class="bs-pay bs-payc" ')
     page = head + main + tail
     if ver == 2:
-        page = page.replace('<a class="cd-btn" href="bestellen.html">', '<a class="cd-btn" href="bestellen-2.html">')
+        pass
     assert page.count('name="description"') == 1
     (D / name).write_text(page)
     print(name, len(page))
