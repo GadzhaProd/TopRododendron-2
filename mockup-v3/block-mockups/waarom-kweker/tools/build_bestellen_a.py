@@ -124,9 +124,9 @@ RC = ('<div class="bs-rc" hidden><div><h3 data-o="rcwt"></h3><p data-o="rcw1"></
       '<div><h3>Betaling</h3><p data-o="rcp"></p><p data-o="paid"></p></div></div>')
 
 SUM = ('<aside class="bs-sum" aria-labelledby="h-sum"><div class="bs-card">'
-       '<div class="bs-sh"><div><h2 id="h-sum">Uw bestelling.</h2><span class="bs-cnt"><span class="bs-th" aria-hidden="true"></span><span data-o="count"></span></span></div>'
+       '<div class="bs-sh"><div><h2 id="h-sum">Uw bestelling.</h2><span class="bs-cnt"><span data-o="count"></span></span></div>'
        '<button class="bs-tg" type="button" aria-expanded="false" aria-controls="bs-body"><b data-o="total"></b>' + CHEV + '</button></div>'
-       '<div class="bs-body" id="bs-body"><div class="bs-strip" aria-hidden="true" hidden></div><ul class="bs-lines"></ul>' + RC +
+       '<div class="bs-body" id="bs-body"><ul class="bs-lines"></ul>' + RC +
        '<dl class="bs-tot"><div><dt data-o="subl"></dt><dd data-o="sub"></dd></div>'
        '<div><dt data-o="wayl"></dt><dd data-o="wayp"></dd></div>'
        '<div class="bs-total"><dt>Totaal<i>inclusief btw</i></dt><dd data-o="total"></dd></div></dl>'
@@ -225,7 +225,7 @@ SAMPLE = [{'name': 'Catawbiense Boursault', 'size': '40–50 cm', 'qty': 1, 'pri
 assert all(l['name'] in PH for l in SAMPLE)
 
 JS = r"""<script id="bestellen-a-js">(function(){
-var PH=__PH__,SAMPLE=__SAMPLE__,DELIVERY=__DELIVERY__;
+var PH=__PH__,SAMPLE=__SAMPLE__,DELIVERY=__DELIVERY__,BAGPH=['img/tuinturf-sm.webp','50% 50%'];
 var m=document.querySelector('.bsm');if(!m)return;
 var h1=m.querySelector('h1'),flow=m.querySelector('.bs-flow'),empty=m.querySelector('.bs-empty'),done=m.querySelector('.bs-done'),
  f=m.querySelector('.bs-form'),list=m.querySelector('.bs-lines'),tg=m.querySelector('.bs-tg'),cd=document.getElementById('winkelwagen'),
@@ -242,10 +242,11 @@ function way(){return E.wijze.value}
    Texel 1791-1797, Terschelling 8881-8897, Vlieland 8899, Ameland 9161-9164, Schiermonnikoog 9166 */
 var PC=/^[1-9][0-9]{3} ?[A-Za-z]{2}$/;
 function island(v){if(!PC.test(v))return false;var n=+v.slice(0,4);return(n>=1791&&n<=1797)||(n>=8881&&n<=8897)||n===8899||(n>=9161&&n<=9164)||n===9166}
-function row(title,sub,amount){
- var li=document.createElement('li'),p=document.createElement('p'),b=document.createElement('b'),s=document.createElement('span'),a=document.createElement('p');
+function row(title,sub,amount,ph){
+ var li=document.createElement('li'),p=document.createElement('p'),b=document.createElement('b'),s=document.createElement('span'),a=document.createElement('p'),pic=document.createElement('img');
+ pic.src=ph[0];pic.alt='';pic.width=48;pic.height=60;pic.decoding='async';pic.style.objectPosition=ph[1];
  b.textContent=title;s.textContent=sub;p.appendChild(b);p.appendChild(s);a.className='bs-am';a.textContent=eur.format(amount);
- li.appendChild(p);li.appendChild(a);list.appendChild(li)}
+ li.appendChild(pic);li.appendChild(p);li.appendChild(a);list.appendChild(li)}
 var total=0;
 function draw(){
  if(m.getAttribute('data-state')==='done')return;
@@ -254,22 +255,10 @@ function draw(){
  h1.textContent=any?'Bestellen.':'Uw winkelwagen is nog leeg.';
  if(!any)return;
  list.textContent='';
- /* the plants lead the order: one photo per variety, the largest batch first, all of equal width (owner, 30 Nov: with
-    one wider photo the strip stood uneven); at most four places in the strip and three round photos in the closed phone
-    line: with more varieties the last place says how many more ("+3 soorten", "+2"), so no variety goes unmentioned */
- var q={},names=[];c.lines.forEach(function(l){if(!PH[l.name])return;if(!(l.name in q)){q[l.name]=0;names.push(l.name)}q[l.name]+=l.qty});
- names.sort(function(a,b){return q[b]-q[a]});
- var th=m.querySelector('.bs-th'),strip=m.querySelector('.bs-strip');
- if(strip.getAttribute('data-k')!==names.join('|')){strip.setAttribute('data-k',names.join('|'));th.textContent='';strip.textContent='';
-  var pic=function(box,n,w,h){var im=document.createElement('img');im.src=PH[n][0];im.alt='';im.width=w;im.height=h;im.decoding='async';im.style.objectPosition=PH[n][1];box.appendChild(im)};
-  var inS=names.length>4?names.slice(0,3):names,inT=names.length>3?names.slice(0,2):names;
-  inS.forEach(function(n){pic(strip,n,672,900)});inT.forEach(function(n){pic(th,n,30,30)});
-  if(names.length>inS.length){var r=names.length-inS.length,mo=document.createElement('span');mo.className='bs-more';
-   mo.innerHTML='<b>+'+r+'</b><span>soorten</span>';strip.appendChild(mo)}
-  if(names.length>inT.length){var t=document.createElement('span');t.className='bs-thm';t.textContent='+'+(names.length-inT.length);th.appendChild(t)}}
- strip.hidden=!names.length;
- c.lines.forEach(function(l){plants+=l.qty;sum+=l.qty*l.price;row(l.qty+' × '+l.name,l.size+', '+eur.format(l.price)+' per plant',l.qty*l.price)});
- if(c.bags){sum+=c.bags*c.bagPrice;row(c.bags+' × Tuinturf-substraat','zak van 40 L, '+eur.format(c.bagPrice)+' per zak',c.bags*c.bagPrice)}
+ /* owner, 30 Nov: the strip of photos (any widths) looked disordered; every line has its own small photo of one size
+    again, as in the version he chose, which keeps its order with one variety or seven */
+ c.lines.forEach(function(l){plants+=l.qty;sum+=l.qty*l.price;row(l.qty+'\u00a0×\u00a0'+l.name,l.size+', '+eur.format(l.price)+' per plant',l.qty*l.price,PH[l.name]||BAGPH)});
+ if(c.bags){sum+=c.bags*c.bagPrice;row(c.bags+'\u00a0×\u00a0Tuinturf-substraat','zak van 40 L, '+eur.format(c.bagPrice)+' per zak',c.bags*c.bagPrice,BAGPH)}
  var w=way(),del=w==='bezorgen',pick=w==='afhalen',biz=E.zakelijk.checked,pay=E.betalen.value,t;
  total=sum+(del?DELIVERY:0);t=eur.format(total);
  out('count',plants+(plants===1?' plant':' planten')+(c.bags?', '+c.bags+(c.bags===1?' zak':' zakken')+' substraat':''));
