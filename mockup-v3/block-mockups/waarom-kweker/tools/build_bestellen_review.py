@@ -1,4 +1,4 @@
-# Mockup tool (not site code): a review link for the two checkout versions (29 Nov). The owner asked for a ready switcher
+# Mockup tool (not site code): a review link for the checkout versions (29–30 Nov). The owner asked for a ready switcher
 # instead of editing the address by hand. Reads bestellen.html (version 1) and bestellen-2.html (version 2, payment in one
 # card) and writes:
 #   bestellen-review.html    the entry page (published as its own artifact): two cards with a phone thumbnail
@@ -10,7 +10,9 @@
 # Usage: python3 tools/build_bestellen_review.py [dir]
 import pathlib, re, sys
 D = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')
-V = {'1': D / 'bestellen.html', '2': D / 'bestellen-2.html'}
+# (owner, 30 Nov: Fable designed the page in three directions; the switch now holds the current page, version 2, and D1–D3)
+V = {'2': (D / 'bestellen-2.html', 'Сейчас'), 'd1': (D / 'bestellen-d1.html', 'Поле'),
+     'd2': (D / 'bestellen-d2.html', 'Письмо'), 'd3': (D / 'bestellen-d3.html', 'Тихо')}
 
 # the sample order of ?voorbeeld=1 (tools/build_bestellen_a.py), in the cart's own shape (tools/fase1c.js, sessionStorage "tb-cart")
 SEED = ('<script id="rv-seed">try{var c=JSON.parse(sessionStorage.getItem("tb-cart")||"null");'
@@ -20,8 +22,8 @@ SEED = ('<script id="rv-seed">try{var c=JSON.parse(sessionStorage.getItem("tb-ca
 CSS = ('<style id="rv-css">'
        '.rvb{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;'
        'display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(32,38,28,.92);box-shadow:0 8px 24px rgba(20,20,19,.22);'
-       'font:600 15px/1 Manrope,system-ui,sans-serif}'
-       '.rvb a{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;color:#e9ecdf;text-decoration:none;white-space:nowrap}'
+       'font:600 14px/1 Manrope,system-ui,sans-serif}'
+       '.rvb a{display:flex;align-items:center;min-height:44px;padding:0 clamp(10px,3vw,18px);border-radius:999px;color:#e9ecdf;text-decoration:none;white-space:nowrap}'
        '.rvb a[aria-current="page"]{background:#e4ead7;color:#20261c}'
        '.rvb a:focus-visible{outline:2px solid #e4ead7;outline-offset:2px}'
        'body{padding-bottom:84px}'
@@ -40,11 +42,11 @@ NOTE_JS = ('<script id="rv-js">(function(){var n;document.addEventListener("clic
 
 def bar(cur):
     return ('<nav class="rvb" aria-label="Версии оформления заказа">'
-            + ''.join(f'<a href="bestellen-review-{k}.html"' + (' aria-current="page"' if k == cur else '') + f'>Версия {k}</a>'
-                      for k in ('1', '2')) + '</nav>')
+            + ''.join(f'<a href="bestellen-review-{k}.html"' + (' aria-current="page"' if k == cur else '') + f'>{V[k][1]}</a>'
+                      for k in V) + '</nav>')
 
 
-for k, src in V.items():
+for k, (src, _) in V.items():
     s = src.read_text()
     own = src.name
     assert s.count(f'href="{own}"') == 1, own          # the cart drawer's "Verder naar bestellen"
@@ -58,7 +60,7 @@ for k, src in V.items():
     (D / f'bestellen-review-{k}.html').write_text(page)
     print(f'bestellen-review-{k}.html', len(page))
 
-ENTRY = '''<title>Оформление заказа · две версии</title>
+ENTRY = '''<title>Оформление заказа · варианты</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap">
 <style>
@@ -70,10 +72,11 @@ ENTRY = '''<title>Оформление заказа · две версии</titl
 :root[data-theme="dark"]{--bg:#1b1e19;--card:#242822;--ink:#f1efe8;--ink2:#d6d4cc;--soft:#b3b1a8;--line:rgba(233,232,226,.16);--moss:#c8d3b6;color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
-.wrap{max-width:1000px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 h1{margin:0;font:500 clamp(30px,4vw,44px)/1.1 var(--serif);letter-spacing:-.015em;text-wrap:balance}
 .lead{margin:12px 0 0;max-width:38em;color:var(--ink2)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:32px}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:720px){.grid{grid-template-columns:minmax(0,1fr);max-width:460px}}
 .card{display:flex;flex-direction:column;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
 .shot{display:block;aspect-ratio:420/600;overflow:hidden;border-bottom:1px solid var(--line);background:#e6e8e2}
@@ -88,25 +91,43 @@ h2{margin:0;font:500 24px/1.2 var(--serif);text-wrap:balance}
 .note{margin-top:28px;font-size:14px;color:var(--soft);max-width:44em}
 </style>
 <main class="wrap">
-<h1>Оформление заказа: две версии</h1>
-<p class="lead">Одна и та же страница, разница только в блоке оплаты. Откройте версию: пример заказа уже в корзине, внизу экрана переключатель «Версия 1 | Версия 2».</p>
+<h1>Оформление заказа: варианты дизайна</h1>
+<p class="lead">Одни и те же тексты и шаги, четыре вида. Откройте любой: пример заказа уже в корзине, внизу экрана переключатель между вариантами.</p>
 <div class="grid">
-  <article class="card">
-    <a class="shot" href="bestellen-review-1.html" tabindex="-1" aria-hidden="true"><img src="img/review/bestellen-1.jpg" alt="" width="420" height="909"></a>
-    <div class="body">
-      <span class="tag">Версия 1</span>
-      <h2>Оплата строками.</h2>
-      <p>Три способа оплаты простыми строками с тонкими линиями. Шаги на телефоне, иконки в плитках доставки, путь «Na uw bestelling» и подтверждение в виде чека.</p>
-      <p class="open"><a href="bestellen-review-1.html">Открыть версию 1</a></p>
-    </div>
-  </article>
   <article class="card">
     <a class="shot" href="bestellen-review-2.html" tabindex="-1" aria-hidden="true"><img src="img/review/bestellen-2.jpg" alt="" width="420" height="909"></a>
     <div class="body">
-      <span class="tag">Версия 2 · совет</span>
-      <h2>Оплата в одной карточке.</h2>
-      <p>Всё то же самое, но три способа оплаты собраны в одну мягкую карточку, выбранный способ подсвечен.</p>
-      <p class="open"><a href="bestellen-review-2.html">Открыть версию 2</a></p>
+      <span class="tag">Сейчас</span>
+      <h2>Нынешняя страница.</h2>
+      <p>Тёплое поле с главной, поля в мягких рамках, оплата в одной карточке. С неё начинали три новых дизайна.</p>
+      <p class="open"><a href="bestellen-review-2.html">Открыть</a></p>
+    </div>
+  </article>
+  <article class="card">
+    <a class="shot" href="bestellen-review-d1.html" tabindex="-1" aria-hidden="true"><img src="img/review/bestellen-d1.jpg" alt="" width="420" height="909"></a>
+    <div class="body">
+      <span class="tag">D1 · Поле и фото</span>
+      <h2>Поле питомника и фото растений.</h2>
+      <p>Сверху полоса с фото поля в цвету, карточка заказа начинается с фото заказанных сортов, при самовывозе показано поле.</p>
+      <p class="open"><a href="bestellen-review-d1.html">Открыть</a></p>
+    </div>
+  </article>
+  <article class="card">
+    <a class="shot" href="bestellen-review-d2.html" tabindex="-1" aria-hidden="true"><img src="img/review/bestellen-d2.jpg" alt="" width="420" height="909"></a>
+    <div class="body">
+      <span class="tag">D2 · Письмо</span>
+      <h2>Заказ как письмо от Герта.</h2>
+      <p>Один лист тёплой бумаги, сверху портрет Герта, поля как строки бланка, заказ как записка, подтверждение закрывает его подпись.</p>
+      <p class="open"><a href="bestellen-review-d2.html">Открыть</a></p>
+    </div>
+  </article>
+  <article class="card">
+    <a class="shot" href="bestellen-review-d3.html" tabindex="-1" aria-hidden="true"><img src="img/review/bestellen-d3.jpg" alt="" width="420" height="909"></a>
+    <div class="body">
+      <span class="tag">D3 · Тихо</span>
+      <h2>Спокойно и компактно.</h2>
+      <p>Крупный шрифт, почти без рамок, выбор тонкими строками, заказ одной строкой с фото и суммой. Самый короткий путь.</p>
+      <p class="open"><a href="bestellen-review-d3.html">Открыть</a></p>
     </div>
   </article>
 </div>
