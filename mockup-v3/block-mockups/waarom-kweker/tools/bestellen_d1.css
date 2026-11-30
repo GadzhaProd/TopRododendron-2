@@ -1,0 +1,368 @@
+/* ===== bestellen-d1.html, direction D1 «Veld en foto» (tools/build_bestellen_d1.py) =====
+   The base below is that of bestellen-2.html (tools/bestellen_a.css), unchanged; the direction itself is the last block.
+   The checkout on one page, in the site's own language: Newsreader headings as sentences, Manrope text and figures (tabular),
+   hairline rows, the wholesale form's fields and choice tiles, the guarantee card's light for the order, the glowing pill as
+   the one action, under its section on the left. Text of 14 px or more, every target 44 px or more.
+   From 1024 px: the form on the left, the order on the right, in view while scrolling.
+   Below it: the order first, compact, with the total (it opens to show the lines), then the form, the total again, the button. */
+.bsm{background:var(--page,#f1efea);color:var(--color-fg,#141413);overflow-x:clip;padding-bottom:var(--sec);
+  --bs-ln:rgba(63,74,55,.2);--bs-2:#5f5e58;--bs-3:#3d3c37;--bs-moss:var(--moss,#3f4a37);--bs-err:#9b3b2f}
+.bsm :where(h1,h2,h3,p,dl,dt,dd,ul,li,fieldset,legend){margin:0;padding:0;border:0;min-width:0}
+.bsm ul{list-style:none}
+.bsm [hidden]{display:none!important}
+.bsm a{color:inherit}
+.bsm :is(a,button,input,textarea):focus-visible{outline:2px solid var(--bs-moss);outline-offset:3px}
+.bsm ::selection{background:#d3dcc2;color:#141413}
+.bsm .in{padding-top:0;padding-bottom:0}
+.bsm .nb{white-space:nowrap}
+.bs-u{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(63,74,55,.5)}
+.bsm p .bs-u{display:inline-block;padding-block:12px;margin-block:-12px}
+@media (hover:hover){ .bs-u:hover{text-decoration-color:currentColor} }
+
+/* ---------- the head: the breadcrumb and the H1; the empty cart and the confirmation speak here too ---------- */
+.bs-head > .in{padding-top:calc(80px + clamp(20px,2.4vw,36px))}
+.bs-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:clamp(14px,1.6vw,22px);font-size:var(--t-small);line-height:1.4;color:var(--bs-2)}
+.bs-crumb a{display:inline-block;min-width:44px;padding-block:13px;margin-block:-13px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(20,20,19,.3)}
+.bs-crumb [aria-current]{color:var(--color-fg)}
+.bs-head h1{font-size:clamp(34px,3.6vw,54px);line-height:1.04;text-wrap:balance}
+.bs-head h1:focus{outline:0}
+.bs-say{max-width:36em}
+.bs-say p{margin-top:clamp(12px,1.2vw,18px);font-size:var(--t-lead);line-height:1.55;color:var(--bs-3);text-wrap:pretty}
+.bs-say p + p{margin-top:8px}
+.bs-do{display:flex;align-items:center;margin-top:26px}
+.bsm[data-state="empty"]{min-height:min(62svh,600px)}
+
+/* the glowing pill (the cart button of the calculator and of the variety pages); full width only on the phone */
+.bs-pill{display:flex;flex:1;align-items:center;justify-content:center;height:54px;padding:0 30px;border:0;border-radius:999px;color:#2f3829;font:inherit;font-size:var(--t-body);font-weight:600;
+  text-decoration:none;white-space:nowrap;cursor:pointer;
+  background:radial-gradient(ellipse 46% 160% at 6% 50%,#b3c39b 0%,transparent 72%),radial-gradient(ellipse 50% 170% at 98% 50%,#e6dcb0 0%,transparent 72%),#d3ddc2;box-shadow:inset 0 0 0 1px rgba(63,74,55,.28);transition:box-shadow .3s}
+.bs-pill:active{filter:brightness(.97)}
+@media (hover:hover){ .bs-pill:hover{background:radial-gradient(ellipse 46% 160% at 6% 50%,#a9bb90 0%,transparent 72%),radial-gradient(ellipse 50% 170% at 98% 50%,#e0d5a4 0%,transparent 72%),#c8d3b6;box-shadow:inset 0 0 0 1px rgba(63,74,55,.5)} }
+@media (max-width:359px){ .bs-pill{padding:0 16px} }
+@media (min-width:560px){ .bs-pill{display:inline-flex;flex:none;min-width:300px} }
+/* the quiet link with an arrow (the hero's text link) */
+.bs-go{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:var(--t-body);font-weight:600;text-decoration:none}
+.bs-go span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(63,74,55,.55)}
+.bs-go svg{flex:none;width:16px;height:16px;transition:transform .3s}
+@media (hover:hover){ .bs-go:hover svg{transform:translateX(4px)} }
+
+/* ---------- the two parts ---------- */
+.bs-flow{margin-top:clamp(22px,2.6vw,36px)}
+.bs-grid{display:grid;grid-template-columns:minmax(0,1fr);row-gap:clamp(30px,6vw,44px)}
+.bs-grid > *{min-width:0}
+
+/* ---------- the order: the guarantee card's light ---------- */
+.bs-card{border-radius:22px;padding:6px 20px;
+  background:radial-gradient(ellipse 60% 62% at 0% 0%,rgba(183,198,160,.55) 0%,transparent 72%),radial-gradient(ellipse 55% 60% at 100% 100%,rgba(236,214,210,.5) 0%,transparent 72%),#e6e8e2}
+.bs-sh{position:relative;display:flex;align-items:center;justify-content:space-between;column-gap:14px;min-height:64px}
+.bs-sh h2{font-size:clamp(22px,1.9vw,26px);line-height:1.15}
+.bs-cnt{display:block;margin-top:1px;font-size:var(--t-small);line-height:1.4;color:var(--bs-3)}
+.bs-tg{display:flex;align-items:center;gap:10px;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.bs-tg::before{content:"";position:absolute;inset:0 -8px;border-radius:14px}
+.bs-tg:focus-visible{outline:0}
+.bs-tg:focus-visible::before{outline:2px solid var(--bs-moss);outline-offset:0}
+.bs-tg b{font-family:'Newsreader',Georgia,serif;font-optical-sizing:auto;font-variant-numeric:lining-nums;font-weight:500;font-size:26px;line-height:1;letter-spacing:-.014em;white-space:nowrap}
+.bs-tg svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--bs-moss);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.bs-tg[aria-expanded="true"] svg{transform:rotate(180deg)}
+.bs-tg[aria-expanded="true"] b{display:none}
+.bs-body{padding-bottom:14px}
+.bs-tg[aria-expanded="false"] ~ .bs-none,.bs-card:has(.bs-tg[aria-expanded="false"]) .bs-body{display:none}
+.bs-lines li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;column-gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--bs-ln)}
+.bs-lines img,.bs-lines i{display:block;width:48px;height:60px;border-radius:10px;object-fit:cover;background:#d9dccf}
+.bs-lines i{display:grid;place-items:center}
+.bs-lines i svg{width:22px;height:22px;fill:none;stroke:var(--bs-moss);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.bs-lines b{display:block;font-size:var(--t-body);line-height:1.4;font-weight:600;text-wrap:balance}
+.bs-lines span{display:block;margin-top:1px;font-size:var(--t-small);line-height:1.45;color:var(--bs-3)}
+.bs-am{font-size:var(--t-body);line-height:1.4;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bs-tot{border-top:1px solid var(--bs-ln);padding-top:10px}
+.bs-tot > div{display:flex;align-items:baseline;justify-content:space-between;column-gap:16px;padding:5px 0;font-size:var(--t-body);line-height:1.45}
+.bs-tot dt{color:var(--bs-3)}
+.bs-tot dd{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bs-tot > .bs-total{margin-top:10px;padding:16px 0 4px;border-top:1px solid rgba(20,20,19,.55)}
+.bs-total dt{color:var(--color-fg);font-weight:600}
+.bs-total dt i,.bs-end dt i{display:block;font-style:normal;font-weight:400;font-size:var(--t-small);color:var(--bs-3)}
+.bs-total dd,.bs-end dd{font-family:'Newsreader',Georgia,serif;font-optical-sizing:auto;font-variant-numeric:lining-nums;font-weight:500;font-size:clamp(32px,2.9vw,40px);line-height:1;letter-spacing:-.014em;white-space:nowrap}
+.bs-gar{margin-top:8px;font-size:var(--t-small);line-height:1.55;color:var(--bs-3);text-wrap:pretty}
+.bs-tot + .bs-gar{margin-top:12px}
+.bs-25{margin-top:12px;padding-top:12px;border-top:1px solid var(--bs-ln)}
+.bs-edit{display:block;min-height:44px;margin:4px 0 0;padding:0;border:0;background:none;color:var(--color-fg);font:inherit;font-size:var(--t-small);font-weight:600;cursor:pointer}
+
+/* ---------- the form: sections under their headings ---------- */
+.bs-sec + .bs-sec{margin-top:clamp(36px,4vw,52px);padding-top:clamp(30px,3.4vw,44px);border-top:1px solid var(--bs-ln)}
+.bs-note{margin-top:26px}
+.bs-sec > h2{font-size:clamp(26px,2.4vw,34px);line-height:1.1;text-wrap:balance}
+.bs-sec > h2:focus{outline:0}
+.bs-step > h2{scroll-margin-top:88px}
+.bs-sb{margin-top:clamp(18px,2vw,24px)}
+.bs-sl,.bs-vd{display:none}
+.bs-fs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:18px}
+.bs-f{display:flex;flex-direction:column;min-width:0}
+.bs-f.w{grid-column:1 / -1}
+@media (max-width:519px){ .bs-fs{grid-template-columns:minmax(0,1fr)} .bs-fs.bs-pc{grid-template-columns:repeat(2,minmax(0,1fr))} .bs-pc > :first-child{grid-column:1 / -1} }
+@media (min-width:520px){ .bs-fs.bs-pc{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr)} }
+.bs-f label{margin-bottom:8px;font-size:var(--t-small);line-height:1.4;font-weight:600}
+.bs-f label i{font-style:normal;font-weight:400;color:var(--bs-2)}
+.bs-f input,.bs-f textarea{width:100%;min-height:52px;margin:0;padding:13px 16px;border:1px solid rgba(63,74,55,.5);border-radius:14px;background:rgba(255,255,255,.62);color:#141413;font:inherit;font-size:16px;line-height:1.45;
+  transition:border-color .2s,background .2s;scroll-margin-top:150px;-webkit-appearance:none;appearance:none}
+.bs-f textarea{min-height:96px;resize:vertical}
+.bs-f :is(input,textarea):focus{background:#fff;border-color:#3f4a37;outline:2px solid rgba(63,74,55,.25);outline-offset:0}
+.bs-f [aria-invalid="true"]{border-color:var(--bs-err)}
+.bs-hint{margin-top:8px;font-size:var(--t-small);line-height:1.45;color:var(--bs-2)}
+.bs-err{margin-top:8px;font-size:var(--t-small);line-height:1.45;font-weight:500;color:var(--bs-err)}
+.bs-err:empty{display:none}
+
+/* bezorgen or afhalen: two tiles, each with its cost */
+.bs-way{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:519px){ .bs-way{grid-template-columns:minmax(0,1fr);gap:10px} }
+.bs-way label{position:relative;display:block}
+.bsm :is(.bs-way,.bs-pay) input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.bs-way label > span{display:grid;grid-template-columns:22px minmax(0,1fr) auto;column-gap:12px;align-items:start;height:100%;min-height:76px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.62);
+  box-shadow:inset 0 0 0 1px rgba(63,74,55,.5);cursor:pointer;transition:background .2s,box-shadow .2s}
+.bs-dot{width:22px;height:22px;margin-top:1px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(63,74,55,.6);background:rgba(255,255,255,.7);transition:box-shadow .2s}
+.bs-way b{display:block;font-size:var(--t-body);line-height:1.45;font-weight:600}
+.bs-way small{display:block;margin-top:1px;font-size:var(--t-small);line-height:1.45;color:var(--bs-3)}
+.bs-way em{font-style:normal;font-size:var(--t-body);line-height:1.45;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bs-way input:checked + span{background:#dde5cf;box-shadow:inset 0 0 0 1.5px #3f4a37}
+.bsm :is(.bs-way,.bs-pay) input:checked + span .bs-dot{box-shadow:inset 0 0 0 7px #3f4a37}
+.bsm :is(.bs-way,.bs-pay) input:focus-visible + span{outline:2px solid var(--bs-moss);outline-offset:3px}
+.bs-way[aria-invalid="true"] label > span{box-shadow:inset 0 0 0 1px var(--bs-err)}
+.bsm [data-way],.bs-fs + .bs-fs{margin-top:18px}
+/* the Wadden islands: delivery is agreed by phone */
+.bs-isl{margin-top:16px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.62);box-shadow:inset 0 0 0 1px var(--bs-ln);font-size:var(--t-body);line-height:1.55;text-wrap:pretty}
+/* a tick ("Ik bestel zakelijk", the invoice address) and what it opens */
+.bs-ck{position:relative;display:block;margin-top:10px}
+.bs-ck input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.bs-ck > span{display:inline-flex;align-items:center;gap:12px;min-height:48px;font-size:var(--t-body);line-height:1.4;font-weight:500;cursor:pointer}
+.bs-box{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1.5px rgba(63,74,55,.6);transition:background .2s,box-shadow .2s}
+.bs-box svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.bs-ck input:checked + span .bs-box{background:#3f4a37;box-shadow:none}
+.bs-ck input:checked + span .bs-box svg{opacity:1}
+.bs-ck input:focus-visible + span{outline:2px solid var(--bs-moss);outline-offset:3px}
+.bs-biz > .bs-hint{margin:0 0 18px;max-width:44em;text-wrap:pretty}
+.bs-biz [data-inv]{margin-top:8px}
+/* afhalen: the place, the hours, the route, as hairline rows */
+.bs-pick > div{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);column-gap:16px;padding:13px 0;border-top:1px solid var(--bs-ln);font-size:var(--t-body);line-height:1.5}
+.bs-pick > div:last-child{border-bottom:1px solid var(--bs-ln)}
+.bs-pick dt{color:var(--bs-2)}
+.bs-pick dd{font-weight:500;text-wrap:pretty}
+.bs-pick dd span{display:block}
+.bs-pick .bs-go{margin-block:2px -8px}
+
+/* betalen: one hairline list */
+.bs-pay label{position:relative;display:block;border-top:1px solid var(--bs-ln)}
+.bs-pay label:last-of-type{border-bottom:1px solid var(--bs-ln)}
+.bs-pay label > span{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 0;cursor:pointer}
+.bs-pay .bs-dot{flex:none;margin:0}
+.bs-pay b{font-size:var(--t-body);line-height:1.4;font-weight:600}
+.bs-pay small{font-size:var(--t-small);line-height:1.4;color:var(--bs-2)}
+.bs-pt{flex:1 1 auto;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px}
+.bs-pi{flex:none;display:flex;gap:6px}
+.bs-pi img{display:block;width:38px;height:24px;border-radius:4px}
+.bs-pl{display:none;flex-basis:100%;margin-top:2px;color:var(--bs-3)!important;text-wrap:pretty}
+.bs-pay input:checked + span{padding:14px 0}
+.bs-pay input:checked + span .bs-pl{display:block}
+.bs-b2b{margin-top:14px}
+
+/* the end: the total once more below 1024 px, when and how the customer pays, the terms, then the button */
+.bs-end{margin-top:clamp(30px,3.4vw,44px)}
+.bs-end dl > div{display:flex;align-items:flex-end;justify-content:space-between;column-gap:16px;padding:16px 0 18px;border-top:1px solid rgba(20,20,19,.55);font-size:var(--t-body);line-height:1.45}
+.bs-end dt{font-weight:600}
+.bs-paid{font-size:var(--t-lead);line-height:1.5;font-weight:600;text-wrap:pretty}
+.bs-paid:empty{display:none}
+.bs-legal{margin-top:8px;max-width:40em;font-size:var(--t-small);line-height:1.55;color:var(--bs-2);text-wrap:pretty}
+.bs-send{display:flex;align-items:center;margin-top:20px}
+.bs-mock{font-size:var(--t-small)!important;color:var(--bs-2)!important}
+
+/* ---------- "Na uw bestelling.": three short steps, the last thing before the footer (the steps of Hoe het werkt) ---------- */
+.bs-next{margin-top:var(--sec)}
+.bsm:not([data-state="order"]) .bs-next{display:none}
+.bs-next h2{font-size:clamp(26px,2.4vw,34px);line-height:1.1}
+/* the order's path (the idea of 21st.dev 641 "Order tracking"), no pictograms: three small moss dots on one thin line;
+   the line runs down on the phone and across from 768 px */
+.bs-path{display:grid;grid-template-columns:minmax(0,1fr);margin:clamp(22px,2.4vw,32px) 0 0;padding:0;list-style:none}
+.bs-path li{position:relative;padding:0 0 24px 28px}
+.bs-path li:last-child{padding-bottom:0}
+.bs-path li::before{content:"";position:absolute;left:4px;top:12px;bottom:-12px;width:1px;background:rgba(63,74,55,.32)}
+.bs-path li:last-child::before{display:none}
+.bs-path li::after{content:"";position:absolute;left:0;top:11px;width:9px;height:9px;border-radius:50%;background:#3f4a37}
+.bs-path h3{font-family:'Newsreader',Georgia,serif;font-optical-sizing:auto;font-weight:500;font-size:var(--t-sub);line-height:1.2;letter-spacing:-.01em}
+.bs-path p{margin-top:6px;font-size:var(--t-body);line-height:1.55;color:var(--bs-2);text-wrap:pretty}
+@media (min-width:768px){
+  .bs-path{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:0}
+  .bs-path li{padding:26px clamp(24px,2.4vw,40px) 0 0}
+  .bs-path li::before{left:0;right:0;top:4px;bottom:auto;width:auto;height:1px}
+  .bs-path li:last-child::before{display:block}
+  .bs-path li::after{top:0}
+  .bs-path p{max-width:26em}
+}
+
+/* after ordering: the order as a neat receipt (the idea of 21st.dev 30337 "Receipt Order Confirmation"): its lines, two
+   small soft cards (the address or the pick-up; the payment), the total */
+.bsm[data-state="done"] :is(.bs-form,.bs-edit,.bs-tg,.bs-25){display:none}
+.bsm[data-state="done"] .bs-body{display:block!important}
+.bsm[data-state="done"] .bs-sum{max-width:600px}
+.bsm[data-state="done"] .bs-flow{margin-top:0}
+.bs-done p:first-child{margin-top:clamp(12px,1.2vw,18px)}
+.bs-done2 p:first-child{margin-top:0}
+.bs-rc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px 0;border-top:1px solid var(--bs-ln)}
+.bs-rc > div{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.55)}
+.bs-rc h3{margin-bottom:4px;font-size:var(--t-small);line-height:1.4;font-weight:600;color:var(--bs-moss)}
+.bs-rc p{font-size:var(--t-body);line-height:1.5;overflow-wrap:anywhere;text-wrap:pretty}
+.bs-rc p:empty{display:none}
+.bs-rc p + p{color:var(--bs-3)}
+.bs-rc [data-o="rcp"],.bs-rc [data-o="rcw1"]{font-weight:600;color:var(--color-fg)}
+@media (max-width:519px){ .bs-rc{grid-template-columns:minmax(0,1fr)} }
+
+/* ---------- from 1024 px: the form left, the order right and in view ---------- */
+@media (min-width:1024px){
+  .bs-flow{margin-top:clamp(28px,3vw,44px)}
+  .bsm:not([data-state="done"]) .bs-grid{grid-template-columns:minmax(0,7fr) minmax(360px,5fr);column-gap:clamp(48px,6vw,112px);align-items:start}
+  .bsm:not([data-state="done"]) .bs-sum{grid-column:2;grid-row:1;position:sticky;top:104px}
+  .bs-form{grid-column:1;grid-row:1}
+  .bs-card{border-radius:28px;padding:clamp(18px,1.8vw,26px) clamp(24px,2.4vw,36px) clamp(14px,1.4vw,20px)}
+  .bs-sh{min-height:0;align-items:baseline;padding-bottom:16px}
+  .bs-sh > div{display:flex;flex:1;align-items:baseline;justify-content:space-between;column-gap:16px}
+  .bs-tg{display:none}
+  .bs-body{display:block!important;padding-bottom:0}
+  .bs-end dl{display:none}
+  .bs-end{margin-top:clamp(36px,4vw,52px)}
+  /* the confirmation: the words on the left, the receipt on the right */
+  .bsm[data-state="done"] .bs-grid{grid-template-columns:minmax(0,6fr) minmax(0,6fr);column-gap:clamp(48px,6vw,112px);row-gap:clamp(24px,2.6vw,36px);align-items:start;grid-template-rows:auto 1fr}
+  .bsm[data-state="done"] .bs-sum{grid-column:2;grid-row:1 / span 2;max-width:none}
+  .bsm[data-state="done"] :is(.bs-done,.bs-done2){grid-column:1}
+}
+/* a low desktop window: the order scrolls inside itself rather than losing its total */
+@media (min-width:1024px) and (max-height:760px){ .bs-lines{max-height:calc(100svh - 470px);min-height:84px;overflow-y:auto} }
+
+/* ---------- below 1024 px: three steps on the same page. The open one with "Verder" under it, on the left; a finished one
+   as its heading, one line and "Wijzig"; one not reached yet as its quiet heading ---------- */
+@media (max-width:1023px){
+  .bs-form{border-bottom:1px solid var(--bs-ln)}
+  .bs-step,.bs-sec + .bs-sec.bs-step{margin-top:0;padding:18px 0;border-top:1px solid var(--bs-ln)}
+  .bs-step[data-st="open"]{padding:clamp(26px,5vw,36px) 0 clamp(30px,6vw,40px)}
+  .bs-step:not([data-st="open"]) > h2{line-height:1.25}
+  .bs-step:not([data-st="open"]) > .bs-sb{display:none}
+  .bs-step[data-st="done"] > .bs-sl{display:flex;align-items:flex-start;justify-content:space-between;column-gap:16px;margin-top:2px}
+  .bs-sl p{flex:1;padding-top:2px;font-size:var(--t-body);line-height:1.5;color:var(--bs-3);overflow-wrap:anywhere;text-wrap:pretty}
+  .bs-wz{flex:none;min-width:44px;min-height:44px;margin:-10px 0 -8px;padding:0;border:0;background:none;color:var(--color-fg);font:inherit;font-size:var(--t-small);font-weight:600;cursor:pointer}
+  .bs-vd{display:flex;align-items:center;margin-top:26px}
+}
+
+/* ---------- version 2 (bestellen-2.html): the payment methods in one soft card, hairlines between them, the chosen row
+   tinted (the idea of 21st.dev 28339 "Radio Group in Card with Separators") ---------- */
+.bs-payc{border-radius:18px;overflow:hidden;background:rgba(255,255,255,.62);box-shadow:inset 0 0 0 1px rgba(63,74,55,.32)}
+.bs-payc label:first-of-type{border-top:0}
+.bs-payc label:last-of-type{border-bottom:0}
+.bs-payc label > span,.bs-payc input:checked + span{padding-inline:18px}
+.bs-payc label > span{transition:background .2s}
+.bs-payc input:checked + span{background:#dde5cf}
+.bs-payc input:focus-visible + span{outline-offset:-3px}
+
+/* ---------- the steps' state below 1024 px (owner, 30 Nov: much more modest): a finished step carries a small moss tick
+   after its heading, with its line under it and "Wijzig" on the right; the open step is simply the large heading with its
+   content; a step ahead is its quiet heading. No circles, no numbers, no panel. ---------- */
+@media (max-width:1023px){
+  .bs-step[data-st="done"] > h2::after{content:"";display:inline-block;width:16px;height:16px;margin-left:10px;vertical-align:-1px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.6l3.4 3.4 7.6-8.4' fill='none' stroke='%233f4a37' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px 16px no-repeat}
+  .bs-step[data-st="done"]{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
+  .bs-step[data-st="done"] > .bs-sl{display:contents}
+  .bs-step[data-st="done"] > h2{grid-column:1;grid-row:1}
+  .bs-step[data-st="done"] .bs-wz{grid-column:2;grid-row:1;margin:-11px 0}
+  .bs-step[data-st="done"] .bs-sl p{grid-column:1 / -1;grid-row:2;padding:4px 0 0}
+}
+
+/* ---------- warmth (owner, 30 Nov: "the page feels cold"), with the homepage's own means: its gradient field behind the
+   order and the form, warm paper on it instead of white boxes with grey outlines, the pill's sage and linen for what is
+   chosen, larger plant photos, more of the serif, the grower beside the question line. ---------- */
+.bs-flow > .in{position:relative;isolation:isolate}
+.bs-flow .sd-field{top:calc(var(--f)*-.5);bottom:calc(var(--f)*-.45)}
+/* on the field: secondary text one step darker (as the homepage does), the error red too */
+.bsm{--bs-2:#45443f;--bs-3:#3a3934;--bs-err:#8f2f24;--bs-ln:rgba(63,74,55,.24);--bs-paper:rgba(250,249,244,.74);
+  --bs-on:radial-gradient(ellipse 62% 150% at 0% 50%,#c4d3ac 0%,transparent 72%),radial-gradient(ellipse 60% 160% at 100% 50%,#ecdfb2 0%,transparent 72%),#dbe3c8}
+.bs-sec > h2{font-size:clamp(28px,2.7vw,38px)}
+.bs-next h2{font-size:clamp(28px,2.7vw,38px)}
+.bs-f input,.bs-f textarea{background:rgba(253,252,247,.8);border-color:rgba(63,74,55,.42)}
+.bs-f :is(input,textarea):focus{background:#fdfcf8}
+.bs-way label > span{background:var(--bs-paper);box-shadow:inset 0 0 0 1px rgba(63,74,55,.36)}
+.bs-way input:checked + span{background:var(--bs-on);box-shadow:inset 0 0 0 1.5px #3f4a37}
+.bs-dot,.bs-box{background:rgba(253,252,247,.85)}
+.bs-isl{background:var(--bs-paper)}
+.bs-payc{background:var(--bs-paper);box-shadow:inset 0 0 0 1px rgba(63,74,55,.3)}
+.bs-payc input:checked + span{background:var(--bs-on)}
+/* the order: warm paper on the field, the linen of the pill in its corner; the plants larger */
+.bs-card{background:radial-gradient(ellipse 70% 60% at 100% 100%,rgba(236,223,178,.5) 0%,transparent 72%),var(--bs-paper)}
+.bs-lines li{grid-template-columns:56px minmax(0,1fr) auto}
+.bs-lines img,.bs-lines i{width:56px;height:70px;border-radius:12px}
+.bs-cnt{display:flex;align-items:center;gap:8px;margin-top:4px}
+.bs-th{display:flex}
+.bs-th img{display:block;width:30px;height:30px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #f4f4ea;background:#d9dccf}
+.bs-th img + img{margin-left:-8px}
+.bs-th:empty{display:none}
+.bs-card:has(.bs-tg[aria-expanded="true"]) .bs-th,.bsm[data-state="done"] .bs-th{display:none}
+.bs-tg b{font-size:28px}
+.bs-rc > div{background:rgba(253,252,247,.72)}
+.bs-step:not([data-st="open"]) > h2{font-size:24px}
+.bs-step[data-st="todo"] > h2{color:#504f49}
+/* the grower beside the question line (the homepage's founder card), only on the confirmation */
+.bs-q{display:flex;align-items:center;gap:14px}
+.bs-q img{flex:none;display:block;width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 18%;background:#d9dccf}
+.bs-q p{margin-top:0!important}
+@media (min-width:1024px){
+  .bs-lines li{grid-template-columns:64px minmax(0,1fr) auto;column-gap:16px}
+  .bs-lines img,.bs-lines i{width:64px;height:80px}
+  .bs-sh h2{font-size:clamp(26px,2.2vw,32px)}
+  .bs-th{display:none}
+  .bs-step:not([data-st="open"]) > h2{font-size:clamp(28px,2.7vw,38px)}
+  .bs-step[data-st="todo"] > h2{color:inherit}
+}
+
+/* ====================================================================================================================
+   D1 · «Veld en foto»: the nursery's own photographs carry the warmth.
+   - the field in bloom as a calm band under the header, low on the phone; the H1 just under it
+   - the order card is led by the plants (a strip of their photos), its lines are plain text
+   - "Afhalen" shows the field itself beside the place and the hours
+   Photos are never squeezed (object-fit:cover in a fixed box), each has one plain src.
+   ==================================================================================================================== */
+.bs-band{margin-top:64px;height:clamp(100px,27vw,168px);overflow:hidden;background:#c9cfbb}
+.bs-band img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+.bs-head > .in{padding-top:clamp(16px,2vw,30px)}
+@media (min-width:768px){ .bs-band{margin-top:80px;height:clamp(180px,17.5vw,320px)} }
+
+/* the order card: the plants first, edge to edge in the card; then the heading, the lines, the total */
+.bs-card{padding:0 0 6px;overflow:hidden}
+.bs-card > :not(.bs-strip){margin-inline:20px}
+.bs-strip{display:flex;gap:2px;height:clamp(92px,25vw,168px);background:#f4f4ea}
+.bs-strip img{display:block;flex:1 1 0;width:0;min-width:0;height:100%;object-fit:cover;background:#d9dccf}
+.bs-strip img:first-child:not(:only-child){flex-grow:1.65}
+.bs-sh{min-height:68px}
+.bs-cnt{display:block;margin-top:1px}
+.bs-lines li,.bsm .bs-lines li{grid-template-columns:minmax(0,1fr) auto;padding:13px 0}
+
+/* afhalen: the field beside the place and the hours. On the phone its upper part (the rows running to the tree line),
+   so it does not repeat the band; whole from 640 px */
+.bs-pk{display:grid;grid-template-columns:minmax(0,1fr);row-gap:6px}
+.bs-pk img{display:block;width:100%;height:auto;aspect-ratio:5 / 2;object-fit:cover;object-position:50% 16%;border-radius:18px;background:#c9cfbb}
+.bs-pk .bs-pick > div:first-child{border-top:0}
+@media (min-width:640px){
+  .bs-pk{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:clamp(20px,2.4vw,32px);align-items:center}
+  .bs-pk img{aspect-ratio:2048 / 1143;object-position:50% 50%}
+  .bs-pk .bs-pick > div:first-child{border-top:1px solid var(--bs-ln)}
+}
+/* the confirmation: the grower as a portrait beside the question line (his whole face, never a tight circle) */
+.bs-q{gap:16px}
+.bs-q img{width:84px;height:106px;border-radius:14px;object-position:50% 22%}
+
+@media (min-width:1024px){
+  .bs-card{padding:0 0 clamp(14px,1.4vw,20px)}
+  .bs-card > :not(.bs-strip){margin-inline:clamp(24px,2.4vw,36px)}
+  .bs-strip{height:clamp(180px,15vw,232px)}
+  .bs-sh{min-height:0;padding-top:clamp(18px,1.8vw,24px)}
+  .bsm[data-state="done"] .bs-strip{height:clamp(200px,17vw,260px)}
+  .bsm[data-state="done"] .bs-flow{margin-top:clamp(22px,2.2vw,34px)}
+  .bsm[data-state="done"] .bs-done p:first-child{margin-top:0}
+  .bs-q{gap:22px}
+  .bs-q img{width:112px;height:140px;border-radius:16px}
+}
+/* a low desktop window: a lower strip, and the lines scroll inside the card rather than losing the total */
+@media (min-width:1024px) and (max-height:820px){ .bs-strip{height:132px} }
+@media (min-width:1024px) and (max-height:760px){ .bs-lines{max-height:calc(100svh - 560px);min-height:66px} }
