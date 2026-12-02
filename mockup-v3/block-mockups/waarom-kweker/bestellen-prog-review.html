@@ -1,0 +1,63 @@
+<title>Шкала шагов · варианты</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap">
+<style>
+/* layout: a short head, then the three designs side by side (one column on the phone), each a phone crop and one button */
+:root{--bg:#f1efea;--card:#fbfaf7;--ink:#141413;--ink2:#45443f;--soft:#5f5e58;--line:rgba(63,74,55,.18);--moss:#3f4a37;
+  --pill:radial-gradient(ellipse 46% 160% at 6% 50%,#b3c39b 0%,transparent 72%),radial-gradient(ellipse 50% 170% at 98% 50%,#e6dcb0 0%,transparent 72%),#d3ddc2;--pill-ink:#2f3829;
+  --serif:Newsreader,Georgia,"Times New Roman",serif;--sans:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1e19;--card:#242822;--ink:#f1efe8;--ink2:#d6d4cc;--soft:#b3b1a8;--line:rgba(233,232,226,.16);--moss:#c8d3b6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1e19;--card:#242822;--ink:#f1efe8;--ink2:#d6d4cc;--soft:#b3b1a8;--line:rgba(233,232,226,.16);--moss:#c8d3b6;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+.wrap{max-width:1240px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{margin:0;font:500 clamp(30px,4vw,44px)/1.1 var(--serif);letter-spacing:-.015em;text-wrap:balance}
+.lead{margin:12px 0 0;max-width:38em;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr);max-width:460px}}
+.card{display:flex;flex-direction:column;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.shot{display:block;aspect-ratio:420/300;overflow:hidden;border-bottom:1px solid var(--line);background:#e6e8e2}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.body{display:flex;flex-direction:column;gap:10px;padding:20px 20px 22px;flex:1}
+.tag{font-size:14px;font-weight:600;color:var(--moss)}
+h2{margin:0;font:500 24px/1.2 var(--serif);text-wrap:balance}
+.body p{margin:0;color:var(--ink2);font-size:15px}
+.open{margin-top:auto;padding-top:8px}
+.open a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--pill);color:var(--pill-ink);font-weight:600;text-decoration:none;box-shadow:inset 0 0 0 1px rgba(63,74,55,.28)}
+.open a:focus-visible{outline:2px solid var(--moss);outline-offset:3px}
+.note{margin-top:28px;font-size:14px;color:var(--soft);max-width:44em}
+</style>
+<main class="wrap">
+<h1>Шкала шагов: три вида</h1>
+<p class="lead">Оформление на телефоне, второй шаг. Пример заказа и адрес уже заполнены. Нажимайте «Verder» и «Terug», чтобы увидеть шкалу на других шагах; внизу экрана переключатель.</p>
+<div class="grid">
+  <article class="card">
+    <a class="shot" href="bestellen-prog-review-now.html" tabindex="-1" aria-hidden="true"><img src="img/review/prog-now.jpg" alt="" width="420" height="300"></a>
+    <div class="body">
+      <span class="tag">Сейчас</span>
+      <h2>Пять полосок.</h2>
+      <p>Пять коротких полосок справа от «Terug», пройденные и текущая тёмные.</p>
+      <p class="open"><a href="bestellen-prog-review-now.html">Открыть</a></p>
+    </div>
+  </article>
+  <article class="card">
+    <a class="shot" href="bestellen-prog-review-a.html" tabindex="-1" aria-hidden="true"><img src="img/review/prog-a.jpg" alt="" width="420" height="300"></a>
+    <div class="body">
+      <span class="tag">А · Названия</span>
+      <h2>Полоски с названиями.</h2>
+      <p>Полоски во всю ширину, под каждой короткое название шага: видно, что впереди. «Terug» строкой выше.</p>
+      <p class="open"><a href="bestellen-prog-review-a.html">Открыть</a></p>
+    </div>
+  </article>
+  <article class="card">
+    <a class="shot" href="bestellen-prog-review-b.html" tabindex="-1" aria-hidden="true"><img src="img/review/prog-b.jpg" alt="" width="420" height="300"></a>
+    <div class="body">
+      <span class="tag">Б · Точки</span>
+      <h2>Точки.</h2>
+      <p>Пять маленьких точек справа от «Terug», текущая вытянута в короткую пилюлю. Самый тихий вариант.</p>
+      <p class="open"><a href="bestellen-prog-review-b.html">Открыть</a></p>
+    </div>
+  </article>
+</div>
+<p class="note">Это макет: ничего не отправляется и не оплачивается. На компьютере шкалы нет: там все шаги на одной странице.</p>
+</main>
