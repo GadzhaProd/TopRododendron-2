@@ -321,7 +321,8 @@ function draw(){
  out('count',plants+(plants===1?' plant':' planten')+(c.bags?', '+c.bags+(c.bags===1?' zak':' zakken')+' substraat':''));
  out('sub',eur.format(sum));out('subl',c.bags?'Planten en substraat':'Planten');
  var wk=week();m.querySelector('[data-wk]').hidden=!w;
- out('wayl',!w?'Bezorgen of afhalen':(del?'Bezorgen':'Afhalen')+(wk?wk.s:del?'':' in Wekerom'));out('wayp',del?eur.format(DELIVERY):pick?'Gratis':'nog te kiezen');out('total',t);
+ out('wayl',!w?'Bezorgen of afhalen':(del?'Bezorgen':'Afhalen')+(wk?wk.s:del?'':' in Wekerom'));out('wayp',del?eur.format(DELIVERY):pick?'':'nog te kiezen');   /* pick-up: no amount, no "Gratis" (owner, 2 Dec) */
+ out('total',t);
  tg.setAttribute('aria-label','Uw bestelling '+(tg.getAttribute('aria-expanded')==='true'?'verbergen':'tonen')+', totaal '+t);
  all('[data-way]').forEach(function(e){e.hidden=e.getAttribute('data-way')!==w});
  /* a business order: its fields; the guarantee and the withdrawal lines are for private buyers */
