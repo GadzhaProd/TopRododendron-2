@@ -6,11 +6,15 @@
 #                                   "Bezorgen" with the sample address already filled, so the block shows at once, and the
 #                                   page opens scrolled to it; links to pages outside this artifact answer with a short note
 # The entry page is written without doctype/html/head/body (the artifact skeleton wraps it).
+# Second set (owner, 2 Dec, two refinements of the calendar): bestellen-kal-review.html and bestellen-kal-review-<k>.html for
+# the calendar (3), А «Месяц со стрелками» (4) and Б «Крупный месяц» (5); the entry page links back to the first set.
 # Usage: python3 tools/build_bestellen_week_review.py [dir]
 import pathlib, re, sys
 D = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')
-V = {'0': (D / 'bestellen.html', 'Плитки'), '1': (D / 'bestellen-week-1.html', 'Список'),
-     '2': (D / 'bestellen-week-2.html', 'Поле'), '3': (D / 'bestellen-week-3.html', 'Календарь')}
+SETS = {'week': {'0': (D / 'bestellen.html', 'Плитки'), '1': (D / 'bestellen-week-1.html', 'Список'),
+                 '2': (D / 'bestellen-week-2.html', 'Поле'), '3': (D / 'bestellen-week-3.html', 'Календарь')},
+        'kal': {'3': (D / 'bestellen-week-3.html', 'Было'), '4': (D / 'bestellen-week-4.html', 'А · Месяц'),
+                '5': (D / 'bestellen-week-5.html', 'Б · Крупный')}}
 SEED = ('<script id="rv-seed">try{var c=JSON.parse(sessionStorage.getItem("tb-cart")||"null");'
         'if(!c||!c.lines||!c.lines.length){sessionStorage.setItem("tb-cart",JSON.stringify({lines:['
         '{name:"Catawbiense Boursault",size:"40–50 cm",qty:1,price:19.5},'
@@ -41,25 +45,26 @@ JS = ('<script id="rv-js">(function(){var n;document.addEventListener("click",fu
       'scrollTo(0,w.getBoundingClientRect().top+scrollY-Math.round(innerHeight*.3))}},120)})();</script>')
 
 
-def bar(cur):
+def bar(name, V, cur):
     return ('<nav class="rvb" aria-label="Варианты выбора недели">'
-            + ''.join(f'<a href="bestellen-week-review-{k}.html"' + (' aria-current="page"' if k == cur else '') + f'>{V[k][1]}</a>'
+            + ''.join(f'<a href="bestellen-{name}-review-{k}.html"' + (' aria-current="page"' if k == cur else '') + f'>{V[k][1]}</a>'
                       for k in V) + '</nav>')
 
 
-for k, (src, _) in V.items():
-    s = src.read_text()
-    own = src.name
-    assert s.count(f'href="{own}"') == 1, own          # the cart drawer's "Verder naar bestellen"
-    s = s.replace(f'href="{own}"', f'href="bestellen-week-review-{k}.html"')
-    head, body = s.split('</head>', 1)
-    head = head.replace('<head>', '<head>' + SEED, 1) if '<head>' in head else head + SEED
-    body = OUT.sub(lambda m: f'<a{m.group(1)}data-rv-out href="{m.group(2)}"', body)
-    assert 'data-rv-out' in body
-    body = body.replace('</body>', bar(k) + JS + '</body>', 1)
-    page = head + CSS + '</head>' + body
-    (D / f'bestellen-week-review-{k}.html').write_text(page)
-    print(f'bestellen-week-review-{k}.html', len(page))
+for name, V in SETS.items():
+  for k, (src, _) in V.items():
+      s = src.read_text()
+      own = src.name
+      assert s.count(f'href="{own}"') == 1, own          # the cart drawer's "Verder naar bestellen"
+      s = s.replace(f'href="{own}"', f'href="bestellen-{name}-review-{k}.html"')
+      head, body = s.split('</head>', 1)
+      head = head.replace('<head>', '<head>' + SEED, 1) if '<head>' in head else head + SEED
+      body = OUT.sub(lambda m: f'<a{m.group(1)}data-rv-out href="{m.group(2)}"', body)
+      assert 'data-rv-out' in body
+      body = body.replace('</body>', bar(name, V, k) + JS + '</body>', 1)
+      page = head + CSS + '</head>' + body
+      (D / f'bestellen-{name}-review-{k}.html').write_text(page)
+      print(f'bestellen-{name}-review-{k}.html', len(page))
 
 CARDS = [('0', 'Сейчас', 'Плитки.', 'Ближайшие недели плитками в два ряда, «Zo snel mogelijk» во всю ширину.'),
          ('1', '1 · Список', 'Список в одной карточке.', 'Недели строками с кружком слева и датами справа, как способы оплаты.'),
@@ -112,6 +117,31 @@ h2{margin:0;font:500 24px/1.2 var(--serif);text-wrap:balance}
 <p class="note">Это макет: ничего не отправляется и не оплачивается. Точный день во всех вариантах согласуется звонком.</p>
 </main>
 '''
-assert all((D / 'img' / 'review' / f'week-{k}.jpg').exists() for k in V), 'run the thumbnails first'
+assert all((D / 'img' / 'review' / f'week-{k}.jpg').exists() for k in SETS['week']), 'run the thumbnails first'
 (D / 'bestellen-week-review.html').write_text(ENTRY)
 print('bestellen-week-review.html', len(ENTRY))
+
+# the calendar set's entry page: the same page with its own head, three cards and a link back to the first four
+KCARDS = [('3', 'Было', 'Календарь рабочих недель.', 'Четыре недели, пн–пт, «December – januari» сверху. Выбранный день виден только в кружке.'),
+          ('4', 'А · Месяц со стрелками', 'Полный месяц.', 'Все семь дней, выходные и прошедшие дни бледные, стрелками на январь. Под сеткой выбранный день словами.'),
+          ('5', 'Б · Крупный месяц', 'Крупное название месяца.', '«December» шрифтом заголовков, пять рабочих недель с номерами недель слева. Под сеткой выбранный день словами.')]
+head, rest = ENTRY.split('<div class="grid">', 1)
+grid_tail = rest[rest.index('</div>\n<p class="note">'):]
+KENTRY = (head.replace('<title>Выбор недели · варианты</title>', '<title>Календарь · два вида</title>')
+          .replace('<h1>Выбор недели: четыре вида</h1>', '<h1>Календарь: два новых вида</h1>')
+          .replace('repeat(4,minmax(0,1fr))', 'repeat(3,minmax(0,1fr))')
+          .replace('.note{', '.back{margin-top:12px;font-size:15px}.back a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:4px}.note{')
+          + '<div class="grid">\n' + ''.join(f'''  <article class="card">
+    <a class="shot" href="bestellen-kal-review-{k}.html" tabindex="-1" aria-hidden="true"><img src="img/review/kal-{k}.jpg" alt="" width="420" height="520"></a>
+    <div class="body">
+      <span class="tag">{tag}</span>
+      <h2>{h}</h2>
+      <p>{p}</p>
+      <p class="open"><a href="bestellen-kal-review-{k}.html">Открыть</a></p>
+    </div>
+  </article>
+''' for k, tag, h, p in KCARDS) + grid_tail.replace('</main>', '<p class="back"><a href="bestellen-week-review-0.html">Первые четыре вида: плитки, список, поле, календарь</a></p>\n</main>'))
+assert KENTRY.count('<article') == 3 and 'week-review-0' in KENTRY
+assert all((D / 'img' / 'review' / f'kal-{k}.jpg').exists() for k in SETS['kal']), 'run the thumbnails first'
+(D / 'bestellen-kal-review.html').write_text(KENTRY)
+print('bestellen-kal-review.html', len(KENTRY))

@@ -261,7 +261,7 @@ function isoW(a){var t=plus(a,3-(a.getDay()+6)%7),y=t.getFullYear(),j=new Date(y
 function range(a,e){return a.getMonth()===e.getMonth()?a.getDate()+'–'+e.getDate()+' '+MON[e.getMonth()]:a.getDate()+' '+MON[a.getMonth()]+'–'+e.getDate()+' '+MON[e.getMonth()]}
 function wkInfo(a){var w=isoW(a),r=range(a,plus(a,4));WK[w.y+'-W'+w.n]={s:' in week '+w.n,t:'week '+w.n,call:'om een dag in week '+w.n+' ('+r+') af te spreken'};return{v:w.y+'-W'+w.n,n:w.n,r:r}}
 function dayInfo(a){var v=a.getFullYear()+'-'+(a.getMonth()+1)+'-'+a.getDate(),sh=DAY[a.getDay()]+' '+a.getDate()+' '+MON[a.getMonth()];
- WK[v]={s:', liefst '+sh,t:'liefst '+sh,call:'om de dag af te spreken; uw voorkeur is '+DAYL[a.getDay()]+' '+a.getDate()+' '+MONL[a.getMonth()]};return{v:v}}
+ var lg=DAYL[a.getDay()]+' '+a.getDate()+' '+MONL[a.getMonth()];WK[v]={s:', liefst '+sh,t:'liefst '+sh,d:lg,call:'om de dag af te spreken; uw voorkeur is '+lg};return{v:v}}
 function opt(v,parts,box,cls){var l=document.createElement('label'),i=document.createElement('input'),sp=document.createElement('span');i.type='radio';i.name='week';i.value=v;
  if(cls)l.className=cls;parts.forEach(function(p,k){var e=document.createElement(k===0?'b':'small');e.textContent=p;sp.appendChild(e)});l.appendChild(i);l.appendChild(sp);(box||wg).appendChild(l);return l}
 /*wk-gen*/(function(){var d=mon0();for(var k=0;k<5;k++){var w=wkInfo(plus(d,7*k));opt(w.v,['Week '+w.n,w.r])}opt('later',['Later','in overleg'])})();/*/wk-gen*/

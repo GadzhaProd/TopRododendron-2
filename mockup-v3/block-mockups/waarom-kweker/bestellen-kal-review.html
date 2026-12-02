@@ -1,0 +1,65 @@
+<title>Календарь · два вида</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap">
+<style>
+/* layout: a short head, then the four designs side by side (two, then one column), each a phone crop and one button */
+:root{--bg:#f1efea;--card:#fbfaf7;--ink:#141413;--ink2:#45443f;--soft:#5f5e58;--line:rgba(63,74,55,.18);--moss:#3f4a37;
+  --pill:radial-gradient(ellipse 46% 160% at 6% 50%,#b3c39b 0%,transparent 72%),radial-gradient(ellipse 50% 170% at 98% 50%,#e6dcb0 0%,transparent 72%),#d3ddc2;--pill-ink:#2f3829;
+  --serif:Newsreader,Georgia,"Times New Roman",serif;--sans:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1e19;--card:#242822;--ink:#f1efe8;--ink2:#d6d4cc;--soft:#b3b1a8;--line:rgba(233,232,226,.16);--moss:#c8d3b6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1e19;--card:#242822;--ink:#f1efe8;--ink2:#d6d4cc;--soft:#b3b1a8;--line:rgba(233,232,226,.16);--moss:#c8d3b6;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+.wrap{max-width:1240px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{margin:0;font:500 clamp(30px,4vw,44px)/1.1 var(--serif);letter-spacing:-.015em;text-wrap:balance}
+.lead{margin:12px 0 0;max-width:38em;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){.grid{grid-template-columns:minmax(0,1fr);max-width:460px}}
+.card{display:flex;flex-direction:column;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.shot{display:block;aspect-ratio:420/520;overflow:hidden;border-bottom:1px solid var(--line);background:#e6e8e2}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.body{display:flex;flex-direction:column;gap:10px;padding:20px 20px 22px;flex:1}
+.tag{font-size:14px;font-weight:600;color:var(--moss)}
+h2{margin:0;font:500 24px/1.2 var(--serif);text-wrap:balance}
+.body p{margin:0;color:var(--ink2);font-size:15px}
+.open{margin-top:auto;padding-top:8px}
+.open a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--pill);color:var(--pill-ink);font-weight:600;text-decoration:none;box-shadow:inset 0 0 0 1px rgba(63,74,55,.28)}
+.open a:focus-visible{outline:2px solid var(--moss);outline-offset:3px}
+.back{margin-top:12px;font-size:15px}.back a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:4px}.note{margin-top:28px;font-size:14px;color:var(--soft);max-width:44em}
+</style>
+<main class="wrap">
+<h1>Календарь: два новых вида</h1>
+<p class="lead">Шаг «Bezorgen of afhalen» на телефоне. Пример заказа и адрес уже заполнены, страница открывается на этом блоке. Внизу экрана переключатель между вариантами.</p>
+<div class="grid">
+  <article class="card">
+    <a class="shot" href="bestellen-kal-review-3.html" tabindex="-1" aria-hidden="true"><img src="img/review/kal-3.jpg" alt="" width="420" height="520"></a>
+    <div class="body">
+      <span class="tag">Было</span>
+      <h2>Календарь рабочих недель.</h2>
+      <p>Четыре недели, пн–пт, «December – januari» сверху. Выбранный день виден только в кружке.</p>
+      <p class="open"><a href="bestellen-kal-review-3.html">Открыть</a></p>
+    </div>
+  </article>
+  <article class="card">
+    <a class="shot" href="bestellen-kal-review-4.html" tabindex="-1" aria-hidden="true"><img src="img/review/kal-4.jpg" alt="" width="420" height="520"></a>
+    <div class="body">
+      <span class="tag">А · Месяц со стрелками</span>
+      <h2>Полный месяц.</h2>
+      <p>Все семь дней, выходные и прошедшие дни бледные, стрелками на январь. Под сеткой выбранный день словами.</p>
+      <p class="open"><a href="bestellen-kal-review-4.html">Открыть</a></p>
+    </div>
+  </article>
+  <article class="card">
+    <a class="shot" href="bestellen-kal-review-5.html" tabindex="-1" aria-hidden="true"><img src="img/review/kal-5.jpg" alt="" width="420" height="520"></a>
+    <div class="body">
+      <span class="tag">Б · Крупный месяц</span>
+      <h2>Крупное название месяца.</h2>
+      <p>«December» шрифтом заголовков, пять рабочих недель с номерами недель слева. Под сеткой выбранный день словами.</p>
+      <p class="open"><a href="bestellen-kal-review-5.html">Открыть</a></p>
+    </div>
+  </article>
+</div>
+<p class="note">Это макет: ничего не отправляется и не оплачивается. Точный день во всех вариантах согласуется звонком.</p>
+<p class="back"><a href="bestellen-week-review-0.html">Первые четыре вида: плитки, список, поле, календарь</a></p>
+</main>

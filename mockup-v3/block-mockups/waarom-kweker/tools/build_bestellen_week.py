@@ -122,6 +122,104 @@ V[3] = dict(
 .bs-wk .bs-hint{margin-top:10px}
 ''')
 
+# ---------- the calendar, two refinements (owner, 2 Dec: "Сделай оба", after the 21st.dev calendars) ----------
+# Both keep the two tiles and the work-week rule, and add the chosen day in words under the grid (the idea of 21st.dev
+# 25128 "Appointment Booking Calendar" and 47780 "Booking Calendar": the selection read back at the bottom).
+SUM = '<p class="w-sum" aria-live="polite" hidden></p>'
+UPD = ("function upd(){var x=WK[E.week.value];sum.hidden=!(x&&x.d);if(x&&x.d)sum.textContent='Uw voorkeur: '+x.d+'.'}"
+       "f.addEventListener('change',function(e){if(e.target.name==='week')upd()});")
+CAP = "function cap(t){return t.charAt(0).toUpperCase()+t.slice(1)}"
+ARR = ('<svg viewBox="0 0 16 16" aria-hidden="true"><path d="{}"/></svg>')
+BASE_CSS = V[3]['css'].replace('/* 3 · Календарь:', '/* the calendar\'s base (3 · Календарь):')
+SUM_CSS = '''
+.w-sum{margin:10px 6px 0;padding-top:12px;border-top:1px solid var(--bs-ln);font-size:var(--t-body);line-height:1.45;font-weight:600;text-wrap:pretty}
+'''
+
+# 4 · А «Месяц со стрелками» (21st.dev 31350 "Calendar" by wensity, 16358 "Apple Calendar Picker": the whole month, the
+# month name between two arrows, airy figures, the chosen day a filled circle): seven columns, the weekend and the days
+# that cannot be chosen faint, December and January behind the arrows (eight weeks from next Monday; later is "Later")
+V[4] = dict(
+    block=('<div class="bs-wk" data-wk hidden><p class="bs-wl" id="h-wk">Wanneer komt het u uit?</p>'
+           '<div class="w3 w4" data-wkg role="radiogroup" aria-labelledby="h-wk" aria-describedby="h-wkh">'
+           '<div class="w3-top">' + ZSM + '</div>'
+           '<p class="w3-or">Of kies een dag die u goed uitkomt</p>'
+           '<div class="w3-cal w4-cal"><div class="w4-nav">'
+           '<button class="w4-ar" type="button" data-prev aria-label="Vorige maand">' + ARR.format('M10 3.5 5.5 8 10 12.5') + '</button>'
+           '<p class="w4-cap" aria-live="polite"></p>'
+           '<button class="w4-ar" type="button" data-next aria-label="Volgende maand">' + ARR.format('M6 3.5 10.5 8 6 12.5') + '</button></div>'
+           '<div class="w4-hd" aria-hidden="true"><span>ma</span><span>di</span><span>wo</span><span>do</span><span>vr</span><span>za</span><span>zo</span></div>'
+           '<div class="w4-grs"></div>' + SUM + '</div></div>' + HINT + '</div>'),
+    gen=("(function(){var d=mon0(),end=plus(d,55),top=wg.querySelector('.w3-top'),cal=wg.querySelector('.w4-cal'),capE=cal.querySelector('.w4-cap'),"
+         "prev=cal.querySelector('[data-prev]'),next=cal.querySelector('[data-next]'),grs=cal.querySelector('.w4-grs'),sum=cal.querySelector('.w-sum'),months=[],cur=0;"
+         + CAP + "opt('later',['Later','in overleg'],top);"
+         "function dead(gr,t,we){var x=document.createElement('span');x.className='w4-x'+(we?' w4-we':'');x.textContent=t;x.setAttribute('aria-hidden','true');gr.appendChild(x)}"
+         "for(var mi=0;;mi++){var m1=new Date(d.getFullYear(),d.getMonth()+mi,1,12);if(m1>end)break;"
+         "var gr=document.createElement('div');gr.className='w4-gr';gr.setAttribute('data-m',mi);"
+         "for(var e=0;e<(m1.getDay()+6)%7;e++)dead(gr,'',false);"
+         "var dim=new Date(m1.getFullYear(),m1.getMonth()+1,0,12).getDate();"
+         "for(var dd=1;dd<=dim;dd++){var a=new Date(m1.getFullYear(),m1.getMonth(),dd,12),wd=a.getDay();"
+         "if(a>=d&&a<=end&&wd>0&&wd<6){var l=opt(dayInfo(a).v,[String(dd)],gr,'w3-d');l.querySelector('input').setAttribute('aria-label',DAYL[wd]+' '+dd+' '+MONL[a.getMonth()])}"
+         "else dead(gr,String(dd),wd===0||wd===6)}"
+         "grs.appendChild(gr);months.push(m1)}"
+         "function show(i){cur=i;[].forEach.call(grs.children,function(g){g.hidden=+g.getAttribute('data-m')!==i});"
+         "capE.textContent=cap(MONL[months[i].getMonth()])+' '+months[i].getFullYear();prev.disabled=i===0;next.disabled=i===months.length-1}"
+         "prev.addEventListener('click',function(){show(cur-1)});next.addEventListener('click',function(){show(cur+1)});"
+         + UPD + "show(0);"
+         "setTimeout(function(){var c=wg.querySelector('.w4-gr input:checked');if(c)show(+c.closest('.w4-gr').getAttribute('data-m'));upd()},0)})();"),
+    css=BASE_CSS + SUM_CSS + '''
+/* 4 · А «Месяц со стрелками» */
+.w4-cal{padding:10px 10px 14px}
+.w4-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;margin-bottom:4px}
+.w4-cap{text-align:center;font-family:'Newsreader',Georgia,serif;font-optical-sizing:auto;font-weight:500;font-size:21px;line-height:1.2;letter-spacing:-.01em}
+.w4-ar{display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:none;color:var(--bs-moss);cursor:pointer;transition:background .2s,opacity .2s}
+.w4-ar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.w4-ar:disabled{opacity:.28;cursor:default}
+@media (hover:hover){ .w4-ar:not(:disabled):hover{background:#e6eadf} }
+.w4-hd,.w4-gr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:2px}
+.w4-hd span{padding:4px 0 6px;text-align:center;font-size:var(--t-small);line-height:1.3;color:var(--bs-2)}
+.w4-hd span:nth-child(n+6){color:#a9a79f}
+.w4-gr{row-gap:2px}
+.w4-x{display:flex;align-items:center;justify-content:center;height:46px;font-family:'Newsreader',Georgia,serif;font-optical-sizing:auto;font-variant-numeric:lining-nums;font-weight:500;font-size:19px;line-height:1;color:#b1afa7}
+.w4-we{color:#c9c7bf}
+.w4 .w3-d > span{height:46px}
+.w4 .w3-d b{font-size:19px}
+.w4 .w3-d > span::before{width:42px;height:42px;margin:-21px 0 0 -21px}
+@media (max-width:359px){ .w4 .w3-d > span::before{width:36px;height:36px;margin:-18px 0 0 -18px} .w4-x,.w4 .w3-d b{font-size:17px} }
+''')
+
+# 5 · Б «Крупный месяц» (21st.dev 48284 "Editorial Calendar" by whosmariiia: the month in oversized type above a compact
+# grid): the month name in the headings' serif, large; under it the work weeks of the next five weeks with their week
+# numbers (a Dutch habit) in a quiet column on the left
+V[5] = dict(
+    block=('<div class="bs-wk" data-wk hidden><p class="bs-wl" id="h-wk">Wanneer komt het u uit?</p>'
+           '<div class="w3 w5" data-wkg role="radiogroup" aria-labelledby="h-wk" aria-describedby="h-wkh">'
+           '<div class="w3-top">' + ZSM + '</div>'
+           '<p class="w3-or">Of kies een dag die u goed uitkomt</p>'
+           '<div class="w3-cal w5-cal"><div class="w5-head" aria-hidden="true"><span class="w5-big"></span><span class="w5-yr"></span></div>'
+           '<div class="w5-hd" aria-hidden="true"><span>wk</span><span>ma</span><span>di</span><span>wo</span><span>do</span><span>vr</span></div>'
+           '<div class="w5-gr"></div>' + SUM + '</div></div>' + HINT + '</div>'),
+    gen=("(function(){var d=mon0(),top=wg.querySelector('.w3-top'),gr=wg.querySelector('.w5-gr'),sum=wg.querySelector('.w-sum'),last;"
+         + CAP + "opt('later',['Later','in overleg'],top);"
+         "for(var r=0;r<5;r++){var a0=plus(d,7*r),wn=document.createElement('span');wn.className='w5-wn';wn.textContent=isoW(a0).n;wn.setAttribute('aria-hidden','true');gr.appendChild(wn);"
+         "for(var c=0;c<5;c++){var a=plus(a0,c),l=opt(dayInfo(a).v,[String(a.getDate())],gr,'w3-d');"
+         "l.querySelector('input').setAttribute('aria-label',DAYL[a.getDay()]+' '+a.getDate()+' '+MONL[a.getMonth()]);"
+         "if(a.getDate()===1||(r===0&&c===0)){var mm=document.createElement('small');mm.className='w3-mo';mm.textContent=MON[a.getMonth()];l.querySelector('span').appendChild(mm)}last=a}}"
+         "wg.querySelector('.w5-big').textContent=cap(MONL[d.getMonth()]);"
+         "wg.querySelector('.w5-yr').textContent=(last.getMonth()!==d.getMonth()?'en '+MONL[last.getMonth()]+' ':'')+last.getFullYear();"
+         + UPD + "setTimeout(upd,0)})();"),
+    css=BASE_CSS + SUM_CSS + '''
+/* 5 · Б «Крупный месяц» */
+.w5-cal{padding:16px 12px 14px}
+.w5-head{display:flex;align-items:baseline;justify-content:space-between;column-gap:12px;padding:0 6px 12px}
+.w5-big{font-family:'Newsreader',Georgia,serif;font-optical-sizing:auto;font-weight:500;font-size:clamp(38px,11vw,48px);line-height:.95;letter-spacing:-.025em}
+.w5-yr{font-size:var(--t-small);line-height:1.3;color:var(--bs-2);white-space:nowrap}
+.w5-hd,.w5-gr{display:grid;grid-template-columns:30px repeat(5,minmax(0,1fr));column-gap:4px}
+.w5-hd span{padding:4px 0 6px;text-align:center;font-size:var(--t-small);line-height:1.3;color:var(--bs-2)}
+.w5-hd span:first-child,.w5-wn{color:#a19f97;font-size:12px}
+.w5-gr{row-gap:2px}
+.w5-wn{display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;line-height:1}
+''')
+
 for n, v in V.items():
     t = BLOCK.sub(lambda _m: v['block'], s, count=1)
     t = GEN.sub(lambda _m: '/*wk-gen*/' + v['gen'] + '/*/wk-gen*/', t, count=1)
