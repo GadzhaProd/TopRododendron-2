@@ -9,6 +9,8 @@
 #                          "Later") and a calm work-week calendar of the next four weeks (ma–vr), the chosen day a moss circle
 # The texts follow the choice through the receipt, the step's line, "Na uw bestelling." and the confirmation (the options'
 # s/t/call words in tools/build_bestellen_a.py). Review pages with a switch: tools/build_bestellen_week_review.py.
+# Approved (owner, 2 Dec): variant 4, А «Месяц со стрелками», is now the checkout's own block (tools/build_bestellen_a.py,
+# tools/bestellen_a.css); this script still builds the other designs from bestellen.html, its 4 is the same as the page.
 # Usage: python3 tools/build_bestellen_week.py [dir]
 import re, pathlib, sys
 D = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')

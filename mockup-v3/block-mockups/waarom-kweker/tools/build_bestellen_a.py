@@ -170,13 +170,25 @@ S2 = ('<div class="bs-way" role="radiogroup" aria-labelledby="h-s2" aria-describ
       '<div><dt>Waar</dt><dd><span>Apeldoornseweg, Wekerom</span>'
       f'<a class="bs-go" href="{html.escape(ROUTE)}"{EXT}><span>Route</span>' + ARROW + '</a></dd></div>'
       '<div><dt>Open</dt><dd><span>ma–vr 08:00–17:00</span><span>za 09:00–13:00</span></dd></div></dl></div>'
-      # owner, 1 Dec: the customer may name a week (as several sellers do); the day itself is still agreed by phone
-      # (decision 1 of 29 Nov). "Zo snel mogelijk" first and chosen; the next five weeks and "Later" are written by the script
-      # below, from today's date, so the mockup never offers a week that has passed
+      # owner, 1-2 Dec: a preferred DAY in a calendar (variant А «Месяц со стрелками», after the 21st.dev calendars 31350
+      # "Calendar" by wensity, 16358 "Apple Calendar Picker" and 25128 "Appointment Booking Calendar"; ideas only, our code):
+      # "Zo snel mogelijk" (chosen) and "Later" as two tiles; then the whole month, the weekend and the days that cannot be
+      # chosen faint, December and January behind two arrows (eight weeks from next Monday); the chosen day read back under
+      # the grid. The day itself is still agreed by phone (decision 1 of 29 Nov, amended). The days are written by the
+      # script below from today's date, so the mockup never offers a day that has passed. Other designs of this choice:
+      # tools/build_bestellen_week.py
       '<div class="bs-wk" data-wk hidden><p class="bs-wl" id="h-wk">Wanneer komt het u uit?</p>'
-      '<div class="bs-wkg" data-wkg role="radiogroup" aria-labelledby="h-wk" aria-describedby="h-wkh">'
-      '<label><input type="radio" name="week" value="zsm" checked><span><b>Zo snel mogelijk</b><small>meestal binnen een week</small></span></label>'
-      '</div><p class="bs-hint" id="h-wkh">De precieze dag spreken we telefonisch met u af.</p></div>')
+      '<div class="w3 w4" data-wkg role="radiogroup" aria-labelledby="h-wk" aria-describedby="h-wkh">'
+      '<div class="w3-top"><label><input type="radio" name="week" value="zsm" checked><span><b>Zo snel mogelijk</b>'
+      '<small>meestal binnen een week</small></span></label></div>'
+      '<p class="w3-or">Of kies een dag die u goed uitkomt</p>'
+      '<div class="w3-cal w4-cal"><div class="w4-nav">'
+      '<button class="w4-ar" type="button" data-prev aria-label="Vorige maand"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5"/></svg></button>'
+      '<p class="w4-cap" aria-live="polite"></p>'
+      '<button class="w4-ar" type="button" data-next aria-label="Volgende maand"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button></div>'
+      '<div class="w4-hd" aria-hidden="true"><span>ma</span><span>di</span><span>wo</span><span>do</span><span>vr</span><span>za</span><span>zo</span></div>'
+      '<div class="w4-grs"></div><p class="w-sum" aria-live="polite" hidden></p></div></div>'
+      '<p class="bs-hint" id="h-wkh">De precieze dag spreken we telefonisch met u af.</p></div>')
 
 S3 = ('<div class="bs-pay" role="radiogroup" aria-labelledby="h-s3">'
       + pay('ideal', 'iDEAL | Wero', 'U&nbsp;betaalt direct, in de omgeving van uw eigen bank.', icons=('ideal',), checked=True)
@@ -264,7 +276,7 @@ function dayInfo(a){var v=a.getFullYear()+'-'+(a.getMonth()+1)+'-'+a.getDate(),s
  var lg=DAYL[a.getDay()]+' '+a.getDate()+' '+MONL[a.getMonth()];WK[v]={s:', liefst '+sh,t:'liefst '+sh,d:lg,call:'om de dag af te spreken; uw voorkeur is '+lg};return{v:v}}
 function opt(v,parts,box,cls){var l=document.createElement('label'),i=document.createElement('input'),sp=document.createElement('span');i.type='radio';i.name='week';i.value=v;
  if(cls)l.className=cls;parts.forEach(function(p,k){var e=document.createElement(k===0?'b':'small');e.textContent=p;sp.appendChild(e)});l.appendChild(i);l.appendChild(sp);(box||wg).appendChild(l);return l}
-/*wk-gen*/(function(){var d=mon0();for(var k=0;k<5;k++){var w=wkInfo(plus(d,7*k));opt(w.v,['Week '+w.n,w.r])}opt('later',['Later','in overleg'])})();/*/wk-gen*/
+/*wk-gen*/(function(){var d=mon0(),end=plus(d,55),top=wg.querySelector('.w3-top'),cal=wg.querySelector('.w4-cal'),capE=cal.querySelector('.w4-cap'),prev=cal.querySelector('[data-prev]'),next=cal.querySelector('[data-next]'),grs=cal.querySelector('.w4-grs'),sum=cal.querySelector('.w-sum'),months=[],cur=0;function cap(t){return t.charAt(0).toUpperCase()+t.slice(1)}opt('later',['Later','in overleg'],top);function dead(gr,t,we){var x=document.createElement('span');x.className='w4-x'+(we?' w4-we':'');x.textContent=t;x.setAttribute('aria-hidden','true');gr.appendChild(x)}for(var mi=0;;mi++){var m1=new Date(d.getFullYear(),d.getMonth()+mi,1,12);if(m1>end)break;var gr=document.createElement('div');gr.className='w4-gr';gr.setAttribute('data-m',mi);for(var e=0;e<(m1.getDay()+6)%7;e++)dead(gr,'',false);var dim=new Date(m1.getFullYear(),m1.getMonth()+1,0,12).getDate();for(var dd=1;dd<=dim;dd++){var a=new Date(m1.getFullYear(),m1.getMonth(),dd,12),wd=a.getDay();if(a>=d&&a<=end&&wd>0&&wd<6){var l=opt(dayInfo(a).v,[String(dd)],gr,'w3-d');l.querySelector('input').setAttribute('aria-label',DAYL[wd]+' '+dd+' '+MONL[a.getMonth()])}else dead(gr,String(dd),wd===0||wd===6)}grs.appendChild(gr);months.push(m1)}function show(i){cur=i;[].forEach.call(grs.children,function(g){g.hidden=+g.getAttribute('data-m')!==i});capE.textContent=cap(MONL[months[i].getMonth()])+' '+months[i].getFullYear();prev.disabled=i===0;next.disabled=i===months.length-1}prev.addEventListener('click',function(){show(cur-1)});next.addEventListener('click',function(){show(cur+1)});function upd(){var x=WK[E.week.value];sum.hidden=!(x&&x.d);if(x&&x.d)sum.textContent='Uw voorkeur: '+x.d+'.'}f.addEventListener('change',function(e){if(e.target.name==='week')upd()});show(0);setTimeout(function(){var c=wg.querySelector('.w4-gr input:checked');if(c)show(+c.closest('.w4-gr').getAttribute('data-m'));upd()},0)})();/*/wk-gen*/
 function week(){return WK[E.week.value]||null}
 function all(q){return [].slice.call(m.querySelectorAll(q))}
 function out(k,t){all('[data-o="'+k+'"]').forEach(function(e){e.textContent=t})}

@@ -8,6 +8,8 @@
 # The entry page is written without doctype/html/head/body (the artifact skeleton wraps it).
 # Second set (owner, 2 Dec, two refinements of the calendar): bestellen-kal-review.html and bestellen-kal-review-<k>.html for
 # the calendar (3), А «Месяц со стрелками» (4) and Б «Крупный месяц» (5); the entry page links back to the first set.
+# Frozen (owner, 2 Dec: variant А chosen and moved into bestellen.html): the published review pages stay as snapshots; run
+# again, the set's first page ("Плитки", read from bestellen.html) would show the calendar instead of the tiles.
 # Usage: python3 tools/build_bestellen_week_review.py [dir]
 import pathlib, re, sys
 D = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')
