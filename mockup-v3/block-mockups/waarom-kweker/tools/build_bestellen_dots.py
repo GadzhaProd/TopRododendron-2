@@ -36,6 +36,10 @@ V = {
     's': ('Шалфей', '--df:#d6d5ca;--dd:#b7c6a2;--dc:#7d9868;--dcw:28px'),
     'r': ('Кольца', '--df:transparent;--dfr:inset 0 0 0 1.5px rgba(63,74,55,.42);--dd:#9fb386;--dc:linear-gradient(90deg,#9fb386,#e3d7a8);'
                     '--dcr:inset 0 0 0 1px rgba(63,74,55,.3);--dcw:30px;--dch:10px'),
+    # (owner, 2 Dec: "Мне нравится 2 либо 4") both in one: the current step the piece of the Verder pill of 2, the coming
+    # steps the thin rings of 4, the done ones sage
+    'kr': ('Кнопка + кольца', f'--df:transparent;--dfr:inset 0 0 0 1.5px rgba(63,74,55,.42);--dd:#a9bb90;--dc:{PILL};'
+                              '--dcr:inset 0 0 0 1px rgba(63,74,55,.4);--dcw:30px;--dch:12px'),
     'z': ('Роза', '--df:rgba(63,74,55,.2);--dd:#dcb4ae;--dc:linear-gradient(90deg,#c48a86,#e3bfb8);--dcw:28px;--dch:10px'),
 }
 for k, (name, vars_) in V.items():
@@ -78,10 +82,11 @@ JS = ('<script id="rv-js">(function(){var n;document.addEventListener("click",fu
 def bar(cur):
     return ('<nav class="rvb" aria-label="Цвета точек">'
             + ''.join(f'<a href="bestellen-dots-review-{k}.html"' + (' aria-current="page"' if k == cur else '') + f'>{V[k][0]}</a>'
-                      for k in V) + '</nav>')
+                      for k in RV) + '</nav>')
 
 
-for k in V:
+RV = [k for k in V if k != 'kr']
+for k in RV:
     t = (D / f'bestellen-dots-{k}.html').read_text()
     t = t.replace(f'href="bestellen-dots-{k}.html"', f'href="bestellen-dots-review-{k}.html"')
     head, body = t.split('</head>', 1)
@@ -142,7 +147,7 @@ h2{margin:0;font:500 24px/1.2 var(--serif)}
 <p class="note">Это макет: ничего не отправляется и не оплачивается. На компьютере шкалы нет: там все шаги на одной странице.</p>
 </main>
 '''
-if all((D / 'img' / 'review' / f'dots-{k}.jpg').exists() for k in V):
+if all((D / 'img' / 'review' / f'dots-{k}.jpg').exists() for k in RV):
     (D / 'bestellen-dots-review.html').write_text(ENTRY)
     print('bestellen-dots-review.html', len(ENTRY))
 else:
