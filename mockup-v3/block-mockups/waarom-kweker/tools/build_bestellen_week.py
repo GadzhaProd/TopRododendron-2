@@ -12,6 +12,8 @@
 # Approved (owner, 2 Dec): variant 4, А «Месяц со стрелками», is now the checkout's own block (tools/build_bestellen_a.py,
 # tools/bestellen_a.css), there without "Zo snel mogelijk" and "Later" (owner, 2 Dec); this script still builds the other
 # designs from bestellen.html.
+# Frozen (2 Dec): the calendar is now its own step in bestellen.html (no data-wk hidden, no label); this script no
+# longer matches the page and its pages stay as snapshots.
 # Usage: python3 tools/build_bestellen_week.py [dir]
 import re, pathlib, sys
 D = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')

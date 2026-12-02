@@ -147,6 +147,7 @@ S1 = ('<div class="bs-fs">'
       + field('email', 'E-mailadres', 'email', auto='email')
       + field('tel', 'Telefoonnummer', 'tel', auto='tel', hint='Wij bellen u om de dag af te spreken.')
       + '</div>' + tick('zakelijk', 'Ik bestel zakelijk')
+      + f'<p class="bs-hint bs-b2b">Zakelijk vanaf 25 planten, of op rekening? <a class="bs-u" href="{OFFERTE}">Vraag een offerte aan</a>.</p>'
       + '<div class="bs-biz" data-biz hidden><p class="bs-hint">U&nbsp;krijgt een factuur op naam van uw bedrijf. De aangroeigarantie geldt voor '
       'particuliere kopers; controleer de planten bij ontvangst en meld het binnen 8&nbsp;dagen als er iets niet klopt.</p>'
       '<div class="bs-fs">' + field('bedrijf', 'Bedrijfsnaam', auto='organization', w=True)
@@ -171,16 +172,17 @@ S2 = ('<div class="bs-way" role="radiogroup" aria-labelledby="h-s2" aria-describ
       'width="2048" height="1143" loading="lazy" decoding="async"><dl class="bs-pick">'
       '<div><dt>Waar</dt><dd><span>Apeldoornseweg, Wekerom</span>'
       f'<a class="bs-go" href="{html.escape(ROUTE)}"{EXT}><span>Route</span>' + ARROW + '</a></dd></div>'
-      '<div><dt>Open</dt><dd><span>ma–vr 08:00–17:00</span><span>za 09:00–13:00</span></dd></div></dl></div>'
-      # owner, 1-2 Dec: a preferred DAY in a calendar (variant А «Месяц со стрелками», after the 21st.dev calendars 31350
-      # "Calendar" by wensity, 16358 "Apple Calendar Picker" and 25128 "Appointment Booking Calendar"; ideas only, our code):
-      # "Zo snel mogelijk" (chosen) and "Later" as two tiles; then the whole month, the weekend and the days that cannot be
-      # chosen faint, December and January behind two arrows (eight weeks from next Monday); the chosen day read back under
-      # the grid. The day itself is still agreed by phone (decision 1 of 29 Nov, amended). The days are written by the
-      # script below from today's date, so the mockup never offers a day that has passed. Other designs of this choice:
-      # tools/build_bestellen_week.py
-      '<div class="bs-wk" data-wk hidden><p class="bs-wl" id="h-wk">Wanneer komt het u uit?</p>'
-      '<div class="w3 w4" data-wkg role="radiogroup" aria-labelledby="h-wk" aria-describedby="h-wkh">'
+      '<div><dt>Open</dt><dd><span>ma–vr 08:00–17:00</span><span>za 09:00–13:00</span></dd></div></dl></div>')
+
+# owner, 1-2 Dec: a preferred DAY in a calendar (variant А «Месяц со стрелками», after the 21st.dev calendars 31350
+# "Calendar" by wensity, 16358 "Apple Calendar Picker" and 25128 "Appointment Booking Calendar"; ideas only, our code):
+# the whole month, the weekend and the days that cannot be chosen faint, December and January behind two arrows (eight weeks from next Monday); the chosen day read back under
+# the grid. The day itself is still agreed by phone (decision 1 of 29 Nov, amended). The days are written by the
+# script below from today's date, so the mockup never offers a day that has passed. Other designs of this choice:
+# tools/build_bestellen_week.py
+# (owner, 2 Dec, "по шагам, чтобы не было ленты") its own step
+SW = ('<div class="bs-wk" data-wk>'
+      '<div class="w3 w4" data-wkg role="radiogroup" aria-labelledby="h-sw" aria-describedby="h-wkh">'
       # (owner, 2 Dec) no "Zo snel mogelijk" and no "Later" above it: the calendar alone, nothing chosen; no day means as
       # soon as possible (the line under it says so); a chosen day can be cleared with "Wissen" or by tapping it again
       '<div class="w3-cal w4-cal"><div class="w4-nav">'
@@ -196,7 +198,7 @@ S3 = ('<div class="bs-pay" role="radiogroup" aria-labelledby="h-s3">'
       + pay('ideal', 'iDEAL | Wero', 'U&nbsp;betaalt direct, in de omgeving van uw eigen bank.', icons=('ideal',), checked=True)
       + pay('overschrijving', 'Per overschrijving', 'U&nbsp;krijgt onze rekeninggegevens in de bevestiging. Wij rooien zodra uw betaling binnen is.')
       + pay('ontvangst', 'Bij ontvangst', 'U&nbsp;betaalt met pin of contant, bij bezorgen of afhalen.', 'pin of contant')
-      + f'</div><p class="bs-hint bs-b2b">Zakelijk vanaf 25 planten, of op rekening? <a class="bs-u" href="{OFFERTE}">Vraag een offerte aan</a>.</p>')
+      + '</div>')
 
 S4 = ('<div class="bs-note"><button class="bs-nt bs-u" type="button" aria-expanded="false" aria-controls="bs-nf">Opmerking toevoegen</button>'
       '<div class="bs-fs" id="bs-nf" hidden><div class="bs-f w" data-f="opmerking">'
@@ -229,20 +231,31 @@ NEXT = ('<section class="bs-next" aria-labelledby="h-next"><div class="in"><h2 i
 
 
 
+LAST = 5
+
+
 def step(n, hid, title, body):
     # one section on desktop; below 1024 px a step: open (its content and "Verder"), done (one line and "Wijzig") or not
     # reached yet (its heading only). The last step ends with the order button, so it has no line and no "Verder".
     line = (f'<div class="bs-sl"><p data-o="sum{n}"></p><button class="bs-wz bs-u" type="button" data-wz="{n}" '
-            f'aria-label="Wijzig: {title}">Wijzig</button></div>') if n < 3 else ''
-    more = '<div class="bs-vd"><button class="bs-pill" type="button" data-verder>Verder</button></div>' if n < 3 else ''
+            f'aria-label="Wijzig: {title}">Wijzig</button></div>') if n < LAST else ''
+    more = '<div class="bs-vd"><button class="bs-pill" type="button" data-verder>Verder</button></div>' if n < LAST else ''
     return (f'<section class="bs-sec bs-step" data-step="{n}" data-st="{"open" if n == 1 else "todo"}" aria-labelledby="{hid}">'
             f'<h2 id="{hid}" tabindex="-1">{title}</h2>{line}<div class="bs-sb">{body}{more}</div></section>')
 
 
-# one DOM order for every width: the choice, the details, the payment (with the note and the button)
+# below 1024 px one step per screen (owner, 2 Dec: "по шагам, чтобы не было ленты"): above the open step "Terug" and five
+# quiet segments, the step's place without numbers (owner); the finished and the coming steps are not shown. The last
+# step, "Overzicht.", is the receipt with the order button (the overview step of several sellers); from 1024 px it has
+# no heading of its own and reads as the end of the payment section
+WIZ = ('<div class="bs-wiz"><button class="bs-back" type="button" data-back><svg viewBox="0 0 16 16" aria-hidden="true">'
+       '<path d="M10 3.5 5.5 8 10 12.5"/></svg>Terug</button><div class="bs-prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>'
+       '<p class="bs-sr" data-o="stap" aria-live="polite"></p></div>')
+# one DOM order for every width: where, when, who, the payment (with the button)
 FLOW = ('<section class="bs-flow" aria-label="Bestelling" hidden><div class="in bs-grid">' + DONE1 + SUM
-        + '<form class="bs-form" novalidate>' + step(1, 'h-s2', 'Bezorgen of afhalen.', S2) + step(2, 'h-s1', 'Uw gegevens.', S1)
-        + step(3, 'h-s3', 'Betalen.', S3 + S4 + END) + '</form>' + DONE2 + '</div></section>')
+        + '<form class="bs-form" novalidate>' + WIZ + step(1, 'h-s2', 'Bezorgen of afhalen.', S2)
+        + step(2, 'h-sw', 'Wanneer komt het u uit?', SW) + step(3, 'h-s1', 'Uw gegevens.', S1 + S4)
+        + step(4, 'h-s3', 'Betalen.', S3) + step(5, 'h-s5', 'Overzicht.', END) + '</form>' + DONE2 + '</div></section>')
 
 MAIN = '<main id="main" tabindex="-1" class="bsm" data-state="load">' + HEAD + FLOW + NEXT + '</main>'
 assert 'srcset' not in MAIN
@@ -320,7 +333,7 @@ function draw(){
  total=sum+(del?DELIVERY:0);t=eur.format(total);
  out('count',plants+(plants===1?' plant':' planten')+(c.bags?', '+c.bags+(c.bags===1?' zak':' zakken')+' substraat':''));
  out('sub',eur.format(sum));out('subl',c.bags?'Planten en substraat':'Planten');
- var wk=week();m.querySelector('[data-wk]').hidden=!w;
+ var wk=week();
  out('wayl',!w?'Bezorgen of afhalen':(del?'Bezorgen':'Afhalen')+(wk?wk.s:del?'':' in Wekerom'));out('wayp',del?eur.format(DELIVERY):pick?'':'nog te kiezen');   /* pick-up: no amount, no "Gratis" (owner, 2 Dec) */
  out('total',t);
  tg.setAttribute('aria-label','Uw bestelling '+(tg.getAttribute('aria-expanded')==='true'?'verbergen':'tonen')+', totaal '+t);
@@ -370,7 +383,7 @@ var RULES={naam:['Vul uw naam in.',REQ],email:['Vul een geldig e-mailadres in.',
  tel:['Vul een telefoonnummer in.',function(v){return v.replace(/\D/g,'').length>=9}],bedrijf:['Vul een bedrijfsnaam in.',REQ],
  postcode:[PCM,PCR],huisnr:['Vul een huisnummer in.',NUM],straat:['Vul een straat in.',REQ],plaats:['Vul een plaats in.',REQ],
  'f-postcode':['Vul een Nederlandse postcode in, bijvoorbeeld 6731 DB.',PCR],'f-huisnr':['Vul een huisnummer in.',NUM],'f-straat':['Vul een straat in.',REQ],'f-plaats':['Vul een plaats in.',REQ]};
-var STEP={1:['postcode','huisnr','straat','plaats'],2:['naam','email','tel','bedrijf','f-postcode','f-huisnr','f-straat','f-plaats'],3:[]};
+var STEP={1:['postcode','huisnr','straat','plaats'],2:[],3:['naam','email','tel','bedrijf','f-postcode','f-huisnr','f-straat','f-plaats'],4:[],5:[]},LAST=5;
 function ok(k){var el=E[k];return el.closest('[hidden]')?true:RULES[k][1](el.value.trim())}
 function check(k){var el=E[k],g=ok(k);el.setAttribute('aria-invalid',g?'false':'true');document.getElementById('e-'+k).textContent=g?'':RULES[k][0];return g}
 /* a step's wrong fields, in order; mark shows the errors. Step 1 also wants a choice, and no Wadden postcode for delivery
@@ -396,28 +409,28 @@ Object.keys(RULES).forEach(function(k){var el=E[k];
 var mq=matchMedia('(max-width:1023.98px)'),secs=all('.bs-step'),cur=1,maxR=1;
 function sums(){var v=function(k){return E[k].value.trim()};
  var wk=week(),wt=wk?wk.t:'zo snel mogelijk';
- out('sum1',way()==='bezorgen'?['Bezorgen',v('straat')+' '+v('huisnr')+(v('toev')?' '+v('toev'):'')+', '+v('postcode')+' '+v('plaats'),'€ '+DELIVERY,wt].join(' · '):['Afhalen in Wekerom',wt].join(' · '));
- out('sum2',[v('naam'),v('email'),v('tel')].concat(E.zakelijk.checked?['zakelijk: '+v('bedrijf')]:[]).join(' · '))}
-function render(){m.setAttribute('data-cur',cur);secs.forEach(function(s){var n=+s.getAttribute('data-step');s.setAttribute('data-st',n===cur?'open':(n<3&&n<=maxR)?'done':'todo')});sums()}
-function hashN(){var x=/^#stap-([123])$/.exec(location.hash);return x?+x[1]:1}
+ out('sum1',way()==='bezorgen'?['Bezorgen',v('straat')+' '+v('huisnr')+(v('toev')?' '+v('toev'):'')+', '+v('postcode')+' '+v('plaats'),'€ '+DELIVERY].join(' · '):'Afhalen in Wekerom');
+ out('sum2',wk&&wk.m?'Voorkeur: '+wk.m:'Zo snel mogelijk');
+ out('sum4',{ideal:'iDEAL | Wero',overschrijving:'Per overschrijving',ontvangst:'Bij ontvangst'}[E.betalen.value]||'');
+ out('sum3',[v('naam'),v('email'),v('tel')].concat(E.zakelijk.checked?['zakelijk: '+v('bedrijf')]:[]).join(' · '))}
+function render(){m.setAttribute('data-cur',cur);secs.forEach(function(s){var n=+s.getAttribute('data-step');s.setAttribute('data-st',n===cur?'open':(n<LAST&&n<=maxR)?'done':'todo')});out('stap','Stap '+cur+' van '+LAST);sums()}
+function hashN(){var x=/^#stap-([1-5])$/.exec(location.hash);return x?+x[1]:1}
 function show(n,move){
  for(var k=1;k<n;k++)if(bad(k,false).length){n=k;break}          /* never past a step that is not right yet */
  if(n!==hashN())try{history.replaceState(null,'',location.pathname+location.search+'#stap-'+n)}catch(e){}
  cur=n;if(n>maxR)maxR=n;render();
- if(move&&mq.matches){var h=secs[n-1].querySelector('h2'),land=function(){h.scrollIntoView({block:'start',behavior:'instant'})};
-  land();h.focus({preventScroll:true});setTimeout(function(){if(cur===n&&Math.abs(h.getBoundingClientRect().top-88)>24)land()},160)}}   /* once more if a scroll was still running */
+ if(move&&mq.matches){window.scrollTo({top:0,behavior:'instant'});secs[n-1].querySelector('h2').focus({preventScroll:true})}}   /* one step per screen: from the top */
 function to(n){if(n!==cur)location.hash='stap-'+n}                /* the hashchange below shows it */
 window.addEventListener('hashchange',function(){if(m.getAttribute('data-state')!=='order')return;var n=hashN();if(n!==cur)show(n,true)});
 function next(){var r=bad(cur,true);if(r.length){r[0].focus();return}
  var t=Math.max(maxR,cur+1);maxR=t;to(t)}                          /* after "Wijzig": straight back to where the customer was */
 f.addEventListener('click',function(e){var z=e.target.closest('[data-wz]');
- if(e.target.closest('[data-verder]'))next();else if(z)to(+z.getAttribute('data-wz'))});
-if(m.getAttribute('data-state')==='order'){var n0=hashN();show(n0,false);
- if(cur>1&&mq.matches)setTimeout(function(){secs[cur-1].querySelector('h2').scrollIntoView({block:'start',behavior:'instant'})},0)}
+ if(e.target.closest('[data-verder]'))next();else if(z)to(+z.getAttribute('data-wz'));else if(e.target.closest('[data-back]')&&cur>1)to(cur-1)});
+if(m.getAttribute('data-state')==='order'){var n0=hashN();show(n0,false)}
 
 f.addEventListener('submit',function(e){e.preventDefault();
- if(mq.matches&&cur<3){next();return}                             /* Enter in a field of step 1 or 2: "Verder" */
- var w=way(),send=document.getElementById('e-send'),r=bad(1,true).concat(bad(2,true)),n=r.length;
+ if(mq.matches&&cur<LAST){next();return}                          /* Enter in a field of an earlier step: "Verder" */
+ var w=way(),send=document.getElementById('e-send'),r=bad(1,true).concat(bad(3,true)),n=r.length;
  if(n){send.textContent=n===1&&r[0]===E.wijze[0]?'Kies bezorgen of afhalen.':n===1&&r[0]===E.postcode&&PC.test(E.postcode.value.trim())?'Bezorgen op de Waddeneilanden gaat niet via de site.':
    n===1?'Nog 1 veld om in te vullen.':'Nog '+n+' velden om in te vullen.';
   var st=+r[0].closest('.bs-step').getAttribute('data-step');if(mq.matches&&st!==cur)show(st,false);
