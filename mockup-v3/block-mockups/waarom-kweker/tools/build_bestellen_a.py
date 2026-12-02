@@ -155,11 +155,13 @@ S1 = ('<div class="bs-fs">'
       '<div data-inv-ask hidden>' + tick('factuuradres', 'Factuuradres wijkt af van het bezorgadres') + '</div>'
       '<div data-inv hidden>' + address('f-') + '</div></div>')
 
+# (owner, 2 Dec) the delivery line shortened to "In heel Nederland"; pick-up without "Gratis" (it is plainly free; the
+# receipt keeps "Gratis" in its amount column)
 S2 = ('<div class="bs-way" role="radiogroup" aria-labelledby="h-s2" aria-describedby="e-wijze">'
       '<label><input type="radio" name="wijze" value="bezorgen"><span><i class="bs-dot"></i><span><b>Bezorgen</b>'
-      '<small>In heel Nederland, met eigen transport</small></span><em>€&nbsp;75</em></span></label>'
+      '<small>In heel Nederland</small></span><em>€&nbsp;75</em></span></label>'
       '<label><input type="radio" name="wijze" value="afhalen"><span><i class="bs-dot"></i><span><b>Afhalen</b>'
-      '<small>Op ons veld in Wekerom</small></span><em>Gratis</em></span></label></div>'
+      '<small>Op ons veld in Wekerom</small></span></span></label></div>'
       '<p class="bs-err" id="e-wijze" aria-live="polite"></p>'
       '<div data-way="bezorgen" hidden>' + address()
       # the Wadden islands (postcode ranges to be confirmed): delivery is agreed by phone
@@ -393,7 +395,7 @@ Object.keys(RULES).forEach(function(k){var el=E[k];
 var mq=matchMedia('(max-width:1023.98px)'),secs=all('.bs-step'),cur=1,maxR=1;
 function sums(){var v=function(k){return E[k].value.trim()};
  var wk=week(),wt=wk?wk.t:'zo snel mogelijk';
- out('sum1',way()==='bezorgen'?['Bezorgen',v('straat')+' '+v('huisnr')+(v('toev')?' '+v('toev'):'')+', '+v('postcode')+' '+v('plaats'),'€ '+DELIVERY,wt].join(' · '):['Afhalen in Wekerom','gratis',wt].join(' · '));
+ out('sum1',way()==='bezorgen'?['Bezorgen',v('straat')+' '+v('huisnr')+(v('toev')?' '+v('toev'):'')+', '+v('postcode')+' '+v('plaats'),'€ '+DELIVERY,wt].join(' · '):['Afhalen in Wekerom',wt].join(' · '));
  out('sum2',[v('naam'),v('email'),v('tel')].concat(E.zakelijk.checked?['zakelijk: '+v('bedrijf')]:[]).join(' · '))}
 function render(){m.setAttribute('data-cur',cur);secs.forEach(function(s){var n=+s.getAttribute('data-step');s.setAttribute('data-st',n===cur?'open':(n<3&&n<=maxR)?'done':'todo')});sums()}
 function hashN(){var x=/^#stap-([123])$/.exec(location.hash);return x?+x[1]:1}
