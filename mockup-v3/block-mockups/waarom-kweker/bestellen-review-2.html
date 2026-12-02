@@ -1896,10 +1896,16 @@ html.fz-js .fz6 .fz-word.is-in text{stroke-dashoffset:0}
   .bs-back{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:0;padding:0 8px 0 0;border:0;background:none;color:var(--color-fg);font:inherit;font-size:var(--t-body);font-weight:600;cursor:pointer}
   .bs-back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   .bsm[data-cur="1"] .bs-back{visibility:hidden}
-  .bs-prog{display:flex;gap:6px}
-  .bs-prog i{display:block;width:22px;height:4px;border-radius:2px;background:rgba(63,74,55,.2);transition:background .3s}
-  .bsm[data-cur="1"] .bs-prog i:nth-child(-n+1),.bsm[data-cur="2"] .bs-prog i:nth-child(-n+2),
-  .bsm[data-cur="3"] .bs-prog i:nth-child(-n+3),.bsm[data-cur="4"] .bs-prog i:nth-child(-n+4),.bsm[data-cur="5"] .bs-prog i{background:#3f4a37}
+  /* the scale (owner, 2 Dec, "2 + 4", after Fable's independent pick of the dots): the coming steps thin rings, the done ones
+     sage dots, the current one a small piece of the "Verder" pill (its glow and hairline) */
+  .bs-prog{display:flex;align-items:center;gap:7px}
+  .bs-prog i{display:block;flex:none;width:8px;height:8px;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1.5px rgba(63,74,55,.42);
+    transition:width .3s,height .3s,background .3s,box-shadow .3s}
+  .bsm[data-cur="1"] .bs-prog i:nth-child(-n+1),.bsm[data-cur="2"] .bs-prog i:nth-child(-n+2),.bsm[data-cur="3"] .bs-prog i:nth-child(-n+3),
+  .bsm[data-cur="4"] .bs-prog i:nth-child(-n+4),.bsm[data-cur="5"] .bs-prog i{background:#a9bb90;box-shadow:none}
+  .bsm[data-cur="1"] .bs-prog i:nth-child(1),.bsm[data-cur="2"] .bs-prog i:nth-child(2),.bsm[data-cur="3"] .bs-prog i:nth-child(3),
+  .bsm[data-cur="4"] .bs-prog i:nth-child(4),.bsm[data-cur="5"] .bs-prog i:nth-child(5){width:30px;height:12px;
+    background:radial-gradient(ellipse 46% 160% at 6% 50%,#b3c39b 0%,transparent 72%),radial-gradient(ellipse 50% 170% at 98% 50%,#e6dcb0 0%,transparent 72%),#d3ddc2;box-shadow:inset 0 0 0 1px rgba(63,74,55,.4)}
   .bsm[data-state="order"] .bs-crumb{display:none}
   .bsm[data-state="order"] .bs-head h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .bsm[data-state="order"] .bs-flow{margin-top:0}

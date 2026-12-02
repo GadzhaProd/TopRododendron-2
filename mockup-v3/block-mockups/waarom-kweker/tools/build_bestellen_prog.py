@@ -9,6 +9,7 @@
 # and the review pages bestellen-prog-review-<k>.html (now, a, b) with a switch at the bottom, the sample order in the
 # cart, "Bezorgen" with the sample address filled, opening on the second step so the scale shows its states; the entry
 # page bestellen-prog-review.html. No numbers on the scale (owner); the step number is read out to screen readers only.
+# Frozen (owner, 2 Dec): the dots were chosen; the checkout's own scale is now "2 + 4" of tools/build_bestellen_dots.py.
 # Usage: python3 tools/build_bestellen_prog.py [dir]
 import pathlib, re, sys
 D = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')

@@ -10,6 +10,8 @@
 #   z · Роза     a dusty rhododendron rose for the current step and the done ones, on the green page
 # Writes bestellen-dots-<k>.html and the review pages bestellen-dots-review-<k>.html (a switch at the bottom, the sample
 # order and address, opening on the third step so done, current and coming dots all show) and bestellen-dots-review.html.
+# Approved (owner, 2 Dec): "2 + 4" (kr) is now the checkout's own scale (tools/bestellen_a.css); this script is frozen,
+# its pages stay as snapshots.
 # Usage: python3 tools/build_bestellen_dots.py [dir]
 import pathlib, re, sys
 D = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')
