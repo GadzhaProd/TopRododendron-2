@@ -109,19 +109,26 @@
     var box = cd && cd.querySelector('.cd-l'); if (!box) return;
     var list = box.querySelector('.cd-ls'), plants = 0, sum = 0;
     list.textContent = '';
-    function row(title, sub, amount, key) {
+    /* a line: what and its price per piece, the amount, then the number with minus and plus (owner, 2 Dec: "плюс-минус
+       тоже в корзине") and a way to remove it; minus stops at 1, removing is "Verwijder" */
+    var MINUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>', PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>';
+    function row(title, sub, qty, amount, key, unit) {
       var li = document.createElement('li'), t = document.createElement('p'), b = document.createElement('b'), s = document.createElement('span'),
-        a = document.createElement('p'), x = document.createElement('button');
+        a = document.createElement('p'), c = document.createElement('div'), q = document.createElement('div'), x = document.createElement('button');
       b.textContent = title; s.textContent = sub; t.appendChild(b); t.appendChild(s);
       a.className = 'cd-am'; a.textContent = eur.format(amount);
+      c.className = 'cd-ctl'; q.className = 'cd-q'; q.setAttribute('role', 'group'); q.setAttribute('aria-label', 'Aantal ' + title);
+      q.innerHTML = '<button type="button" data-dec="' + key + '" aria-label="Eén ' + unit + ' minder"' + (qty <= 1 ? ' disabled' : '') + '>' + MINUS + '</button>'
+        + '<span aria-live="polite">' + qty + '</span><button type="button" data-inc="' + key + '" aria-label="Eén ' + unit + ' meer"' + (qty >= 999 ? ' disabled' : '') + '>' + PLUS + '</button>';
       x.type = 'button'; x.className = 'cd-rm'; x.textContent = 'Verwijder'; x.setAttribute('aria-label', title + ' verwijderen'); x.setAttribute('data-rm', key);
-      li.appendChild(t); li.appendChild(a); li.appendChild(x); list.appendChild(li);
+      c.appendChild(q); c.appendChild(x);
+      li.appendChild(t); li.appendChild(a); li.appendChild(c); list.appendChild(li);
     }
     cart.lines.forEach(function (l, i) {
       plants += l.qty; sum += l.qty * l.price;
-      row(l.qty + ' × ' + l.name, l.size + ', ' + eur.format(l.price) + ' per plant', l.qty * l.price, i);
+      row(l.name + ' ' + l.size, eur.format(l.price) + ' per plant', l.qty, l.qty * l.price, i, 'plant');
     });
-    if (cart.bags) { sum += cart.bags * cart.bagPrice; row(cart.bags + ' × Tuinturf-substraat', 'zak van 40 L, ' + eur.format(cart.bagPrice) + ' per zak', cart.bags * cart.bagPrice, 'bags'); }
+    if (cart.bags) { sum += cart.bags * cart.bagPrice; row('Tuinturf-substraat', 'zak van 40 L, ' + eur.format(cart.bagPrice) + ' per zak', cart.bags, cart.bags * cart.bagPrice, 'bags', 'zak'); }
     var any = cart.lines.length > 0 || cart.bags > 0;
     box.hidden = !any; cd.querySelector('.cd-e').hidden = any;
     box.querySelector('[data-cd-total]').textContent = eur.format(sum);
@@ -135,6 +142,18 @@
     drawCart();
   };
   if (cd) cd.addEventListener('click', function (e) {
+    var pm = e.target.closest('[data-inc],[data-dec]');
+    if (pm) {
+      var up = pm.hasAttribute('data-inc'), key = pm.getAttribute(up ? 'data-inc' : 'data-dec'), d = up ? 1 : -1;
+      if (key === 'bags') cart.bags = Math.min(999, Math.max(1, cart.bags + d));
+      else { var l = cart.lines[parseInt(key, 10)]; if (l) l.qty = Math.min(999, Math.max(1, l.qty + d)); }
+      drawCart();
+      /* the same button keeps the focus; at 1 (minus disabled) it moves to plus */
+      var same = cd.querySelector('[data-' + (up ? 'inc' : 'dec') + '="' + key + '"]');
+      if (same && same.disabled) same = cd.querySelector('[data-' + (up ? 'dec' : 'inc') + '="' + key + '"]');
+      if (same) same.focus();
+      return;
+    }
     var b = e.target.closest('[data-rm]'); if (!b) return;
     var k = b.getAttribute('data-rm');
     if (k === 'bags') cart.bags = 0; else cart.lines.splice(parseInt(k, 10), 1);

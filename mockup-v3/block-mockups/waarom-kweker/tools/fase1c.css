@@ -104,12 +104,21 @@ html.cd-open{overflow:hidden}
 .cd-e[hidden],.cd-l[hidden]{display:none}
 .cd-l{flex:1;display:flex;flex-direction:column;min-height:0;padding:0 clamp(20px,3vw,32px)}
 .cd-ls{flex:1;min-height:0;overflow-y:auto;margin:0;padding:0;list-style:none}
-.cd-ls li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;padding:16px 0 4px;border-bottom:1px solid rgba(20,20,19,.14)}
+.cd-ls li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;padding:16px 0 6px;border-bottom:1px solid rgba(20,20,19,.14)}
 .cd-ls p{margin:0}
 .cd-ls b{display:block;font:600 var(--t-body,16px)/1.4 Manrope,system-ui,sans-serif;color:var(--color-fg)}
 .cd-ls span{display:block;margin-top:1px;font-size:var(--t-small,14px);line-height:1.45;color:var(--color-fg-2)}
 .cd-am{font:600 var(--t-body,16px)/1.4 Manrope,system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--color-fg)}
-.cd-rm{grid-column:1/-1;justify-self:start;height:44px;padding:0;border:0;background:none;color:var(--color-fg-2);font:500 var(--t-small,14px)/1 Manrope,system-ui,sans-serif;
+/* the number: minus, the figure, plus on one quiet tile (the variety page's stepper), "Verwijder" beside it */
+.cd-ctl{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:10px 0 8px}
+.cd-q{display:inline-flex;align-items:center;border-radius:14px;background:#f9f8f5;box-shadow:inset 0 0 0 1px rgba(20,20,19,.12)}
+.cd-q button{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:14px;background:none;color:var(--color-fg);cursor:pointer}
+.cd-q button svg{width:14px;height:14px;stroke-width:1.6}
+.cd-q button:disabled{cursor:default}
+.cd-q button:disabled svg{opacity:.3}
+.cd-q span{min-width:32px;text-align:center;font:500 16px/1 Manrope,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--color-fg)}
+@media (hover:hover){ .cd-q button:not(:disabled):hover{background:#fff} }
+.cd-rm{justify-self:start;height:44px;padding:0;border:0;background:none;color:var(--color-fg-2);font:500 var(--t-small,14px)/1 Manrope,system-ui,sans-serif;
   text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer}
 .cd-sum{padding:18px 0 22px}
 .cd-tot{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0;font:600 var(--t-body,16px)/1.4 Manrope,system-ui,sans-serif;color:var(--color-fg)}
