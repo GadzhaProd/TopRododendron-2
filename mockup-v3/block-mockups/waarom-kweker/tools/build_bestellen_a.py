@@ -123,7 +123,7 @@ DONE2 = ('<div class="bs-say bs-done2" hidden><div class="bs-q"><img src="img/ow
          '<img class="bs-sig" src="img/handtekening-gert-top.svg" alt="Handtekening van Gert Top" width="4804" height="1700" loading="lazy" decoding="async">'
          '<div class="bs-do"><a class="bs-go" href="index.html"><span>Terug naar de homepage</span>' + ARROW + '</a></div>'
          '<p class="bs-mock">Dit is een voorbeeld: er is niets verstuurd en niets betaald.</p></div>')
-RC = ('<div class="bs-rc" hidden><div><h3 data-o="rcwt"></h3><p data-o="rcw1"></p><p data-o="rcw2"></p><p data-o="rcw3"></p></div>'
+RC = ('<div class="bs-rc" hidden><div><h3 data-o="rcwt"></h3><p data-o="rcw1"></p><p data-o="rcw2"></p><p data-o="rcw3"></p><p class="bs-rcw4" data-o="rcw4"></p></div>'
       '<div><h3>Betaling</h3><p data-o="rcp"></p><p data-o="paid"></p></div>'
       # (QA, 2 Dec) a business order: the company, its numbers and the invoice address; and the note, when there is one
       '<div data-rcf hidden><h3>Factuur</h3><p data-o="rcf1"></p><p data-o="rcf2"></p><p data-o="rcf3"></p><p data-o="rcf4"></p></div>'
@@ -131,15 +131,16 @@ RC = ('<div class="bs-rc" hidden><div><h3 data-o="rcwt"></h3><p data-o="rcw1"></
 
 # a private order: the guarantee and the withdrawal right; hidden for a business order (in the card, and on the phone in the
 # receipt above the button)
-GAR = ('<p class="bs-gar" data-private>Met 3&nbsp;maanden <a class="bs-u" href="garantie.html">aangroeigarantie</a>. U&nbsp;kunt kosteloos annuleren; '
-       'na ontvangst heeft u <a class="bs-u" href="/bedenktijd" data-page="Bedenktijd en retour">14&nbsp;dagen bedenktijd</a>.</p>')
+# (text review, owner 3 Dec) one line; "kosteloos annuleren" off
+GAR = ('<p class="bs-gar" data-private>3&nbsp;maanden <a class="bs-u" href="garantie.html">aangroeigarantie</a> en '
+       '<a class="bs-u" href="/bedenktijd" data-page="Bedenktijd en retour">14&nbsp;dagen bedenktijd</a> na ontvangst.</p>')
 # from 25 plants: a price for the whole batch (in the card, and on the phone in the last step's receipt: QA, 2 Dec)
 B25 = ('<p class="bs-gar bs-25" hidden>Bestelt u 25 planten of meer, bijvoorbeeld voor een haag? Dan maken wij een prijs voor de hele partij. '
        f'<a class="bs-u" href="{OFFERTE}">Vraag een offerte aan</a>.</p>')
 SUM = ('<aside class="bs-sum" aria-labelledby="h-sum"><div class="bs-card">'
        '<div class="bs-sh"><div><h2 id="h-sum">Uw bestelling.</h2><span class="bs-cnt"><span data-o="count"></span></span></div>'
        # "Wijzigen" opens the cart drawer (on the phone it shows once the bar is opened)
-       '<button class="bs-edit bs-u" type="button" data-cart>Wijzigen</button>'
+       '<button class="bs-edit bs-u" type="button" data-cart>Wijzig</button>'
        '<button class="bs-tg" type="button" aria-expanded="false" aria-controls="bs-body"><b data-o="total"></b>' + CHEV + '</button></div>'
        '<div class="bs-body" id="bs-body"><ul class="bs-lines"></ul>' + RC +
        '<dl class="bs-tot"><div><dt data-o="subl"></dt><dd data-o="sub"></dd></div>'
@@ -152,15 +153,17 @@ S1 = ('<div class="bs-fs">'
       + field('email', 'E-mailadres', 'email', auto='email')
       + field('tel', 'Telefoonnummer', 'tel', auto='tel', hint='Wij bellen u om de dag af te spreken.')
       + '</div>' + tick('zakelijk', 'Ik bestel zakelijk')
-      + f'<p class="bs-hint bs-b2b">Zakelijk vanaf 25 planten, of op rekening? <a class="bs-u" href="{OFFERTE}">Vraag een offerte aan</a>.</p>'
-      + '<div class="bs-biz" data-biz hidden><p class="bs-hint">U&nbsp;krijgt een factuur op naam van uw bedrijf. De aangroeigarantie geldt voor '
-      'particuliere kopers; controleer de planten bij ontvangst en meld het binnen 8&nbsp;dagen als er iets niet klopt.</p>'
+      # (text review, owner 3 Dec) the company hint one sentence; the 8 days to report a fault move to the business terms;
+      # the batch-quote line only for a business order, after its fields
+      + '<div class="bs-biz" data-biz hidden><p class="bs-hint">U&nbsp;krijgt een factuur op naam van uw bedrijf. '
+      'De aangroeigarantie geldt alleen voor particulieren.</p>'
       '<div class="bs-fs">' + field('bedrijf', 'Bedrijfsnaam', auto='organization', w=True)
       + field('kvk', 'KvK-nummer', req=False, extra=' inputmode="numeric" maxlength="8"')
       + field('btw', 'Btw-nummer', req=False, extra=' maxlength="14"') + '</div>'
       '<div data-inv-ask hidden>' + tick('factuuradres', 'Factuuradres wijkt af van het bezorgadres') + '</div>'
       # (QA point 7, 2 Dec) for pick-up there is no delivery address, so a business order asks for the invoice address
-      '<div data-inv hidden><p class="bs-wl" data-inv-h>Factuuradres</p>' + address('f-') + '</div></div>')
+      '<div data-inv hidden><p class="bs-wl" data-inv-h>Factuuradres</p>' + address('f-') + '</div>'
+      f'<p class="bs-hint bs-b2b">Vanaf 25 planten, of op rekening? <a class="bs-u" href="{OFFERTE}">Vraag een offerte aan</a>.</p></div>')
 
 # (owner, 2 Dec) the delivery line shortened to "In heel Nederland"; pick-up without "Gratis" (it is plainly free; the
 # receipt shows no amount for it either)
@@ -179,7 +182,7 @@ S2 = ('<div class="bs-way" role="radiogroup" aria-labelledby="h-s2" aria-describ
       '<div><dt>Waar</dt><dd><span>Apeldoornseweg, Wekerom</span>'
       f'<a class="bs-go" href="{html.escape(ROUTE)}"{EXT}><span>Route</span>' + ARROW + '</a></dd></div>'
       # (owner's answer, 3 Dec) an order is not picked up on Saturday: the pick-up hours are Monday to Friday
-      '<div><dt>Afhaaltijden</dt><dd><span>ma–vr 08:00–17:00</span><span>op de dag die we samen afspreken</span></dd></div></dl></div>')
+      '<div><dt>Afhaaltijden</dt><dd><span>ma–vr 08:00–17:00, op afspraak</span></dd></div></dl></div>')
 
 # owner, 1-2 Dec: a preferred DAY in a calendar (variant А «Месяц со стрелками», after the 21st.dev calendars 31350
 # "Calendar" by wensity, 16358 "Apple Calendar Picker" and 25128 "Appointment Booking Calendar"; ideas only, our code):
@@ -199,10 +202,10 @@ SW = ('<div class="bs-wk" data-wk>'
       '<div class="w4-hd" aria-hidden="true"><span>ma</span><span>di</span><span>wo</span><span>do</span><span>vr</span><span>za</span><span>zo</span></div>'
       '<div class="w4-grs"></div><div class="w-sum" hidden><p aria-live="polite"></p>'
       '<button class="w-clr" type="button">Wissen</button></div></div></div>'
-      '<p class="bs-hint" id="h-wkh">Geen dag gekozen? Dan zo snel mogelijk, meestal binnen een week. De precieze dag spreken we telefonisch met u af.</p></div>')
+      '<p class="bs-hint" id="h-wkh">Geen dag gekozen? Dan zo snel mogelijk, meestal binnen een week.</p></div>')
 
 S3 = ('<div class="bs-pay" role="radiogroup" aria-labelledby="h-s3">'
-      + pay('ideal', 'iDEAL | Wero', 'U&nbsp;betaalt direct, in de omgeving van uw eigen bank.', icons=('ideal',), checked=True)
+      + pay('ideal', 'iDEAL | Wero', 'U&nbsp;betaalt direct via uw eigen bank.', icons=('ideal',), checked=True)
       + pay('overschrijving', 'Per overschrijving', 'U&nbsp;krijgt onze rekeninggegevens in de bevestiging. Wij rooien zodra uw betaling binnen is.')
       + pay('ontvangst', 'Bij ontvangst', 'U&nbsp;betaalt met pin of contant, bij bezorgen of afhalen.', 'pin of contant')
       + '</div>')
@@ -211,7 +214,7 @@ S4 = ('<div class="bs-note"><button class="bs-nt bs-u" type="button" aria-expand
       '<div class="bs-fs" id="bs-nf" hidden><div class="bs-f w" data-f="opmerking">'
       '<label for="opmerking">Opmerking <i>(optioneel)</i></label>'
       '<textarea id="opmerking" name="opmerking" rows="3" aria-describedby="h-opmerking"></textarea>'
-      '<p class="bs-hint" id="h-opmerking">Bijvoorbeeld een latere datum, een smalle straat, of waar wij de planten kunnen neerzetten.</p></div></div></div>')
+      '<p class="bs-hint" id="h-opmerking">Bijvoorbeeld een smalle straat, of waar wij de planten kunnen neerzetten.</p></div></div></div>')
 
 # the end: the total (below 1024 px), when and how the customer pays, the terms, then the button
 # below 1024 px the order stands here once more as an open receipt, directly above the button (BW 6:230v lid 2: the main
@@ -221,20 +224,22 @@ END = ('<div class="bs-end">'
        # the receipt on the phone, each with "Wijzig" (back to that step; "Verder" then returns here)
        '<dl class="bs-rv">'
        '<div><dt data-o="rvl1"></dt><dd><span data-o="rv1"></span><button class="bs-wz bs-u" type="button" data-wz="1" aria-label="Wijzig: bezorgen of afhalen">Wijzig</button></dd></div>'
-       '<div><dt>Wanneer</dt><dd><span data-o="rv2"></span><button class="bs-wz bs-u" type="button" data-wz="2" aria-label="Wijzig: wanneer">Wijzig</button></dd></div>'
+       '<div><dt>Voorkeur</dt><dd><span data-o="rv2"></span><button class="bs-wz bs-u" type="button" data-wz="2" aria-label="Wijzig: voorkeur">Wijzig</button></dd></div>'
        '<div><dt>Gegevens</dt><dd><span data-o="rv3"></span><button class="bs-wz bs-u" type="button" data-wz="3" aria-label="Wijzig: uw gegevens">Wijzig</button></dd></div>'
-       '<div><dt>Betalen</dt><dd><span data-o="rv4"></span><button class="bs-wz bs-u" type="button" data-wz="4" aria-label="Wijzig: betalen">Wijzig</button></dd></div>'
        '</dl>'
        '<div class="bs-rcp"><div class="bs-rh"><span>U bestelt</span>'
-       '<button class="bs-edit bs-u" type="button" data-cart>Wijzigen</button></div><ul class="bs-lines"></ul>'
+       '<button class="bs-edit bs-u" type="button" data-cart>Wijzig</button></div><ul class="bs-lines"></ul>'
        '<dl class="bs-tot"><div><dt data-o="subl"></dt><dd data-o="sub"></dd></div>'
        '<div><dt data-o="wayl"></dt><dd data-o="wayp"></dd></div>'
        '<div class="bs-total"><dt>Totaal<i>inclusief btw</i></dt><dd data-o="total"></dd></div></dl>'
        + GAR + B25 + '</div>'
-       '<p class="bs-paid" data-o="pay" aria-live="polite"></p>'
+       '<div class="bs-pl2"><p class="bs-paid" data-o="pay" aria-live="polite"></p>'
+       '<button class="bs-wz bs-u" type="button" data-wz="4" aria-label="Wijzig: betalen">Wijzig</button></div>'
+       # (text review, owner 3 Dec) the terms line in two lines, both links kept
        '<p class="bs-legal">Met uw bestelling gaat u akkoord met onze <a class="bs-u" href="/voorwaarden" data-page="Algemene voorwaarden">algemene voorwaarden</a>. '
-       'Uw gegevens gebruiken wij voor uw bestelling en de garantie; lees onze <a class="bs-u" href="/privacy" data-page="Privacy">privacyverklaring</a>.</p>'
+       'Zie ook onze <a class="bs-u" href="/privacy" data-page="Privacy">privacyverklaring</a>.</p>'
        '<div class="bs-send"><button class="bs-pill" type="submit">Bestellen en betalen</button></div>'
+       # under the button the phone number only on desktop (owner, 3 Dec: on the phone it is in the header)
        f'<p class="bs-ask">Vragen? Bel {TELA}.</p>'
        '<p class="bs-err" id="e-send" aria-live="polite"></p></div>')
 
@@ -314,7 +319,7 @@ function hol(a){var y=a.getFullYear(),md=(a.getMonth()+1)*100+a.getDate(),e=east
  return md===101||md===kd||md===505||md===1225||md===1226||dd===-2||dd===1||dd===39||dd===50}
 function opt(v,parts,box,cls){var l=document.createElement('label'),i=document.createElement('input'),sp=document.createElement('span');i.type='radio';i.name='week';i.value=v;
  if(cls)l.className=cls;parts.forEach(function(p,k){var e=document.createElement(k===0?'b':'small');e.textContent=p;sp.appendChild(e)});l.appendChild(i);l.appendChild(sp);(box||wg).appendChild(l);return l}
-/*wk-gen*/(function(){var d=mon0(),end=plus(d,55),cal=wg.querySelector('.w4-cal'),capE=cal.querySelector('.w4-cap'),prev=cal.querySelector('[data-prev]'),next=cal.querySelector('[data-next]'),grs=cal.querySelector('.w4-grs'),sum=cal.querySelector('.w-sum'),months=[],cur=0;function cap(t){return t.charAt(0).toUpperCase()+t.slice(1)}function dead(gr,t,we){var x=document.createElement('span');x.className='w4-x'+(we?' w4-we':'');x.textContent=t;x.setAttribute('aria-hidden','true');gr.appendChild(x)}for(var mi=0;;mi++){var m1=new Date(d.getFullYear(),d.getMonth()+mi,1,12);if(m1>end)break;var gr=document.createElement('div');gr.className='w4-gr';gr.setAttribute('data-m',mi);for(var e=0;e<(m1.getDay()+6)%7;e++)dead(gr,'',false);var dim=new Date(m1.getFullYear(),m1.getMonth()+1,0,12).getDate();for(var dd=1;dd<=dim;dd++){var a=new Date(m1.getFullYear(),m1.getMonth(),dd,12),wd=a.getDay();if(a>=d&&a<=end&&wd>0&&wd<6&&!hol(a)){var l=opt(dayInfo(a).v,[String(dd)],gr,'w3-d');l.querySelector('input').setAttribute('aria-label',DAYL[wd]+' '+dd+' '+MONL[a.getMonth()])}else dead(gr,String(dd),wd===0||wd===6||hol(a))}grs.appendChild(gr);months.push(m1)}function show(i){cur=i;[].forEach.call(grs.children,function(g){g.hidden=+g.getAttribute('data-m')!==i});capE.textContent=cap(MONL[months[i].getMonth()])+' '+months[i].getFullYear();prev.disabled=i===0;next.disabled=i===months.length-1}prev.addEventListener('click',function(){show(cur-1)});next.addEventListener('click',function(){show(cur+1)});var sumP=sum.querySelector('p'),was=null;function upd(){var x=WK[E.week.value];sum.hidden=!(x&&x.m);if(x&&x.m)sumP.textContent='Voorkeur: '+x.m}function clear(){var c=wg.querySelector('input:checked');if(c){c.checked=false;c.dispatchEvent(new Event('change',{bubbles:true}))}}sum.querySelector('button').addEventListener('click',function(){clear();var fi=grs.querySelector('.w4-gr:not([hidden]) input');if(fi)fi.focus()});grs.addEventListener('pointerdown',function(e){var l=e.target.closest('label');was=l&&l.querySelector('input').checked?l:null});grs.addEventListener('click',function(e){var l=e.target.closest('label');if(l&&l===was){e.preventDefault();was=null;clear();l.querySelector('input').focus()}});f.addEventListener('change',function(e){if(e.target.name==='week')upd()});show(0);setTimeout(function(){var c=wg.querySelector('.w4-gr input:checked');if(c)show(+c.closest('.w4-gr').getAttribute('data-m'));upd()},0)})();/*/wk-gen*/
+/*wk-gen*/(function(){var d=mon0(),end=plus(d,55),cal=wg.querySelector('.w4-cal'),capE=cal.querySelector('.w4-cap'),prev=cal.querySelector('[data-prev]'),next=cal.querySelector('[data-next]'),grs=cal.querySelector('.w4-grs'),sum=cal.querySelector('.w-sum'),months=[],cur=0;function cap(t){return t.charAt(0).toUpperCase()+t.slice(1)}function dead(gr,t,we){var x=document.createElement('span');x.className='w4-x'+(we?' w4-we':'');x.textContent=t;x.setAttribute('aria-hidden','true');gr.appendChild(x)}for(var mi=0;;mi++){var m1=new Date(d.getFullYear(),d.getMonth()+mi,1,12);if(m1>end)break;var gr=document.createElement('div');gr.className='w4-gr';gr.setAttribute('data-m',mi);for(var e=0;e<(m1.getDay()+6)%7;e++)dead(gr,'',false);var dim=new Date(m1.getFullYear(),m1.getMonth()+1,0,12).getDate();for(var dd=1;dd<=dim;dd++){var a=new Date(m1.getFullYear(),m1.getMonth(),dd,12),wd=a.getDay();if(a>=d&&a<=end&&wd>0&&wd<6&&!hol(a)){var l=opt(dayInfo(a).v,[String(dd)],gr,'w3-d');l.querySelector('input').setAttribute('aria-label',DAYL[wd]+' '+dd+' '+MONL[a.getMonth()])}else dead(gr,String(dd),wd===0||wd===6||hol(a))}grs.appendChild(gr);months.push(m1)}function show(i){cur=i;[].forEach.call(grs.children,function(g){g.hidden=+g.getAttribute('data-m')!==i});capE.textContent=cap(MONL[months[i].getMonth()])+' '+months[i].getFullYear();prev.disabled=i===0;next.disabled=i===months.length-1}prev.addEventListener('click',function(){show(cur-1)});next.addEventListener('click',function(){show(cur+1)});var sumP=sum.querySelector('p'),was=null;function upd(){var x=WK[E.week.value];sum.hidden=!(x&&x.m);if(x&&x.m)sumP.textContent='Voorkeur: '+x.m;document.getElementById('h-wkh').hidden=!!(x&&x.m)}function clear(){var c=wg.querySelector('input:checked');if(c){c.checked=false;c.dispatchEvent(new Event('change',{bubbles:true}))}}sum.querySelector('button').addEventListener('click',function(){clear();var fi=grs.querySelector('.w4-gr:not([hidden]) input');if(fi)fi.focus()});grs.addEventListener('pointerdown',function(e){var l=e.target.closest('label');was=l&&l.querySelector('input').checked?l:null});grs.addEventListener('click',function(e){var l=e.target.closest('label');if(l&&l===was){e.preventDefault();was=null;clear();l.querySelector('input').focus()}});f.addEventListener('change',function(e){if(e.target.name==='week')upd()});show(0);setTimeout(function(){var c=wg.querySelector('.w4-gr input:checked');if(c)show(+c.closest('.w4-gr').getAttribute('data-m'));upd()},0)})();/*/wk-gen*/
 function week(){return WK[E.week.value]||null}
 function all(q){return [].slice.call(m.querySelectorAll(q))}
 function out(k,t){all('[data-o="'+k+'"]').forEach(function(e){e.textContent=t})}
@@ -370,7 +375,7 @@ function draw(){
  out('count',[plants?plants+(plants===1?' plant':' planten'):'',c.bags?c.bags+(c.bags===1?' zak':' zakken')+' substraat':''].filter(Boolean).join(', '));
  out('sub',eur.format(sum));out('subl',!c.lines.length?'Substraat':c.bags?'Planten en substraat':'Planten');
  var wk=week();
- out('wayl',!w?'Bezorgen of afhalen':(del?'Bezorgen':'Afhalen')+(wk?wk.s:del?'':' in Wekerom'));out('wayp',del?eur.format(DELIVERY):pick?'':'nog te kiezen');   /* pick-up: no amount, no "Gratis" (owner, 2 Dec) */
+ out('wayl',!w?'Bezorgen of afhalen':del?'Bezorgen':'Afhalen in Wekerom');out('wayp',del?eur.format(DELIVERY):pick?'':'nog te kiezen');   /* pick-up: no amount, no "Gratis" (owner, 2 Dec) */
  out('total',t);
  tg.setAttribute('aria-label','Uw bestelling '+(tg.getAttribute('aria-expanded')==='true'?'verbergen':'tonen')+', totaal '+t);
  all('[data-way]').forEach(function(e){e.hidden=e.getAttribute('data-way')!==w});
@@ -384,10 +389,10 @@ function draw(){
  out('pay',!w?'':pay==='ideal'?'U betaalt nu '+t+' met iDEAL.':pay==='overschrijving'?'U betaalt '+t+' per overschrijving, binnen 7 dagen.':
   'U betaalt '+t+(del?' bij bezorging':' bij het afhalen')+', met pin of contant.');
  /* "Na uw bestelling.": worded for the choice */
- out('st1','Wij bellen u binnen één werkdag '+(wk&&wk.call?wk.call:'om de dag'+(del?' van bezorgen':pick?' van afhalen':'')+' af te spreken')+'.');
+ out('st1','Wij bellen u binnen één werkdag om de dag af te spreken.');
  out('st2',pick?'Wij rooien uw planten en zetten ze voor u klaar.':'Wij rooien uw planten vlak voor de levering, met kluit.');
  sums();
- out('st3',wk?(del?'Wij bezorgen op de dag die we samen afspreken.':'U haalt ze af op de dag die we samen afspreken, op ons veld in Wekerom.'):
+ out('st3',wk?(del?'Wij bezorgen op de afgesproken dag.':'U haalt ze af op de afgesproken dag, op ons veld in Wekerom.'):
   del?'Meestal bezorgen wij binnen een week.':pick?'Meestal haalt u ze binnen een week af, op ons veld in Wekerom.':'Meestal binnen een week: bezorgd, of afgehaald in Wekerom.');
  fold();
 }
@@ -462,9 +467,9 @@ function sums(){var v=function(k){return E[k].value.trim()};
  var del=way()==='bezorgen';
  out('rvl1',del?'Bezorgen':'Afhalen');
  out('rv1',del?v('straat')+' '+v('huisnr')+(v('toev')?' '+v('toev'):'')+', '+v('postcode')+' '+v('plaats'):'Op ons veld in Wekerom');
- out('rv2',wk&&wk.m?'Liefst '+wk.m:'Zo snel mogelijk');
+ out('rv2',wk&&wk.m?wk.m:'Zo snel mogelijk');
  out('rv3',[E.zakelijk.checked?v('bedrijf'):'',v('naam'),v('email'),v('tel')].filter(Boolean).join(' · '));
- out('rv4',{ideal:'iDEAL | Wero',overschrijving:'Per overschrijving',ontvangst:'Bij ontvangst, pin of contant'}[E.betalen.value]||'')}
+}
 function render(){m.setAttribute('data-cur',cur);secs.forEach(function(s){var n=+s.getAttribute('data-step');s.setAttribute('data-st',n===cur?'open':(n<LAST&&n<=maxR)?'done':'todo')});out('stap','Stap '+cur+' van '+LAST);sums()}
 function hashN(){var x=/^#stap-([1-5])$/.exec(location.hash);return x?+x[1]:1}
 var ret=0,stack=[],pushing=0;                                            /* ret: the overview to return to after "Wijzig"; stack: this page's steps in the history */
@@ -505,15 +510,14 @@ f.addEventListener('submit',function(e){e.preventDefault();
  var del=w==='bezorgen',pay=E.betalen.value,t=eur.format(total);
  out('email',E.email.value.trim());
  var wk=week();
- out('next','Wij bellen u binnen één werkdag '+(wk&&wk.call?wk.call:'om de dag van '+(del?'bezorgen':'afhalen')+' af te spreken')+'. '+
-  (del?'Wij rooien uw planten vlak voor de levering.':'U haalt uw planten af op ons veld aan de Apeldoornseweg in Wekerom.'));
+ out('next','Wij bellen u binnen één werkdag om de dag af te spreken.');
  var nr='TR-'+(10000+Math.floor(Math.random()*90000));out('nr',nr);
- out('paid',pay==='ideal'?'U heeft '+t+' betaald met iDEAL.':pay==='overschrijving'?'Maak '+t+' binnen 7 dagen over naar '+IBAN+' t.n.v. Top Rhododendrons, onder vermelding van '+nr+'.':
-  'U betaalt '+t+(del?' bij bezorging':' bij het afhalen')+', met pin of contant.');
+ out('paid',pay==='ideal'?'Betaald met iDEAL.':pay==='overschrijving'?'Maak '+t+' binnen 7 dagen over naar '+IBAN+' t.n.v. Top Rhododendrons, onder vermelding van '+nr+'.':
+  'U betaalt'+(del?' bij bezorging':' bij het afhalen')+', met pin of contant.');
   var v=function(k){return E[k].value.trim()};
  out('rcwt',del?'Bezorgadres':'Afhalen');out('rcw1',del?v('naam'):'Apeldoornseweg, Wekerom');
  out('rcw2',del?v('straat')+' '+v('huisnr')+(v('toev')?' '+v('toev'):''):'');out('rcw3',del?v('postcode')+' '+v('plaats'):'');
- out('rcp',pay==='ideal'?'iDEAL | Wero':pay==='overschrijving'?'Per overschrijving':'Bij ontvangst');
+ out('rcp',pay==='overschrijving'?'Per overschrijving':'');out('rcw4',wk&&wk.m?'Voorkeur: '+wk.m:'Zo snel mogelijk');
  var biz=E.zakelijk.checked,inv=biz&&(!del||E.factuuradres.checked),nums=[v('kvk')?'KvK '+v('kvk'):'',v('btw')?'btw '+v('btw').toUpperCase():''].filter(Boolean).join(' · ');
  m.querySelector('[data-rcf]').hidden=!biz;
  out('rcf1',biz?v('bedrijf'):'');out('rcf2',nums);

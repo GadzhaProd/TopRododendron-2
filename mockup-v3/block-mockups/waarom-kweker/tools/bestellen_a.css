@@ -448,3 +448,22 @@
 [data-inv] > .bs-wl{margin:4px 0 10px}
 .bs-rc [data-rcf] p:first-of-type,.bs-rc [data-rcn] p{font-weight:600;color:var(--color-fg)}
 .bs-rc [data-rcn] p{font-weight:400;white-space:pre-line}
+
+/* ---------- text review (Fable, owner 3 Dec) ---------- */
+/* the payment line with its "Wijzig" (phone); on desktop the line alone */
+.bs-pl2{display:flex;align-items:baseline;justify-content:space-between;column-gap:16px}
+.bs-pl2 .bs-wz{display:none}
+@media (max-width:1023px){
+  .bs-pl2{margin-top:18px}
+  .bs-pl2 .bs-paid{margin-top:0}
+  .bs-pl2 .bs-wz{display:inline-flex;align-items:center;flex:none;min-width:44px;min-height:44px;margin:-12px 0;justify-content:flex-end}
+  .bs-ask{display:none}                                    /* the phone number is in the header */
+}
+/* the size on the line of the name, also on the phone */
+@media (max-width:519px){ .bs-lines b{display:inline} .bs-lines b + span{display:inline;margin:0 0 0 4px} }
+/* the business fields: the hint, the fields and the batch line with room between them */
+.bs-biz > .bs-hint{margin:6px 0 16px}
+.bs-biz .bs-b2b{margin-top:16px}
+/* the confirmation: no breadcrumb; the preferred day on the address card */
+.bsm[data-state="done"] .bs-crumb{display:none}
+.bs-rc .bs-rcw4{margin-top:4px}
