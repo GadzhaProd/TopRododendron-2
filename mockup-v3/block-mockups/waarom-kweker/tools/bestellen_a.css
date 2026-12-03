@@ -356,8 +356,9 @@
 .w3-d > span::before{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:transparent;transition:background .2s}
 .w3-d b{position:relative;font-family:'Newsreader',Georgia,serif;font-optical-sizing:auto;font-variant-numeric:lining-nums;font-weight:500;font-size:20px;line-height:1;color:var(--color-fg)}
 .w3-mo{position:relative;margin-top:2px;font-size:11px;line-height:1;font-weight:600;letter-spacing:.02em;color:var(--bs-moss)}
-.w3-d input:checked + span::before{background:#3f4a37}
-.w3-d input:checked + span b,.w3-d input:checked + span .w3-mo{color:#f1efe8}
+/* the chosen day (owner, 3 Dec): the Verder pill's glow with a hairline, dark figures (was the dark moss) */
+.w3-d input:checked + span::before{background:radial-gradient(ellipse 46% 160% at 6% 50%,#b3c39b 0%,transparent 72%),radial-gradient(ellipse 50% 170% at 98% 50%,#e6dcb0 0%,transparent 72%),#d3ddc2;box-shadow:inset 0 0 0 1px rgba(63,74,55,.45)}
+.w3-d input:checked + span b,.w3-d input:checked + span .w3-mo{color:#20261c}
 .w3 input:focus-visible + span{outline:2px solid var(--bs-moss);outline-offset:2px;border-radius:14px}
 @media (hover:hover){ .w3-d:hover > input:not(:checked):not(:disabled) + span::before{background:#e6eadf} }
 @media (min-width:520px){ .w3-cal{max-width:420px} }
