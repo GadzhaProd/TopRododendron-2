@@ -51,6 +51,9 @@ tail, n5 = re.subn(r'<a class="mm-cta" href="assortiment.html">Bestellen</a>', '
 assert n3 == 1 and n4 + n5 == 1 and '>Bestellen</a>' not in head + tail
 
 DELIVERY = 75
+# PLACEHOLDER (owner, 3 Dec: "можем сделать фейковые, потом дать нормального"): the bank account for a transfer is a sample
+# number until the owner gives his own (docs/anketa-vladelca.md)
+IBAN = 'NL91 ABNA 0417 1643 00'
 assert '75' in calc3.BEZORGEN[1] and calc3.BAG == 16.5
 ROUTE = 'https://www.google.com/maps/dir/?api=1&destination=52.0914891%2C5.7283254'
 assert ROUTE.replace('&', '&amp;') in s or ROUTE in s
@@ -111,7 +114,7 @@ HEAD = ('<section class="bs-head" aria-labelledby="h-bs"><div class="in">'
 # the confirmation (the receipt idea of 21st.dev 30337, in our language): number, e-mail and the next step; then the order
 # card as the receipt (its lines, two small cards for the address or the pick-up and for the payment, the total); then the
 # nursery, the way home and the mock note. On desktop the words stand left of the receipt.
-DONE1 = ('<div class="bs-say bs-done" role="status" hidden><p>Bestelnummer TR-10482. U&nbsp;krijgt een bevestiging op <b data-o="email"></b>.</p>'
+DONE1 = ('<div class="bs-say bs-done" role="status" hidden><p>Bestelnummer <span data-o="nr"></span>. U&nbsp;krijgt een bevestiging op <b data-o="email"></b>.</p>'
          '<p data-o="next"></p></div>')
 assert all((D / 'img' / n).exists() for n in ('owner-portrait-m.webp', 'handtekening-gert-top.svg', 'hero-field.jpg'))
 DONE2 = ('<div class="bs-say bs-done2" hidden><div class="bs-q"><img src="img/owner-portrait-m.webp" alt="Gert Top, oprichter en kweker" '
@@ -175,7 +178,8 @@ S2 = ('<div class="bs-way" role="radiogroup" aria-labelledby="h-s2" aria-describ
       'width="2048" height="1143" loading="lazy" decoding="async"><dl class="bs-pick">'
       '<div><dt>Waar</dt><dd><span>Apeldoornseweg, Wekerom</span>'
       f'<a class="bs-go" href="{html.escape(ROUTE)}"{EXT}><span>Route</span>' + ARROW + '</a></dd></div>'
-      '<div><dt>Open</dt><dd><span>ma–vr 08:00–17:00</span><span>za 09:00–13:00</span></dd></div></dl></div>')
+      # (owner's answer, 3 Dec) an order is not picked up on Saturday: the pick-up hours are Monday to Friday
+      '<div><dt>Afhaaltijden</dt><dd><span>ma–vr 08:00–17:00</span><span>op de dag die we samen afspreken</span></dd></div></dl></div>')
 
 # owner, 1-2 Dec: a preferred DAY in a calendar (variant А «Месяц со стрелками», after the 21st.dev calendars 31350
 # "Calendar" by wensity, 16358 "Apple Calendar Picker" and 25128 "Appointment Booking Calendar"; ideas only, our code):
@@ -281,7 +285,7 @@ SAMPLE = [{'name': 'Catawbiense Boursault', 'size': '40–50 cm', 'qty': 1, 'pri
 assert all(l['name'] in PH for l in SAMPLE)
 
 JS = r"""<script id="bestellen-a-js">(function(){
-var SAMPLE=__SAMPLE__,DELIVERY=__DELIVERY__;
+var SAMPLE=__SAMPLE__,DELIVERY=__DELIVERY__,IBAN='__IBAN__',THANKS='bestellen-bedankt.html';
 var m=document.querySelector('.bsm');if(!m)return;
 var h1=m.querySelector('h1'),flow=m.querySelector('.bs-flow'),empty=m.querySelector('.bs-empty'),done=m.querySelector('.bs-done'),
  f=m.querySelector('.bs-form'),lists=all('.bs-lines'),tg=m.querySelector('.bs-tg'),cd=document.getElementById('winkelwagen'),
@@ -301,9 +305,16 @@ function range(a,e){return a.getMonth()===e.getMonth()?a.getDate()+'–'+e.getDa
 function wkInfo(a){var w=isoW(a),r=range(a,plus(a,4));WK[w.y+'-W'+w.n]={s:' in week '+w.n,t:'week '+w.n,call:'om een dag in week '+w.n+' ('+r+') af te spreken'};return{v:w.y+'-W'+w.n,n:w.n,r:r}}
 function dayInfo(a){var v=a.getFullYear()+'-'+(a.getMonth()+1)+'-'+a.getDate(),sh=DAY[a.getDay()]+' '+a.getDate()+' '+MON[a.getMonth()];
  var lg=DAYL[a.getDay()]+' '+a.getDate()+' '+MONL[a.getMonth()];WK[v]={s:', liefst '+sh,t:'liefst '+sh,d:lg,m:DAY[a.getDay()]+' '+a.getDate()+' '+MONL[a.getMonth()],call:'om de dag af te spreken; uw voorkeur is '+lg};return{v:v}}
+/* the Dutch public holidays (owner's answer, 3 Dec: "не возим по праздникам"; frost is rare): New Year, Good Friday,
+   Easter Monday, King's Day (26 April when the 27th is a Sunday), Liberation Day, Ascension, Whit Monday, Christmas */
+function easter(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),
+ h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,mm=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*mm+114)/31),da=((h+l-7*mm+114)%31)+1;
+ return new Date(y,mo-1,da,12)}
+function hol(a){var y=a.getFullYear(),md=(a.getMonth()+1)*100+a.getDate(),e=easter(y),dd=Math.round((a-e)/864e5),kd=new Date(y,3,27,12).getDay()===0?426:427;
+ return md===101||md===kd||md===505||md===1225||md===1226||dd===-2||dd===1||dd===39||dd===50}
 function opt(v,parts,box,cls){var l=document.createElement('label'),i=document.createElement('input'),sp=document.createElement('span');i.type='radio';i.name='week';i.value=v;
  if(cls)l.className=cls;parts.forEach(function(p,k){var e=document.createElement(k===0?'b':'small');e.textContent=p;sp.appendChild(e)});l.appendChild(i);l.appendChild(sp);(box||wg).appendChild(l);return l}
-/*wk-gen*/(function(){var d=mon0(),end=plus(d,55),cal=wg.querySelector('.w4-cal'),capE=cal.querySelector('.w4-cap'),prev=cal.querySelector('[data-prev]'),next=cal.querySelector('[data-next]'),grs=cal.querySelector('.w4-grs'),sum=cal.querySelector('.w-sum'),months=[],cur=0;function cap(t){return t.charAt(0).toUpperCase()+t.slice(1)}function dead(gr,t,we){var x=document.createElement('span');x.className='w4-x'+(we?' w4-we':'');x.textContent=t;x.setAttribute('aria-hidden','true');gr.appendChild(x)}for(var mi=0;;mi++){var m1=new Date(d.getFullYear(),d.getMonth()+mi,1,12);if(m1>end)break;var gr=document.createElement('div');gr.className='w4-gr';gr.setAttribute('data-m',mi);for(var e=0;e<(m1.getDay()+6)%7;e++)dead(gr,'',false);var dim=new Date(m1.getFullYear(),m1.getMonth()+1,0,12).getDate();for(var dd=1;dd<=dim;dd++){var a=new Date(m1.getFullYear(),m1.getMonth(),dd,12),wd=a.getDay();if(a>=d&&a<=end&&wd>0&&wd<6){var l=opt(dayInfo(a).v,[String(dd)],gr,'w3-d');l.querySelector('input').setAttribute('aria-label',DAYL[wd]+' '+dd+' '+MONL[a.getMonth()])}else dead(gr,String(dd),wd===0||wd===6)}grs.appendChild(gr);months.push(m1)}function show(i){cur=i;[].forEach.call(grs.children,function(g){g.hidden=+g.getAttribute('data-m')!==i});capE.textContent=cap(MONL[months[i].getMonth()])+' '+months[i].getFullYear();prev.disabled=i===0;next.disabled=i===months.length-1}prev.addEventListener('click',function(){show(cur-1)});next.addEventListener('click',function(){show(cur+1)});var sumP=sum.querySelector('p'),was=null;function upd(){var x=WK[E.week.value];sum.hidden=!(x&&x.m);if(x&&x.m)sumP.textContent='Voorkeur: '+x.m}function clear(){var c=wg.querySelector('input:checked');if(c){c.checked=false;c.dispatchEvent(new Event('change',{bubbles:true}))}}sum.querySelector('button').addEventListener('click',function(){clear();var fi=grs.querySelector('.w4-gr:not([hidden]) input');if(fi)fi.focus()});grs.addEventListener('pointerdown',function(e){var l=e.target.closest('label');was=l&&l.querySelector('input').checked?l:null});grs.addEventListener('click',function(e){var l=e.target.closest('label');if(l&&l===was){e.preventDefault();was=null;clear();l.querySelector('input').focus()}});f.addEventListener('change',function(e){if(e.target.name==='week')upd()});show(0);setTimeout(function(){var c=wg.querySelector('.w4-gr input:checked');if(c)show(+c.closest('.w4-gr').getAttribute('data-m'));upd()},0)})();/*/wk-gen*/
+/*wk-gen*/(function(){var d=mon0(),end=plus(d,55),cal=wg.querySelector('.w4-cal'),capE=cal.querySelector('.w4-cap'),prev=cal.querySelector('[data-prev]'),next=cal.querySelector('[data-next]'),grs=cal.querySelector('.w4-grs'),sum=cal.querySelector('.w-sum'),months=[],cur=0;function cap(t){return t.charAt(0).toUpperCase()+t.slice(1)}function dead(gr,t,we){var x=document.createElement('span');x.className='w4-x'+(we?' w4-we':'');x.textContent=t;x.setAttribute('aria-hidden','true');gr.appendChild(x)}for(var mi=0;;mi++){var m1=new Date(d.getFullYear(),d.getMonth()+mi,1,12);if(m1>end)break;var gr=document.createElement('div');gr.className='w4-gr';gr.setAttribute('data-m',mi);for(var e=0;e<(m1.getDay()+6)%7;e++)dead(gr,'',false);var dim=new Date(m1.getFullYear(),m1.getMonth()+1,0,12).getDate();for(var dd=1;dd<=dim;dd++){var a=new Date(m1.getFullYear(),m1.getMonth(),dd,12),wd=a.getDay();if(a>=d&&a<=end&&wd>0&&wd<6&&!hol(a)){var l=opt(dayInfo(a).v,[String(dd)],gr,'w3-d');l.querySelector('input').setAttribute('aria-label',DAYL[wd]+' '+dd+' '+MONL[a.getMonth()])}else dead(gr,String(dd),wd===0||wd===6||hol(a))}grs.appendChild(gr);months.push(m1)}function show(i){cur=i;[].forEach.call(grs.children,function(g){g.hidden=+g.getAttribute('data-m')!==i});capE.textContent=cap(MONL[months[i].getMonth()])+' '+months[i].getFullYear();prev.disabled=i===0;next.disabled=i===months.length-1}prev.addEventListener('click',function(){show(cur-1)});next.addEventListener('click',function(){show(cur+1)});var sumP=sum.querySelector('p'),was=null;function upd(){var x=WK[E.week.value];sum.hidden=!(x&&x.m);if(x&&x.m)sumP.textContent='Voorkeur: '+x.m}function clear(){var c=wg.querySelector('input:checked');if(c){c.checked=false;c.dispatchEvent(new Event('change',{bubbles:true}))}}sum.querySelector('button').addEventListener('click',function(){clear();var fi=grs.querySelector('.w4-gr:not([hidden]) input');if(fi)fi.focus()});grs.addEventListener('pointerdown',function(e){var l=e.target.closest('label');was=l&&l.querySelector('input').checked?l:null});grs.addEventListener('click',function(e){var l=e.target.closest('label');if(l&&l===was){e.preventDefault();was=null;clear();l.querySelector('input').focus()}});f.addEventListener('change',function(e){if(e.target.name==='week')upd()});show(0);setTimeout(function(){var c=wg.querySelector('.w4-gr input:checked');if(c)show(+c.closest('.w4-gr').getAttribute('data-m'));upd()},0)})();/*/wk-gen*/
 function week(){return WK[E.week.value]||null}
 function all(q){return [].slice.call(m.querySelectorAll(q))}
 function out(k,t){all('[data-o="'+k+'"]').forEach(function(e){e.textContent=t})}
@@ -311,8 +322,18 @@ function read(){try{var c=JSON.parse(sessionStorage.getItem('tb-cart'));if(c&&c.
 /* review: ?voorbeeld=1 fills an empty cart with a sample, through the cart's own function */
 var c0=read();
 if(/[?&]voorbeeld=1\b/.test(location.search)&&!c0.lines.length&&!c0.bags&&typeof window.tbCartAdd==='function')SAMPLE.forEach(function(l){window.tbCartAdd(l)});
+/* the confirmation page (bestellen-bedankt.html): the order's snapshot from this tab, nothing else of the checkout runs */
+function thanks(){var S=null;try{S=JSON.parse(sessionStorage.getItem('tb-order'))}catch(e){}
+ if(!S){m.setAttribute('data-state','empty');empty.hidden=false;flow.hidden=true;h1.textContent='Er is geen bestelling gevonden.';
+  empty.querySelector('p').textContent='Bestellen gaat via de winkelwagen: kies een soort en een maat.';return}
+ S.lines.forEach(function(l){row(l[0],l[1],l[2],l[3])});
+ Object.keys(S.o).forEach(function(k){out(k,S.o[k])});
+ all('[data-private]').forEach(function(e){e.hidden=S.biz});all('.bs-25').forEach(function(e){e.hidden=true});
+ m.querySelector('[data-rcf]').hidden=!S.rcf;m.querySelector('[data-rcn]').hidden=!S.rcn;
+ m.setAttribute('data-state','done');flow.hidden=false;h1.textContent='Dank u. Uw bestelling is ontvangen.';
+ done.hidden=false;m.querySelector('.bs-done2').hidden=false;m.querySelector('.bs-rc').hidden=false}
 function way(){return E.wijze.value}
-/* the Wadden islands, by postcode (ranges from memory, TO BE CONFIRMED against the official table before launch):
+/* the Wadden islands, by postcode (checked per postcode area on allecijfers.nl, 3 Dec; the official table at launch):
    Texel 1791-1797, Terschelling 8881-8897, Vlieland 8899, Ameland 9161-9164, Schiermonnikoog 9166 */
 /* a Dutch postcode, spaces ignored (QA: "6731  DB" with two spaces) */
 var PC=/^[1-9][0-9]{3}[A-Za-z]{2}$/;function pc(v){return v.replace(/\s/g,'')}
@@ -334,6 +355,7 @@ function fold(){var it=[].slice.call(rl.children);if(moreOpen||it.length<=4)retu
  li.appendChild(document.createElement('span'));li.appendChild(bt);li.appendChild(a);rl.appendChild(li);
  bt.addEventListener('click',function(){moreOpen=true;var first=hid[0];li.remove();hid.forEach(function(x){x.hidden=false});first.tabIndex=-1;first.focus()})}
 var total=0;
+if(m.hasAttribute('data-thanks')){thanks();return}
 function draw(){
  if(m.getAttribute('data-state')==='done')return;
  var c=read(),plants=0,sum=0,any=c.lines.length>0||c.bags>0;
@@ -485,7 +507,8 @@ f.addEventListener('submit',function(e){e.preventDefault();
  var wk=week();
  out('next','Wij bellen u binnen één werkdag '+(wk&&wk.call?wk.call:'om de dag van '+(del?'bezorgen':'afhalen')+' af te spreken')+'. '+
   (del?'Wij rooien uw planten vlak voor de levering.':'U haalt uw planten af op ons veld aan de Apeldoornseweg in Wekerom.'));
- out('paid',pay==='ideal'?'U heeft '+t+' betaald met iDEAL.':pay==='overschrijving'?'U betaalt '+t+' per overschrijving. De rekeninggegevens staan in uw bevestiging.':
+ var nr='TR-'+(10000+Math.floor(Math.random()*90000));out('nr',nr);
+ out('paid',pay==='ideal'?'U heeft '+t+' betaald met iDEAL.':pay==='overschrijving'?'Maak '+t+' binnen 7 dagen over naar '+IBAN+' t.n.v. Top Rhododendrons, onder vermelding van '+nr+'.':
   'U betaalt '+t+(del?' bij bezorging':' bij het afhalen')+', met pin of contant.');
   var v=function(k){return E[k].value.trim()};
  out('rcwt',del?'Bezorgadres':'Afhalen');out('rcw1',del?v('naam'):'Apeldoornseweg, Wekerom');
@@ -497,14 +520,15 @@ f.addEventListener('submit',function(e){e.preventDefault();
  out('rcf3',inv?v('f-straat')+' '+v('f-huisnr')+(v('f-toev')?' '+v('f-toev'):''):biz?'Factuuradres gelijk aan het bezorgadres':'');
  out('rcf4',inv?v('f-postcode')+' '+v('f-plaats'):'');
  m.querySelector('[data-rcn]').hidden=!v('opmerking');out('rcn',v('opmerking'));
- m.setAttribute('data-state','done');h1.textContent='Dank u. Uw bestelling is ontvangen.';done.hidden=false;m.querySelector('.bs-done2').hidden=false;m.querySelector('.bs-rc').hidden=false;
- document.title='Bestelling ontvangen | Top Rhododendrons';
- try{sessionStorage.removeItem(KEY);history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ var c=read(),O={};all('[data-o]').forEach(function(e){O[e.getAttribute('data-o')]=e.textContent});
+ var snap={o:O,biz:E.zakelijk.checked,rcf:!m.querySelector('[data-rcf]').hidden,rcn:!m.querySelector('[data-rcn]').hidden,
+  lines:c.lines.map(function(l){return[l.qty,l.name,l.size,l.qty*l.price]}).concat(c.bags?[[c.bags,'Tuinturf-substraat','40 L',c.bags*c.bagPrice]]:[])};
+ try{sessionStorage.setItem('tb-order',JSON.stringify(snap));sessionStorage.removeItem(KEY)}catch(e){}
  if(cd){var rm,guard=200;while((rm=cd.querySelector('[data-rm]'))&&guard--)rm.click()}   /* the cart's own buttons empty it */
- window.scrollTo(0,0);h1.focus({preventScroll:true})});
+ location.href=THANKS});
 })();</script>"""
 JS = (JS.replace('__PH__', json.dumps(PH, ensure_ascii=False)).replace('__SAMPLE__', json.dumps(SAMPLE, ensure_ascii=False))
-      .replace('__DELIVERY__', str(DELIVERY)))
+      .replace('__DELIVERY__', str(DELIVERY)).replace('__IBAN__', IBAN))
 
 TITLE = 'Bestellen | Top Rhododendrons'
 DESC = ('Rond uw bestelling bij Top Rhododendrons af: bezorgen in Nederland voor € 75 per bestelling of gratis afhalen in Wekerom. '
@@ -527,3 +551,10 @@ for ver, name in ((2, 'bestellen.html'),):
     assert page.count('name="description"') == 1
     (D / name).write_text(page)
     print(name, len(page))
+
+# the confirmation page (owner, 3 Dec): the same page in its "done" state, drawn from the order's snapshot; not for search
+t = page.replace('<main id="main" tabindex="-1" class="bsm" data-state="load">', '<main id="main" tabindex="-1" class="bsm" data-state="load" data-thanks>', 1)
+t = t.replace('<title>' + html.escape(TITLE) + '</title>', '<title>Bestelling ontvangen | Top Rhododendrons</title><meta name="robots" content="noindex">', 1)
+assert 'data-thanks' in t and 'noindex' in t
+(D / 'bestellen-bedankt.html').write_text(t)
+print('bestellen-bedankt.html', len(t))
