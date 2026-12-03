@@ -359,7 +359,7 @@
 .w3-d input:checked + span::before{background:#3f4a37}
 .w3-d input:checked + span b,.w3-d input:checked + span .w3-mo{color:#f1efe8}
 .w3 input:focus-visible + span{outline:2px solid var(--bs-moss);outline-offset:2px;border-radius:14px}
-@media (hover:hover){ .w3-d:hover > input:not(:checked) + span::before{background:#e6eadf} }
+@media (hover:hover){ .w3-d:hover > input:not(:checked):not(:disabled) + span::before{background:#e6eadf} }
 @media (min-width:520px){ .w3-cal{max-width:420px} }
 .bs-wk .bs-hint{margin-top:10px}
 
@@ -467,3 +467,7 @@
 /* the confirmation: no breadcrumb; the preferred day on the address card */
 .bsm[data-state="done"] .bs-crumb{display:none}
 .bs-rc .bs-rcw4{margin-top:4px}
+/* Saturday (owner, 3 Dec): open for pick-up only; with delivery it looks like the rest of the weekend */
+.w4-sat input:disabled + span{cursor:default}
+.w4-sat input:disabled + span b{color:#c9c7bf}
+.w4-satok .w4-hd span:nth-child(6){color:var(--bs-2)}
