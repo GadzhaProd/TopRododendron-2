@@ -88,11 +88,13 @@
   }
 
   /* the cart count: the header cart (desktop), the menu button and the menu row (phone). It counts plants; the bags of
-     substrate are a line of their own in the drawer. */
-  function setCount(n) {
+     substrate are a line of their own in the drawer. A cart of substrate only counts its bags, so it never reads as empty
+     (review, 3 Dec). */
+  function setCount(np, nb) {
+    var n = np || nb || 0, w = np ? (np === 1 ? ' plant' : ' planten') : (nb === 1 ? ' zak substraat' : ' zakken substraat');
     document.querySelectorAll('.hc-n').forEach(function (b) { b.textContent = n > 99 ? '99+' : String(n); b.hidden = !n; });
-    var c = document.querySelector('header .hc-cart'); if (c) c.setAttribute('aria-label', n ? 'Winkelwagen, ' + n + (n === 1 ? ' plant' : ' planten') : 'Winkelwagen, leeg');
-    var r = document.querySelector('.mm-cn'); if (r) r.textContent = n ? n + (n === 1 ? ' plant' : ' planten') : 'leeg';
+    var c = document.querySelector('header .hc-cart'); if (c) c.setAttribute('aria-label', n ? 'Winkelwagen, ' + n + w : 'Winkelwagen, leeg');
+    var r = document.querySelector('.mm-cn'); if (r) r.textContent = n ? n + w : 'leeg';
     root.setAttribute('data-cart', n);
     var m = document.querySelector('header button[aria-controls="mobile-menu"]');
     if (m && m.getAttribute('aria-expanded') !== 'true') m.setAttribute('aria-label', 'Menu openen' + (n ? ', ' + n + ' in winkelwagen' : ''));
@@ -132,7 +134,7 @@
     var any = cart.lines.length > 0 || cart.bags > 0;
     box.hidden = !any; cd.querySelector('.cd-e').hidden = any;
     box.querySelector('[data-cd-total]').textContent = eur.format(sum);
-    setCount(plants);
+    setCount(plants, cart.bags);
     try { sessionStorage.setItem('tb-cart', JSON.stringify(cart)); } catch (e) {}
   }
   window.tbCartAdd = function (it) {

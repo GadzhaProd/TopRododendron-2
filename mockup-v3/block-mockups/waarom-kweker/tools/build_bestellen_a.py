@@ -182,7 +182,7 @@ S2 = ('<div class="bs-way" role="radiogroup" aria-labelledby="h-s2" aria-describ
       '<div><dt>Waar</dt><dd><span>Apeldoornseweg, Wekerom</span>'
       f'<a class="bs-go" href="{html.escape(ROUTE)}"{EXT}><span>Route</span>' + ARROW + '</a></dd></div>'
       # (owner, 3 Dec, corrected) an order can also be picked up on Saturday, in the nursery's hours
-      '<div><dt>Afhaaltijden</dt><dd><span>ma–vr 08:00–17:00, za 09:00–13:00</span><span>op afspraak</span></dd></div></dl></div>')
+      '<div><dt>Afhaaltijden</dt><dd><span>ma–vr 08:00–17:00, za 09:00–13:00</span><span>op de afgesproken dag</span></dd></div></dl></div>')
 
 # owner, 1-2 Dec: a preferred DAY in a calendar (variant А «Месяц со стрелками», after the 21st.dev calendars 31350
 # "Calendar" by wensity, 16358 "Apple Calendar Picker" and 25128 "Appointment Booking Calendar"; ideas only, our code):
@@ -202,6 +202,7 @@ SW = ('<div class="bs-wk" data-wk>'
       '<div class="w4-hd" aria-hidden="true"><span>ma</span><span>di</span><span>wo</span><span>do</span><span>vr</span><span>za</span><span>zo</span></div>'
       '<div class="w4-grs"></div><div class="w-sum" hidden><p aria-live="polite"></p>'
       '<button class="w-clr" type="button">Wissen</button></div></div></div>'
+      '<p class="bs-hint bs-satg" id="h-satg" role="status" hidden>Zaterdag kan alleen bij afhalen. Kies een andere dag.</p>'
       '<p class="bs-hint" id="h-wkh">Geen dag gekozen? Dan zo snel mogelijk, meestal binnen een week.</p></div>')
 
 S3 = ('<div class="bs-pay" role="radiogroup" aria-labelledby="h-s3">'
@@ -319,10 +320,10 @@ function hol(a){var y=a.getFullYear(),md=(a.getMonth()+1)*100+a.getDate(),e=east
  return md===101||md===kd||md===505||md===1225||md===1226||dd===-2||dd===1||dd===39||dd===50}
 function opt(v,parts,box,cls){var l=document.createElement('label'),i=document.createElement('input'),sp=document.createElement('span');i.type='radio';i.name='week';i.value=v;
  if(cls)l.className=cls;parts.forEach(function(p,k){var e=document.createElement(k===0?'b':'small');e.textContent=p;sp.appendChild(e)});l.appendChild(i);l.appendChild(sp);(box||wg).appendChild(l);return l}
-/*wk-gen*/(function(){var d=mon0(),end=plus(d,55),cal=wg.querySelector('.w4-cal'),capE=cal.querySelector('.w4-cap'),prev=cal.querySelector('[data-prev]'),next=cal.querySelector('[data-next]'),grs=cal.querySelector('.w4-grs'),sum=cal.querySelector('.w-sum'),months=[],cur=0;function cap(t){return t.charAt(0).toUpperCase()+t.slice(1)}function dead(gr,t,we){var x=document.createElement('span');x.className='w4-x'+(we?' w4-we':'');x.textContent=t;x.setAttribute('aria-hidden','true');gr.appendChild(x)}for(var mi=0;;mi++){var m1=new Date(d.getFullYear(),d.getMonth()+mi,1,12);if(m1>end)break;var gr=document.createElement('div');gr.className='w4-gr';gr.setAttribute('data-m',mi);for(var e=0;e<(m1.getDay()+6)%7;e++)dead(gr,'',false);var dim=new Date(m1.getFullYear(),m1.getMonth()+1,0,12).getDate();for(var dd=1;dd<=dim;dd++){var a=new Date(m1.getFullYear(),m1.getMonth(),dd,12),wd=a.getDay();if(a>=d&&a<=end&&wd>0&&!hol(a)){var l=opt(dayInfo(a).v,[String(dd)],gr,'w3-d'+(wd===6?' w4-sat':''));l.querySelector('input').setAttribute('aria-label',DAYL[wd]+' '+dd+' '+MONL[a.getMonth()])}else dead(gr,String(dd),wd===0||wd===6||hol(a))}grs.appendChild(gr);months.push(m1)}function show(i){cur=i;[].forEach.call(grs.children,function(g){g.hidden=+g.getAttribute('data-m')!==i});capE.textContent=cap(MONL[months[i].getMonth()])+' '+months[i].getFullYear();prev.disabled=i===0;next.disabled=i===months.length-1}prev.addEventListener('click',function(){show(cur-1)});next.addEventListener('click',function(){show(cur+1)});var sumP=sum.querySelector('p'),was=null;function upd(){var x=WK[E.week.value];sum.hidden=!(x&&x.m);if(x&&x.m)sumP.textContent='Voorkeur: '+x.m;document.getElementById('h-wkh').hidden=!!(x&&x.m)}function clear(){var c=wg.querySelector('input:checked');if(c){c.checked=false;c.dispatchEvent(new Event('change',{bubbles:true}))}}sum.querySelector('button').addEventListener('click',function(){clear();var fi=grs.querySelector('.w4-gr:not([hidden]) input');if(fi)fi.focus()});grs.addEventListener('pointerdown',function(e){var l=e.target.closest('label');was=l&&l.querySelector('input').checked?l:null});grs.addEventListener('click',function(e){var l=e.target.closest('label');if(l&&l===was){e.preventDefault();was=null;clear();l.querySelector('input').focus()}});f.addEventListener('change',function(e){if(e.target.name==='week')upd();if(e.target.name==='wijze')sat()});
+/*wk-gen*/(function(){var d=mon0(),end=plus(d,55),cal=wg.querySelector('.w4-cal'),capE=cal.querySelector('.w4-cap'),prev=cal.querySelector('[data-prev]'),next=cal.querySelector('[data-next]'),grs=cal.querySelector('.w4-grs'),sum=cal.querySelector('.w-sum'),months=[],cur=0;function cap(t){return t.charAt(0).toUpperCase()+t.slice(1)}function dead(gr,t,we){var x=document.createElement('span');x.className='w4-x'+(we?' w4-we':'');x.textContent=t;x.setAttribute('aria-hidden','true');gr.appendChild(x)}for(var mi=0;;mi++){var m1=new Date(d.getFullYear(),d.getMonth()+mi,1,12);if(m1>end)break;var gr=document.createElement('div');gr.className='w4-gr';gr.setAttribute('data-m',mi);for(var e=0;e<(m1.getDay()+6)%7;e++)dead(gr,'',false);var dim=new Date(m1.getFullYear(),m1.getMonth()+1,0,12).getDate();for(var dd=1;dd<=dim;dd++){var a=new Date(m1.getFullYear(),m1.getMonth(),dd,12),wd=a.getDay();if(a>=d&&a<=end&&wd>0&&!hol(a)){var l=opt(dayInfo(a).v,[String(dd)],gr,'w3-d'+(wd===6?' w4-sat':''));l.querySelector('input').setAttribute('aria-label',DAYL[wd]+' '+dd+' '+MONL[a.getMonth()])}else dead(gr,String(dd),wd===0||wd===6||hol(a))}grs.appendChild(gr);months.push(m1)}function show(i){cur=i;[].forEach.call(grs.children,function(g){g.hidden=+g.getAttribute('data-m')!==i});capE.textContent=cap(MONL[months[i].getMonth()])+' '+months[i].getFullYear();prev.disabled=i===0;next.disabled=i===months.length-1}prev.addEventListener('click',function(){show(cur-1)});next.addEventListener('click',function(){show(cur+1)});var sumP=sum.querySelector('p'),was=null;function upd(){var x=WK[E.week.value];sum.hidden=!(x&&x.m);if(x&&x.m)sumP.textContent='Voorkeur: '+x.m;document.getElementById('h-wkh').hidden=!!(x&&x.m)}function clear(){var c=wg.querySelector('input:checked');if(c){c.checked=false;c.dispatchEvent(new Event('change',{bubbles:true}))}}sum.querySelector('button').addEventListener('click',function(){clear();var fi=grs.querySelector('.w4-gr:not([hidden]) input');if(fi)fi.focus()});grs.addEventListener('pointerdown',function(e){var l=e.target.closest('label');was=l&&l.querySelector('input').checked?l:null});grs.addEventListener('click',function(e){var l=e.target.closest('label');if(l&&l===was){e.preventDefault();was=null;clear();l.querySelector('input').focus()}});var sg=document.getElementById('h-satg');f.addEventListener('change',function(e){if(e.target.name==='week'){upd();if(e.isTrusted)sg.hidden=true}if(e.target.name==='wijze')sat()});
 /* Saturday: pick-up only (owner, 3 Dec); a chosen Saturday goes when delivery is chosen */
 function sat(){var on=E.wijze.value==='afhalen',gone=false;cal.classList.toggle('w4-satok',on);
- [].forEach.call(grs.querySelectorAll('.w4-sat input'),function(i){i.disabled=!on;if(!on&&i.checked){i.checked=false;gone=true}});
+ [].forEach.call(grs.querySelectorAll('.w4-sat input'),function(i){i.disabled=!on;if(!on&&i.checked){i.checked=false;gone=true}});if(on)sg.hidden=true;if(gone)sg.hidden=false;
  if(gone){upd();var c0=grs.querySelector('input');if(c0)c0.dispatchEvent(new Event('change',{bubbles:true}))}}show(0);sat();setTimeout(function(){sat();var c=wg.querySelector('.w4-gr input:checked');if(c)show(+c.closest('.w4-gr').getAttribute('data-m'));upd()},0)})();/*/wk-gen*/
 function week(){return WK[E.week.value]||null}
 function all(q){return [].slice.call(m.querySelectorAll(q))}
@@ -446,8 +447,9 @@ function bad(n,mark){var r=[];
 function lookup(pre){var pc=E[pre+'postcode'].value.replace(/\s/g,'').toUpperCase(),st=E[pre+'straat'],pl=E[pre+'plaats'];
  if(document.activeElement===st||document.activeElement===pl)return;   /* never write into a field the customer is typing in */
  if(pc==='6731DB'&&E[pre+'huisnr'].value.trim()&&!st.value&&!pl.value){st.value='Esserbroekweg';pl.value='Otterlo';st.setAttribute('data-auto','');check(pre+'straat');check(pre+'plaats');save()}}
-/* a house number with its letter ("12a", "12-b"): the letter moves to "Toevoeging" when that is empty (QA, 2 Dec) */
-function splitNr(pre){var h=E[pre+'huisnr'],t=E[pre+'toev'],x=/^(\d+)\s*[-\s]?\s*([A-Za-z0-9]{1,4})$/.exec(h.value.trim());if(x&&!t.value.trim()){h.value=x[1];t.value=x[2].toUpperCase();save()}}
+/* a house number with its letter ("12a", "12-b", "12 2"): the letter moves to "Toevoeging" when that is empty (QA, 2 Dec);
+   digits alone stay the number (review, 3 Dec: "12" became 1 and 2) */
+function splitNr(pre){var h=E[pre+'huisnr'],t=E[pre+'toev'],x=/^(\d+)\s*(?:[-\s]\s*([A-Za-z0-9]{1,4})|([A-Za-z][A-Za-z0-9]{0,3}))$/.exec(h.value.trim());if(x&&!t.value.trim()){h.value=x[1];t.value=(x[2]||x[3]).toUpperCase();save()}}
 Object.keys(RULES).forEach(function(k){var el=E[k];
  el.addEventListener('input',function(){if(el.getAttribute('aria-invalid')==='true')check(k);if(k==='postcode')isl.hidden=!island(el.value.trim());
   var pre=k.slice(0,k.indexOf('-')+1),st=E[pre+'straat'];
@@ -488,7 +490,8 @@ window.addEventListener('hashchange',function(){if(m.getAttribute('data-state')!
  if(pushing===n)stack.push(n);else if(stack.length>1&&stack[stack.length-2]===n)stack.pop();else stack.push(n);pushing=0;   /* our own step forward, or the browser's back / forward */
  if(n!==cur)show(n,true)});
 function next(){var r=bad(cur,true);if(r.length){r[0].focus();return}
- var t=ret>cur?ret:cur+1;ret=0;if(t>maxR)maxR=t;to(t)}             /* the next step; after "Wijzig" on the overview straight back to it */
+ var t=ret>cur?ret:cur+1;if(cur===1&&ret&&!document.getElementById('h-satg').hidden)t=2;else ret=0;   /* a Saturday just cleared: the calendar first */
+ if(t>maxR)maxR=t;to(t)}             /* the next step; after "Wijzig" on the overview straight back to it */
 f.addEventListener('click',function(e){var z=e.target.closest('[data-wz]');
  if(e.target.closest('[data-verder]'))next();
  else if(z){var n=+z.getAttribute('data-wz');ret=n<cur?cur:0;to(n)}

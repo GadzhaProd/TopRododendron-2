@@ -152,3 +152,10 @@ html.cd-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   .hb-slot,.hb-in > a,.mm,.mm-bg,.cd-bg,.cd-p,.pg-toast,.skip{transition:none!important}
 }
+/* the narrowest phones (320 px; review, 3 Dec): the name no longer touches the phone button, and the hero's
+   "Met aangroeigarantie." fits its line instead of running off the right edge */
+@media (max-width:359px){
+  header a[data-home] .whitespace-nowrap,header a[href="index.html"] .whitespace-nowrap{font-size:15px}
+  header div:has(> .hc-tel){gap:8px}
+  #hero h1[class]{font-size:min(var(--t-display),9.2vw)!important}
+}

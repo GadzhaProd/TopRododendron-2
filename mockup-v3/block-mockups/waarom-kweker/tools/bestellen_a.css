@@ -360,7 +360,7 @@
 .w3-d input:checked + span::before{background:radial-gradient(ellipse 46% 160% at 6% 50%,#b3c39b 0%,transparent 72%),radial-gradient(ellipse 50% 170% at 98% 50%,#e6dcb0 0%,transparent 72%),#d3ddc2;box-shadow:inset 0 0 0 1px rgba(63,74,55,.45)}
 .w3-d input:checked + span b,.w3-d input:checked + span .w3-mo{color:#20261c}
 .w3 input:focus-visible + span{outline:2px solid var(--bs-moss);outline-offset:2px;border-radius:14px}
-@media (hover:hover){ .w3-d:hover > input:not(:checked):not(:disabled) + span::before{background:#e6eadf} }
+@media (hover:hover){ .w3-d:hover > input:not(:checked):not(:disabled) + span::before{background:#ebe9e3} }   /* a neutral tint, unlike the chosen sage pill (review, 3 Dec) */
 @media (min-width:520px){ .w3-cal{max-width:420px} }
 .bs-wk .bs-hint{margin-top:10px}
 
@@ -472,3 +472,7 @@
 .w4-sat input:disabled + span{cursor:default}
 .w4-sat input:disabled + span b{color:#c9c7bf}
 .w4-satok .w4-hd span:nth-child(6){color:var(--bs-2)}
+/* the confirmation page opened without an order: no breadcrumb either (review, 3 Dec) */
+.bsm[data-thanks] .bs-crumb{display:none}
+/* a Saturday cleared by choosing delivery: the short line under the calendar */
+.bs-satg{color:var(--color-fg)!important;font-weight:600}
