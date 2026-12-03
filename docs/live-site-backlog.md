@@ -24,7 +24,9 @@
 ## По закону и для доверия
 
 7. **Отказ от покупки** («Koop ongedaan maken»): функция или форма отказа в течение 14 дней (решение 5 от 29.11).
-8. **Страницы** algemene voorwaarden, privacyverklaring, bedenktijd en retour, garantievoorwaarden — тексты от юриста.
+8. **Страницы** algemene voorwaarden, privacyverklaring, bedenktijd en retour, garantievoorwaarden — черновики пишем сами
+   по открытым официальным источникам (ACM, ConsuWijzer, KVK, Autoriteit Persoonsgegevens), хозяин утверждает; разовая
+   проверка юристом перед запуском — по желанию хозяина (03.12).
 9. **Cookies и аналитика** — только с согласием, если они нужны.
 10. **HTTPS, хостинг, резервные копии**; данные карт обрабатывает только платёжный сервис.
 
