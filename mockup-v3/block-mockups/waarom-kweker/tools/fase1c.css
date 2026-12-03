@@ -28,7 +28,10 @@ header nav[aria-label="Hoofdnavigatie"] a{padding-block:10px}
   .hb-in{overflow:hidden;min-width:0;display:flex}
   .hb-in > a{margin-left:12px;transition:opacity .3s ease .12s,transform .5s cubic-bezier(.2,.7,.2,1)}
   /* the ring sits inside the pill: the slot clips anything outside it */
-  .hb-in > a:focus-visible{outline:2px solid #fff;outline-offset:-5px}
+  .hb-in > a:focus-visible{outline:2px solid var(--moss);outline-offset:3px}
+  /* the header's "Bestellen" (3 Dec): the glowing pill like the menu's and the drawer's, instead of the dark moss */
+  .hb-in > a{background:radial-gradient(ellipse 46% 160% at 6% 50%,#b3c39b 0%,transparent 72%),radial-gradient(ellipse 50% 170% at 98% 50%,#e6dcb0 0%,transparent 72%),#d3ddc2!important;color:#2f3829!important;box-shadow:inset 0 0 0 1px rgba(63,74,55,.28)}
+  .hb-in > a:hover{opacity:1!important;box-shadow:inset 0 0 0 1px rgba(63,74,55,.5)}
   html:not(.hb-on) .hb-slot{grid-template-columns:minmax(0,0fr)}
   html:not(.hb-on) .hb-in > a{opacity:0;transform:translateX(16px);visibility:hidden;
     transition:opacity .2s ease,transform .5s cubic-bezier(.2,.7,.2,1),visibility 0s linear .5s}

@@ -133,7 +133,7 @@ RC = ('<div class="bs-rc" hidden><div><h3 data-o="rcwt"></h3><p data-o="rcw1"></
 # receipt above the button)
 # (text review, owner 3 Dec) one line; "kosteloos annuleren" off
 GAR = ('<p class="bs-gar" data-private>3&nbsp;maanden <a class="bs-u" href="garantie.html">aangroeigarantie</a> en '
-       '<a class="bs-u" href="/bedenktijd" data-page="Bedenktijd en retour">14&nbsp;dagen bedenktijd</a> na ontvangst.</p>')
+       '<a class="bs-u" href="voorwaarden.html#bedenktijd">14&nbsp;dagen bedenktijd</a> na ontvangst.</p>')
 # from 25 plants: a price for the whole batch (in the card, and on the phone in the last step's receipt: QA, 2 Dec)
 B25 = ('<p class="bs-gar bs-25" hidden>Bestelt u 25 planten of meer, bijvoorbeeld voor een haag? Dan maken wij een prijs voor de hele partij. '
        f'<a class="bs-u" href="{OFFERTE}">Vraag een offerte aan</a>.</p>')
@@ -236,8 +236,8 @@ END = ('<div class="bs-end">'
        '<div class="bs-pl2"><p class="bs-paid" data-o="pay" aria-live="polite"></p>'
        '<button class="bs-wz bs-u" type="button" data-wz="4" aria-label="Wijzig: betalen">Wijzig</button></div>'
        # (text review, owner 3 Dec) the terms line in two lines, both links kept
-       '<p class="bs-legal">Met uw bestelling gaat u akkoord met onze <a class="bs-u" href="/voorwaarden" data-page="Algemene voorwaarden">algemene voorwaarden</a>. '
-       'Zie ook onze <a class="bs-u" href="/privacy" data-page="Privacy">privacyverklaring</a>.</p>'
+       '<p class="bs-legal">Met uw bestelling gaat u akkoord met onze <a class="bs-u" href="voorwaarden.html">algemene voorwaarden</a>. '
+       'Zie ook onze <a class="bs-u" href="privacy.html">privacyverklaring</a>.</p>'
        '<div class="bs-send"><button class="bs-pill" type="submit">Bestellen en betalen</button></div>'
        # under the button the phone number only on desktop (owner, 3 Dec: on the phone it is in the header)
        f'<p class="bs-ask">Vragen? Bel {TELA}.</p>'

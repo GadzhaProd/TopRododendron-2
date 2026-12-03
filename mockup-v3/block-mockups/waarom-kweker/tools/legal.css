@@ -1,0 +1,70 @@
+/* ===== voorwaarden.html and privacy.html (tools/build_legal.py) =====
+   One calm sheet on the page, like the guarantee page's terms: "Artikel n" in the margin in the moss of the site, the title
+   and the text in one reading column (at most about 68 characters). From 1024 px the contents stay beside the sheet; on the
+   phone they fold behind "Inhoud". Text of 14 px or more, targets 44 px or more. */
+.lg{background:var(--page,#f1efea);color:var(--color-fg,#141413);padding-bottom:var(--sec)}
+.lg :where(h1,h2,p,ul,ol,li,nav,details,summary){margin:0;padding:0}
+.lg .in{padding-top:0;padding-bottom:0}
+.lg a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(63,74,55,.5)}
+@media (hover:hover){ .lg a:hover{text-decoration-color:currentColor} }
+.lg :is(a,summary):focus-visible{outline:2px solid var(--moss,#3f4a37);outline-offset:3px;border-radius:4px}
+
+/* the head: breadcrumb, title, one line, the version */
+.lg-head > .in{padding-top:calc(80px + clamp(20px,2.4vw,36px))}
+.lg-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:clamp(14px,1.6vw,22px);font-size:var(--t-small);line-height:1.4;color:var(--soft,#5f5e58)}
+.lg-crumb a{display:inline-block;padding-block:13px;margin-block:-13px;text-decoration-color:rgba(20,20,19,.3)}
+.lg-crumb [aria-current]{color:var(--color-fg,#141413)}
+.lg-head h1{font-size:clamp(34px,3.6vw,54px);line-height:1.04;text-wrap:balance}
+.lg-lead{margin-top:clamp(12px,1.2vw,18px)!important;max-width:36em;font-size:var(--t-lead);line-height:1.55;color:var(--color-fg-2,#45443f);text-wrap:pretty}
+.lg-ver{margin-top:10px!important;font-size:var(--t-small);line-height:1.4;color:var(--soft,#5f5e58)}
+
+/* the body: the contents and the sheet */
+.lg-body{margin-top:clamp(26px,3vw,44px)}
+.lg-grid{display:grid;grid-template-columns:minmax(0,1fr);row-gap:18px}
+.lg-toc{border-radius:16px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(63,74,55,.16)}
+.lg-toc summary{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 18px;font-size:var(--t-body);font-weight:600;cursor:pointer;list-style:none}
+.lg-toc summary::-webkit-details-marker{display:none}
+.lg-toc summary::after{content:"";width:9px;height:9px;margin-top:-4px;border-right:1.6px solid var(--moss,#3f4a37);border-bottom:1.6px solid var(--moss,#3f4a37);transform:rotate(45deg);transition:transform .25s}
+.lg-toc[open] summary::after{margin-top:4px;transform:rotate(-135deg)}
+.lg-toc ol{list-style:none;padding:0 18px 12px;counter-reset:toc}
+.lg-toc li{counter-increment:toc}
+.lg-toc li a{display:flex;gap:12px;align-items:baseline;min-height:44px;padding:10px 0;border-top:1px solid rgba(63,74,55,.12);font-size:var(--t-body);line-height:1.4;text-decoration:none}
+.lg-toc li a::before{content:counter(toc);flex:none;min-width:1.6em;font-size:var(--t-small);font-weight:600;color:var(--moss,#3f4a37)}
+.lg-doc{--pad:clamp(20px,3.6vw,56px);padding:var(--pad);border-radius:10px;background:#fbfaf8;
+  box-shadow:0 0 0 1px rgba(63,74,55,.1),0 2px 4px rgba(63,74,55,.06),0 44px 60px -44px rgba(63,74,55,.4)}
+/* an article: the label in the margin, the title and the text in one reading column (the guarantee terms' grid) */
+.lg-art{display:grid;grid-template-columns:clamp(84px,8vw,112px) minmax(0,1fr);column-gap:clamp(16px,2vw,32px);padding:clamp(18px,2vw,26px) 0;border-bottom:1px solid rgba(63,74,55,.16);scroll-margin-top:96px}
+.lg-art:first-child{padding-top:0}
+.lg-art h2{display:contents}
+.lg .lg-an{grid-column:1;grid-row:1;font-family:Manrope,system-ui,-apple-system,'Segoe UI',sans-serif!important;font-variant-numeric:tabular-nums;font-size:var(--t-small);line-height:1.72;font-weight:600;color:var(--moss,#3f4a37)}
+.lg-at{grid-column:2;grid-row:1;font-family:'Newsreader',Georgia,serif;font-optical-sizing:auto;font-weight:500;font-size:var(--t-sub);line-height:1.2;letter-spacing:-.01em;color:var(--color-fg,#141413)}
+.lg-ab{grid-column:2;grid-row:2;margin-top:8px;max-width:68ch}
+.lg-ab p,.lg-ab li{font-size:var(--t-body);line-height:1.65;color:var(--color-fg-2,#45443f);text-wrap:pretty}
+.lg-ab p + p,.lg-ab ul + p,.lg-ab p + ul{margin-top:10px}
+.lg-ab ul{list-style:none}
+.lg-ab li{position:relative;padding-left:20px}
+.lg-ab li + li{margin-top:4px}
+.lg-ab li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--moss,#3f4a37);opacity:.55}
+.lg-ab a{display:inline;padding-block:10px;margin-block:-10px}
+/* the model form: lines to fill in */
+.lg-mf{margin-top:14px;padding:18px 20px;border-radius:12px;background:#f4f3ee;box-shadow:inset 0 0 0 1px rgba(63,74,55,.14)}
+.lg-mf p{padding-bottom:10px;border-bottom:1px dashed rgba(63,74,55,.3);font-size:var(--t-small)!important;line-height:1.55}
+.lg-mf p + p{margin-top:12px!important}
+.lg-mf .lg-mfn{border-bottom:0;padding-bottom:0;color:var(--soft,#5f5e58)!important}
+.lg-foot{padding-top:clamp(18px,2vw,26px);font-size:var(--t-micro);line-height:1.6;color:var(--soft,#5f5e58)}
+@media (max-width:719px){
+  .lg-art{grid-template-columns:minmax(0,1fr)}
+  .lg-an,.lg-at,.lg-ab{grid-column:1;grid-row:auto}
+  .lg-an{line-height:1.5}
+  .lg-at{margin-top:2px}
+}
+/* from 1024 px: the contents beside the sheet, in view while reading */
+@media (min-width:1024px){
+  .lg-grid{grid-template-columns:clamp(220px,19vw,280px) minmax(0,1fr);column-gap:clamp(36px,5vw,88px);align-items:start}
+  .lg-toc{position:sticky;top:104px;background:none;box-shadow:none}
+  .lg-toc summary{min-height:0;padding:0 0 10px;pointer-events:none;font-size:var(--t-small);color:var(--soft,#5f5e58)}
+  .lg-toc summary::after{display:none}
+  .lg-toc ol{padding:0}
+  .lg-toc li a{min-height:0;padding:7px 0;font-size:var(--t-small)}
+}
+@media (prefers-reduced-motion:reduce){ .lg-toc summary::after{transition:none} }

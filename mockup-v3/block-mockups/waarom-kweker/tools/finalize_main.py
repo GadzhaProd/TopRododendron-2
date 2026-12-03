@@ -218,5 +218,11 @@ s = s.replace(_b, '<a class="cd-btn" href="bestellen.html">')
 # the hero photo shows the field, which is in Wekerom (owner, 19 Nov); Otterlo is the office address
 assert s.count('alt="Ons rhododendronveld in Otterlo, in bloei"') == 1
 s = s.replace('alt="Ons rhododendronveld in Otterlo, in bloei"', 'alt="Ons rhododendronveld in Wekerom, in bloei"')
+# the legal pages are in the mockup (owner, 3 Dec: tools/build_legal.py): the footer's "Algemene voorwaarden" and "Privacy"
+# lead there on every page built from this one
+for _a, _b in [('href="/voorwaarden" data-page="Algemene voorwaarden"', 'href="voorwaarden.html"'),
+               ('href="/privacy" data-page="Privacy"', 'href="privacy.html"')]:
+    assert s.count(_a) == 1, _a
+    s = s.replace(_a, _b)
 (D / 'index.html').write_text(s)
 print('ok', len(s))

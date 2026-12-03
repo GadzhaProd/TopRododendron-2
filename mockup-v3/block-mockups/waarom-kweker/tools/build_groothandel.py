@@ -102,7 +102,7 @@ FORM = ('<form class="gh-form" novalidate>'
           '<p class="gh-err" id="e-wijze" aria-live="polite"></p></fieldset>'
         + field('plaats', 'Plaats van levering', req=False, wide=True, attrs=' autocomplete="address-level2"').replace('data-f="plaats"', 'data-f="plaats" hidden')
         + '<div class="gh-send"><button class="gh-btn" type="submit">Vraag een offerte aan' + ARROW + '</button>'
-          '<p class="gh-priv">Wij gebruiken uw gegevens alleen om uw aanvraag te beantwoorden. Lees onze <a href="/privacy" data-page="Privacy">privacyverklaring</a>.</p>'
+          '<p class="gh-priv">Wij gebruiken uw gegevens alleen om uw aanvraag te beantwoorden. Lees onze <a href="privacy.html">privacyverklaring</a>.</p>'
           '<p class="gh-err" id="e-send" aria-live="polite"></p></div></form>'
         '<div class="gh-done" role="status" tabindex="-1"><h3>Uw aanvraag is ontvangen.</h3>'
         '<p>U krijgt binnen één werkdag een offerte per e-mail. Hebben wij eerst een vraag, dan bellen of mailen wij u.</p>'
