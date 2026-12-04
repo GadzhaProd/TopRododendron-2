@@ -6,7 +6,7 @@
   var d = JSON.parse(main.getAttribute('data-so')), MAXQ = 999;
   var eur = new Intl.NumberFormat('nl-NL', { style: 'currency', currency: 'EUR' });
   var qty = main.querySelector('[data-c="qty"]'), said = main.querySelector('[data-o="said"]'), status = main.querySelector('[data-o="status"]');
-  var bar = main.querySelector('[data-bar]'), real = main.querySelector('.so-buy [data-add]');
+  var bar = main.querySelector('[data-bar]'), real = main.querySelector('.so-buy [data-add]'), foot = document.querySelector('footer');
   var st = { s: parseInt(main.querySelector('[data-c="size"]:checked').value, 10), q: 1, sub: false }, first = true, timer;
 
   function put(key, text) { Array.prototype.forEach.call(main.querySelectorAll('[data-o="' + key + '"]'), function (el) { el.textContent = text; }); }
@@ -64,12 +64,13 @@
     b._timer = setTimeout(function () { b.textContent = b._text; }, 2000);
   }
 
-  // phone: the small bar is on show once the real cart button has gone up out of view, and stays down to the end of the
-  // page (owner, 4 Dec: it went again where the other varieties begin, soon after it came)
+  // phone: the small bar is on show once the real cart button has gone up out of view, through the facts and the other
+  // varieties, until the footer comes up to it (owner, 4 Dec: it went again where the other varieties begin, soon after
+  // it came; "в подвале она не нужна")
   var tick = false;
   function bars() {
     tick = false;
-    bar.classList.toggle('is-on', real.getBoundingClientRect().bottom < 0);
+    bar.classList.toggle('is-on', real.getBoundingClientRect().bottom < 0 && (!foot || foot.getBoundingClientRect().top > window.innerHeight - 80));
   }
   function ask() { if (!tick) { tick = true; requestAnimationFrame(bars); } }
   window.addEventListener('scroll', ask, { passive: true });
