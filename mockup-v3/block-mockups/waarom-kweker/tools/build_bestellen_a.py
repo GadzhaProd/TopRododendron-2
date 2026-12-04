@@ -174,6 +174,8 @@ S2 = ('<div class="bs-way" role="radiogroup" aria-labelledby="h-s2" aria-describ
       '<label><input type="radio" name="wijze" value="afhalen"><span><i class="bs-dot"></i><span><b>Afhalen</b>'
       '<small>Op ons veld in Wekerom</small></span></span></label></div>'
       '<p class="bs-err" id="e-wijze" aria-live="polite"></p>'
+      # substrate is not delivered (owner, 4 Dec): with substrate only, pick-up is the only way and the line says why
+      '<p class="bs-hint bs-subo" data-subonly hidden>Substraat bezorgen wij niet; u haalt het af in Wekerom.</p>'
       '<div data-way="bezorgen" hidden>' + address()
       # the Wadden islands (postcode ranges to be confirmed): delivery is agreed by phone
       + f'<p class="bs-isl" id="n-isl" role="status" hidden>Bezorgen op de Waddeneilanden spreken wij persoonlijk af. Bel {TELA} of stuur een {WAA}.</p></div>'
@@ -377,6 +379,9 @@ function draw(){
  lists.forEach(function(l){l.textContent=''});
  c.lines.forEach(function(l){plants+=l.qty;sum+=l.qty*l.price;row(l.qty,l.name,l.size,l.qty*l.price)});
  if(c.bags){sum+=c.bags*c.bagPrice;row(c.bags,'Tuinturf-substraat','40 L',c.bags*c.bagPrice);lists.forEach(function(l){l.lastChild.setAttribute('data-bag','')})}
+ /* substrate only (owner, 4 Dec: not delivered): the delivery tile goes and pick-up is chosen */
+ var only=!c.lines.length&&c.bags>0,bz=E.wijze[0];bz.closest('label').hidden=only;bz.disabled=only;all('[data-subonly]').forEach(function(e){e.hidden=!only});document.getElementById('h-s2').textContent=only?'Afhalen.':'Bezorgen of afhalen.';
+ if(only&&!E.wijze[1].checked){E.wijze[1].checked=true;save();setTimeout(function(){E.wijze[1].dispatchEvent(new Event('change',{bubbles:true}))},0)}   /* the others (the calendar's Saturdays) hear it once they listen */
  var w=way(),del=w==='bezorgen',pick=w==='afhalen',biz=E.zakelijk.checked,pay=E.betalen.value,t;
  total=sum+(del?DELIVERY:0);t=eur.format(total);
  out('count',[plants?plants+(plants===1?' plant':' planten'):'',c.bags?c.bags+(c.bags===1?' zak':' zakken')+' substraat':''].filter(Boolean).join(', '));

@@ -1831,6 +1831,8 @@ bs.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute(
     box.hidden = !any; cd.querySelector('.cd-e').hidden = any;
     box.querySelector('[data-cd-total]').textContent = eur.format(sum);
     setCount(plants, cart.bags);
+    /* substrate is not delivered (owner, 4 Dec): a cart of substrate only says so instead of the delivery cost */
+    var dl = box.querySelector('.cd-del'); if (dl) { if (!dl._t) dl._t = dl.textContent; dl.textContent = !cart.lines.length && cart.bags ? 'Substraat bezorgen wij niet; u haalt het gratis af in Wekerom.' : dl._t; }
     try { sessionStorage.setItem('tb-cart', JSON.stringify(cart)); } catch (e) {}
   }
   window.tbCartAdd = function (it) {

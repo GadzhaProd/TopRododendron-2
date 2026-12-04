@@ -48,22 +48,22 @@ QTY = ('<div class="so-qty"><label class="so-lab" for="so-qty">Aantal zakken</la
        '<span class="so-val"><input id="so-qty" data-c="qty" type="text" inputmode="numeric" autocomplete="off" value="1" role="spinbutton" aria-valuemin="1" aria-valuemax="999" aria-valuenow="1"></span>'
        f'<button type="button" data-step="1" aria-label="Eén zak meer">{soort.PLUS}</button></div></div>')
 BUY = ('<div class="so-buy" role="group" aria-label="Bestellen">' + QTY
-       + f'<div class="so-tot"><p class="so-totl">Totaal<small>{calc3.EXCL}</small></p><p class="so-totv" data-o="total">{NB(BAG)}</p></div>'
+       + f'<div class="so-tot"><p class="so-totl">Totaal<small>Afhalen in Wekerom</small></p><p class="so-totv" data-o="total">{NB(BAG)}</p></div>'
        '<button type="button" class="so-add" data-add>In winkelwagen</button><p class="so-vh" data-o="status" role="status"></p></div>')
-# what a buyer needs besides the price, as under a variety's button: pick-up first (most come for it), then delivery
+# what a buyer needs besides the price, as under a variety's button: pick-up first (it is the only way)
 CONTACT = f'<a {soort.WA}>WhatsApp</a> of bel {soort.TEL}'
-INFO = [('Afhalen', 'Gratis, in Wekerom; ook zonder bestelling'),
-        calc3.BEZORGEN,
-        ('Gebruik', '1 zak per plant, in het plantgat'),
-        ('Vragen', 'Stuur een ' + CONTACT)]
-INFO_HTML = ('<h2 class="so-vh">Afhalen, bezorgen en gebruik</h2><dl class="so-ken so-info-l">'
+# (owner, 4 Dec) not delivered, picked up; any amount, also loose on a trailer; a price for a large amount by agreement
+INFO = [('Afhalen', 'Alleen afhalen, in Wekerom; ook zonder bestelling'),
+        ('Elke hoeveelheid', 'In zakken, of los in uw aanhanger. Voor een grote hoeveelheid maken wij een prijs: stuur een ' + CONTACT),
+        ('Gebruik', '1 zak per plant, in het plantgat')]
+INFO_HTML = ('<h2 class="so-vh">Afhalen, hoeveelheid en gebruik</h2><dl class="so-ken so-info-l">'
              + ''.join(f'<div><dt>{l}</dt><dd>{v}</dd></div>' for l, v in INFO) + '</dl>')
 KEN = [('Inhoud', '40 liter'), ('Zuurgraad', 'pH 4,5–5,5'), ('Samenstelling', 'Veenmos, perliet en organische bark'),
        ('Geschikt voor', 'Rhododendrons, azalea’s en hortensia’s')]
 OVER = ('<section class="so-over" aria-labelledby="so-ho"><div><h2 id="so-ho" class="so-vh">Over tuinturf</h2>'
         '<p>Rhododendrons willen zure, losse grond. Met tuinturf in het plantgat heeft de plant dat vanaf het begin.</p></div>'
         '<div><h3 class="so-vh">Kenmerken</h3><dl class="so-ken">' + ''.join(f'<div><dt>{l}</dt><dd>{v}</dd></div>' for l, v in KEN) + '</dl>'
-        '<p class="so-links"><span>Hovenier of grootverbruiker? <a href="groothandel.html">Vraag een prijsopgave aan</a></span></p></div></section>')
+        '</div></section>')
 PICS = ('<div class="so-pics sb-pics" role="group" aria-label="Foto"><figure><img src="img/tuinturf-sm.webp" width="900" height="900" '
         'alt="Tuinturf-substraat van dichtbij" fetchpriority="high"></figure></div>')
 # the seven varieties under it, in the cards of a variety page's "Andere soorten"
@@ -75,8 +75,8 @@ MAIN = (f'<main id="main" tabindex="-1" class="som sbm" data-sb="{DATA}"><div cl
         + '<div class="so-grid">' + PICS + '<div class="so-info">' + HEAD + BUY + INFO_HTML + '</div>' + OVER + '</div></div></div>'
         + OTH + '<p class="so-vh" data-o="said" aria-live="polite"></p></main>')
 TITLE = 'Tuinturf-substraat kopen | Top Rhododendrons'
-DESC = (f'Tuinturf-substraat voor rhododendrons: {BAG} per zak van 40 liter, ook los te koop. '
-        'Gratis afhalen in Wekerom of bezorgen in heel Nederland.')
+DESC = (f'Tuinturf-substraat voor rhododendrons: {BAG} per zak van 40 liter, of los in uw aanhanger. '
+        'Af te halen op de kwekerij in Wekerom, ook zonder bestelling.')
 CSS = soort.css() + (D / 'tools' / 'substraat.css').read_text()
 JS = (D / 'tools' / 'substraat.js').read_text()
 h = re.sub(r'<title>[^<]*</title>', '<title>' + html.escape(TITLE) + '</title><meta name="description" content="'
