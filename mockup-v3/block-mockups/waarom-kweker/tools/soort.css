@@ -216,14 +216,17 @@
   .so-pics::-webkit-scrollbar{display:none}
   .so-pics figure,.so-pics figure + figure{flex:0 0 86%;aspect-ratio:4/5;scroll-snap-align:start;border-radius:16px}
   /* the small bar at the bottom: the total and the cart button, once the real button has gone up out of view */
-  .so-bar{position:fixed;z-index:40;left:10px;right:10px;bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px;padding:8px 8px 8px 20px;border-radius:999px;
+  .so-bar{position:fixed;z-index:40;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px;padding:8px 8px 8px 20px;border-radius:999px;
     background:var(--so-paper);box-shadow:inset 0 0 0 1px rgba(63,74,55,.2);
     opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .3s ease,transform .3s ease,visibility 0s linear .3s}
   .so-bar.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .3s ease,transform .3s ease}
   .so-bar b{display:block;font-family:'Newsreader',Georgia,serif;font-variant-numeric:lining-nums;font-weight:500;font-size:var(--t-sub);line-height:1.1;white-space:nowrap}
   .so-bar > span{min-width:0}
   .so-bar i{display:block;font-style:normal;font-size:var(--t-small);line-height:1.3;color:var(--so-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .som .so-bar .so-add{flex:none;width:auto;height:44px;margin:0;padding:0 22px}
+  /* the button stands in the middle of the bar's height: the big button's top margin (22px, !important) is undone */
+  .som .so-bar .so-add{flex:none;width:auto;height:44px;margin:0!important;padding:0 22px}
+  /* the bar stays down to the end of the page: the footer ends below it, so its last lines are not under the bar */
+  body:has(.so-bar) .fz{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
   .so :is(input,button,a){scroll-margin-bottom:88px}
 }
 @media (min-width:600px) and (max-width:899.98px){ .so-pics figure,.so-pics figure + figure{flex:1 1 0} }
