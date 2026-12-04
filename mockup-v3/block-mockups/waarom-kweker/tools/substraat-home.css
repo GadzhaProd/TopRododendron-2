@@ -1,0 +1,21 @@
+/* ===== the substrate on the homepage (tools/finalize_main.py; owner, 4 Dec: it is sold on its own too) =====
+   Phone and tablet: an eighth tile after the seven varieties; it fills the last row, so the centring of the lone last
+   card (phone: the 7th, tablet: the 5th to 7th) is undone. Desktop (the seven in one row): the tile goes, a quiet line
+   under the row, left of "Alle maten en prijzen". */
+.sd-sub .sd-ph img{object-position:50% 70%}
+.sd-subl{display:none}
+@media (max-width:1279px){
+  .sd-grid .sd-it:nth-child(5) > a{grid-column:span 2}
+}
+@media (max-width:767px){
+  .sd-grid .sd-it:nth-child(7) > a{grid-column:span 2}
+}
+@media (min-width:1280px){
+  .sd-grid > .sd-sub{display:none}
+  .sd-ft{justify-content:space-between}
+  .sd-subl{display:inline-flex;align-items:center;gap:14px;min-height:48px;font-size:var(--t-body);line-height:1.4;color:var(--color-fg-2,#45443f);text-decoration:none}
+  .sd-subl img{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 70%}
+  .sd-subl u{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(20,20,19,.35);color:var(--color-fg,#141413)}
+  .sd-subl:hover u{text-decoration-color:currentColor}
+  .sd-subl:focus-visible{outline:2px solid var(--moss,#3f4a37);outline-offset:3px;border-radius:12px}
+}

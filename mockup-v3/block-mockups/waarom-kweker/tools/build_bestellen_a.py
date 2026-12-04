@@ -132,7 +132,8 @@ RC = ('<div class="bs-rc" hidden><div><h3 data-o="rcwt"></h3><p data-o="rcw1"></
 # a private order: the guarantee and the withdrawal right; hidden for a business order (in the card, and on the phone in the
 # receipt above the button)
 # (text review, owner 3 Dec) one line; "kosteloos annuleren" off
-GAR = ('<p class="bs-gar" data-private>3&nbsp;maanden <a class="bs-u" href="garantie.html">aangroeigarantie</a> en '
+# the growth guarantee is for plants: an order of substrate only keeps just the withdrawal (owner, 4 Dec: substrate alone)
+GAR = ('<p class="bs-gar" data-private><span data-pl>3&nbsp;maanden <a class="bs-u" href="garantie.html">aangroeigarantie</a> en </span>'
        '<a class="bs-u" href="voorwaarden.html#bedenktijd">14&nbsp;dagen bedenktijd</a> na ontvangst.</p>')
 # from 25 plants: a price for the whole batch (in the card, and on the phone in the last step's receipt: QA, 2 Dec)
 B25 = ('<p class="bs-gar bs-25" hidden>Bestelt u 25 planten of meer, bijvoorbeeld voor een haag? Dan maken wij een prijs voor de hele partij. '
@@ -339,6 +340,7 @@ function thanks(){var S=null;try{S=JSON.parse(sessionStorage.getItem('tb-order')
  S.lines.forEach(function(l){row(l[0],l[1],l[2],l[3])});
  Object.keys(S.o).forEach(function(k){out(k,S.o[k])});
  all('[data-private]').forEach(function(e){e.hidden=S.biz});all('.bs-25').forEach(function(e){e.hidden=true});
+ var pl=S.lines.some(function(l){return l[1]!=='Tuinturf-substraat'});all('[data-pl]').forEach(function(e){e.hidden=!pl});
  m.querySelector('[data-rcf]').hidden=!S.rcf;m.querySelector('[data-rcn]').hidden=!S.rcn;
  m.setAttribute('data-state','done');flow.hidden=false;h1.textContent='Dank u. Uw bestelling is ontvangen.';
  done.hidden=false;m.querySelector('.bs-done2').hidden=false;m.querySelector('.bs-rc').hidden=false}
@@ -388,7 +390,7 @@ function draw(){
  m.querySelector('[data-biz]').hidden=!biz;all('[data-private]').forEach(function(e){e.hidden=biz});
  m.querySelector('[data-inv-ask]').hidden=!del;m.querySelector('[data-inv]').hidden=!((del&&E.factuuradres.checked)||pick);
  m.querySelector('[data-inv-h]').hidden=del;
- all('.bs-25').forEach(function(e){e.hidden=plants<25});
+ all('.bs-25').forEach(function(e){e.hidden=plants<25});all('[data-pl]').forEach(function(e){e.hidden=!plants});
  isl.hidden=!(del&&island(E.postcode.value.trim()));
  /* when and how the customer pays, directly above the button (once the way is chosen) */
  out('pay',!w?'':pay==='ideal'?'U betaalt nu '+t+' met iDEAL.':pay==='overschrijving'?'U betaalt '+t+' per overschrijving, binnen 7 dagen.':

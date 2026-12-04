@@ -77,13 +77,25 @@ def item(v):
             f'<ul class="pa-sizes" aria-label="Maten en prijzen van {name}">{cells}</ul></li>')
 
 
+# the substrate closes the list (owner, 4 Dec: it is also sold on its own; tools/build_substraat.py): the ledger's row with
+# its photo and name, "Ook los te koop" over the name, and one price cell for the bag that spans the size columns on desktop
+# (it is no size). The "Substraat" row of "Goed om te weten" now leads to its page and no longer repeats the price.
+SUB = ('<li class="pa-it pa-sub" style="--g:#ece4cf">'
+       '<a class="pa-ph" href="substraat.html" tabindex="-1" aria-hidden="true"><img src="img/tuinturf-sm.webp" alt="" width="900" height="900" '
+       'loading="lazy" decoding="async" style="object-position:50% 70%"></a>'
+       '<div class="pa-id"><p class="pa-kick">Ook los te koop</p><h2><a href="substraat.html">Tuinturf-substraat</a></h2>'
+       '<p class="pa-sl">Voor het plantgat, 1&nbsp;zak per plant</p></div>'
+       '<ul class="pa-sizes" aria-label="Prijs van Tuinturf-substraat"><li class="pa-one"><a href="substraat.html">'
+       f'<span class="pa-m">Zak van 40&nbsp;liter</span><b>{nb(calc3.euro(calc3.BAG))}</b>{CHEV}</a></li></ul></li>')
+
+
 # the head of the ledger (from 1100 px): the size classes once
 COLS = ('<div class="pa-cols" aria-hidden="true"><span class="pa-cl">Hoogte bij levering</span>'
         + ''.join(f'<span style="--k:{k}">{lo}–{hi}&nbsp;cm</span>' for k, (lo, hi) in enumerate(zip(calc3.LOWS, calc3.TOPS)))
         + f'<span style="--k:5">Boven {TOP}&nbsp;cm</span></div>')
 FIELD = '<div class="sd-field" aria-hidden="true"><span class="sd-fbg"></span><span class="wh-grain"></span></div>'
 LIST = ('<section class="pa-list" aria-label="Prijslijst"><div class="in">' + FIELD + COLS
-        + '<ul class="pa-rows">' + ''.join(item(v) for v in soort.SOORTEN) + '</ul></div></section>')
+        + '<ul class="pa-rows">' + ''.join(item(v) for v in soort.SOORTEN) + SUB + '</ul></div></section>')
 
 HEAD = ('<section class="pa-head" aria-labelledby="h-pa"><div class="in">'
         '<nav class="pa-crumb" aria-label="Kruimelpad"><a href="index.html">Home</a><span aria-hidden="true">›</span>'
@@ -95,11 +107,10 @@ HEAD = ('<section class="pa-head" aria-labelledby="h-pa"><div class="in">'
 # Owner, 29 Nov: the end of the page "lacks a step"; he took option 2 (reviewed on assortiment-info-1/-2.html, Fable agreed)
 # with Fable's fixes: the facts under their heading with a lead, in columns as wide as the list; the calculator closes the
 # page as its own step with a smaller heading; "Grotere maten" keeps only the action (the table already says "op aanvraag").
-BAG = nb(calc3.euro(calc3.BAG))
 ROWS = [('Hoogte', 'Bij levering, gemeten vanaf de bovenkant van de kluit'),
         ('Vers', 'Gerooid vlak voor levering, met kluit'),
         calc3.BEZORGEN, calc3.AFHALEN,
-        ('Substraat', f'Tuinturf-substraat, {BAG} per zak van 40&nbsp;L; <span class="nb">1 zak per plant</span>'),
+        ('Substraat', '<a href="substraat.html">Tuinturf-substraat</a>, <span class="nb">1 zak per plant</span>'),
         ('Grotere maten', f'Stuur een <a {calc3.WA}>WhatsApp</a> of <span class="nb">bel {soort.TEL}</span>')]
 INFO = ('<section class="pa-info" aria-labelledby="h-pi"><div class="in"><div class="pa-ih"><h2 id="h-pi">Goed om te weten.</h2>'
         '<p class="pa-il">Dit geldt voor alle soorten en maten.</p></div>'

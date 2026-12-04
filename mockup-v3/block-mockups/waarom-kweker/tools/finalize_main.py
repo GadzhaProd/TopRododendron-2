@@ -224,5 +224,23 @@ for _a, _b in [('href="/voorwaarden" data-page="Algemene voorwaarden"', 'href="v
                ('href="/privacy" data-page="Privacy"', 'href="privacy.html"')]:
     assert s.count(_a) == 1, _a
     s = s.replace(_a, _b)
+# the substrate is sold on its own too (owner, 4 Dec: many come only for it; tools/build_substraat.py): an eighth tile after
+# the seven varieties on the phone and the tablet, where it fills the grid's last row; on desktop, where the seven stand in
+# one row, a line under it beside "Alle maten en prijzen" (tools/substraat-home.css). "Substraat" in the footer's menu.
+import calc3 as _c3
+_bag = _c3.euro(_c3.BAG).replace(' ', '&nbsp;')
+_t = ('<article class="sd-it sd-sub"><a href="substraat.html" aria-label="Tuinturf-substraat, ' + _c3.euro(_c3.BAG) + ' per zak van 40 liter, ook los te koop">'
+      '<div class="sd-ph"><img src="img/tuinturf-sm.webp" alt="Tuinturf-substraat" loading="lazy"></div><h3>Tuinturf-substraat</h3>'
+      '<p class="sd-b">Voor het plantgat</p><p class="sd-pr"><span class="sd-v">per zak</span><b>' + _bag + '</b>'
+      '<span class="sd-s">40 liter, ook los te koop</span></p></a></article>')
+_l = ('<a class="sd-subl" href="substraat.html"><img src="img/tuinturf-sm.webp" alt="" loading="lazy" width="44" height="44">'
+      '<span>Ook los te koop: <u>Tuinturf-substraat</u>, ' + _bag + ' per zak van 40&nbsp;liter</span></a>')
+_a = '</article></div><div class="sd-ft"><a class="sd-more"'
+assert s.count(_a) == 1
+s = s.replace(_a, '</article>' + _t + '</div><div class="sd-ft">' + _l + '<a class="sd-more"')
+_a = '<li><a href="assortiment.html">Planten</a></li><li><a href="#waarom">Over ons</a></li>'
+assert s.count(_a) == 1
+s = s.replace(_a, '<li><a href="assortiment.html">Planten</a></li><li><a href="substraat.html">Substraat</a></li><li><a href="#waarom">Over ons</a></li>')
+s = s.replace('</head>', '<style id="substraat-home-css">' + (D / 'tools' / 'substraat-home.css').read_text() + '</style></head>', 1)
 (D / 'index.html').write_text(s)
 print('ok', len(s))

@@ -139,7 +139,7 @@
   }
   window.tbCartAdd = function (it) {
     var same = cart.lines.filter(function (l) { return l.name === it.name && l.size === it.size; })[0];
-    if (same) same.qty += it.qty; else cart.lines.push({ name: it.name, size: it.size, qty: it.qty, price: it.price });
+    if (it.qty) { if (same) same.qty += it.qty; else cart.lines.push({ name: it.name, size: it.size, qty: it.qty, price: it.price }); }   /* bags alone: tools/substraat.js */
     if (it.bags) { cart.bags += it.bags; cart.bagPrice = it.bagPrice; }
     drawCart();
   };
