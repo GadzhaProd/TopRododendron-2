@@ -175,7 +175,7 @@ S2 = ('<div class="bs-way" role="radiogroup" aria-labelledby="h-s2" aria-describ
       '<small>Op ons veld in Wekerom</small></span></span></label></div>'
       '<p class="bs-err" id="e-wijze" aria-live="polite"></p>'
       # substrate is not delivered (owner, 4 Dec): with substrate only, pick-up is the only way and the line says why
-      '<p class="bs-hint bs-subo" data-subonly hidden>Substraat bezorgen wij niet; u haalt het af in Wekerom.</p>'
+      '<p class="bs-hint bs-subo" data-subonly hidden>Alleen substraat bezorgen wij niet; u haalt het af in Wekerom.</p>'
       '<div data-way="bezorgen" hidden>' + address()
       # the Wadden islands (postcode ranges to be confirmed): delivery is agreed by phone
       + f'<p class="bs-isl" id="n-isl" role="status" hidden>Bezorgen op de Waddeneilanden spreken wij persoonlijk af. Bel {TELA} of stuur een {WAA}.</p></div>'

@@ -50,7 +50,8 @@ VOORWAARDEN = [
         'bereikbaar is.',
         'Afhalen kan op de kwekerij aan de Apeldoornseweg in Wekerom, maandag tot en met vrijdag 08:00–17:00 en zaterdag '
         '09:00–13:00, op de afgesproken dag.',
-        'Een bestelling van alleen substraat bezorgen wij niet; die haalt u af op de kwekerij, in elke hoeveelheid, ook los in uw aanhanger.',
+        'Een bestelling van alleen substraat bezorgen wij niet; die haalt u af op de kwekerij, in elke hoeveelheid, ook los in uw '
+        'aanhanger. Bestelt u planten met bezorging, dan komt het substraat mee.',
         'Wij rooien uw planten vlak voor de levering. Meestal bezorgen wij binnen een week of ligt uw bestelling binnen een '
         'week klaar. Bij vorst of veel regen kan de dag schuiven; dan bellen wij u.',
         'De planten zijn voor uw rekening en risico vanaf het moment dat u ze ontvangt.',
