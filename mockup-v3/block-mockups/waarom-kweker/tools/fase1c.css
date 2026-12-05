@@ -91,7 +91,8 @@ header .mm-nav :is(a,button){font-size:24px!important}
 .cd{position:fixed;inset:0;z-index:90}
 .cd[hidden]{display:none}
 .cd-bg{position:absolute;inset:0;background:rgba(20,20,19,.4);opacity:0;transition:opacity .3s ease;touch-action:none}
-/* the drawer: the title on top and the total, "Verder naar bestellen" and the call / WhatsApp buttons below stay put; only
+/* the drawer: the title on top and the total and "Verder naar bestellen" below stay put (no call / WhatsApp buttons
+   here since 5 Dec); only
    the lines scroll (owner, 5 Dec: "прокручивать только центр, там где товары"). The lines take the room they need, so the
    total comes right under them; with more lines than room they scroll and fade at the lower edge, and the title says
    what is in the cart ("2 planten, 1 zak substraat"), so a hidden third line is not missed. Their scroll bar runs along
@@ -149,34 +150,25 @@ html.cd-open{overflow:hidden}
 .cd-rm{justify-self:start;height:44px;padding:0;border:0;background:none;color:var(--color-fg-2);font:500 var(--t-small,14px)/1 Manrope,system-ui,sans-serif;
   text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer}
 .cd-ls li:last-child{border-bottom:0}
-.cd-sum{flex:none;padding:18px clamp(20px,3vw,32px) 22px;border-top:1px solid rgba(20,20,19,.14)}
+.cd-sum{flex:none;padding:18px clamp(20px,3vw,32px) max(22px,env(safe-area-inset-bottom,0px));border-top:1px solid rgba(20,20,19,.14)}
 .cd-tot{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0;font:600 var(--t-body,16px)/1.4 Manrope,system-ui,sans-serif;color:var(--color-fg)}
 .cd-tot b{font-family:'Newsreader',Georgia,serif;font-optical-sizing:auto;font-variant-numeric:lining-nums;font-weight:500;font-size:var(--t-h2,40px);line-height:1;letter-spacing:-.014em;white-space:nowrap}
 .cd-del{margin:8px 0 16px;font-size:var(--t-small,14px);line-height:1.5;color:var(--color-fg-2);text-wrap:pretty}
 .cd-ds{display:none}
 .cd-sum .cd-btn{display:flex;justify-content:center}
-.cd-ft{flex:none;margin-top:auto;padding:20px clamp(20px,3vw,32px) max(24px,env(safe-area-inset-bottom,0px));border-top:1px solid rgba(20,20,19,.1)}
 /* a low screen (a phone with the browser's bars): the fixed parts take less height, so more lines show */
 @media (max-height:720px){
   .cd-hd{padding-block:14px}
-  .cd-sum{padding-block:12px 14px}
+  .cd-sum{padding-top:12px;padding-bottom:max(14px,env(safe-area-inset-bottom,0px))}
   .cd-tot b{font-size:32px}
   .cd-del{margin:6px 0 10px}
-  .cd-ft{padding-top:12px;padding-bottom:max(14px,env(safe-area-inset-bottom,0px))}
-  /* the call and WhatsApp buttons say what they do; their sentence goes (Fable, 5 Dec: more room for the lines) */
-  .cd-ft p{display:none}
-  .cd-ft a{height:44px}
 }
 /* the smallest low screens: the delivery line in its short wording, on one line */
 @media (max-height:720px) and (max-width:359.98px){
   .cd-dl{display:none}
   .cd-ds{display:inline}
 }
-.cd-ft p{margin:0 0 12px;font-size:var(--t-small,14px);line-height:1.45;color:var(--color-fg-2)}
-.cd-ft div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cd-ft a{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:999px;border:1px solid rgba(20,20,19,.25);
-  color:var(--color-fg);font:600 15px/1 Manrope,system-ui,sans-serif;text-decoration:none}
-.cd-ft a:hover,.mm-acts a:not(.mm-cta):hover{background:rgba(20,20,19,.05)}
+.mm-acts a:not(.mm-cta):hover{background:rgba(20,20,19,.05)}
 .cd a:focus-visible,.cd button:focus-visible{outline:2px solid var(--moss);outline-offset:3px}
 
 /* --- the mockup's page note: links to pages that are not in this mockup say so instead of leading nowhere --- */

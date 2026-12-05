@@ -50,8 +50,8 @@ DRAWER = ('<div class="cd" id="winkelwagen" role="dialog" aria-modal="true" aria
           '<p class="cd-del"><span class="cd-dl">Exclusief bezorging (€&nbsp;75 per bestelling); afhalen in Wekerom is gratis.</span>'
           '<span class="cd-ds">Bezorging €&nbsp;75, afhalen gratis.</span></p>'
           '<a class="cd-btn" href="/bestellen" data-page="Bestellen">Verder naar bestellen</a></div></div>'
-          '<div class="cd-ft"><p>Liever persoonlijk bestellen? Bel of app de kwekerij.</p><div>'
-          '<a href="tel:+31620104312">' + PHONE + 'Bellen</a><a ' + WA + '>' + CHAT + 'WhatsApp</a></div></div>'
+          # no call and WhatsApp buttons in the cart (owner, 5 Dec: "нахрена она здесь нужна уже в корзине"); they stay in
+          # the phone menu, the header and the footer
           '</div></div>')
 
 
