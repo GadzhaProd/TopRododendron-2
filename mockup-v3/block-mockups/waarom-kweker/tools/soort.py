@@ -6,7 +6,7 @@
 # the cart button with the same glow, hairline rows, the total in Newsreader.
 # Prices, size slots, the bag price and the delivery line are read from tools/calc3.py.
 # Copy: DRAFT. Texts and facts come from the live site (rhododendrons/lib/products.ts), rewritten without the claims we
-# cannot verify; hardiness from docs/winterhardheid.md; the owner confirms them.
+# cannot verify; hardiness: the RHS ratings (docs/winterhardheid.md, owner 5 Dec).
 import json, html as _html, pathlib
 import calc3
 
@@ -16,18 +16,22 @@ SLUGS = ['nova-zembla', 'catawbiense-grandiflorum', 'cunninghams-white', 'catawb
 SUN = '; verdraagt zon als de grond vochtig blijft.'
 # slug: bloom · height and width when grown (m) · position (zon: half shade, also sun; half: half shade; schaduw: half
 # shade to shade) · growth · hardy to −N °C · "Over" in two sentences · the focus of the bush photo on a card
+# Hardiness (owner, 5 Dec: "придерживаемся британского общества … давай минус 15"): the RHS rating of each plant page, as
+# its colder bound: H5 (−15 to −10) → 15, H6 (−20 to −15) → 20, H7 (colder than −20) → 20, cautiously. Nova Zembla and
+# Catawbiense Boursault H5; Cunningham's White and Ponticum H6; Catawbiense Grandiflorum and Roseum Elegans H7; Ponticum
+# Roseum has no RHS page, the species' H6. Sources: docs/winterhardheid.md
 # Cunningham's White: 2,5 m after the RHS ("Max height 1.5–2.5 metres",
 # rhs.org.uk/plants/91138/rhododendron-cunninghams-white/details, read 25 Nov); the live site said 2 m, while we sell it up to 225 cm
 V = {
-    'nova-zembla': ('Mei–juni', '3', '2,5', 'zon', 'Matig', 30,
+    'nova-zembla': ('Mei–juni', '3', '2,5', 'zon', 'Matig', 15,
         'Een van de bekendste rode rhododendrons: helderrode bloemtrossen boven donkergroen, groenblijvend blad. Als solitair, in een groep of als haag' + SUN, '50% 70%'),
-    'catawbiense-grandiflorum': ('Mei–juni', '3', '3', 'zon', 'Matig tot snel', 30,
+    'catawbiense-grandiflorum': ('Mei–juni', '3', '3', 'zon', 'Matig tot snel', 20,
         'Een van de grootste soorten die wij kweken, met lila-roze bloemtrossen en groenblijvend blad. Geschikt voor een hoge haag, een afscherming of een grote groep' + SUN, '50% 50%'),
-    'cunninghams-white': ('April–mei', '2,5', '2,5', 'half', 'Langzaam', 25,
+    'cunninghams-white': ('April–mei', '2,5', '2,5', 'half', 'Langzaam', 20,
         'De vroegste bloeier van ons assortiment: witte bloemen met een lichtroze tint. Een volle, compacte, groenblijvende struik; als solitair, in een groep of als haag.', '50% 40%'),
-    'catawbiense-boursault': ('Mei–juni', '2,5', '2,5', 'zon', 'Matig', 25,
+    'catawbiense-boursault': ('Mei–juni', '2,5', '2,5', 'zon', 'Matig', 15,
         'Paars-lavendelkleurige bloemtrossen op een compacte, goed vertakte, groenblijvende struik. Als solitair, in een groep of als haag' + SUN, '50% 50%'),
-    'roseum-elegans': ('Mei–juni', '2,5', '2,5', 'zon', 'Matig tot snel', 30,
+    'roseum-elegans': ('Mei–juni', '2,5', '2,5', 'zon', 'Matig tot snel', 20,
         'Warmroze tot lavendelroze bloemtrossen op een brede, krachtige, groenblijvende struik. Als solitair of als haag in een ruimere tuin' + SUN, '50% 60%'),
     'ponticum': ('Mei–juni', '4', '4', 'schaduw', 'Snel', 20,
         'Violetpaarse bloemen op een snelgroeiende, groenblijvende struik. Geschikt voor een grote tuin of een hoge afscherming.', '50% 50%'),

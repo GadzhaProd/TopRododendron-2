@@ -88,7 +88,7 @@ for slug in soort.SLUGS:
 ROWS.sort(key=lambda r: r['m'])
 assert ROWS[0]['slug'] == 'cunninghams-white'
 HMAX = 4; assert max(r['h'] for r in ROWS) == HMAX
-WMAX = 30; assert max(r['winter'] for r in ROWS) == WMAX
+WMAX = 30; assert max(r['winter'] for r in ROWS) <= WMAX   # the scale (ticks −10, −20, −30); the RHS ratings since 5 Dec are at most −20
 PCOL = {'schaduw': (1, 2), 'half': (2, 2), 'zon': (2, 3)}   # the columns shade · half shade · sun
 
 

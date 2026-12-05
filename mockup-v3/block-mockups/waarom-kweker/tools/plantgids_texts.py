@@ -6,7 +6,8 @@
 # "never with secateurs" are gone; the pruning window is "end of May – early July" (not "end of April – mid June"), and after
 # hard pruning one year without flowers (not two to three). Owner (5 Dec): the spent flower trusses are taken off so the
 # strength goes into the bush; that is written as the sources give it: the trusses with their forming seed pods, not the
-# healthy buds. Copy: DRAFT, the owner confirms.
+# healthy buds. Nothing on Ponticum seeding in the wild (owner, 5 Dec: those who need it will find it). Copy: DRAFT, the owner
+# confirms.
 WA = '<a href="https://wa.me/31620297849" target="_blank" rel="noopener noreferrer">WhatsApp</a>'
 TEL = '<a href="tel:+31620104312">06&nbsp;20&nbsp;10&nbsp;43&nbsp;12</a>'
 
@@ -119,8 +120,7 @@ SECTIONS = [
         ('p', 'Pak de uitgebloeide tros onderaan en breek hem af met een lichte draai, of duw hem met uw duim opzij. Dat gaat meestal makkelijk; met '
               'een snoeischaar kan het ook. Spaar de jonge scheuten en knoppen direct onder de tros.'),
         ('p', 'Hoe eerder, hoe makkelijker: zodra de nieuwe scheuten groeien, zitten ze in de weg. Het hoeft niet, maar de plant blijft netter en '
-              'bloeit het jaar erna vaak voller. Bij Ponticum en Ponticum Roseum, die makkelijk zaad zetten, is het extra zinvol: zo komt er geen '
-              'zaad in de natuur.'),
+              'bloeit het jaar erna vaak voller.'),
         ('note', 'Haal alleen de uitgebloeide trossen weg, geen gezonde knoppen: de dikke, ronde knoppen aan de toppen zijn de bloemen van volgend '
                  'jaar. Bruine, droge knoppen die niet opengaan, mogen wel weg (zie <a href="#problemen">Problemen herkennen</a>).'),
     ]),

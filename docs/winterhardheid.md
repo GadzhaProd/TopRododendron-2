@@ -38,3 +38,29 @@
 - RHS, Rhododendron ponticum: https://www.rhs.org.uk/plants/100610/rhododendron-ponticum/details
 - RHS hardiness rating: https://www.rhs.org.uk/plants/trials-awards/award-of-garden-merit/rhs-hardiness-rating
 - Temperate Plants Database, R. ponticum: https://temperate.theferns.info/plant/Rhododendron+ponticum
+
+## Решение 05.12.2026: по британскому RHS
+
+Владелец (05.12): «придерживаемся британского общества … давай минус 15». На сайте теперь рейтинг RHS со страницы каждого
+растения, по его холодной границе: H5 (−15…−10 °C) → «tot −15 °C», H6 (−20…−15 °C) → «tot −20 °C», H7 (холоднее −20 °C) →
+осторожно «tot −20 °C». Шкала RHS рассчитана на британский климат и осторожнее американских оценок ниже.
+
+| Сорт | RHS | На сайте с 05.12 | Было |
+|---|---|---|---|
+| Nova Zembla | H5 | tot −15 °C | −30 |
+| Catawbiense Boursault | H5 | tot −15 °C | −25 |
+| Cunningham's White | H6 | tot −20 °C | −25 |
+| Ponticum | H6 | tot −20 °C | −20 |
+| Ponticum Roseum | нет страницы; вид R. ponticum H6 | tot −20 °C | −20 |
+| Catawbiense Grandiflorum | H7 | tot −20 °C | −30 |
+| Roseum Elegans | H7 | tot −20 °C | −30 |
+
+Источники RHS: Nova Zembla https://www.rhs.org.uk/plants/51704/rhododendron-nova-zembla/details ;
+Catawbiense Boursault https://www.rhs.org.uk/plants/99304/rhododendron-catawbiense-boursault/details ;
+Cunningham's White https://www.rhs.org.uk/plants/91138/rhododendron-cunninghams-white/details ;
+R. ponticum https://www.rhs.org.uk/plants/100610/rhododendron-ponticum/details ;
+Catawbiense Grandiflorum https://www.rhs.org.uk/plants/53121/rhododendron-catawbiense-grandiflorum/details ;
+Roseum Elegans https://www.rhs.org.uk/plants/68805/rhododendron-roseum-elegans/details ;
+шкала https://www.rhs.org.uk/plants/trials-awards/award-of-garden-merit/rhs-hardiness-rating
+
+Таблица выше (25.11, по ARS и другим) оставлена для истории.
