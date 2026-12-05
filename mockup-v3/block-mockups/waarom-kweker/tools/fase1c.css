@@ -122,6 +122,16 @@ html.cd-open{overflow:hidden}
 .cd-l{flex:0 1 auto;min-height:0;display:flex;flex-direction:column}
 .cd-ls{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:0 clamp(20px,3vw,32px);list-style:none}
 .cd-ls.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 56px),transparent);mask-image:linear-gradient(#000 calc(100% - 56px),transparent)}
+/* the scroll line (tools/fase1c.js, edge()): the browser's own bar is hidden; ours stands in the middle of the right
+   gutter, a hairline track like the dividers between the lines and a short pill in the glow of "Verder naar bestellen" */
+.cd{color-scheme:light}
+.cd-l{position:relative}
+.cd-ls{scrollbar-width:none}
+.cd-ls::-webkit-scrollbar{display:none}
+.cd-sb{position:absolute;right:calc(clamp(20px,3vw,32px) / 2 - 2px);width:4px;pointer-events:none}
+.cd-sb[hidden]{display:none}
+.cd-sb::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;transform:translateX(-50%);background:rgba(20,20,19,.12)}
+.cd-sb i{position:absolute;top:0;left:0;width:4px;border-radius:999px;background:linear-gradient(#b3c39b,#d3ddc2 55%,#e6dcb0);box-shadow:inset 0 0 0 1px rgba(63,74,55,.3)}
 .cd-ls li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;padding:16px 0 6px;border-bottom:1px solid rgba(20,20,19,.14)}
 .cd-ls p{margin:0}
 .cd-ls b{display:block;font:600 var(--t-body,16px)/1.4 Manrope,system-ui,sans-serif;color:var(--color-fg)}

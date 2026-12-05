@@ -75,9 +75,21 @@
     cd.querySelector('.cd-x').focus();
     requestAnimationFrame(edge);
   }
-  /* the lines' lower edge fades while there are more lines below it (tools/fase1c.css, .cd-ls.more) */
-  var lsEl = cd && cd.querySelector('.cd-ls');
-  function edge() { if (lsEl) lsEl.classList.toggle('more', lsEl.scrollTop + lsEl.clientHeight < lsEl.scrollHeight - 2); }
+  /* the lines' lower edge fades while there are more lines below it (tools/fase1c.css, .cd-ls.more); the scroll line is
+     our own (owner, 5 Dec: the browser's grey bar on its white track looked foreign): a hairline track at the right with
+     a short pill in the order button's glow, shown only while the lines scroll */
+  var lsEl = cd && cd.querySelector('.cd-ls'), sb = null;
+  function edge() {
+    if (!lsEl) return;
+    var max = lsEl.scrollHeight - lsEl.clientHeight;
+    lsEl.classList.toggle('more', lsEl.scrollTop < max - 2);
+    if (!sb) { sb = document.createElement('div'); sb.className = 'cd-sb'; sb.setAttribute('aria-hidden', 'true'); sb.appendChild(document.createElement('i')); lsEl.parentNode.appendChild(sb); }
+    sb.hidden = max <= 2; if (sb.hidden) return;
+    var h = lsEl.clientHeight - 24, th = Math.max(32, Math.round(h * lsEl.clientHeight / lsEl.scrollHeight));
+    sb.style.top = (lsEl.offsetTop + 12) + 'px'; sb.style.height = h + 'px';
+    sb.firstChild.style.height = th + 'px';
+    sb.firstChild.style.transform = 'translateY(' + Math.round((h - th) * Math.min(1, lsEl.scrollTop / max)) + 'px)';
+  }
   if (lsEl) { lsEl.addEventListener('scroll', edge, { passive: true }); window.addEventListener('resize', edge); }
   function closeCart() {
     if (!cd || cd.hidden) return;
