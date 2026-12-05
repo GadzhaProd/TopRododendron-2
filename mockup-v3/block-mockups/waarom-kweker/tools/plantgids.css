@@ -23,14 +23,17 @@
 .lg-ab .pg-cal li + li{margin-top:0}
 .pg-cal .pg-mh{border-top:0;padding-bottom:2px}
 .pg-cl{font-size:var(--t-small);line-height:1.35;color:var(--color-fg,#141413);font-weight:600}
-.pg-cb{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:3px;align-items:center;min-height:22px}
+.pg-cb{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:3px;align-items:center;align-self:stretch;min-height:22px}
 .pg-cb > i{grid-row:1;height:10px;border-radius:999px;background:#b3c39b}
 .pg-cb > i.pg-lt{background:rgba(179,195,155,.38)}
 .pg-mh .pg-cb > b{grid-row:1;text-align:center;font:600 11px/1 Manrope,system-ui,sans-serif;color:var(--soft,#5f5e58)}
 .pg-mh .pg-cb > b.pg-now{color:var(--moss,#3f4a37)}
 /* the month we are in (tools/build_plantgids.py, its script): a pale cell behind the bars of every row */
 .pg-cb{isolation:isolate}
-.pg-cb > u{grid-row:1;align-self:stretch;margin:-6px -1px;border-radius:6px;background:rgba(230,220,176,.55);z-index:-1}
+.pg-cb > u{grid-row:1;align-self:stretch;margin:-8px -1px;background:rgba(230,220,176,.55);z-index:-1}
+/* the column runs unbroken from the months down to the last row: each row's cell fills its row, the first and last are rounded */
+.pg-mh .pg-cb > u{margin-top:-4px;margin-bottom:-2px;border-radius:6px 6px 0 0}
+.pg-cal li:last-child .pg-cb > u{border-radius:0 0 6px 6px}
 .pg-cb > u[hidden]{display:none}
 .pg-key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px!important;font-size:var(--t-small)!important;color:var(--soft,#5f5e58)!important}
 .pg-key span{display:inline-flex;align-items:center;gap:8px}
@@ -58,4 +61,6 @@
 @media (max-width:559px){
   .pg-cal li{grid-template-columns:minmax(0,1fr);row-gap:6px}
   .pg-cal .pg-mh .pg-cl{display:none}
+  /* the name stands above its bar: the month's cell reaches up behind the name too */
+  .pg-cal li:not(.pg-mh) .pg-cb > u{margin-top:-33px}
 }
