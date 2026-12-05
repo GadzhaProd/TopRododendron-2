@@ -99,6 +99,7 @@
     document.querySelectorAll('.hc-n').forEach(function (b) { b.textContent = n > 99 ? '99+' : String(n); b.hidden = !n; });
     var c = document.querySelector('header .hc-cart'); if (c) c.setAttribute('aria-label', n ? 'Winkelwagen, ' + w : 'Winkelwagen, leeg');
     var r = document.querySelector('.mm-cn'); if (r) r.textContent = n ? w : 'leeg';
+    var h = document.querySelector('[data-cd-n]'); if (h) { h.textContent = w; h.hidden = !n; }
     root.setAttribute('data-cart', n);
     var m = document.querySelector('header button[aria-controls="mobile-menu"]');
     if (m && m.getAttribute('aria-expanded') !== 'true') m.setAttribute('aria-label', 'Menu openen' + (n ? ', ' + n + ' in winkelwagen' : ''));
@@ -132,7 +133,8 @@
     }
     cart.lines.forEach(function (l, i) {
       plants += l.qty; sum += l.qty * l.price;
-      row(l.name + ' ' + l.size, eur.format(l.price) + ' per plant', l.qty, l.qty * l.price, i, 'plant');
+      /* the size stays in one piece ("50–60 cm" not "50–" and "60 cm" on two lines) */
+      row(l.name + ' ' + l.size.replace(/ /g, '\u00a0').replace(/–/g, '\u2060–\u2060'), eur.format(l.price) + ' per plant', l.qty, l.qty * l.price, i, 'plant');
     });
     if (cart.bags) { sum += cart.bags * cart.bagPrice; row('Tuinturf-substraat', 'zak van 40 L, ' + eur.format(cart.bagPrice) + ' per zak', cart.bags, cart.bags * cart.bagPrice, 'bags', 'zak'); }
     var any = cart.lines.length > 0 || cart.bags > 0;

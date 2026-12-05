@@ -36,7 +36,10 @@ MENU = ('<div class="mm-bg" hidden></div>'
 
 DRAWER = ('<div class="cd" id="winkelwagen" role="dialog" aria-modal="true" aria-labelledby="cd-h" hidden>'
           '<div class="cd-bg" data-close></div><div class="cd-p">'
-          '<div class="cd-hd"><h2 id="cd-h">Winkelwagen</h2><button type="button" class="cd-x" aria-label="Sluiten" data-close>' + CLOSE + '</button></div>'
+          # under the title what is in it ("2 planten, 1 zak substraat"; owner, 5 Dec: with three things in it he saw two and
+          # did not know there was more), filled by setCount in tools/fase1c.js
+          '<div class="cd-hd"><div><h2 id="cd-h">Winkelwagen</h2><p class="cd-n" data-cd-n hidden></p></div>'
+          '<button type="button" class="cd-x" aria-label="Sluiten" data-close>' + CLOSE + '</button></div>'
           '<div class="cd-e"><span class="cd-ic">' + CART + '</span><p class="cd-t">Uw winkelwagen is nog leeg</p>'
           '<p>Kies een soort en een maat. U&nbsp;bestelt vanaf 1&nbsp;plant.</p>'
           '<a class="cd-btn" href="#assortiment" data-close>Bekijk de planten<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>'
