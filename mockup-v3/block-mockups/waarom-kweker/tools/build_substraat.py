@@ -71,10 +71,13 @@ PICS = ('<div class="so-pics sb-pics" role="group" aria-label="Foto"><figure><im
 # the seven varieties under it, in the cards of a variety page's "Andere soorten"
 OTH = soort.others('').replace('>Andere soorten</h2>', '>Onze rhododendrons</h2>', 1)
 assert 'Onze rhododendrons' in OTH and OTH.count('class="so-it"') == 7
-# no small bar at the bottom of the phone: the button is in the first screen and the page is short (it would only flash)
+# the small bar at the bottom of the phone, as on a variety page (owner, 5 Dec: "Сделай такую же плашку на странице
+# субстрата"): the total, the number of bags and "In winkelwagen", once the real button has gone up, until the footer
+BAR = ('<div class="so-bar" data-bar><span><b data-o="total"></b><i data-o="barline"></i></span>'
+       '<button type="button" class="so-add" data-add>In winkelwagen</button></div>')
 DATA = html.escape(json.dumps({'name': NAME, 'bag': calc3.BAG}), quote=True)
 MAIN = (f'<main id="main" tabindex="-1" class="som sbm" data-sb="{DATA}"><div class="so so-n sb"><div class="in">' + CRUMB
-        + '<div class="so-grid">' + PICS + '<div class="so-info">' + HEAD + BUY + INFO_HTML + '</div>' + OVER + '</div></div></div>'
+        + '<div class="so-grid">' + PICS + '<div class="so-info">' + HEAD + BUY + INFO_HTML + '</div>' + OVER + '</div></div>' + BAR + '</div>'
         + OTH + '<p class="so-vh" data-o="said" aria-live="polite"></p></main>')
 TITLE = 'Tuinturf-substraat kopen | Top Rhododendrons'
 DESC = (f'Tuinturf-substraat voor rhododendrons: {BAG} per zak van 40 liter, of los in uw aanhanger. '

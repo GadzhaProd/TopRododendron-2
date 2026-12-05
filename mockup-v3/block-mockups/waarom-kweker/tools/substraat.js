@@ -1,5 +1,5 @@
 /* The substrate's page (tools/build_substraat.py): only the buying. The number of bags, the total, the cart
-   (tools/fase1c.js: bags without plants). The bag price
+   (tools/fase1c.js: bags without plants), the small bar at the bottom of the phone (as tools/soort.js). The bag price
    comes from the build (data-sb, from tools/calc3.py). */
 (function () {
   var main = document.querySelector('[data-sb]');
@@ -23,6 +23,7 @@
     main.querySelector('[data-step="-1"]').disabled = q <= 1;
     main.querySelector('[data-step="1"]').disabled = q >= MAXQ;
     put('total', eur.format(total));
+    put('barline', q + ' × 40 liter');
     clearTimeout(timer);
     if (first) { first = false; return; }
     timer = setTimeout(function () { said.textContent = bags(q) + ', samen ' + eur.format(total) + '.'; }, 600);
@@ -50,6 +51,16 @@
     clearTimeout(b._timer);
     b._timer = setTimeout(function () { b.textContent = b._text; }, 2000);
   }
+
+  // phone: the small bar is on show once the real cart button has gone up out of view, until the footer comes up to it
+  // (as on a variety page); its button adds the same bags
+  var bar = main.querySelector('[data-bar]'), real = main.querySelector('.so-buy [data-add]'), foot = document.querySelector('footer'), tick = false;
+  function bars() {
+    tick = false;
+    bar.classList.toggle('is-on', real.getBoundingClientRect().bottom < 0 && (!foot || foot.getBoundingClientRect().top > window.innerHeight - 80));
+  }
+  function ask() { if (!tick) { tick = true; requestAnimationFrame(bars); } }
+  if (bar && real) { window.addEventListener('scroll', ask, { passive: true }); window.addEventListener('resize', ask); }
 
   // a page that comes back from the browser's memory starts fresh at one bag
   window.addEventListener('pageshow', function (e) { if (e.persisted) { q = 1; update(false); } });
