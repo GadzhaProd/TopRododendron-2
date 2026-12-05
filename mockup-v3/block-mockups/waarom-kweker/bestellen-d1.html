@@ -1002,6 +1002,10 @@ html.mm-open{overflow:hidden}
 header .mm-nav :is(a,button){font-size:24px!important}
 .mm-cart i{font-style:normal}
 .mm-cart span{display:inline-flex;align-items:center;gap:10px;font:500 14px/1 Manrope,system-ui,sans-serif;letter-spacing:0;color:var(--color-fg-2)}
+/* the count says plants and bags ("1 plant, 3 zakken substraat"): where it does not fit beside the word it goes onto its
+   own line, at the right, in one piece */
+.mm-nav .mm-cart{flex-wrap:wrap;column-gap:12px;row-gap:4px;padding-block:10px}
+.mm-cart span{margin-left:auto;white-space:nowrap}
 .mm-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
 .mm-acts a{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:999px;text-decoration:none;
   font:600 15px/1 Manrope,system-ui,sans-serif;color:var(--color-fg);border:1px solid rgba(20,20,19,.25)}
@@ -1990,11 +1994,15 @@ bs.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute(
   /* the cart count: the header cart (desktop), the menu button and the menu row (phone). It counts plants; the bags of
      substrate are a line of their own in the drawer. A cart of substrate only counts its bags, so it never reads as empty
      (review, 3 Dec). */
+  /* the count counts everything in the cart, plants and bags of substrate together (owner, 5 Dec: a bag added after a
+     plant left the badge at 1, "субстрат не учитывает как товар"); the menu row says what it is */
   function setCount(np, nb) {
-    var n = np || nb || 0, w = np ? (np === 1 ? ' plant' : ' planten') : (nb === 1 ? ' zak substraat' : ' zakken substraat');
+    np = np || 0; nb = nb || 0;
+    var n = np + nb, w = [np ? np + (np === 1 ? ' plant' : ' planten') : '', nb ? nb + (nb === 1 ? ' zak substraat' : ' zakken substraat') : '']
+      .filter(Boolean).join(', ');
     document.querySelectorAll('.hc-n').forEach(function (b) { b.textContent = n > 99 ? '99+' : String(n); b.hidden = !n; });
-    var c = document.querySelector('header .hc-cart'); if (c) c.setAttribute('aria-label', n ? 'Winkelwagen, ' + n + w : 'Winkelwagen, leeg');
-    var r = document.querySelector('.mm-cn'); if (r) r.textContent = n ? n + w : 'leeg';
+    var c = document.querySelector('header .hc-cart'); if (c) c.setAttribute('aria-label', n ? 'Winkelwagen, ' + w : 'Winkelwagen, leeg');
+    var r = document.querySelector('.mm-cn'); if (r) r.textContent = n ? w : 'leeg';
     root.setAttribute('data-cart', n);
     var m = document.querySelector('header button[aria-controls="mobile-menu"]');
     if (m && m.getAttribute('aria-expanded') !== 'true') m.setAttribute('aria-label', 'Menu openen' + (n ? ', ' + n + ' in winkelwagen' : ''));

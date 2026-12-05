@@ -90,11 +90,15 @@
   /* the cart count: the header cart (desktop), the menu button and the menu row (phone). It counts plants; the bags of
      substrate are a line of their own in the drawer. A cart of substrate only counts its bags, so it never reads as empty
      (review, 3 Dec). */
+  /* the count counts everything in the cart, plants and bags of substrate together (owner, 5 Dec: a bag added after a
+     plant left the badge at 1, "субстрат не учитывает как товар"); the menu row says what it is */
   function setCount(np, nb) {
-    var n = np || nb || 0, w = np ? (np === 1 ? ' plant' : ' planten') : (nb === 1 ? ' zak substraat' : ' zakken substraat');
+    np = np || 0; nb = nb || 0;
+    var n = np + nb, w = [np ? np + (np === 1 ? ' plant' : ' planten') : '', nb ? nb + (nb === 1 ? ' zak substraat' : ' zakken substraat') : '']
+      .filter(Boolean).join(', ');
     document.querySelectorAll('.hc-n').forEach(function (b) { b.textContent = n > 99 ? '99+' : String(n); b.hidden = !n; });
-    var c = document.querySelector('header .hc-cart'); if (c) c.setAttribute('aria-label', n ? 'Winkelwagen, ' + n + w : 'Winkelwagen, leeg');
-    var r = document.querySelector('.mm-cn'); if (r) r.textContent = n ? n + w : 'leeg';
+    var c = document.querySelector('header .hc-cart'); if (c) c.setAttribute('aria-label', n ? 'Winkelwagen, ' + w : 'Winkelwagen, leeg');
+    var r = document.querySelector('.mm-cn'); if (r) r.textContent = n ? w : 'leeg';
     root.setAttribute('data-cart', n);
     var m = document.querySelector('header button[aria-controls="mobile-menu"]');
     if (m && m.getAttribute('aria-expanded') !== 'true') m.setAttribute('aria-label', 'Menu openen' + (n ? ', ' + n + ' in winkelwagen' : ''));
