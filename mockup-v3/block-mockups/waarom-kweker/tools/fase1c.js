@@ -73,7 +73,12 @@
     if (!cd) return; closeMenu(); opener = from || document.activeElement;
     cd.hidden = false; void cd.offsetWidth; cd.classList.add('open'); root.classList.add('cd-open');
     cd.querySelector('.cd-x').focus();
+    requestAnimationFrame(edge);
   }
+  /* the lines' lower edge fades while there are more lines below it (tools/fase1c.css, .cd-ls.more) */
+  var lsEl = cd && cd.querySelector('.cd-ls');
+  function edge() { if (lsEl) lsEl.classList.toggle('more', lsEl.scrollTop + lsEl.clientHeight < lsEl.scrollHeight - 2); }
+  if (lsEl) { lsEl.addEventListener('scroll', edge, { passive: true }); window.addEventListener('resize', edge); }
   function closeCart() {
     if (!cd || cd.hidden) return;
     cd.classList.remove('open'); root.classList.remove('cd-open');
@@ -144,6 +149,7 @@
     /* substrate is not delivered (owner, 4 Dec): a cart of substrate only says so instead of the delivery cost */
     var dl = box.querySelector('.cd-del'); if (dl) { if (!dl._t) dl._t = dl.textContent; dl.textContent = !cart.lines.length && cart.bags ? 'Alleen substraat bezorgen wij niet; u haalt het gratis af in Wekerom.' : dl._t; }
     try { sessionStorage.setItem('tb-cart', JSON.stringify(cart)); } catch (e) {}
+    edge();
   }
   window.tbCartAdd = function (it) {
     var same = cart.lines.filter(function (l) { return l.name === it.name && l.size === it.size; })[0];

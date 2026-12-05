@@ -1019,16 +1019,17 @@ header .mm-nav :is(a,button){font-size:24px!important}
 .cd{position:fixed;inset:0;z-index:90}
 .cd[hidden]{display:none}
 .cd-bg{position:absolute;inset:0;background:rgba(20,20,19,.4);opacity:0;transition:opacity .3s ease}
-/* the drawer scrolls as one page (owner, 5 Dec: the lines were a small box of their own; with three things in it the
-   third was hidden and nothing said so, and its scroll bar ran over the prices): the title stays on top, the total and
-   "Verder naar bestellen" come right under the lines and stay at the bottom only while the lines are longer than the
-   screen, the call and WhatsApp buttons follow */
-.cd-p{position:absolute;top:0;right:0;bottom:0;width:min(440px,100%);display:flex;flex-direction:column;background:var(--color-bg);overflow-y:auto;overscroll-behavior:contain;
+/* the drawer: the title on top and the total, "Verder naar bestellen" and the call / WhatsApp buttons below stay put; only
+   the lines scroll (owner, 5 Dec: "прокручивать только центр, там где товары"). The lines take the room they need, so the
+   total comes right under them; with more lines than room they scroll and fade at the lower edge, and the title says
+   what is in the cart ("2 planten, 1 zak substraat"), so a hidden third line is not missed. Their scroll bar runs along
+   the drawer's edge, clear of the prices. */
+.cd-p{position:absolute;top:0;right:0;bottom:0;width:min(440px,100%);display:flex;flex-direction:column;background:var(--color-bg);
   box-shadow:-24px 0 64px -24px rgba(20,20,19,.4);transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 .cd.open .cd-bg{opacity:1}
 .cd.open .cd-p{transform:none}
 html.cd-open{overflow:hidden}
-.cd-hd{position:sticky;top:0;z-index:2;flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px clamp(20px,3vw,32px);border-bottom:1px solid rgba(20,20,19,.1);background:var(--color-bg)}
+.cd-hd{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px clamp(20px,3vw,32px);border-bottom:1px solid rgba(20,20,19,.1);background:var(--color-bg)}
 .cd-hd > div{min-width:0}
 .cd-n{margin:4px 0 0;font-size:var(--t-small,14px);line-height:1.4;color:var(--color-fg-2)}
 .cd-n[hidden]{display:none}
@@ -1046,8 +1047,9 @@ html.cd-open{overflow:hidden}
 .cd-btn:hover{background:radial-gradient(ellipse 46% 160% at 6% 50%,#a9bb90 0%,transparent 72%),radial-gradient(ellipse 50% 170% at 98% 50%,#e0d5a4 0%,transparent 72%),#c8d3b6;box-shadow:inset 0 0 0 1px rgba(63,74,55,.5)}
 /* the cart with lines: hairline rows (what, its price, the amount, a way to remove it), then the sum and the way on */
 .cd-e[hidden],.cd-l[hidden]{display:none}
-.cd-l{flex:none;display:flex;flex-direction:column;padding:0 clamp(20px,3vw,32px)}
-.cd-ls{margin:0;padding:0;list-style:none}
+.cd-l{flex:0 1 auto;min-height:0;display:flex;flex-direction:column}
+.cd-ls{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:0 clamp(20px,3vw,32px);list-style:none}
+.cd-ls.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 56px),transparent);mask-image:linear-gradient(#000 calc(100% - 56px),transparent)}
 .cd-ls li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;padding:16px 0 6px;border-bottom:1px solid rgba(20,20,19,.14)}
 .cd-ls p{margin:0}
 .cd-ls b{display:block;font:600 var(--t-body,16px)/1.4 Manrope,system-ui,sans-serif;color:var(--color-fg)}
@@ -1065,12 +1067,22 @@ html.cd-open{overflow:hidden}
 .cd-rm{justify-self:start;height:44px;padding:0;border:0;background:none;color:var(--color-fg-2);font:500 var(--t-small,14px)/1 Manrope,system-ui,sans-serif;
   text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer}
 .cd-ls li:last-child{border-bottom:0}
-.cd-sum{position:sticky;bottom:0;z-index:1;margin:0 calc(-1 * clamp(20px,3vw,32px));padding:18px clamp(20px,3vw,32px) 22px;border-top:1px solid rgba(20,20,19,.14);background:var(--color-bg)}
+.cd-sum{flex:none;padding:18px clamp(20px,3vw,32px) 22px;border-top:1px solid rgba(20,20,19,.14)}
 .cd-tot{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0;font:600 var(--t-body,16px)/1.4 Manrope,system-ui,sans-serif;color:var(--color-fg)}
 .cd-tot b{font-family:'Newsreader',Georgia,serif;font-optical-sizing:auto;font-variant-numeric:lining-nums;font-weight:500;font-size:var(--t-h2,40px);line-height:1;letter-spacing:-.014em;white-space:nowrap}
 .cd-del{margin:8px 0 16px;font-size:var(--t-small,14px);line-height:1.5;color:var(--color-fg-2);text-wrap:pretty}
 .cd-sum .cd-btn{display:flex;justify-content:center}
-.cd-ft{padding:20px clamp(20px,3vw,32px) 24px;border-top:1px solid rgba(20,20,19,.1)}
+.cd-ft{flex:none;margin-top:auto;padding:20px clamp(20px,3vw,32px) 24px;border-top:1px solid rgba(20,20,19,.1)}
+/* a low screen (a phone with the browser's bars): the fixed parts take less height, so more lines show */
+@media (max-height:720px){
+  .cd-hd{padding-block:14px}
+  .cd-sum{padding-block:12px 14px}
+  .cd-tot b{font-size:32px}
+  .cd-del{margin:6px 0 10px}
+  .cd-ft{padding-block:12px 14px}
+  .cd-ft p{margin-bottom:8px}
+  .cd-ft a{height:44px}
+}
 .cd-ft p{margin:0 0 12px;font-size:var(--t-small,14px);line-height:1.45;color:var(--color-fg-2)}
 .cd-ft div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cd-ft a{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:999px;border:1px solid rgba(20,20,19,.25);
@@ -1985,7 +1997,12 @@ bs.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute(
     if (!cd) return; closeMenu(); opener = from || document.activeElement;
     cd.hidden = false; void cd.offsetWidth; cd.classList.add('open'); root.classList.add('cd-open');
     cd.querySelector('.cd-x').focus();
+    requestAnimationFrame(edge);
   }
+  /* the lines' lower edge fades while there are more lines below it (tools/fase1c.css, .cd-ls.more) */
+  var lsEl = cd && cd.querySelector('.cd-ls');
+  function edge() { if (lsEl) lsEl.classList.toggle('more', lsEl.scrollTop + lsEl.clientHeight < lsEl.scrollHeight - 2); }
+  if (lsEl) { lsEl.addEventListener('scroll', edge, { passive: true }); window.addEventListener('resize', edge); }
   function closeCart() {
     if (!cd || cd.hidden) return;
     cd.classList.remove('open'); root.classList.remove('cd-open');
@@ -2056,6 +2073,7 @@ bs.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute(
     /* substrate is not delivered (owner, 4 Dec): a cart of substrate only says so instead of the delivery cost */
     var dl = box.querySelector('.cd-del'); if (dl) { if (!dl._t) dl._t = dl.textContent; dl.textContent = !cart.lines.length && cart.bags ? 'Alleen substraat bezorgen wij niet; u haalt het gratis af in Wekerom.' : dl._t; }
     try { sessionStorage.setItem('tb-cart', JSON.stringify(cart)); } catch (e) {}
+    edge();
   }
   window.tbCartAdd = function (it) {
     var same = cart.lines.filter(function (l) { return l.name === it.name && l.size === it.size; })[0];
