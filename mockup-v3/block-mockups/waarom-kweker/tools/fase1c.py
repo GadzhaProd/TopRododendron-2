@@ -46,7 +46,9 @@ DRAWER = ('<div class="cd" id="winkelwagen" role="dialog" aria-modal="true" aria
           # the lines of the cart (filled by tools/fase1c.js, window.tbCartAdd) and the sum; shown instead of the empty state
           '<div class="cd-l" hidden><ul class="cd-ls" aria-label="In uw winkelwagen"></ul>'
           '<div class="cd-sum"><p class="cd-tot"><span>Totaal</span><b data-cd-total></b></p>'
-          '<p class="cd-del">Exclusief bezorging (€&nbsp;75 per bestelling); afhalen in Wekerom is gratis.</p>'
+          # the delivery line: the full wording, and a short one for the smallest low screens (Fable, 5 Dec: more room for the lines)
+          '<p class="cd-del"><span class="cd-dl">Exclusief bezorging (€&nbsp;75 per bestelling); afhalen in Wekerom is gratis.</span>'
+          '<span class="cd-ds">Bezorging €&nbsp;75, afhalen gratis.</span></p>'
           '<a class="cd-btn" href="/bestellen" data-page="Bestellen">Verder naar bestellen</a></div></div>'
           '<div class="cd-ft"><p>Liever persoonlijk bestellen? Bel of app de kwekerij.</p><div>'
           '<a href="tel:+31620104312">' + PHONE + 'Bellen</a><a ' + WA + '>' + CHAT + 'WhatsApp</a></div></div>'

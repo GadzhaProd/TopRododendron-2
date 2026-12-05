@@ -75,22 +75,32 @@
     cd.querySelector('.cd-x').focus();
     requestAnimationFrame(edge);
   }
-  /* the lines' lower edge fades while there are more lines below it (tools/fase1c.css, .cd-ls.more); the scroll line is
-     our own (owner, 5 Dec: the browser's grey bar on its white track looked foreign): a hairline track at the right with
-     a short pill in the order button's glow, shown only while the lines scroll */
-  var lsEl = cd && cd.querySelector('.cd-ls'), sb = null;
+  /* the lines' lower edge fades while there are more lines below it, the fade shrinking over the last 56 px (tools/fase1c.css,
+     .cd-ls.more, --f); the scroll line is our own (owner, 5 Dec: the browser's grey bar on its white track looked foreign;
+     Fable: plain sage, no track, never longer than 60 % of the list): shown only while the lines scroll */
+  var lsEl = cd && cd.querySelector('.cd-ls'), sb = null, FADE = 56;
   function edge() {
     if (!lsEl) return;
-    var max = lsEl.scrollHeight - lsEl.clientHeight;
-    lsEl.classList.toggle('more', lsEl.scrollTop < max - 2);
+    var max = lsEl.scrollHeight - lsEl.clientHeight, left = max - lsEl.scrollTop;
+    lsEl.classList.toggle('more', max > 2 && left > 0.5);
+    lsEl.style.setProperty('--f', Math.max(0, Math.min(FADE, left)) + 'px');
     if (!sb) { sb = document.createElement('div'); sb.className = 'cd-sb'; sb.setAttribute('aria-hidden', 'true'); sb.appendChild(document.createElement('i')); lsEl.parentNode.appendChild(sb); }
     sb.hidden = max <= 2; if (sb.hidden) return;
-    var h = lsEl.clientHeight - 24, th = Math.max(32, Math.round(h * lsEl.clientHeight / lsEl.scrollHeight));
+    var h = lsEl.clientHeight - 24, th = Math.min(Math.round(h * 0.6), Math.max(32, Math.round(h * lsEl.clientHeight / lsEl.scrollHeight)));
     sb.style.top = (lsEl.offsetTop + 12) + 'px'; sb.style.height = h + 'px';
     sb.firstChild.style.height = th + 'px';
-    sb.firstChild.style.transform = 'translateY(' + Math.round((h - th) * Math.min(1, lsEl.scrollTop / max)) + 'px)';
+    /* an iPhone's pull past either end gives a scroll position below 0 or above the end: the pill stays inside */
+    sb.firstChild.style.transform = 'translateY(' + Math.round((h - th) * Math.max(0, Math.min(1, lsEl.scrollTop / max))) + 'px)';
   }
-  if (lsEl) { lsEl.addEventListener('scroll', edge, { passive: true }); window.addEventListener('resize', edge); }
+  if (lsEl) {
+    lsEl.addEventListener('scroll', edge, { passive: true }); window.addEventListener('resize', edge);
+    /* a button reached with Tab (or focused again after plus / minus) that sits in the fade or above the top comes to the
+       middle of the list, so it is never half hidden */
+    lsEl.addEventListener('focusin', function (e) {
+      var r = e.target.getBoundingClientRect(), l = lsEl.getBoundingClientRect();
+      if (r.bottom > l.bottom - FADE || r.top < l.top) lsEl.scrollTop += (r.top + r.height / 2) - (l.top + l.height / 2);
+    });
+  }
   function closeCart() {
     if (!cd || cd.hidden) return;
     cd.classList.remove('open'); root.classList.remove('cd-open');
@@ -159,7 +169,9 @@
     box.querySelector('[data-cd-total]').textContent = eur.format(sum);
     setCount(plants, cart.bags);
     /* substrate is not delivered (owner, 4 Dec): a cart of substrate only says so instead of the delivery cost */
-    var dl = box.querySelector('.cd-del'); if (dl) { if (!dl._t) dl._t = dl.textContent; dl.textContent = !cart.lines.length && cart.bags ? 'Alleen substraat bezorgen wij niet; u haalt het gratis af in Wekerom.' : dl._t; }
+    var only = !cart.lines.length && cart.bags, dL = box.querySelector('.cd-dl'), dS = box.querySelector('.cd-ds');
+    if (dL) { if (!dL._t) dL._t = dL.textContent; dL.textContent = only ? 'Alleen substraat bezorgen wij niet; u haalt het gratis af in Wekerom.' : dL._t; }
+    if (dS) { if (!dS._t) dS._t = dS.textContent; dS.textContent = only ? 'Alleen afhalen, gratis in Wekerom.' : dS._t; }
     try { sessionStorage.setItem('tb-cart', JSON.stringify(cart)); } catch (e) {}
     edge();
   }

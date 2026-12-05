@@ -90,7 +90,7 @@ header .mm-nav :is(a,button){font-size:24px!important}
 /* --- the cart drawer --- */
 .cd{position:fixed;inset:0;z-index:90}
 .cd[hidden]{display:none}
-.cd-bg{position:absolute;inset:0;background:rgba(20,20,19,.4);opacity:0;transition:opacity .3s ease}
+.cd-bg{position:absolute;inset:0;background:rgba(20,20,19,.4);opacity:0;transition:opacity .3s ease;touch-action:none}
 /* the drawer: the title on top and the total, "Verder naar bestellen" and the call / WhatsApp buttons below stay put; only
    the lines scroll (owner, 5 Dec: "прокручивать только центр, там где товары"). The lines take the room they need, so the
    total comes right under them; with more lines than room they scroll and fade at the lower edge, and the title says
@@ -121,17 +121,17 @@ html.cd-open{overflow:hidden}
 .cd-e[hidden],.cd-l[hidden]{display:none}
 .cd-l{flex:0 1 auto;min-height:0;display:flex;flex-direction:column}
 .cd-ls{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:0 clamp(20px,3vw,32px);list-style:none}
-.cd-ls.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 56px),transparent);mask-image:linear-gradient(#000 calc(100% - 56px),transparent)}
-/* the scroll line (tools/fase1c.js, edge()): the browser's own bar is hidden; ours stands in the middle of the right
-   gutter, a hairline track like the dividers between the lines and a short pill in the glow of "Verder naar bestellen" */
+.cd-ls.more{-webkit-mask-image:linear-gradient(#000 calc(100% - var(--f,56px)),transparent);mask-image:linear-gradient(#000 calc(100% - var(--f,56px)),transparent)}
+/* the scroll line (tools/fase1c.js, edge()): the browser's own bar is hidden; ours is a 3 px pill in plain sage (the
+   light end of "Verder naar bestellen"), in the middle of the right gutter, with no track (Fable, 5 Dec: a gradient and a
+   hairline at 4 px looked muddy, a track beside the prices read as a table's frame) */
 .cd{color-scheme:light}
 .cd-l{position:relative}
 .cd-ls{scrollbar-width:none}
 .cd-ls::-webkit-scrollbar{display:none}
-.cd-sb{position:absolute;right:calc(clamp(20px,3vw,32px) / 2 - 2px);width:4px;pointer-events:none}
+.cd-sb{position:absolute;right:calc(clamp(20px,3vw,32px) / 2 - 1.5px);width:3px;pointer-events:none}
 .cd-sb[hidden]{display:none}
-.cd-sb::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;transform:translateX(-50%);background:rgba(20,20,19,.12)}
-.cd-sb i{position:absolute;top:0;left:0;width:4px;border-radius:999px;background:linear-gradient(#b3c39b,#d3ddc2 55%,#e6dcb0);box-shadow:inset 0 0 0 1px rgba(63,74,55,.3)}
+.cd-sb i{position:absolute;top:0;left:0;width:3px;border-radius:999px;background:#b3c39b}
 .cd-ls li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;padding:16px 0 6px;border-bottom:1px solid rgba(20,20,19,.14)}
 .cd-ls p{margin:0}
 .cd-ls b{display:block;font:600 var(--t-body,16px)/1.4 Manrope,system-ui,sans-serif;color:var(--color-fg)}
@@ -153,17 +153,24 @@ html.cd-open{overflow:hidden}
 .cd-tot{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0;font:600 var(--t-body,16px)/1.4 Manrope,system-ui,sans-serif;color:var(--color-fg)}
 .cd-tot b{font-family:'Newsreader',Georgia,serif;font-optical-sizing:auto;font-variant-numeric:lining-nums;font-weight:500;font-size:var(--t-h2,40px);line-height:1;letter-spacing:-.014em;white-space:nowrap}
 .cd-del{margin:8px 0 16px;font-size:var(--t-small,14px);line-height:1.5;color:var(--color-fg-2);text-wrap:pretty}
+.cd-ds{display:none}
 .cd-sum .cd-btn{display:flex;justify-content:center}
-.cd-ft{flex:none;margin-top:auto;padding:20px clamp(20px,3vw,32px) 24px;border-top:1px solid rgba(20,20,19,.1)}
+.cd-ft{flex:none;margin-top:auto;padding:20px clamp(20px,3vw,32px) max(24px,env(safe-area-inset-bottom,0px));border-top:1px solid rgba(20,20,19,.1)}
 /* a low screen (a phone with the browser's bars): the fixed parts take less height, so more lines show */
 @media (max-height:720px){
   .cd-hd{padding-block:14px}
   .cd-sum{padding-block:12px 14px}
   .cd-tot b{font-size:32px}
   .cd-del{margin:6px 0 10px}
-  .cd-ft{padding-block:12px 14px}
-  .cd-ft p{margin-bottom:8px}
+  .cd-ft{padding-top:12px;padding-bottom:max(14px,env(safe-area-inset-bottom,0px))}
+  /* the call and WhatsApp buttons say what they do; their sentence goes (Fable, 5 Dec: more room for the lines) */
+  .cd-ft p{display:none}
   .cd-ft a{height:44px}
+}
+/* the smallest low screens: the delivery line in its short wording, on one line */
+@media (max-height:720px) and (max-width:359.98px){
+  .cd-dl{display:none}
+  .cd-ds{display:inline}
 }
 .cd-ft p{margin:0 0 12px;font-size:var(--t-small,14px);line-height:1.45;color:var(--color-fg-2)}
 .cd-ft div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
