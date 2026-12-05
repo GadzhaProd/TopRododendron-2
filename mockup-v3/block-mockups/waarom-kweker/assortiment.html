@@ -457,16 +457,19 @@ a:focus-visible{outline:2px solid var(--moss);outline-offset:3px}
 
 .sd-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(18px,1.8vw,28px);row-gap:0}
 .sd-it{display:contents}
-.sd-it > a{grid-row:span 4;display:grid;grid-template-rows:subgrid;row-gap:0;padding-bottom:clamp(40px,3.6vw,56px);border-radius:22px}
+/* each card is a column of its own (owner, 5 Dec, on his iPhone: the name ran over the photo and the price under it; Safari
+   sized the shared photo row of the former row subgrid too short). The names of one row are made equally tall by
+   tools/sd-rows.js, so the prices still line up as they did on the shared rows */
+.sd-it > a{display:flex;flex-direction:column;padding-bottom:clamp(40px,3.6vw,56px);border-radius:22px}
 .sd-it > a:focus-visible{outline:2px solid var(--moss);outline-offset:4px}
 
-.sd-ph{aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#dcd9d0}
+.sd-ph{flex:none;width:100%;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#dcd9d0}
 .sd-ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .sd-it > a:hover .sd-ph img{transform:scale(1.03)}
 .sd-it h3{margin-top:16px;font-size:clamp(18px,1.45vw,21px);line-height:1.2;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
 .sd-it > a:hover h3{color:var(--moss)}
 .sd-b{margin-top:6px!important;font-size:14.5px;line-height:1.45;color:var(--soft)}
-.sd-pr{margin-top:12px;display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:6px}
+.sd-pr{margin-top:12px;display:grid;grid-template-columns:auto 1fr;align-items:baseline;align-content:start;column-gap:6px}
 .sd-v{font-size:13.5px;color:var(--soft)}
 .sd-pr b{font-size:clamp(24px,2vw,29px);line-height:1.1;font-weight:600;letter-spacing:-.03em;color:var(--moss);font-variant-numeric:tabular-nums}
 .sd-s{grid-column:1/-1;margin-top:3px;font-size:13px;line-height:1.35;color:var(--soft)}
@@ -523,7 +526,7 @@ a:focus-visible{outline:2px solid var(--moss);outline-offset:3px}
   .sd-ft{margin-top:4px}
   .sd-more{width:100%}
   .sd-hd h2{font-size:clamp(30px,8.6vw,40px)}
-  .sd-it > a{grid-row:span 3;padding-bottom:28px}
+  .sd-it > a{padding-bottom:28px}
   .sd-b{display:none}
   .sd-ph{border-radius:16px}
   .sd-it h3{margin-top:12px;font-size:16.5px}
@@ -1996,4 +1999,30 @@ bs.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute(
   }
   apply();
 })();
-</script><script>(function(){var w=[].slice.call(document.querySelectorAll(".fz-word"));if(!w.length)return;if(!("IntersectionObserver" in window)){return}document.documentElement.classList.add("fz-js");var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("is-in")}})},{threshold:.35});w.forEach(function(x){io.observe(x)})})();</script></body></html>
+</script><script>(function(){var w=[].slice.call(document.querySelectorAll(".fz-word"));if(!w.length)return;if(!("IntersectionObserver" in window)){return}document.documentElement.classList.add("fz-js");var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("is-in")}})},{threshold:.35});w.forEach(function(x){io.observe(x)})})();</script><script id="sd-rows-js">/* The homepage varieties (tools/assortiment.css): each card is a column of its own, so in one row of cards the names are
+   made as tall as the tallest (a two-line "Catawbiense Grandiflorum" beside a one-line "Nova Zembla"), and the prices
+   line up. Again after a resize and once the web fonts are in. Without it the cards still read well, only the prices may
+   stand a line apart. */
+(function () {
+  var g = document.querySelector('.sd-grid');
+  if (!g) return;
+  function rows() {
+    var hs = [].slice.call(g.querySelectorAll('.sd-it h3')).filter(function (h) { return h.offsetParent; });
+    hs.forEach(function (h) { h.style.minHeight = ''; });
+    var by = {};
+    hs.forEach(function (h) { var t = Math.round(h.getBoundingClientRect().top); (by[t] = by[t] || []).push(h); });
+    Object.keys(by).forEach(function (k) {
+      var r = by[k], m = 0;
+      if (r.length < 2) return;
+      r.forEach(function (h) { m = Math.max(m, h.getBoundingClientRect().height); });
+      r.forEach(function (h) { h.style.minHeight = m + 'px'; });
+    });
+  }
+  var t;
+  function ask() { clearTimeout(t); t = setTimeout(rows, 80); }
+  rows();
+  window.addEventListener('resize', ask);
+  window.addEventListener('load', rows);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(rows);
+})();
+</script></body></html>

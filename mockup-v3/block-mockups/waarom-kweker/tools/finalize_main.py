@@ -242,5 +242,8 @@ _a = '<li><a href="assortiment.html">Planten</a></li><li><a href="#waarom">Over 
 assert s.count(_a) == 1
 s = s.replace(_a, '<li><a href="assortiment.html">Planten</a></li><li><a href="substraat.html">Substraat</a></li><li><a href="#waarom">Over ons</a></li>')
 s = s.replace('</head>', '<style id="substraat-home-css">' + (D / 'tools' / 'substraat-home.css').read_text() + '</style></head>', 1)
+# the homepage cards are columns of their own; the names of one row are made equally tall (owner, 5 Dec: on his iPhone the
+# former row subgrid let the name run over the photo). tools/sd-rows.js, before </body>
+s = s.replace('</body>', '<script id="sd-rows-js">' + (D / 'tools' / 'sd-rows.js').read_text() + '</script></body>', 1)
 (D / 'index.html').write_text(s)
 print('ok', len(s))
