@@ -1,0 +1,61 @@
+/* ===== plantgids.html (tools/build_plantgids.py), after tools/legal.css =====
+   The plant guide in the calm sheet of the legal pages: the contents beside it from 1024 px, folded behind "Inhoud" on the
+   phone. In the margin of a section, when it is due ("Maart–april", "Na de bloei") instead of a number. The one picture:
+   "Het jaar rond", the year in twelve months with a bar for each job; the month we are in is marked. */
+.pg .lg-an{font-weight:600}
+.pg-vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.pg-sub{margin-top:18px!important;font-family:Manrope,system-ui,sans-serif;font-size:var(--t-body);font-weight:700;line-height:1.4;color:var(--color-fg,#141413)}
+.lg-ab .pg-sub:first-child{margin-top:4px!important}
+/* steps: numbered, because the order matters */
+.pg-steps{list-style:none;counter-reset:st;margin-top:10px!important}
+.lg-ab .pg-steps li{padding-left:34px;counter-increment:st}
+.lg-ab .pg-steps li + li{margin-top:8px}
+.lg-ab .pg-steps li::before{content:counter(st);left:0;top:.1em;width:22px;height:22px;border-radius:50%;opacity:1;background:#e4e9d8;
+  color:var(--moss,#3f4a37);font:700 12px/22px Manrope,system-ui,sans-serif;text-align:center}
+/* a short note in the text: what is ours (the substrate, the guarantee) */
+.pg-note{margin-top:14px!important;padding:14px 16px;border-radius:12px;background:#f4f3ee;box-shadow:inset 0 0 0 1px rgba(63,74,55,.12)}
+
+/* "Het jaar rond": a label and a bar of twelve months per job */
+.pg-cal{margin-top:6px;list-style:none}
+.pg-cal li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);column-gap:14px;align-items:center;padding:7px 0;border-top:1px solid rgba(63,74,55,.1)}
+.lg-ab .pg-cal li{padding-left:0}
+.lg-ab .pg-cal li::before{display:none}
+.lg-ab .pg-cal li + li{margin-top:0}
+.pg-cal .pg-mh{border-top:0;padding-bottom:2px}
+.pg-cl{font-size:var(--t-small);line-height:1.35;color:var(--color-fg,#141413);font-weight:600}
+.pg-cb{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:3px;align-items:center;min-height:22px}
+.pg-cb > i{grid-row:1;height:10px;border-radius:999px;background:#b3c39b}
+.pg-cb > i.pg-lt{background:rgba(179,195,155,.38)}
+.pg-mh .pg-cb > b{grid-row:1;text-align:center;font:600 11px/1 Manrope,system-ui,sans-serif;color:var(--soft,#5f5e58)}
+.pg-mh .pg-cb > b.pg-now{color:var(--moss,#3f4a37)}
+/* the month we are in (tools/build_plantgids.py, its script): a pale cell behind the bars of every row */
+.pg-cb{isolation:isolate}
+.pg-cb > u{grid-row:1;align-self:stretch;margin:-6px -1px;border-radius:6px;background:rgba(230,220,176,.55);z-index:-1}
+.pg-cb > u[hidden]{display:none}
+.pg-key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px!important;font-size:var(--t-small)!important;color:var(--soft,#5f5e58)!important}
+.pg-key span{display:inline-flex;align-items:center;gap:8px}
+.pg-key span::before{content:"";width:22px;height:8px;border-radius:999px;background:#b3c39b}
+.pg-key span.pg-lt::before{background:rgba(179,195,155,.38)}
+
+/* tables: problems, hedge distances, the seven varieties */
+.pg-tw{margin-top:12px;overflow-x:auto}
+.pg-t{width:100%;border-collapse:collapse;font-size:var(--t-small);line-height:1.5}
+.pg-t th{padding:0 12px 8px 0;text-align:left;vertical-align:bottom;font-weight:600;color:var(--soft,#5f5e58)}
+.pg-t td{padding:10px 12px 10px 0;vertical-align:top;border-top:1px solid rgba(63,74,55,.14);color:var(--color-fg-2,#45443f)}
+.pg-t td:first-child{color:var(--color-fg,#141413);font-weight:600}
+.pg-t .pg-n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.pg-t a{font-weight:600}
+@media (max-width:719px){
+  .pg-t.pg-st thead{display:none}
+  .pg-t.pg-st tr{display:block;padding:10px 0;border-top:1px solid rgba(63,74,55,.14)}
+  .pg-t.pg-st td{display:block;padding:2px 0;border:0}
+  .pg-t.pg-st td[data-l]::before{content:attr(data-l) ": ";font-weight:600;color:var(--soft,#5f5e58)}
+  .pg-t.pg-st td:first-child{padding-bottom:4px}
+}
+/* the end: a question left */
+.pg-end{padding-top:clamp(18px,2vw,26px)}
+.pg-end p{font-size:var(--t-body);line-height:1.65;color:var(--color-fg-2,#45443f)}
+@media (max-width:559px){
+  .pg-cal li{grid-template-columns:minmax(0,1fr);row-gap:6px}
+  .pg-cal .pg-mh .pg-cl{display:none}
+}

@@ -224,6 +224,11 @@ for _a, _b in [('href="/voorwaarden" data-page="Algemene voorwaarden"', 'href="v
                ('href="/privacy" data-page="Privacy"', 'href="privacy.html"')]:
     assert s.count(_a) == 1, _a
     s = s.replace(_a, _b)
+# the plant guide is in the mockup (owner, 5 Dec: tools/build_plantgids.py): "Advies" in the header, the phone menu and the
+# footer leads there on every page built from this one
+_n = s.count('href="/plantgids" data-page="Plantgids"')
+assert _n == 3, _n
+s = s.replace('href="/plantgids" data-page="Plantgids"', 'href="plantgids.html"')
 # the substrate is sold on its own too (owner, 4 Dec: many come only for it; tools/build_substraat.py): an eighth tile after
 # the seven varieties on the phone and the tablet, where it fills the grid's last row; on desktop, where the seven stand in
 # one row, a line under it beside "Alle maten en prijzen" (tools/substraat-home.css). "Substraat" in the footer's menu.
