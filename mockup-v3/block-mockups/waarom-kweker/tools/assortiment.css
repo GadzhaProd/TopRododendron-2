@@ -121,16 +121,31 @@
   radial-gradient(ellipse 44% 46% at 32% 98%,var(--c3) 0%,transparent 70%),
   linear-gradient(105deg,var(--b1) 0%,var(--b2) 50%,var(--b3) 100%)}
 .sd-field .wh-grain{z-index:0;border-radius:inherit}
+/* the seven in one row (Fable, 6 Dec): the densest sage stood where the left fade ends and drew a straight edge beside the
+   first photo; the sage a little inward and the side fade longer; on wide screens the field reaches past the side margin */
+@media (min-width:1100px){
+  .sd-field{--sx:calc(var(--gut) + 120px)}
+  .sd-fbg{background:
+    radial-gradient(ellipse 56% 80% at 27% 34%,var(--c1) 0%,transparent 72%),
+    radial-gradient(ellipse 64% 70% at 88% 84%,var(--c4) 0%,transparent 72%),
+    radial-gradient(ellipse 46% 50% at 62% 20%,var(--c5) 0%,transparent 70%),
+    radial-gradient(ellipse 44% 46% at 36% 98%,var(--c3) 0%,transparent 70%),
+    linear-gradient(105deg,var(--b1) 0%,var(--b2) 50%,var(--b3) 100%)}
+}
+@media (min-width:1600px){
+  .sd-field{left:calc(var(--gut) * -1 - 80px);right:calc(var(--gut) * -1 - 80px);--sx:calc(var(--gut) + 200px)}
+}
 /* on the field: secondary text one step darker */
 .sd :is(.sd-b,.sd-v,.sd-s){color:var(--ink2)}
 /* phone: the same fades at shorter lengths (the sides from the screen edge to a little inside the cards); round blobs in px
    down the tall field */
 @media (max-width:599px){
-  .sd-field{--sx:52px;--t:44px;--b:120px;top:-20px}
+  /* Fable (6 Dec): the side fade over 76 px and the blobs a little in from the edges, so the left edge is no longer a band */
+  .sd-field{--sx:76px;--t:44px;--b:120px;top:-20px}
   .sd-fbg{background:
-    radial-gradient(440px 440px at 0% 8%,var(--c1) 0%,transparent 72%),
+    radial-gradient(440px 440px at 14% 8%,var(--c1) 0%,transparent 72%),
     radial-gradient(380px 440px at 100% 34%,var(--c5) 0%,transparent 70%),
-    radial-gradient(420px 460px at 0% 62%,var(--c3) 0%,transparent 72%),
-    radial-gradient(480px 440px at 100% 98%,var(--c4) 0%,transparent 72%),
+    radial-gradient(420px 460px at 14% 62%,var(--c3) 0%,transparent 72%),
+    radial-gradient(480px 440px at 86% 98%,var(--c4) 0%,transparent 72%),
     linear-gradient(to bottom,var(--b1) 0%,var(--b2) 55%,var(--b3) 100%)}
 }
