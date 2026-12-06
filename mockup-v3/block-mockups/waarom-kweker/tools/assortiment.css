@@ -98,20 +98,22 @@
 /* ---------- the field ---------- */
 .sd{overflow-x:clip}   /* only sideways: the feathered top fades into the gap above the block */
 .sd > .in{position:relative;isolation:isolate}
-/* the field lies behind the cards only (owner, 6 Dec): the grid's last child; its top fade is short and sits in the gap under
-   the heading, its bottom fade ends at the cards' bottom edge, so the heading and the line with the button stand on the page */
+/* the field lies behind the cards only (owner, 6 Dec): the grid's last child. No box to be seen (owner, 6 Dec: the edges
+   stopped short of the outer cards, ran close to the text and drew corners): it reaches from screen edge to screen edge and
+   every edge fades with the same eased ramp, the sides from the screen edge to a little inside the outer cards (--sx), the top
+   in the gap under the heading (--t), the bottom over the last row, ending at the cards' bottom edge (--b); where two fades
+   meet, both are already faint, so no corner shows. The heading and the line with the button stand on the page. */
 .sd-grid{position:relative;isolation:isolate}
-.sd-field{--f:clamp(84px,9vw,150px);--t:clamp(56px,5vw,72px);--b:clamp(56px,5vw,80px);--gr:.26;--gb:overlay;
+.sd-field{--sx:calc(var(--gut) + 56px);--t:clamp(56px,5vw,72px);--b:clamp(110px,9vw,150px);--gr:.26;--gb:overlay;
   --c1:#c3d5ae;--c3:#cddfba;--c4:#ece2b9;--c5:#f2f4e6;--b1:#e2e9d6;--b2:#e6ebd9;--b3:#ede7cf;
   position:absolute;z-index:-1;pointer-events:none;
-  left:calc(var(--gut) - var(--f)*.62);right:calc(var(--gut) - var(--f)*.62);top:clamp(-28px,-2.2vw,-24px);bottom:0;
-  /* eased feathers: the sides over --f, the top over the short --t, the bottom over --b */
-  --e:transparent 0,rgba(0,0,0,.04) calc(var(--f)*.14),rgba(0,0,0,.16) calc(var(--f)*.3),rgba(0,0,0,.5) calc(var(--f)*.5),rgba(0,0,0,.84) calc(var(--f)*.7),rgba(0,0,0,.96) calc(var(--f)*.86),#000 var(--f),
-    #000 calc(100% - var(--f)),rgba(0,0,0,.96) calc(100% - var(--f)*.86),rgba(0,0,0,.84) calc(100% - var(--f)*.7),rgba(0,0,0,.5) calc(100% - var(--f)*.5),rgba(0,0,0,.16) calc(100% - var(--f)*.3),rgba(0,0,0,.04) calc(100% - var(--f)*.14),transparent 100%;
-  --top:transparent 0,rgba(0,0,0,.05) calc(var(--t)*.2),rgba(0,0,0,.2) calc(var(--t)*.4),rgba(0,0,0,.48) calc(var(--t)*.6),rgba(0,0,0,.8) calc(var(--t)*.8),#000 var(--t),
-    #000 calc(100% - var(--b)),rgba(0,0,0,.84) calc(100% - var(--b)*.7),rgba(0,0,0,.5) calc(100% - var(--b)*.5),rgba(0,0,0,.16) calc(100% - var(--b)*.3),rgba(0,0,0,.04) calc(100% - var(--b)*.14),transparent 100%;
-  -webkit-mask-image:linear-gradient(to right,var(--e)),linear-gradient(to bottom,var(--top));-webkit-mask-composite:source-in;
-  mask-image:linear-gradient(to right,var(--e)),linear-gradient(to bottom,var(--top));mask-composite:intersect}
+  left:calc(var(--gut) * -1);right:calc(var(--gut) * -1);top:clamp(-28px,-2.2vw,-24px);bottom:0;
+  --h:transparent 0,rgba(0,0,0,.03) calc(var(--sx)*.12),rgba(0,0,0,.12) calc(var(--sx)*.28),rgba(0,0,0,.35) calc(var(--sx)*.46),rgba(0,0,0,.65) calc(var(--sx)*.64),rgba(0,0,0,.88) calc(var(--sx)*.82),#000 var(--sx),
+    #000 calc(100% - var(--sx)),rgba(0,0,0,.88) calc(100% - var(--sx)*.82),rgba(0,0,0,.65) calc(100% - var(--sx)*.64),rgba(0,0,0,.35) calc(100% - var(--sx)*.46),rgba(0,0,0,.12) calc(100% - var(--sx)*.28),rgba(0,0,0,.03) calc(100% - var(--sx)*.12),transparent 100%;
+  --v:transparent 0,rgba(0,0,0,.05) calc(var(--t)*.2),rgba(0,0,0,.2) calc(var(--t)*.4),rgba(0,0,0,.48) calc(var(--t)*.6),rgba(0,0,0,.8) calc(var(--t)*.8),#000 var(--t),
+    #000 calc(100% - var(--b)),rgba(0,0,0,.88) calc(100% - var(--b)*.82),rgba(0,0,0,.65) calc(100% - var(--b)*.64),rgba(0,0,0,.35) calc(100% - var(--b)*.46),rgba(0,0,0,.12) calc(100% - var(--b)*.28),rgba(0,0,0,.03) calc(100% - var(--b)*.12),transparent 100%;
+  -webkit-mask-image:linear-gradient(to right,var(--h)),linear-gradient(to bottom,var(--v));-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,var(--h)),linear-gradient(to bottom,var(--v));mask-composite:intersect}
 .sd-fbg{position:absolute;inset:0;background:
   radial-gradient(ellipse 60% 80% at 15% 32%,var(--c1) 0%,transparent 72%),
   radial-gradient(ellipse 64% 70% at 88% 84%,var(--c4) 0%,transparent 72%),
@@ -121,10 +123,10 @@
 .sd-field .wh-grain{z-index:0;border-radius:inherit}
 /* on the field: secondary text one step darker */
 .sd :is(.sd-b,.sd-v,.sd-s){color:var(--ink2)}
-/* phone: the field runs the full screen width and fades only at the top and bottom; round blobs in px down the tall field */
+/* phone: the same fades at shorter lengths (the sides from the screen edge to a little inside the cards); round blobs in px
+   down the tall field */
 @media (max-width:599px){
-  .sd-field{--f:76px;--t:44px;--b:48px;left:0;right:0;top:-20px;bottom:0;
-    -webkit-mask-image:linear-gradient(to bottom,var(--top));mask-image:linear-gradient(to bottom,var(--top))}
+  .sd-field{--sx:52px;--t:44px;--b:120px;top:-20px}
   .sd-fbg{background:
     radial-gradient(440px 440px at 0% 8%,var(--c1) 0%,transparent 72%),
     radial-gradient(380px 440px at 100% 34%,var(--c5) 0%,transparent 70%),
