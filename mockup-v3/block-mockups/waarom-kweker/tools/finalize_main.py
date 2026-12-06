@@ -57,13 +57,11 @@ rep('</body>', "<script>(function(){var p=document.querySelector('#kweker .fd-q 
 # Assortiment «Сад» on the «Дымка, нежнее» field (approved 11 Nov; reviewed as iz-d fp-7 on assortiment-4.html).
 # Markup from tools/as3-sad.html (written by tools/build_as3_sad.py from content.ts) plus the field layer; CSS in tools/assortiment.css.
 sad = (D / 'tools' / 'as3-sad.html').read_text().replace('<section id="as3-1" class="sd"', '<section class="sd"', 1)
-# the field lies behind the cards and the line under them only (owner, 6 Dec: the gradient ran over the heading; "освободить
-# заголовок и подзаголовок"): a wrapper .sd-body around the grid and .sd-ft carries it, the heading stays on the page
-sad = sad.replace('<div class="sd-grid">', '<div class="sd-body"><div class="sd-field" aria-hidden="true"><span class="sd-fbg"></span>'
-                  '<span class="wh-grain"></span></div><div class="sd-grid">', 1)
-assert sad.endswith('</div></div></section>')
-sad = sad[:-len('</div></div></section>')] + '</div></div></div></section>'
-assert 'sd-field' in sad and 'as3-1' not in sad and sad.count('sd-body') == 1
+# the field lies behind the cards only (owner, 6 Dec: it ran over the heading, "освободить заголовок и подзаголовок", and then
+# half over "Alle maten en prijzen"): it is the grid's last child (so the cards' :nth-child rules stay), put in after the
+# substrate tile below; the heading and the line with the button stand on the page
+SD_FIELD = '<div class="sd-field" aria-hidden="true"><span class="sd-fbg"></span><span class="wh-grain"></span></div>'
+assert 'as3-1' not in sad
 rep('<div class="between"><div class="in"><span>… hier volgen Assortiment en Hoe het werkt …</span></div></div>',
     '<div id="assortiment">' + sad + '</div><div class="between"><div class="in"><span>… hier volgt Hoe het werkt …</span></div></div>')
 s = s.replace('</head>', '<style id="assortiment-css">' + (D / 'tools' / 'assortiment.css').read_text() + '</style></head>', 1)
@@ -246,7 +244,8 @@ _l = ('<a class="sd-subl" href="substraat.html"><img src="img/tuinturf-sm.webp" 
       '<span>Ook los te koop: <u>Tuinturf-substraat</u>, ' + _bag + ' per zak van 40&nbsp;liter</span></a>')
 _a = '</article></div><div class="sd-ft"><a class="sd-more"'
 assert s.count(_a) == 1
-s = s.replace(_a, '</article>' + _t + '</div><div class="sd-ft">' + _l + '<a class="sd-more"')
+s = s.replace(_a, '</article>' + _t + SD_FIELD + '</div><div class="sd-ft">' + _l + '<a class="sd-more"')
+assert s.count('class="sd-field"') == 1
 _a = '<li><a href="assortiment.html">Planten</a></li><li><a href="#waarom">Over ons</a></li>'
 assert s.count(_a) == 1
 s = s.replace(_a, '<li><a href="assortiment.html">Planten</a></li><li><a href="substraat.html">Substraat</a></li><li><a href="#waarom">Over ons</a></li>')

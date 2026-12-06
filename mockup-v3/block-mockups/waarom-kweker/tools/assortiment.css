@@ -43,10 +43,12 @@
    link at the top right belonged to nothing). The hero's outline pill (999px, 15 px 500), dark on the light field */
 .sd-ft{display:flex;align-items:center;justify-content:flex-end;gap:16px clamp(24px,3vw,48px);margin-top:0}
 /* no margin: the cards' own bottom padding already gives ~50 px, the same as the lead's gap above the photos (Fable, 16 Nov) */
+/* the site's glowing pill, as "Verder naar bestellen" and "In winkelwagen" (owner, 6 Dec) */
 .sd-more{display:inline-flex;align-items:center;justify-content:center;gap:10px;flex:none;height:52px;padding:0 28px;
-  border:1px solid rgba(20,20,19,.6);border-radius:999px;font-size:15px;font-weight:500;color:var(--ink);text-decoration:none;
-  transition:background-color .2s ease,color .2s ease,border-color .2s ease}
-.sd-more:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+  border:0;border-radius:999px;font-size:15px;font-weight:600;color:#2f3829;text-decoration:none;
+  background:radial-gradient(ellipse 46% 160% at 6% 50%,#b3c39b 0%,transparent 72%),radial-gradient(ellipse 50% 170% at 98% 50%,#e6dcb0 0%,transparent 72%),#d3ddc2;
+  box-shadow:inset 0 0 0 1px rgba(63,74,55,.28)}
+.sd-more:hover{background:radial-gradient(ellipse 46% 160% at 6% 50%,#a9bb90 0%,transparent 72%),radial-gradient(ellipse 50% 170% at 98% 50%,#e0d5a4 0%,transparent 72%),#c8d3b6;box-shadow:inset 0 0 0 1px rgba(63,74,55,.5)}
 .sd-more:focus-visible{outline:2px solid var(--moss);outline-offset:3px}
 .sd-more .sd-arw{transition:transform .3s ease}
 .sd-more:hover .sd-arw{transform:translateX(3px)}
@@ -96,18 +98,18 @@
 /* ---------- the field ---------- */
 .sd{overflow-x:clip}   /* only sideways: the feathered top fades into the gap above the block */
 .sd > .in{position:relative;isolation:isolate}
-/* the field starts at the cards (owner, 6 Dec): it lies behind .sd-body (the grid and the line under it); its top fade is
-   short and sits in the gap under the heading, so the heading and its line stand on the page */
-.sd-body{position:relative;isolation:isolate}
-.sd-field{--f:clamp(84px,9vw,150px);--t:clamp(56px,5vw,72px);--gr:.26;--gb:overlay;
+/* the field lies behind the cards only (owner, 6 Dec): the grid's last child; its top fade is short and sits in the gap under
+   the heading, its bottom fade ends at the cards' bottom edge, so the heading and the line with the button stand on the page */
+.sd-grid{position:relative;isolation:isolate}
+.sd-field{--f:clamp(84px,9vw,150px);--t:clamp(56px,5vw,72px);--b:clamp(56px,5vw,80px);--gr:.26;--gb:overlay;
   --c1:#c3d5ae;--c3:#cddfba;--c4:#ece2b9;--c5:#f2f4e6;--b1:#e2e9d6;--b2:#e6ebd9;--b3:#ede7cf;
   position:absolute;z-index:-1;pointer-events:none;
-  left:calc(var(--gut) - var(--f)*.62);right:calc(var(--gut) - var(--f)*.62);top:clamp(-28px,-2.2vw,-24px);bottom:calc(var(--f)*-.3);
-  /* eased feathers: the sides and bottom over --f, the top over the short --t */
+  left:calc(var(--gut) - var(--f)*.62);right:calc(var(--gut) - var(--f)*.62);top:clamp(-28px,-2.2vw,-24px);bottom:0;
+  /* eased feathers: the sides over --f, the top over the short --t, the bottom over --b */
   --e:transparent 0,rgba(0,0,0,.04) calc(var(--f)*.14),rgba(0,0,0,.16) calc(var(--f)*.3),rgba(0,0,0,.5) calc(var(--f)*.5),rgba(0,0,0,.84) calc(var(--f)*.7),rgba(0,0,0,.96) calc(var(--f)*.86),#000 var(--f),
     #000 calc(100% - var(--f)),rgba(0,0,0,.96) calc(100% - var(--f)*.86),rgba(0,0,0,.84) calc(100% - var(--f)*.7),rgba(0,0,0,.5) calc(100% - var(--f)*.5),rgba(0,0,0,.16) calc(100% - var(--f)*.3),rgba(0,0,0,.04) calc(100% - var(--f)*.14),transparent 100%;
   --top:transparent 0,rgba(0,0,0,.05) calc(var(--t)*.2),rgba(0,0,0,.2) calc(var(--t)*.4),rgba(0,0,0,.48) calc(var(--t)*.6),rgba(0,0,0,.8) calc(var(--t)*.8),#000 var(--t),
-    #000 calc(100% - var(--f)),rgba(0,0,0,.84) calc(100% - var(--f)*.7),rgba(0,0,0,.5) calc(100% - var(--f)*.5),rgba(0,0,0,.16) calc(100% - var(--f)*.3),rgba(0,0,0,.04) calc(100% - var(--f)*.14),transparent 100%;
+    #000 calc(100% - var(--b)),rgba(0,0,0,.84) calc(100% - var(--b)*.7),rgba(0,0,0,.5) calc(100% - var(--b)*.5),rgba(0,0,0,.16) calc(100% - var(--b)*.3),rgba(0,0,0,.04) calc(100% - var(--b)*.14),transparent 100%;
   -webkit-mask-image:linear-gradient(to right,var(--e)),linear-gradient(to bottom,var(--top));-webkit-mask-composite:source-in;
   mask-image:linear-gradient(to right,var(--e)),linear-gradient(to bottom,var(--top));mask-composite:intersect}
 .sd-fbg{position:absolute;inset:0;background:
@@ -121,7 +123,7 @@
 .sd :is(.sd-b,.sd-v,.sd-s){color:var(--ink2)}
 /* phone: the field runs the full screen width and fades only at the top and bottom; round blobs in px down the tall field */
 @media (max-width:599px){
-  .sd-field{--f:76px;--t:44px;left:0;right:0;top:-20px;bottom:calc(var(--f)*-.35);
+  .sd-field{--f:76px;--t:44px;--b:48px;left:0;right:0;top:-20px;bottom:0;
     -webkit-mask-image:linear-gradient(to bottom,var(--top));mask-image:linear-gradient(to bottom,var(--top))}
   .sd-fbg{background:
     radial-gradient(440px 440px at 0% 8%,var(--c1) 0%,transparent 72%),
