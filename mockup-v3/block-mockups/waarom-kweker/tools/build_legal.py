@@ -10,6 +10,9 @@ import re, pathlib, sys, html
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import legal_texts as L
 D = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')
+# the contents mark the section being read (the one whose top has passed 30 % of the screen; at the very end the last
+# one in view), as a light paper pill in the card (tools/legal.css, .lg-toc a.on)
+SPY = "var ls=[].slice.call(document.querySelectorAll('.lg-toc a')),ss=ls.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))}),tk=0;function spy(){tk=0;var y=innerHeight*.3,k=0;ss.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=y)k=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-2){for(var i=ss.length-1;i>=0;i--){if(ss[i]&&ss[i].getBoundingClientRect().top<innerHeight){k=Math.max(k,i);break}}}ls.forEach(function(a,i){a.classList.toggle('on',i===k);if(i===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(spy)}},{passive:true});addEventListener('resize',spy);spy();"
 s = (D / 'index.html').read_text()
 i = s.index('<main id="main"'); j = s.index('</main>') + len('</main>')
 head0, tail0 = s[:i], s[j:]
@@ -60,7 +63,7 @@ def page(own, crumb, h1, lead, arts, label, extra='', title='', desc=''):
     # the contents fold on the phone, open beside the sheet from 1024 px (no script needed for the rest)
     js = ('<script id="legal-js">(function(){var d=document.querySelector(".lg-toc");if(!d)return;var mq=matchMedia("(min-width:1024px)");'
           'function set(){d.open=mq.matches}set();mq.addEventListener("change",set);'
-          'd.addEventListener("click",function(e){if(e.target.closest("a")&&!mq.matches)d.open=false})})();</script>')
+          'd.addEventListener("click",function(e){if(e.target.closest("a")&&!mq.matches)d.open=false});' + SPY + '})();</script>')
     t = links(head + main + tail0.replace('</body>', js + '</body>', 1), own)
     assert t.count('name="description"') == 1 and 'srcset' not in main
     (D / own).write_text(t)

@@ -1586,14 +1586,20 @@ html.fz-js .fz6 .fz-word.is-in text{stroke-dashoffset:0}
 /* the body: the contents and the sheet */
 .lg-body{margin-top:clamp(26px,3vw,44px)}
 .lg-grid{display:grid;grid-template-columns:minmax(0,1fr);row-gap:18px}
-.lg-toc{border-radius:16px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(63,74,55,.16)}
-.lg-toc summary{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 18px;font-size:var(--t-body);font-weight:600;cursor:pointer;list-style:none}
+/* the contents are the site's own card (owner, 6 Dec: "нашу фирменную карточку"): the surface of the facts card and the
+   calculator's sheet (sage from the top left, butter from the bottom right, a hairline inside), "Inhoud" in the serif of
+   its titles; the section being read stands out as a light paper pill (tools/build_legal.py, tools/build_plantgids.py) */
+.lg-toc{border-radius:20px;box-shadow:inset 0 0 0 1px rgba(63,74,55,.12);background:radial-gradient(ellipse 78% 46% at 0% 0%,#cdd8ba 0%,transparent 70%),radial-gradient(ellipse 60% 34% at 100% 8%,#f1f0e8 0%,transparent 70%),radial-gradient(ellipse 90% 40% at 100% 100%,#e6dcb4 0%,transparent 72%),radial-gradient(ellipse 60% 30% at 0% 100%,#d3dcc0 0%,transparent 70%),linear-gradient(to bottom,#e4e9d8 0%,#ebece3 46%,#ede8d4 100%)}
+.lg-toc summary{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 20px;cursor:pointer;list-style:none;
+  font-family:'Newsreader',Georgia,serif;font-optical-sizing:auto;font-weight:500;font-size:21px;line-height:1.2;letter-spacing:-.01em;color:var(--color-fg,#141413)}
 .lg-toc summary::-webkit-details-marker{display:none}
 .lg-toc summary::after{content:"";width:9px;height:9px;margin-top:-4px;border-right:1.6px solid var(--moss,#3f4a37);border-bottom:1.6px solid var(--moss,#3f4a37);transform:rotate(45deg);transition:transform .25s}
 .lg-toc[open] summary::after{margin-top:4px;transform:rotate(-135deg)}
-.lg-toc ol{list-style:none;padding:0 18px 12px;counter-reset:toc}
+.lg-toc ol{list-style:none;padding:0 10px 12px;counter-reset:toc}
 .lg-toc li{counter-increment:toc}
-.lg-toc li a{display:flex;gap:12px;align-items:baseline;min-height:44px;padding:10px 0;border-top:1px solid rgba(63,74,55,.12);font-size:var(--t-body);line-height:1.4;text-decoration:none}
+.lg-toc li a{display:flex;gap:12px;align-items:baseline;min-height:44px;padding:10px 10px;border-radius:12px;font-size:var(--t-body);line-height:1.4;text-decoration:none;transition:background-color .2s ease,box-shadow .2s ease}
+.lg-toc li a.on{background:rgba(251,250,248,.86);box-shadow:inset 0 0 0 1px rgba(63,74,55,.14),0 1px 2px rgba(63,74,55,.06);font-weight:600}
+@media (hover:hover){ .lg-toc li a:not(.on):hover{background:rgba(251,250,248,.5)} }
 .lg-toc li a::before{content:counter(toc);flex:none;min-width:1.6em;font-size:var(--t-small);font-weight:600;color:var(--moss,#3f4a37)}
 .lg-doc{--pad:clamp(20px,3.6vw,56px);padding:var(--pad);border-radius:10px;background:#fbfaf8;
   box-shadow:0 0 0 1px rgba(63,74,55,.1),0 2px 4px rgba(63,74,55,.06),0 44px 60px -44px rgba(63,74,55,.4)}
@@ -1626,13 +1632,13 @@ html.fz-js .fz6 .fz-word.is-in text{stroke-dashoffset:0}
 /* from 1024 px: the contents beside the sheet, in view while reading */
 @media (min-width:1024px){
   .lg-grid{grid-template-columns:clamp(220px,19vw,280px) minmax(0,1fr);column-gap:clamp(36px,5vw,88px);align-items:start}
-  .lg-toc{position:sticky;top:104px;background:none;box-shadow:none}
-  .lg-toc summary{min-height:0;padding:0 0 10px;pointer-events:none;font-size:var(--t-small);color:var(--soft,#5f5e58)}
+  .lg-toc{position:sticky;top:104px;padding:20px 12px 12px}
+  .lg-toc summary{min-height:0;padding:0 10px 12px;pointer-events:none}
   .lg-toc summary::after{display:none}
   .lg-toc ol{padding:0}
-  .lg-toc li a{min-height:0;padding:7px 0;font-size:var(--t-small)}
+  .lg-toc li a{min-height:0;padding:7px 10px;font-size:var(--t-small)}
 }
-@media (prefers-reduced-motion:reduce){ .lg-toc summary::after{transition:none} }
+@media (prefers-reduced-motion:reduce){ .lg-toc summary::after,.lg-toc li a{transition:none} }
 /* ===== plantgids.html (tools/build_plantgids.py), after tools/legal.css =====
    The plant guide in the calm sheet of the legal pages: the contents beside it from 1024 px, folded behind "Inhoud" on the
    phone. In the margin of a section, when it is due ("Maart–april", "Na de bloei") instead of a number. The one picture:
@@ -1997,4 +2003,4 @@ bs.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute(
   window.addEventListener('load', rows);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(rows);
 })();
-</script><script id="plantgids-js">(function(){var d=document.querySelector(".lg-toc");if(d){var mq=matchMedia("(min-width:1024px)");function set(){d.open=mq.matches}set();mq.addEventListener("change",set);d.addEventListener("click",function(e){if(e.target.closest("a")&&!mq.matches)d.open=false})}var m=new Date().getMonth()+1;document.querySelectorAll(".pg-cb > u").forEach(function(u){u.style.gridColumn=m;u.hidden=false});var b=document.querySelectorAll(".pg-mh b")[m-1];if(b)b.className="pg-now"})();</script></body></html>
+</script><script id="plantgids-js">(function(){var d=document.querySelector(".lg-toc");if(d){var mq=matchMedia("(min-width:1024px)");function set(){d.open=mq.matches}set();mq.addEventListener("change",set);d.addEventListener("click",function(e){if(e.target.closest("a")&&!mq.matches)d.open=false});var ls=[].slice.call(document.querySelectorAll('.lg-toc a')),ss=ls.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))}),tk=0;function spy(){tk=0;var y=innerHeight*.3,k=0;ss.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=y)k=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-2){for(var i=ss.length-1;i>=0;i--){if(ss[i]&&ss[i].getBoundingClientRect().top<innerHeight){k=Math.max(k,i);break}}}ls.forEach(function(a,i){a.classList.toggle('on',i===k);if(i===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(spy)}},{passive:true});addEventListener('resize',spy);spy();}var m=new Date().getMonth()+1;document.querySelectorAll(".pg-cb > u").forEach(function(u){u.style.gridColumn=m;u.hidden=false});var b=document.querySelectorAll(".pg-mh b")[m-1];if(b)b.className="pg-now"})();</script></body></html>
