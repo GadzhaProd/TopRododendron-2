@@ -1585,11 +1585,12 @@ html.fz-js .fz6 .fz-word.is-in text{stroke-dashoffset:0}
 
 /* the body: the contents and the sheet */
 .lg-body{margin-top:clamp(26px,3vw,44px)}
-.lg-grid{display:grid;grid-template-columns:minmax(0,1fr);row-gap:18px}
+.lg-grid{display:grid;grid-template-columns:minmax(0,1fr);row-gap:24px}
 /* the contents are the site's own card (owner, 6 Dec: "нашу фирменную карточку"): the surface of the facts card and the
    calculator's sheet (sage from the top left, butter from the bottom right, a hairline inside), "Inhoud" in the serif of
-   its titles; the section being read stands out as a light paper pill (tools/build_legal.py, tools/build_plantgids.py) */
-.lg-toc{border-radius:20px;box-shadow:inset 0 0 0 1px rgba(63,74,55,.12);background:radial-gradient(ellipse 78% 46% at 0% 0%,#cdd8ba 0%,transparent 70%),radial-gradient(ellipse 60% 34% at 100% 8%,#f1f0e8 0%,transparent 70%),radial-gradient(ellipse 90% 40% at 100% 100%,#e6dcb4 0%,transparent 72%),radial-gradient(ellipse 60% 30% at 0% 100%,#d3dcc0 0%,transparent 70%),linear-gradient(to bottom,#e4e9d8 0%,#ebece3 46%,#ede8d4 100%)}
+   its titles; the section being read stands out as a paper pill, in the full ink, never bolder (tools/build_legal.py,
+   tools/build_plantgids.py; Fable, 6 Dec: half a tone lighter than the calculator's sheet, which is wider) */
+.lg-toc{border-radius:20px;box-shadow:inset 0 0 0 1px rgba(63,74,55,.12);background:radial-gradient(ellipse 78% 46% at 0% 0%,#d6dfc6 0%,transparent 70%),radial-gradient(ellipse 60% 34% at 100% 8%,#f1f0e8 0%,transparent 70%),radial-gradient(ellipse 90% 40% at 100% 100%,#ebe3c4 0%,transparent 72%),radial-gradient(ellipse 60% 30% at 0% 100%,#dae2ca 0%,transparent 70%),linear-gradient(to bottom,#e7ebdd 0%,#ebece3 46%,#eeead9 100%)}
 .lg-toc summary{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 20px;cursor:pointer;list-style:none;
   font-family:'Newsreader',Georgia,serif;font-optical-sizing:auto;font-weight:500;font-size:21px;line-height:1.2;letter-spacing:-.01em;color:var(--color-fg,#141413)}
 .lg-toc summary::-webkit-details-marker{display:none}
@@ -1597,10 +1598,16 @@ html.fz-js .fz6 .fz-word.is-in text{stroke-dashoffset:0}
 .lg-toc[open] summary::after{margin-top:4px;transform:rotate(-135deg)}
 .lg-toc ol{list-style:none;padding:0 10px 12px;counter-reset:toc}
 .lg-toc li{counter-increment:toc}
-.lg-toc li a{display:flex;gap:12px;align-items:baseline;min-height:44px;padding:10px 10px;border-radius:12px;font-size:var(--t-body);line-height:1.4;text-decoration:none;transition:background-color .2s ease,box-shadow .2s ease}
-.lg-toc li a.on{background:rgba(251,250,248,.86);box-shadow:inset 0 0 0 1px rgba(63,74,55,.14),0 1px 2px rgba(63,74,55,.06);font-weight:600}
+.lg-toc li a{display:flex;gap:12px;align-items:baseline;min-height:44px;padding:10px 10px;border-radius:12px;font-size:var(--t-body);line-height:1.35;text-decoration:none;text-wrap:balance;color:var(--color-fg-2,#45443f);transition:background-color .2s ease,box-shadow .2s ease}
+.lg-toc li a.on{background:#fbfaf8;box-shadow:inset 0 0 0 1px rgba(63,74,55,.12);color:var(--color-fg,#141413)}
 @media (hover:hover){ .lg-toc li a:not(.on):hover{background:rgba(251,250,248,.5)} }
-.lg-toc li a::before{content:counter(toc);flex:none;min-width:1.6em;font-size:var(--t-small);font-weight:600;color:var(--moss,#3f4a37)}
+.lg-toc li a::before{content:counter(toc);flex:none;min-width:1.6em;font-size:var(--t-small);font-weight:600;font-variant-numeric:tabular-nums;color:var(--moss,#3f4a37)}
+/* the phone and the tablet: folded, a plain quiet band (the full surface only when open, so it does not read as a button);
+   open, the list is a menu, so no item is marked (Fable, 6 Dec) */
+@media (max-width:1023px){
+  .lg-toc:not([open]){background:linear-gradient(100deg,#e2e8d6 0%,#ebece3 55%,#ede8d6 100%)}
+  .lg-toc li a.on{background:none;box-shadow:none}
+}
 .lg-doc{--pad:clamp(20px,3.6vw,56px);padding:var(--pad);border-radius:10px;background:#fbfaf8;
   box-shadow:0 0 0 1px rgba(63,74,55,.1),0 2px 4px rgba(63,74,55,.06),0 44px 60px -44px rgba(63,74,55,.4)}
 /* an article: the label in the margin, the title and the text in one reading column (the guarantee terms' grid) */
