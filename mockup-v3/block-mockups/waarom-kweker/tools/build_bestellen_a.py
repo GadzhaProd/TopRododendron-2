@@ -121,6 +121,8 @@ DONE2 = ('<div class="bs-say bs-done2" hidden><div class="bs-q"><img src="img/ow
          f'width="56" height="56" loading="lazy"><p>Een vraag over uw bestelling? Bel {TELA} of stuur een {WAA}.</p></div>'
          # his signature under it, whole and modest, as in the homepage's founder card (tools/handtekening.py)
          '<img class="bs-sig" src="img/handtekening-gert-top.svg" alt="Handtekening van Gert Top" width="4804" height="1700" loading="lazy" decoding="async">'
+         # until the day they come: how to plant them (owner, 7 Dec: the plant guide where a buyer needs it)
+         '<p class="bs-pg">Zo plant en verzorgt u uw rhododendrons: <a class="bs-u" href="plantgids.html#planten">lees de plantgids</a>.</p>'
          '<div class="bs-do"><a class="bs-go" href="index.html"><span>Terug naar de homepage</span>' + ARROW + '</a></div>'
          '<p class="bs-mock">Dit is een voorbeeld: er is niets verstuurd en niets betaald.</p></div>')
 RC = ('<div class="bs-rc" hidden><div><h3 data-o="rcwt"></h3><p data-o="rcw1"></p><p data-o="rcw2"></p><p data-o="rcw3"></p><p class="bs-rcw4" data-o="rcw4"></p></div>'

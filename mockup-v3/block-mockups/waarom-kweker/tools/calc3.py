@@ -93,7 +93,8 @@ def calc_html():
     # sizes names the variety's own maximum and is left out where the classes already reach it
     slip = (f'<div class="sx-slip" id="{U}-res" data-res><p class="sx-sliph" data-o="title"></p>'
             '<p class="sx-slips"><span data-o="var"></span>, <span data-o="size"></span></p>'
-            '<p class="sx-norm"><span data-o="permlead"></span>: <span data-o="perm"></span>. <span data-o="dense"></span></p>'
+            '<p class="sx-norm"><span data-o="permlead"></span>: <span data-o="perm"></span>. <span data-o="dense"></span> '
+            '<a href="plantgids.html#haag">Zo plant en snoeit u een haag</a></p>'
             '<dl class="sx-lines"><div><dt><span data-o="n"></span> <span data-o="nword"></span><small><span data-o="each"></span> per plant</small></dt><dd data-o="plants"></dd></div>'
             '<div data-row="sub"><dt><span data-o="bags"></span> <span data-o="bword"></span> substraat<small>€ 16,50 per zak van 40&nbsp;L</small></dt><dd data-o="bagsum"></dd></div>'
             f'<div class="sx-tot"><dt>Totaal<small>{EXCL}</small></dt><dd data-o="total"></dd></div></dl>'

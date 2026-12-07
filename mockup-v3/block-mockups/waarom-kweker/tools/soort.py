@@ -115,8 +115,10 @@ def info(slug):
     return ('<h2 class="so-vh">Bezorgen, afhalen en garantie</h2><dl class="so-ken so-info-l">' + ''.join(f'<div><dt>{l}</dt><dd>{v}</dd></div>' for l, v in rows) + '</dl>')
 
 
+# the plant guide behind "Advies" (owner, 7 Dec: links where a buyer needs the advice)
+PG = '<span>Planten en verzorgen? <a href="plantgids.html#planten">Lees de plantgids</a></span>'
 LINKS = ('<p class="so-links"><span>Haag of groep? <a href="index.html#haag">Reken het aantal planten uit</a></span>'
-         '<span>Hovenier of grootverbruiker? <a href="groothandel.html">Vraag een prijsopgave aan</a></span></p>')
+         '<span>Hovenier of grootverbruiker? <a href="groothandel.html">Vraag een prijsopgave aan</a></span>' + PG + '</p>')
 
 
 def about(slug, links=True):
@@ -145,7 +147,8 @@ def pair(slug):
            else f'Vragen over deze soort? Stuur een {contact}.')
     return ('<h2 class="so-dh so-dh-k" id="so-hk">Kenmerken</h2>' + _dl(plant, 'so-kd')
             + '<h2 class="so-dh so-dh-l" id="so-hl">Levering en garantie</h2>' + _dl(lev, 'so-ld')
-            + '<p class="so-q so-qk">Haag of groep? <a href="index.html#haag">Reken het aantal planten uit</a></p>'
+            + '<p class="so-q so-qk">Haag of groep? <a href="index.html#haag">Reken het aantal planten uit</a>'
+            '<br>Planten en verzorgen? <a href="plantgids.html#planten">Lees de plantgids</a></p>'
             + '<p class="so-q so-ql"><span>' + big + '</span><span>Hovenier of grootverbruiker? <a href="groothandel.html">Vraag een prijsopgave aan</a></span></p>')
 
 
