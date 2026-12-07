@@ -45,7 +45,7 @@
 
 7. **Юрист.**
    - Algemene voorwaarden (потребительские), privacyverklaring, страница «Bedenktijd en retour», условия гарантии,
-     условия для деловых клиентов. Сейчас на месте этих страниц заглушка «deze pagina volgt».
+     условия для деловых клиентов. Обновление 07.12: страницы algemene voorwaarden и privacyverklaring в макете с 03.12 (черновик, «concept»); в подвале есть «Bedenktijd en retour» (статья в условиях). Отдельной функции «Koop ongedaan maken» пока нет.
    - В условия для деловых клиентов (03.12, решение пользователя по отзыву Фабла): «controleer de planten bij ontvangst en
      meld het binnen 8 dagen als er iets niet klopt» — раньше стояло подсказкой в форме, теперь убрано оттуда.
    - На странице оформления больше нет слов «U kunt kosteloos annuleren» (бесплатная отмена до доставки). Решить с

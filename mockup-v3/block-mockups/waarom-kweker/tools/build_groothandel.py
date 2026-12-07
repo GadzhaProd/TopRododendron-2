@@ -10,6 +10,7 @@
 import pathlib, re, sys
 D = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')
 s = (D / 'index.html').read_text()
+s = re.sub(r'<meta name="description" content="[^"]*">', '', s, count=1)   # the homepage's own description (finalize_main.py) is not this page's
 i = s.index('<main id="main"'); j = s.index('</main>') + len('</main>')
 head, tail = s[:i], s[j:]
 # the calculator lives in the homepage's main; its style and script are not needed here

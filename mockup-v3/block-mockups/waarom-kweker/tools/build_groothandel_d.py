@@ -83,6 +83,12 @@ _hd0 = SD.index('<h2 id="h-sd">'); _hd1 = SD.index('</p>', SD.index('<p class="s
 SD = (SD[:_hd0] + '<h2 id="h-var"><span>Zeven soorten rhododendrons,</span> <span>van 40 tot 225&nbsp;cm.</span></h2>'
       '<p class="sd-lead">Alle planten groeien in de volle grond. Welke maten er zijn, verschilt per soort.</p>' + SD[_hd1:])
 SD = SD.replace('<section class="sd" aria-labelledby="h-sd">', '<section class="sd ghd-sd" aria-labelledby="h-var">', 1)
+# the substrate is a consumer's product with a price (owner, 4 Dec: sold on its own, no wholesale link; 28 Nov: no prices on
+# this page): its tile and its line under the row stay on the homepage only (audit, 7 Dec)
+import re as _re
+SD, _nt = _re.subn(r'<article class="sd-it sd-sub">.*?</article>', '', SD, count=1, flags=_re.S)
+SD, _nl = _re.subn(r'<a class="sd-subl"[^>]*>.*?</a>', '', SD, count=1, flags=_re.S)
+assert _nt == 1 and _nl == 1 and 'substraat' not in SD.lower()
 assert SD.count('href="assortiment.html"') == 1   # "Alle maten en prijzen" opens the catalogue (finalize_main.py, 29 Nov)
 BIG = ('<div class="ghd-big"><h3>Grote maten</h3><p>Voor projecten die meteen volume vragen, hebben wij ook grote maten, '
        'van 120 tot 225&nbsp;cm. Die leveren wij op aanvraag. U kunt ze zelf uitzoeken op ons veld.</p></div>')

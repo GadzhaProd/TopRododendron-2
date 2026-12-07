@@ -24,6 +24,8 @@ Evidence labels from the review: strong (Baymard, NN/g, meta-analyses), medium, 
   naar een passende oplossing", and other copy says "De garantie vervalt bij onjuiste verzorging of buitengewone
   weersomstandigheden" and "100% aangroeigarantie bij correcte aanplant".
 
+> **Статус 07.12.2026** (сверка с макетом): пункты 5, 6, 8, 10, 11, 15, 17 и 19 закрыты этапом 1 плана исправлений (`docs/plan-verbeteringen.md`, статус 18.11), хотя ниже ещё значатся как open; 12 и 14 ждут фото и подтверждения фактов от владельца.
+
 ## High priority
 
 1. Contact with Gert wherever it is promised: header (number on desktop, icon on phone), the advice reason in Waarom wij

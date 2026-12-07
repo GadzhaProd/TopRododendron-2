@@ -25,6 +25,7 @@ head, tail = s[:i], s[j:]
 head, n1 = re.subn(r'<style id="calc3-css">.*?</style>', '', head, count=1, flags=re.S)
 tail, n2 = re.subn(r'<script id="calc3-js">.*?</script>', '', tail, count=1, flags=re.S)
 assert n1 == 1 and n2 == 1
+head = re.sub(r'<meta name="description" content="[^"]*">', '', head, count=1)   # the homepage's own description (finalize_main.py) is not this page's
 assert head.count('</head>') == 1 and tail.count('</body>') == 1 and 'name="description"' not in head
 
 
@@ -575,6 +576,7 @@ for ver, name in ((2, 'bestellen.html'),):
 # the confirmation page (owner, 3 Dec): the same page in its "done" state, drawn from the order's snapshot; not for search
 t = page.replace('<main id="main" tabindex="-1" class="bsm" data-state="load">', '<main id="main" tabindex="-1" class="bsm" data-state="load" data-thanks>', 1)
 t = t.replace('<title>' + html.escape(TITLE) + '</title>', '<title>Bestelling ontvangen | Top Rhododendrons</title><meta name="robots" content="noindex">', 1)
+t = t.replace(html.escape(DESC, quote=True), 'Uw bestelling bij Top Rhododendrons is ontvangen.', 1)
 assert 'data-thanks' in t and 'noindex' in t
 (D / 'bestellen-bedankt.html').write_text(t)
 print('bestellen-bedankt.html', len(t))

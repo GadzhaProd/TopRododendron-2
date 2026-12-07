@@ -11,6 +11,7 @@
 import math, re, pathlib, sys
 D = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')
 s = (D / 'index.html').read_text()
+s = re.sub(r'<meta name="description" content="[^"]*">', '', s, count=1)   # the homepage's own description (finalize_main.py) is not this page's
 i = s.index('<main id="main"'); j = s.index('</main>') + len('</main>')
 head, tail = s[:i], s[j:]
 # the calculator lives in the homepage's main; its style and script are not needed here
@@ -132,7 +133,7 @@ ARTS = [
                    '<li>vorst die strenger is dan de vermelde winterhardheid;</li><li>langdurig staand water op de plantplek;</li><li>vraat of schade door dieren;</li>'
                    '<li>mechanische schade of vandalisme;</li><li>verplanten na de eerste aanplant, of planten in kalkhoudende grond.</li></ol>'),
  ('Melding', '<p>Gaat een plant achteruit, meld het dan zo snel mogelijk, zodat wij eerst kunnen kijken of hij te redden is. Stuur per WhatsApp (' + A_WA_D + ') of '
-             '<span class="nb">e-mail</span> (' + A_MAIL + ') twee of drie foto’s van de plant en de plantplek, met uw ordernummer. U hoeft de oorzaak niet aan te tonen.</p>'),
+             '<span class="nb">e-mail</span> (' + A_MAIL + ') twee of drie foto’s van de plant en de plantplek, met uw bestelnummer. U hoeft de oorzaak niet aan te tonen.</p>'),
  ('Beoordeling', '<p>U ontvangt binnen twee werkdagen een reactie en binnen 14&nbsp;dagen ons besluit. Twijfelen wij, dan komen wij eerst kijken, zonder kosten voor u.</p>'),
  ('Vervanging', '<p>De nieuwe plant wordt kosteloos bezorgd in het eerstvolgende geschikte plantseizoen, of op uw verzoek klaargezet op de kwekerij aan de ' + A_FIELD_D + '. '
                 'De oude plant hoeft u niet terug te sturen. Is de soort of maat niet meer leverbaar, dan kiest u een andere soort in dezelfde maat, of terugbetaling van de koopprijs.</p>'),
@@ -170,6 +171,8 @@ for k in range(0, len(parts), 2):
     parts[k] = parts[k].replace('<a href="/" data-home ', '<a href="index.html" ')
 s = ''.join(parts)
 rep('</head>', '<style id="garantie4-css">' + (D / 'tools' / 'garantie4.css').read_text() + '</style></head>')
-s = re.sub(r'<title>[^<]*</title>', '<title>Aangroeigarantie | Top Rhododendrons</title>', s, count=1)
+s = re.sub(r'<title>[^<]*</title>', '<title>Aangroeigarantie | Top Rhododendrons</title><meta name="description" content="'
+           'Slaat een plant niet aan? 3 maanden aangroeigarantie na levering: dezelfde soort en maat, kosteloos bezorgd of klaargezet. '
+           'Een paar foto’s volstaan.">', s, count=1)
 (D / 'garantie.html').write_text(s)
 print('ok', len(s))

@@ -253,5 +253,11 @@ s = s.replace('</head>', '<style id="substraat-home-css">' + (D / 'tools' / 'sub
 # the homepage cards are columns of their own; the names of one row are made equally tall (owner, 5 Dec: on his iPhone the
 # former row subgrid let the name run over the photo). tools/sd-rows.js, before </body>
 s = s.replace('</body>', '<script id="sd-rows-js">' + (D / 'tools' / 'sd-rows.js').read_text() + '</script></body>', 1)
+# the homepage's description for search (audit, 7 Dec: it had none); the pages built from index.html take it out and put
+# their own in (their builders strip it)
+assert 'name="description"' not in s
+s = re.sub(r'(<title>[^<]*</title>)', r'\1<meta name="description" content="Rhododendrons van de kweker: zeven soorten van 40 tot 225 cm, '
+           r'vers gerooid met kluit, met 3 maanden aangroeigarantie. Familiekwekerij in Otterlo sinds 2001; bezorgd in heel Nederland of af '
+           r'te halen in Wekerom.">', s, count=1)
 (D / 'index.html').write_text(s)
 print('ok', len(s))

@@ -128,3 +128,8 @@
 header a[aria-current="page"],.mm a[aria-current="page"]{color:#141413!important;font-weight:600}
 /* after sending, the confirmation stands alone (the intro above it goes) */
 .ghd-req:has(.gh-sent) .ghd-intro .gh-p{display:none}
+/* without the substrate tile (audit, 7 Dec) the last card stands alone again: in the middle, as on the homepage before the
+   tile (the homepage's tools/substraat-home.css undoes that centring) */
+@media (max-width:1279px){ .ghd-sd .sd-grid .sd-it:nth-child(5) > a{grid-column:2 / span 2} }
+@media (max-width:767px){ .ghd-sd .sd-grid .sd-it:nth-child(5) > a{grid-column:span 2} .ghd-sd .sd-grid .sd-it:nth-child(7) > a{grid-column:2 / span 2} }
+

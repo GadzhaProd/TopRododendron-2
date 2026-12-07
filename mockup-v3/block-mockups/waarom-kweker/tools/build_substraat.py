@@ -19,6 +19,7 @@ i = s.index('<main id="main"'); j = s.index('</main>') + len('</main>')
 head, tail = s[:i], s[j:]
 head, n1 = re.subn(r'<style id="calc3-css">.*?</style>', '', head, count=1, flags=re.S)
 tail, n2 = re.subn(r'<script id="calc3-js">.*?</script>', '', tail, count=1, flags=re.S)
+head = re.sub(r'<meta name="description" content="[^"]*">', '', head, count=1)   # the homepage's own description (finalize_main.py) is not this page's
 assert n1 == 1 and n2 == 1 and 'name="description"' not in head
 
 
