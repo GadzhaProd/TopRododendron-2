@@ -58,18 +58,18 @@ VOORWAARDEN = [
     ]),
     # (owner, 7 Dec: "Да, делай так") plants: cancelling costs nothing until they are dug; after delivery living plants have no
     # withdrawal right (BW 6:230p, onder f; the European Commission's guidance 2021/C 525/01, 5.11.3); to be confirmed by
-    # the lawyer. Substrate keeps its 14 days, so the withdrawal function ("Koop ongedaan maken") stays.
+    # the lawyer. Substrate keeps its 14 days (the law); the separate cancellation page was removed (owner, 7 Dec), see
+    # docs/bestellen-besluiten-2026-11-29.md §5 for the risk.
     ('bedenktijd', 'Annuleren en bedenktijd', [
         'Wij rooien uw planten vlak voor de afgesproken dag. Tot dat moment kunt u uw bestelling kosteloos annuleren, '
-        'helemaal of voor een deel. Laat het ons zo vroeg mogelijk weten: via <a href="annuleren.html">Koop ongedaan maken</a>, '
-        f'per e-mail ({MAIL}), per WhatsApp of telefonisch.',
+        f'helemaal of voor een deel. Laat het ons zo vroeg mogelijk weten, per e-mail ({MAIL}), per WhatsApp of telefonisch.',
         'Planten zijn levend en gaan zonder goede verzorging snel achteruit. Daarom geldt voor planten geen bedenktijd '
         '(artikel 6:230p, onder f, van het Burgerlijk Wetboek): na de levering kunt u de koop van planten niet zonder '
         'opgave van reden ongedaan maken. Is er iets mis met een plant, dan gelden uw wettelijke rechten en de aangroeigarantie '
         'gewoon.',
         'Voor substraat heeft u 14 dagen bedenktijd vanaf de dag dat u het ontvangt. In die tijd kunt u de koop zonder '
-        'opgave van reden ongedaan maken, via <a href="annuleren.html">Koop ongedaan maken</a> of op een van de manieren '
-        'hierboven. U mag ook het modelformulier hieronder gebruiken.',
+        'opgave van reden ongedaan maken: laat het ons weten op een van de manieren hierboven. U mag ook het modelformulier '
+        'hieronder gebruiken.',
         'U brengt het substraat terug naar de kwekerij in Wekerom; de kosten daarvan zijn voor u. Is een zak geopend of '
         'gebruikt, dan mogen wij de waardevermindering verrekenen.',
         'Heeft u al betaald, dan betalen wij u binnen 14 dagen na uw melding terug. Bij substraat mogen wij wachten tot wij '

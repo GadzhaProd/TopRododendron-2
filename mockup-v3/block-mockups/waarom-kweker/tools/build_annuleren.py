@@ -1,3 +1,4 @@
+# NOT BUILT (owner, 7 Dec: "давай уберем эту страницу"); kept in case the lawyer asks for it.
 # Mockup tool (not site code): annuleren.html, "Koop ongedaan maken", the withdrawal function a web shop must have since
 # 19 June 2026 (owner, 7 Dec: "Да, делай так"). Living plants have no withdrawal right after delivery (BW 6:230p, onder f;
 # the European Commission's guidance 2021/C 525/01, 5.11.3; to be confirmed by the lawyer), but cancelling costs nothing

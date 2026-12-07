@@ -1,7 +1,7 @@
 # Mockup tool (not site code): the whole mockup as ONE html file, for looking at it on a phone (owner, 4 Dec: in the
 # Claude app and in Safari on his iPhone the published mockup shows only its first page, without photos, and no link
 # opens; in Chrome on a computer it works). The viewer there hands over the first page only, so this file needs nothing
-# else: the eighteen pages and their photos are inside it.
+# else: the seventeen pages and their photos are inside it.
 # How: each page's html is kept once (the <style> and <script> blocks that every page shares are kept once, by number);
 # the photos as base64. A small router opens a page by writing it into a fresh iframe that fills the screen (a fresh
 # window per page, as with a real page change), with the photos as blob: addresses. A tap on a link to one of the pages
@@ -18,8 +18,7 @@ OUT = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else D / 'maket-preview.html
 PAGES = ['index.html', 'assortiment.html', 'soort-nova-zembla.html', 'soort-catawbiense-grandiflorum.html',
          'soort-cunninghams-white.html', 'soort-catawbiense-boursault.html', 'soort-roseum-elegans.html',
          'soort-ponticum.html', 'soort-ponticum-roseum.html', 'substraat.html', 'bestellen.html',
-         'bestellen-bedankt.html', 'garantie.html', 'groothandel.html', 'voorwaarden.html', 'privacy.html', 'plantgids.html',
-         'annuleren.html']
+         'bestellen-bedankt.html', 'garantie.html', 'groothandel.html', 'voorwaarden.html', 'privacy.html', 'plantgids.html']
 IMG = re.compile(r'img/[\w./-]+?\.(?:webp|jpg|png|svg)')
 MIME = {'webp': 'image/webp', 'jpg': 'image/jpeg', 'png': 'image/png', 'svg': 'image/svg+xml'}
 # (old, new, how many times on a page that has it)
