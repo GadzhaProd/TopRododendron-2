@@ -8,8 +8,10 @@
 # opens that page here; the cart (sessionStorage) is shared, so it goes from page to page as on the site. The browser's
 # back button goes back a page. Only two script lines are changed: the size from "?maat=" and the jump to the
 # confirmation page (see PATCH).
+# A pdf the pages link to (the guarantee conditions, owner 7 Dec) cannot be downloaded in the viewer, so a tap on it shows
+# its pages as pictures (made with pdftoppm), with a way back; on the site the same tap downloads the file.
 # Usage: python3 tools/build_preview.py [dir] [out.html]   (dir: the folder with the built pages; out: where to write)
-import base64, html, json, pathlib, re, sys
+import base64, html, json, pathlib, re, subprocess, sys, tempfile
 
 D = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')
 OUT = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else D / 'maket-preview.html')
@@ -41,10 +43,41 @@ for name in PAGES:
     parts.append(s[last:])
     pages[name] = parts
 assert all(p in pages for p in PAGES)
+
+# the pdfs: each page of the file as a picture, on a quiet page of its own under the file's name
+PDF_IMGS = {}
+for name in sorted({m for n in PAGES for m in re.findall(r'href="([\w-]+\.pdf)"', (D / n).read_text())}):
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run(['pdftoppm', '-r', '150', '-png', str(D / name), f'{tmp}/p'], check=True)
+        shots = sorted(pathlib.Path(tmp).glob('p-*.png'), key=lambda f: int(f.stem.split('-')[-1]))
+        keys = []
+        for k, f in enumerate(shots, 1):
+            key = f'img/pdf/{name[:-4]}-{k}.png'
+            PDF_IMGS[key] = ['image/png', base64.b64encode(f.read_bytes()).decode()]
+            keys.append(key)
+    pages[name] = ['<!doctype html><html lang="nl"><head><meta charset="utf-8">'
+                   '<meta name="viewport" content="width=device-width,initial-scale=1">'
+                   f'<title>{html.escape(name)}</title><style>'
+                   '*{box-sizing:border-box;margin:0}html{background:#f1efea}'
+                   'body{min-height:100vh;padding:0 16px 40px;font:400 15px/1.5 Manrope,system-ui,sans-serif;color:#45443f;background:#f1efea}'
+                   '.pv-bar{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;max-width:820px;margin:0 auto;'
+                   'padding:max(12px,env(safe-area-inset-top)) 0 12px;background:#f1efea}'
+                   '.pv-back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px 0 14px;border:1px solid rgba(20,20,19,.22);'
+                   'border-radius:999px;background:#fbfaf8;font:600 15px/1 Manrope,system-ui,sans-serif;color:#141413;cursor:pointer}'
+                   '.pv-name{min-width:0;font-weight:600;color:#141413;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+                   '.pv-note{max-width:820px;margin:0 auto 14px;font-size:13px;color:#5f5e58}'
+                   '.pv-page{display:block;width:100%;max-width:820px;height:auto;margin:0 auto 18px;border-radius:4px;'
+                   'box-shadow:0 0 0 1px rgba(63,74,55,.1),0 2px 4px rgba(63,74,55,.06),0 30px 50px -36px rgba(63,74,55,.45)}'
+                   '</style></head><body><div class="pv-bar"><button class="pv-back" type="button" '
+                   'onclick="try{parent.history.back()}catch(e){}">‹ Terug</button>'
+                   f'<span class="pv-name">{html.escape(name)}</span></div>'
+                   '<p class="pv-note">Zo ziet de pdf eruit. Op de site downloadt deze knop het bestand.</p>'
+                   + ''.join(f'<img class="pv-page" src="{k}" alt="Pagina {i} van {len(keys)}">' for i, k in enumerate(keys, 1))
+                   + '</body></html>']
 for old, new in PATCH:
     assert any(new in b for b in blocks if isinstance(b, str)), old
 data = {'pages': pages, 'blocks': blocks,
-        'imgs': {p: [MIME[p.rsplit('.', 1)[1]], base64.b64encode((D / p).read_bytes()).decode()] for p in sorted(imgs)}}
+        'imgs': {**{p: [MIME[p.rsplit('.', 1)[1]], base64.b64encode((D / p).read_bytes()).decode()] for p in sorted(imgs)}, **PDF_IMGS}}
 # inside <script>: no "<" at all (no "</script>", no "<!--"), so the json is written with <
 JSON = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
 
@@ -77,7 +110,7 @@ ROUTER = r'''
                      removeItem: function (k) { delete mem[k]; } };
   function parse(h) {                     // "soort-x.html?maat=50-60#y" -> [page, query, hash]; null when not ours
     if (h === '/' ) h = 'index.html';
-    var m = /^([\w-]+\.html)?(\?[^#]*)?(#.*)?$/.exec(h || '');
+    var m = /^([\w-]+\.(?:html|pdf))?(\?[^#]*)?(#.*)?$/.exec(h || '');
     if (!m || !m[1]) return null;
     return [m[1], m[2] || '', m[3] || ''];
   }
@@ -120,4 +153,4 @@ doc = ('<!doctype html><html lang="nl"><head><meta charset="utf-8">'
        '<script type="application/json" id="tb-data">' + JSON + '</script>'
        '<script>' + ROUTER + '</script></body></html>')
 OUT.write_text(doc)
-print(OUT, round(len(doc.encode()) / 1e6, 2), 'MB;', len(PAGES), 'pages,', len(blocks), 'blocks,', len(imgs), 'photos')
+print(OUT, round(len(doc.encode()) / 1e6, 2), 'MB;', len(PAGES), 'pages,', len(blocks), 'blocks,', len(imgs), 'photos,', len(PDF_IMGS), 'pdf pages')

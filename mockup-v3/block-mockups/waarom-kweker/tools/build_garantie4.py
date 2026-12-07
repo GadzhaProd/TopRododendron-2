@@ -25,7 +25,9 @@ A_WA = '<a ' + WA + '>06&nbsp;20&nbsp;29&nbsp;78&nbsp;49</a>'
 A_TEL = '<a href="tel:+31620104312">06&nbsp;20&nbsp;10&nbsp;43&nbsp;12</a>'
 A_MAIL = '<a href="mailto:info@toprhododendrons.nl">info@toprhododendrons.nl</a>'
 A_FIELD = '<a href="' + FIELD + '" target="_blank" rel="noopener noreferrer">Apeldoornseweg, Wekerom</a>'
-PDFA = ('<a class="gt-pdfa" href="#" data-page="Aangroeigarantie (pdf)">Alle voorwaarden als pdf<svg viewBox="0 0 16 16" aria-hidden="true">'
+# the conditions as a real A4 file (owner, 7 Dec), made from this page's document by tools/build_garantie_pdf.cjs; the tap
+# downloads it under a name that says what it is
+PDFA = ('<a class="gt-pdfa" href="aangroeigarantie.pdf" type="application/pdf" download="Aangroeigarantie Top Rhododendrons.pdf">Alle voorwaarden als pdf<svg viewBox="0 0 16 16" aria-hidden="true">'
         '<path d="M8 2v9M4 8l4 4 4-4M3 14h10"/></svg></a>')
 
 
