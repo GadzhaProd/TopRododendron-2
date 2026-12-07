@@ -1,6 +1,7 @@
 # Mockup tool (not site code): the two legal pages, voorwaarden.html (Algemene voorwaarden) and privacy.html
 # (Privacyverklaring) (owner, 3 Dec: "делай обе страницы"). The checkout, the wholesale form and every footer link here
-# (finalize_main.py, build_groothandel.py, build_bestellen_a.py); "14 dagen bedenktijd" leads to voorwaarden.html#bedenktijd.
+# (finalize_main.py, build_groothandel.py, build_bestellen_a.py); "bedenktijd" leads to voorwaarden.html#bedenktijd
+# ("Annuleren en bedenktijd"; the footer's "Koop ongedaan maken" leads to annuleren.html, tools/build_annuleren.py).
 # The look follows the guarantee page's terms (tools/garantie4.css): one calm sheet, "Artikel n" in the margin, the title
 # and the text in one reading column. From 1024 px the contents stay beside the sheet; on the phone they fold behind
 # "Inhoud". The texts: tools/legal_texts.py. Styles: tools/legal.css.
@@ -78,10 +79,10 @@ FORM = ('<section class="lg-art lg-form" id="modelformulier" aria-labelledby="h-
         '</div></section>')
 
 page('voorwaarden.html', 'Algemene voorwaarden', 'Algemene voorwaarden.',
-     'De afspraken als u bij ons bestelt: bestellen, betalen, bezorgen of afhalen, bedenktijd en garantie.',
+     'De afspraken als u bij ons bestelt: bestellen, betalen, bezorgen of afhalen, annuleren en garantie.',
      L.VOORWAARDEN, 'Artikel', FORM,
      'Algemene voorwaarden | Top Rhododendrons',
-     'De algemene voorwaarden van Top Rhododendrons: prijzen, betalen, bezorgen of afhalen, 14 dagen bedenktijd en de aangroeigarantie.')
+     'De algemene voorwaarden van Top Rhododendrons: prijzen, betalen, bezorgen of afhalen, annuleren, bedenktijd en de aangroeigarantie.')
 page('privacy.html', 'Privacyverklaring', 'Privacyverklaring.',
      'Welke gegevens wij van u gebruiken, waarvoor en hoe lang. Zonder kleine lettertjes.',
      L.PRIVACY, '', '',

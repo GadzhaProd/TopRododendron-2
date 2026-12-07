@@ -1,0 +1,76 @@
+/* ===== annuleren.html, "Koop ongedaan maken" (tools/build_annuleren.py), after tools/legal.css =====
+   The withdrawal function (owner, 7 Dec): the form on the page itself, as the checkout's fields (tools/bestellen_a.css), in
+   three steps: the order, "Klopt dit?" with "Bevestig annulering", and "Ontvangen." with the date and time and the e-mail as
+   it will look. Beside it from 1024 px (below it on the phone) the rules in short, in the site's card ("Inhoud"). */
+.an{--an-ln:rgba(63,74,55,.5);--an-err:#9b3b2f}
+.an h2{font-family:'Newsreader',Georgia,serif;font-optical-sizing:auto;font-weight:500;font-size:var(--t-sub,22px);line-height:1.2;letter-spacing:-.01em;color:var(--color-fg,#141413)}
+.an-grid{display:grid;grid-template-columns:minmax(0,1fr);row-gap:clamp(36px,4vw,48px)}
+@media (min-width:1024px){
+  /* the form at the left edge, the card at the right edge of the column (as the logo and the cart in the header) */
+  .an-grid{grid-template-columns:minmax(0,640px) minmax(0,380px);justify-content:space-between;column-gap:48px;align-items:start}
+  .an-how{position:sticky;top:104px}
+}
+.an-step{max-width:640px}
+.an-step > h2{margin-bottom:clamp(14px,1.4vw,20px)}
+.an-fs{display:grid;grid-template-columns:minmax(0,1fr);row-gap:18px}
+@media (min-width:600px){ .an-fs{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px} }
+.an-f{display:flex;flex-direction:column;min-width:0}
+.an-f label,.an-what legend{margin-bottom:6px;font-size:var(--t-small);line-height:1.4;font-weight:600;color:var(--color-fg,#141413)}
+.an-f input,.an-f textarea{width:100%;min-height:46px;margin:0;padding:10px 14px;border:1px solid var(--an-ln);border-radius:14px;background:rgba(255,255,255,.62);
+  color:#141413;font:inherit;font-size:16px;line-height:1.45;transition:border-color .2s,background .2s;-webkit-appearance:none;appearance:none}
+.an-f textarea{min-height:92px;resize:vertical}
+.an-f input:focus,.an-f textarea:focus{outline:none;border-color:#3f4a37;background:#fff;box-shadow:0 0 0 3px rgba(63,74,55,.14)}
+.an-f [aria-invalid="true"]{border-color:var(--an-err)}
+.an-hint{margin-top:6px;font-size:var(--t-small);line-height:1.45;color:var(--soft,#5f5e58)}
+.an-err{font-size:var(--t-small);line-height:1.45;font-weight:500;color:var(--an-err)}
+.an-err:not(:empty){margin-top:8px}
+/* what to cancel: two tiles, as "Bezorgen / Afhalen" in the checkout */
+.an-what{margin:22px 0 0;padding:0;border:0;min-width:0}
+.an-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.an-tiles label{position:relative;display:block}
+.an-tiles input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.an-tiles label > span{display:flex;align-items:center;gap:12px;height:100%;min-height:52px;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.62);
+  box-shadow:inset 0 0 0 1px var(--an-ln);font-size:var(--t-body);line-height:1.35;font-weight:600;cursor:pointer;transition:background .2s,box-shadow .2s}
+.an-dot{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(63,74,55,.6);background:rgba(255,255,255,.7);transition:box-shadow .2s}
+.an-tiles input:checked + span{background:#dde5cf;box-shadow:inset 0 0 0 1.5px #3f4a37}
+.an-tiles input:checked + span .an-dot{box-shadow:inset 0 0 0 7px #3f4a37}
+.an-tiles input:focus-visible + span{outline:2px solid #3f4a37;outline-offset:3px}
+.an-deel{margin-top:16px}
+/* the buttons: the glowing pill of the checkout; "Wijzig" quiet beside it */
+.an-do{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:24px}
+.an-pill{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 34px;border:0;border-radius:999px;color:#2f3829;font:inherit;font-size:var(--t-body);font-weight:600;cursor:pointer;
+  background:radial-gradient(ellipse 46% 160% at 6% 50%,#b3c39b 0%,transparent 72%),radial-gradient(ellipse 50% 170% at 98% 50%,#e6dcb0 0%,transparent 72%),#d3ddc2;box-shadow:inset 0 0 0 1px rgba(63,74,55,.28);transition:box-shadow .3s}
+.an-pill:hover{box-shadow:inset 0 0 0 1px rgba(63,74,55,.4),0 8px 24px -10px rgba(63,74,55,.45)}
+.an-pill:focus-visible{outline:2px solid #3f4a37;outline-offset:3px}
+.an-back{min-height:44px;padding:0;border:0;background:none;color:var(--color-fg,#141413);font:inherit;font-size:var(--t-body);font-weight:600;cursor:pointer;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(20,20,19,.35)}
+@media (max-width:599px){ .an-do{flex-direction:column;align-items:stretch} .an-pill{width:100%} .an-back{align-self:center} }
+/* "Klopt dit?": the order and what goes */
+.an-sum{display:grid;row-gap:0;margin:0}
+.an-sum > div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);column-gap:16px;padding:12px 0;border-top:1px solid rgba(63,74,55,.14)}
+.an-sum > div:last-child{border-bottom:1px solid rgba(63,74,55,.14)}
+.an-sum dt{font-size:var(--t-small);line-height:1.5;color:var(--soft,#5f5e58)}
+.an-sum dd{margin:0;font-size:var(--t-body);line-height:1.5;font-weight:600;color:var(--color-fg,#141413);overflow-wrap:anywhere;white-space:pre-line}
+@media (max-width:419px){ .an-sum > div{grid-template-columns:minmax(0,1fr)} }
+/* "Ontvangen.": the date and time; the e-mail as a quiet sheet */
+.an-s3 p{max-width:36em;font-size:var(--t-body);line-height:1.6;color:var(--color-fg-2,#45443f)}
+.an-s3 p + p{margin-top:8px}
+.an-s3 b{color:var(--color-fg,#141413);font-weight:600;overflow-wrap:anywhere}
+.an-mail{margin:clamp(22px,2.4vw,30px) 0 0;border-radius:18px;background:#fbfaf8;box-shadow:0 0 0 1px rgba(63,74,55,.1),0 2px 4px rgba(63,74,55,.05),0 30px 50px -40px rgba(63,74,55,.4)}
+.an-mail figcaption{padding:14px 20px 0;font-size:var(--t-small);font-weight:600;color:var(--soft,#5f5e58)}
+.an-mh{margin:10px 20px 0;padding-bottom:12px;border-bottom:1px solid rgba(63,74,55,.14)}
+.an-s3 .an-mh p{display:grid;grid-template-columns:6.5em minmax(0,1fr);column-gap:10px;margin:0;font-size:var(--t-small);line-height:1.6;color:var(--color-fg,#141413)}
+.an-mh .an-ml{color:var(--soft,#5f5e58)}
+.an-mb{padding:14px 20px 20px}
+.an-s3 .an-mb p{font-size:var(--t-small);line-height:1.65}
+.an-s3 .an-mock{margin-top:14px;font-size:var(--t-small);color:var(--soft,#5f5e58)}
+/* the rules in short, in the site's card (the surface of "Inhoud", tools/legal.css) */
+.an-how{padding:clamp(20px,2vw,26px) clamp(20px,2vw,26px) clamp(18px,1.8vw,22px);border-radius:20px;box-shadow:inset 0 0 0 1px rgba(63,74,55,.12);
+  background:radial-gradient(ellipse 78% 46% at 0% 0%,#d6dfc6 0%,transparent 70%),radial-gradient(ellipse 60% 34% at 100% 8%,#f1f0e8 0%,transparent 70%),radial-gradient(ellipse 90% 40% at 100% 100%,#ebe3c4 0%,transparent 72%),radial-gradient(ellipse 60% 30% at 0% 100%,#dae2ca 0%,transparent 70%),linear-gradient(to bottom,#e7ebdd 0%,#ebece3 46%,#eeead9 100%)}
+.an-how dl{margin:14px 0 0}
+.an-how dl > div{padding:12px 0;border-top:1px solid rgba(63,74,55,.14)}
+.an-how dt{font-size:var(--t-body);line-height:1.4;font-weight:600;color:var(--color-fg,#141413)}
+.an-how dd{margin:4px 0 0;font-size:var(--t-small);line-height:1.6;color:var(--color-fg-2,#45443f)}
+.an-how p{margin-top:12px;font-size:var(--t-small);line-height:1.6;color:var(--color-fg-2,#45443f)}
+.an-how a{font-weight:600;color:var(--color-fg,#141413)}
+.an-how .an-tel{white-space:nowrap}

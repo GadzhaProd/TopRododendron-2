@@ -124,6 +124,8 @@ DONE2 = ('<div class="bs-say bs-done2" hidden><div class="bs-q"><img src="img/ow
          '<img class="bs-sig" src="img/handtekening-gert-top.svg" alt="Handtekening van Gert Top" width="4804" height="1700" loading="lazy" decoding="async">'
          # until the day they come: how to plant them (owner, 7 Dec: the plant guide where a buyer needs it)
          '<p class="bs-pg">Zo plant en verzorgt u uw rhododendrons: <a class="bs-u" href="plantgids.html#planten">lees de plantgids</a>.</p>'
+         # (owner, 7 Dec) the withdrawal function where the buyer looks for it after ordering (also in the footer)
+         '<p class="bs-pg" data-private>Toch anders besloten? <a class="bs-u" href="annuleren.html">Koop ongedaan maken</a>.</p>'
          '<div class="bs-do"><a class="bs-go" href="index.html"><span>Terug naar de homepage</span>' + ARROW + '</a></div>'
          '<p class="bs-mock">Dit is een voorbeeld: er is niets verstuurd en niets betaald.</p></div>')
 RC = ('<div class="bs-rc" hidden><div><h3 data-o="rcwt"></h3><p data-o="rcw1"></p><p data-o="rcw2"></p><p data-o="rcw3"></p><p class="bs-rcw4" data-o="rcw4"></p></div>'
@@ -136,8 +138,13 @@ RC = ('<div class="bs-rc" hidden><div><h3 data-o="rcwt"></h3><p data-o="rcw1"></
 # receipt above the button)
 # (text review, owner 3 Dec) one line; "kosteloos annuleren" off
 # the growth guarantee is for plants: an order of substrate only keeps just the withdrawal (owner, 4 Dec: substrate alone)
-GAR = ('<p class="bs-gar" data-private><span data-pl>3&nbsp;maanden <a class="bs-u" href="garantie.html">aangroeigarantie</a> en </span>'
-       '<a class="bs-u" href="voorwaarden.html#bedenktijd">14&nbsp;dagen bedenktijd</a> na ontvangst.</p>')
+# (owner, 7 Dec: "Да, делай так") plants: free cancellation until they are dug, no withdrawal right for living plants after
+# delivery (said before the order, as the law asks); substrate: 14 days. Three cases: plants (data-pl), plants and substrate
+# (data-sb inside it), substrate alone (data-sbo)
+GAR = ('<p class="bs-gar" data-private><span data-pl>3&nbsp;maanden <a class="bs-u" href="garantie.html">aangroeigarantie</a>. '
+       'Annuleren kan kosteloos tot wij rooien; voor levende planten geldt geen <a class="bs-u" href="voorwaarden.html#bedenktijd">bedenktijd</a>'
+       '<span data-sb>, voor substraat 14&nbsp;dagen</span>.</span>'
+       '<span data-sbo><a class="bs-u" href="voorwaarden.html#bedenktijd">14&nbsp;dagen bedenktijd</a> na ontvangst.</span></p>')
 # from 25 plants: a price for the whole batch (in the card, and on the phone in the last step's receipt: QA, 2 Dec)
 B25 = ('<p class="bs-gar bs-25" hidden>Bestelt u 25 planten of meer, bijvoorbeeld voor een haag? Dan maken wij een prijs voor de hele partij. '
        f'<a class="bs-u" href="{OFFERTE}">Vraag een offerte aan</a>.</p>')
@@ -345,7 +352,10 @@ function thanks(){var S=null;try{S=JSON.parse(sessionStorage.getItem('tb-order')
  S.lines.forEach(function(l){row(l[0],l[1],l[2],l[3])});
  Object.keys(S.o).forEach(function(k){out(k,S.o[k])});
  all('[data-private]').forEach(function(e){e.hidden=S.biz});all('.bs-25').forEach(function(e){e.hidden=true});
- var pl=S.lines.some(function(l){return l[1]!=='Tuinturf-substraat'});all('[data-pl]').forEach(function(e){e.hidden=!pl});
+ var pl=S.lines.some(function(l){return l[1]!=='Tuinturf-substraat'}),sb=S.lines.some(function(l){return l[1]==='Tuinturf-substraat'});
+ all('[data-pl]').forEach(function(e){e.hidden=!pl});all('[data-sb]').forEach(function(e){e.hidden=!sb});all('[data-sbo]').forEach(function(e){e.hidden=pl||!sb});
+ /* "Koop ongedaan maken" opens with this order's number filled in */
+ var ca=m.querySelector('a[href="annuleren.html"]');if(ca&&S.o.nr)ca.href='annuleren.html?nr='+encodeURIComponent(S.o.nr);
  m.querySelector('[data-rcf]').hidden=!S.rcf;m.querySelector('[data-rcn]').hidden=!S.rcn;
  m.setAttribute('data-state','done');flow.hidden=false;h1.textContent='Dank u. Uw bestelling is ontvangen.';
  done.hidden=false;m.querySelector('.bs-done2').hidden=false;m.querySelector('.bs-rc').hidden=false}
@@ -399,6 +409,7 @@ function draw(){
  m.querySelector('[data-inv-ask]').hidden=!del;m.querySelector('[data-inv]').hidden=!((del&&E.factuuradres.checked)||pick);
  m.querySelector('[data-inv-h]').hidden=del;
  all('.bs-25').forEach(function(e){e.hidden=plants<25});all('[data-pl]').forEach(function(e){e.hidden=!plants});
+ all('[data-sb]').forEach(function(e){e.hidden=!c.bags});all('[data-sbo]').forEach(function(e){e.hidden=!!plants||!c.bags});
  isl.hidden=!(del&&island(E.postcode.value.trim()));
  /* when and how the customer pays, directly above the button (once the way is chosen) */
  out('pay',!w?'':pay==='ideal'?'U betaalt nu '+t+' met iDEAL.':pay==='overschrijving'?'U betaalt '+t+' per overschrijving, binnen 7 dagen.':
