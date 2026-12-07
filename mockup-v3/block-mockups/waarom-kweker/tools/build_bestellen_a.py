@@ -493,7 +493,7 @@ function show(n,move){
  if(n!==hashN())try{history.replaceState(null,'',location.pathname+location.search+'#stap-'+n)}catch(e){}
  if(stack.length)stack[stack.length-1]=n;else stack.push(n);
  cur=n;if(n>maxR)maxR=n;render();
- if(move&&mq.matches){window.scrollTo({top:0,behavior:'instant'});secs[n-1].querySelector('h2').focus({preventScroll:true})}}   /* one step per screen: from the top */
+ if(move&&mq.matches){try{window.scrollTo({top:0,behavior:'instant'})}catch(e){window.scrollTo(0,0)}secs[n-1].querySelector('h2').focus({preventScroll:true})}}   /* one step per screen: from the top */
 function to(n){if(n!==cur){pushing=n;location.hash='stap-'+n}}                /* the hashchange below shows it */
 window.addEventListener('hashchange',function(){if(m.getAttribute('data-state')!=='order')return;var n=hashN();
  if(pushing===n)stack.push(n);else if(stack.length>1&&stack[stack.length-2]===n)stack.pop();else stack.push(n);pushing=0;   /* our own step forward, or the browser's back / forward */

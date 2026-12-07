@@ -28,6 +28,13 @@
   #waarom .wh2-facts{justify-content:stretch}
   #waarom .wh2-facts li{flex:1 1 0;padding:12px 0;justify-content:center}
 }
+/* up to 860 px the facts stand in rows "10.000 | planten op voorraad": the number column was a column subgrid of the list;
+   now each row has its own two columns, the first as wide as the widest number ("Vanaf 1 plant", 5.83em of its own size),
+   so Safari has no subgrid to size (owner, 7 Dec: the homepage cards had run over in Safari) */
+@media (max-width:860px){
+  #waarom .wh2-facts{display:block}
+  #waarom .wh2-facts li{grid-column:auto;grid-template-columns:calc(var(--t-sub,22px) * 5.9) minmax(0,1fr)}
+}
 /* the smallest phones (360–374 px): the button and the link stay on one row (they need 333 px, the row has 320):
    the button's side padding 20 -> 16 px, the link's margin 8 -> 2 px */
 @media (max-width:374px){
