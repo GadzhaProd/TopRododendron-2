@@ -1592,6 +1592,29 @@ html.fz-js .fz6 .fz-word.is-in text{stroke-dashoffset:0}
   .sd-subl:hover u{text-decoration-color:currentColor}
   .sd-subl:focus-visible{outline:2px solid var(--moss,#3f4a37);outline-offset:3px;border-radius:12px}
 }
+</style><style id="home-faq-css">/* ===== the homepage: the seasonal line and "Veelgestelde vragen" (tools/finalize_main.py; Fable's plan, owner 8 Dec) =====
+   The seasonal line: a third line under the lead of "Zeven soorten uit eigen kweek.", the lead's size, a quieter colour, no
+   background or sign; the month picks its text (a small script), the text in the html is true in every month.
+   The questions: after "Van ons veld naar uw tuin", before the footer; the wholesale page's look (tools/groothandel.css,
+   .gh-faq): lines between the questions, a thin chevron, no boxes; two stacks of two from 861 px. */
+.sd-now{margin-top:6px;max-width:44em;font-size:clamp(16px,1.15vw,17px);line-height:1.55;color:var(--soft,#5f5e58);text-wrap:pretty}
+.sd-now a{color:var(--color-fg,#141413);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(20,20,19,.35);white-space:nowrap}
+
+.hq{background:var(--page)}
+.hq > .in{padding-top:0;padding-bottom:var(--sec)}
+.hq h2{font-family:'Newsreader',Georgia,'Times New Roman',serif;font-optical-sizing:auto;font-weight:500;font-size:var(--t-h2)!important;line-height:1.08;letter-spacing:-.014em;color:var(--color-fg,#141413)}
+.hq-faq{margin-top:clamp(20px,2.2vw,30px)}
+@media (min-width:861px){ .hq-faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,4vw,64px);align-items:start} }
+.hq-faq details{border-top:1px solid rgba(63,74,55,.2)}
+.hq-faq details:last-child{border-bottom:1px solid rgba(63,74,55,.2)}
+@media (max-width:860px){ .hq-faq > div:first-child details:last-child{border-bottom:0} }
+.hq-faq summary{position:relative;display:block;padding:18px 40px 18px 0;font-size:var(--t-body);line-height:1.45;font-weight:600;color:#141413;cursor:pointer;list-style:none}
+.hq-faq summary::-webkit-details-marker{display:none}
+.hq-faq summary::after{content:"";position:absolute;right:6px;top:50%;width:10px;height:10px;margin-top:-7px;border-right:1.6px solid #3f4a37;border-bottom:1.6px solid #3f4a37;transform:rotate(45deg);transition:transform .25s}
+.hq-faq details[open] summary::after{transform:rotate(-135deg);margin-top:-2px}
+.hq-faq summary:focus-visible{outline:2px solid #3f4a37;outline-offset:2px;border-radius:4px}
+.hq-faq details p{padding:0 40px 20px 0;font-size:var(--t-body);line-height:1.6;color:#3d3c37;text-wrap:pretty}
+.hq-faq details a{color:#141413;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(20,20,19,.35)}
 </style><style id="legal-css">/* ===== voorwaarden.html and privacy.html (tools/build_legal.py) =====
    One calm sheet on the page, like the guarantee page's terms: "Artikel n" in the margin in the moss of the site, the title
    and the text in one reading column (at most about 68 characters). From 1024 px the contents stay beside the sheet; on the
@@ -1973,4 +1996,4 @@ bs.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute(
   window.addEventListener('load', rows);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(rows);
 })();
-</script><script id="legal-js">(function(){var d=document.querySelector(".lg-toc");if(!d)return;var mq=matchMedia("(min-width:1024px)");function set(){d.open=mq.matches}set();mq.addEventListener("change",set);d.addEventListener("click",function(e){if(e.target.closest("a")&&!mq.matches)d.open=false});var ls=[].slice.call(document.querySelectorAll('.lg-toc a')),ss=ls.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))}),tk=0;function spy(){tk=0;var y=innerHeight*.3,k=0;ss.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=y)k=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-2){for(var i=ss.length-1;i>=0;i--){if(ss[i]&&ss[i].getBoundingClientRect().top<innerHeight){k=Math.max(k,i);break}}}ls.forEach(function(a,i){a.classList.toggle('on',i===k);if(i===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(spy)}},{passive:true});addEventListener('resize',spy);spy();})();</script></body></html>
+</script><script id="sd-now-js">(function(){var e=document.querySelector("[data-now] > span");if(!e)return;var m=new Date().getMonth()+1,t=m>=3&&m<=4?"Maart en april zijn de beste maanden om te planten.":m>=5&&m<=6?"Mei en juni zijn de bloeimaanden. Planten kan nu ook.":m>=7&&m<=8?"Planten kan ook in de zomer. Geef bij droog weer ruim water.":m>=9&&m<=10?"September en oktober zijn de beste maanden om te planten.":"Planten kan ook in de winter, zolang de grond niet bevroren of doorweekt is.";e.textContent=t})();</script><script id="legal-js">(function(){var d=document.querySelector(".lg-toc");if(!d)return;var mq=matchMedia("(min-width:1024px)");function set(){d.open=mq.matches}set();mq.addEventListener("change",set);d.addEventListener("click",function(e){if(e.target.closest("a")&&!mq.matches)d.open=false});var ls=[].slice.call(document.querySelectorAll('.lg-toc a')),ss=ls.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))}),tk=0;function spy(){tk=0;var y=innerHeight*.3,k=0;ss.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=y)k=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-2){for(var i=ss.length-1;i>=0;i--){if(ss[i]&&ss[i].getBoundingClientRect().top<innerHeight){k=Math.max(k,i);break}}}ls.forEach(function(a,i){a.classList.toggle('on',i===k);if(i===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(spy)}},{passive:true});addEventListener('resize',spy);spy();})();</script></body></html>

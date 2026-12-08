@@ -73,8 +73,9 @@ SECTIONS = [
         ('steps', [
             'Zet de kluit een half uur in een kuip water, of geef hem ruim water tot hij helemaal nat is.',
             'Graaf een plantgat dat minstens twee keer zo breed is als de kluit, en niet dieper dan de kluit hoog is. Maak de bodem en de wanden los.',
-            'Meng de grond uit het gat met <a href="substraat.html">tuinturf-substraat</a>. Wij rekenen 1&nbsp;zak van 40&nbsp;liter per plant; '
-            'een grote plant met een brede kluit heeft meer nodig.',
+            'Meng de grond uit het gat met zuur substraat, zoals ons <a href="substraat.html">tuinturf-substraat</a>. Wij rekenen 1&nbsp;zak van '
+            '40&nbsp;liter per plant; een grote plant met een brede kluit heeft meer nodig. Is uw grond al zuur en humusrijk, dan is het niet nodig; '
+            'anders is het een voorwaarde voor de <a href="garantie.html">aangroeigarantie</a>.',
             'Zet de plant in het gat, met de bovenkant van de kluit 2–3&nbsp;cm boven de grond eromheen, nooit dieper. Draag de plant aan de kluit, '
             'niet aan de stam.',
             'Haal touw, draad en kunststof gaas altijd weg. Jute mag onderin blijven, maar sla het bovenop en aan de zijkanten open en knip het weg: '

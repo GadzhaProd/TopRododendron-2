@@ -58,7 +58,9 @@ CONTACT = f'<a {soort.WA}>WhatsApp</a> of bel {soort.TEL}'
 INFO = [('Afhalen', 'Gratis, in Wekerom; ook zonder bestelling'),
         ('Bezorgen', 'Alleen samen met planten'),
         ('Elke hoeveelheid', 'In zakken, of los in uw aanhanger. Voor een grote hoeveelheid maken wij een prijs: stuur een ' + CONTACT),
-        ('Gebruik', '1 zak per plant, in het plantgat; <a href="plantgids.html#planten">zo plant u</a>')]
+        ('Gebruik', '1 zak per plant, in het plantgat; <a href="plantgids.html#planten">zo plant u</a>'),
+        # (owner, 8 Dec) the guarantee's condition, any acid substrate
+        ('Garantie', 'Is uw grond niet van zichzelf zuur en humusrijk, dan is substraat een voorwaarde voor de <a href="garantie.html">aangroeigarantie</a>.')]
 INFO_HTML = ('<h2 class="so-vh">Afhalen, bezorgen, hoeveelheid en gebruik</h2><dl class="so-ken so-info-l">'
              + ''.join(f'<div><dt>{l}</dt><dd>{v}</dd></div>' for l, v in INFO) + '</dl>')
 KEN = [('Inhoud', '40 liter'), ('Zuurgraad', 'pH 4,5–5,5'), ('Samenstelling', 'Veenmos, perliet en organische bark'),

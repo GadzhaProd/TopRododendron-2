@@ -105,7 +105,7 @@ Evidence labels from the review: strong (Baymard, NN/g, meta-analyses), medium, 
 17. "Bekijk alle planten" → "Alle maten en prijzen", and repeat the link under the grid. Status: open.
 18. The headline word animation in the production code: static or very short. Status: open (code transfer).
 19. Hero photo alt text: "Ons rhododendronveld in Otterlo". Status: open.
-20. A seasonal line ("Nu is het plantseizoen"), only if true and kept up to date. Status: open.
+20. A seasonal line ("Nu is het plantseizoen"), only if true and kept up to date. Status: done 8 Dec — under the lead of "Zeven soorten", the text picked by month by a script (no manual updates), Fable's texts true to the plant guide; the html default holds in every month.
 21. Later: real reviews via an independent platform, the hedge calculator, the 3-question picker. Status: later.
 
 ## Do not do

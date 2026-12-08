@@ -85,7 +85,8 @@ def calc_html():
     # the substrate as a choice in tiles like the others, so it reads as optional (owner, 23 Nov: a checkbox looked compulsory)
     # substrate is not pre-ticked (owner, 25 Nov: "Nee, niet nodig" everywhere; a pre-selected paid extra is a risk for EU consumers)
     sub = _tiles('sub', [('1', '<b>Ja, erbij</b>', ''), ('0', '<b>Nee, niet nodig</b>', '')], '0', 'sx-subst', 'Tuinturf-substraat',
-                 '<p class="sx-hint">1 zak van 40&nbsp;L per plant, € 16,50 per zak. Bij zandgrond of een grote kluit meer.</p>')
+                 '<p class="sx-hint">1 zak van 40&nbsp;L per plant, € 16,50 per zak. Is uw grond niet van zichzelf zuur en humusrijk, dan is substraat '
+                 'een voorwaarde voor de <a href="garantie.html">aangroeigarantie</a>.</p>')   # (owner, 8 Dec)
     ask = ('<div class="sx-ask"><h2 id="h-haag" class="sx-h"><span>Hoeveel planten</span> <span>voor uw <span data-o="h2">haag</span>?</span></h2>'
            '<p class="sx-lead">Vul de maten in en kies soort en hoogte. U ziet meteen hoeveel planten u nodig heeft en wat het kost.</p>'
            + mode + _measures() + soort + maat + sub + '</div>')

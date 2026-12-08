@@ -253,6 +253,38 @@ s = s.replace('</head>', '<style id="substraat-home-css">' + (D / 'tools' / 'sub
 # the homepage cards are columns of their own; the names of one row are made equally tall (owner, 5 Dec: on his iPhone the
 # former row subgrid let the name run over the photo). tools/sd-rows.js, before </body>
 s = s.replace('</body>', '<script id="sd-rows-js">' + (D / 'tools' / 'sd-rows.js').read_text() + '</script></body>', 1)
+# "Veelgestelde vragen" after "Van ons veld naar uw tuin" (Fable's plan, owner 8 Dec): four questions a buyer still has
+# here, none of them said by the blocks above (price, delivery, payment, guarantee are); the facts from the plant guide
+# (tools/plantgids_texts.py), the guarantee (tools/build_garantie4.py) and the terms (tools/legal_texts.py); no figures that
+# no source carries (owner: facts yes, numbers no). Styles: tools/home-faq.css. The seasonal line's script below.
+HQ = [
+    ('Groeit een rhododendron in mijn grond?',
+     'Rhododendrons willen zure, losse grond met veel humus. Zandgrond en veengrond zijn goed. Op zware klei plant u op een verhoogd bed, '
+     'op kalkrijke grond in een verhoogd bed van zure grond of substraat. Meer daarover in de <a href="plantgids.html#grond">plantgids</a>.'),
+    ('Zon of schaduw: waar staat hij het best?',
+     'Het liefst in lichte halfschaduw, uit de wind. Nova Zembla, Catawbiense Grandiflorum, Catawbiense Boursault en Roseum Elegans '
+     'verdragen ook volle zon, als de grond niet uitdroogt. Ponticum en Ponticum Roseum staan ook goed in de schaduw.'),
+    ('Heb ik substraat nodig?',
+     'Is uw grond al zuur en humusrijk, dan niet. Anders mengt u de grond uit het plantgat met zuur substraat, zoals ons '
+     '<a href="substraat.html">tuinturf-substraat</a>; reken op 1&nbsp;zak van 40&nbsp;liter per plant. Dat is dan ook een voorwaarde voor de '
+     '<a href="garantie.html">aangroeigarantie</a>.'),
+    ('Kan ik mijn bestelling nog annuleren?',
+     'Ja, kosteloos, tot wij rooien, vlak voor de afgesproken dag; helemaal of voor een deel. Na de levering geldt voor planten geen '
+     'bedenktijd: het zijn levende planten. Zie de <a href="voorwaarden.html#bedenktijd">voorwaarden</a>.'),
+]
+_qs = [f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in HQ]
+HQ_HTML = ('<section class="hq" id="vragen" aria-labelledby="h-vragen"><div class="in"><h2 id="h-vragen">Veelgestelde vragen.</h2>'
+           '<div class="hq-faq"><div>' + ''.join(_qs[:2]) + '</div><div>' + ''.join(_qs[2:]) + '</div></div></div></section>')
+assert s.count('</main>') == 1
+s = s.replace('</main>', HQ_HTML + '</main>', 1)
+s = s.replace('</head>', '<style id="home-faq-css">' + (D / 'tools' / 'home-faq.css').read_text() + '</style></head>', 1)
+# the seasonal line: the month of the visitor's device picks the text (Fable's texts, true to the plant guide's calendar)
+s = s.replace('</body>', '<script id="sd-now-js">(function(){var e=document.querySelector("[data-now] > span");if(!e)return;'
+              'var m=new Date().getMonth()+1,t=m>=3&&m<=4?"Maart en april zijn de beste maanden om te planten."'
+              ':m>=5&&m<=6?"Mei en juni zijn de bloeimaanden. Planten kan nu ook."'
+              ':m>=7&&m<=8?"Planten kan ook in de zomer. Geef bij droog weer ruim water."'
+              ':m>=9&&m<=10?"September en oktober zijn de beste maanden om te planten."'
+              ':"Planten kan ook in de winter, zolang de grond niet bevroren of doorweekt is.";e.textContent=t})();</script></body>', 1)
 # the homepage's description for search (audit, 7 Dec: it had none); the pages built from index.html take it out and put
 # their own in (their builders strip it)
 assert 'name="description"' not in s

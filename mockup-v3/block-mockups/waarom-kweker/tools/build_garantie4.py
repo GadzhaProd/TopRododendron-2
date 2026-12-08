@@ -128,12 +128,16 @@ ARTS = [
                  'Deze garantie geldt naast uw wettelijke rechten en beperkt die niet.</p>'),
  ('Toepassing', '<p>De garantie geldt voor rhododendrons die u als particulier bij ons koopt en in de volle grond plant, bezorgd in Nederland of afgehaald op de kwekerij. '
                 'Een plant is niet aangeslagen als hij afsterft, of in het groeiseizoen niet meer uitloopt.</p>'),
- ('Wat wij van u vragen', '<p>U plant de rhododendron binnen 14&nbsp;dagen na ontvangst en houdt de kluit tot dan vochtig. U plant in kalkvrije, zure, humusrijke en goed '
-                          'doorlatende grond, niet dieper dan de bovenkant van de kluit, en u geeft water in droge periodes, vooral in de eerste zomer. '
+ # (owner, 8 Dec) substrate is a condition, for everyone, any substrate that meets the norms; not where the soil already is
+ # acid and humus-rich; on heavy clay a raised bed (the plant guide's own advice)
+ ('Wat wij van u vragen', '<p>U plant de rhododendron binnen 14&nbsp;dagen na ontvangst en houdt de kluit tot dan vochtig. Het plantgat heeft zure, humusrijke '
+                          'en goed doorlatende grond. Is uw grond dat niet van zichzelf, dan mengt u de grond uit het plantgat met zuur substraat: ons '
+                          '<a href="substraat.html">tuinturf-substraat</a> of een ander substraat voor rhododendrons. Op zware klei plant u op een verhoogd bed. '
+                          'U plant niet dieper dan de bovenkant van de kluit, en u geeft water in droge periodes, vooral in de eerste zomer. '
                           'Kleine, onbedoelde fouten bij de verzorging rekenen wij u niet aan.</p>'),
  ('Uitsluitingen', '<p>De garantie geldt niet als vaststaat dat de plant niet is aangeslagen door:</p><ol class="gt-abc">'
                    '<li>vorst die strenger is dan de vermelde winterhardheid;</li><li>langdurig staand water op de plantplek;</li><li>vraat of schade door dieren;</li>'
-                   '<li>mechanische schade of vandalisme;</li><li>verplanten na de eerste aanplant, of planten in kalkhoudende grond.</li></ol>'),
+                   '<li>mechanische schade of vandalisme;</li><li>verplanten na de eerste aanplant, of planten in grond die niet zuur is en niet met substraat is verbeterd.</li></ol>'),
  ('Melding', '<p>Gaat een plant achteruit, meld het dan zo snel mogelijk, zodat wij eerst kunnen kijken of hij te redden is. Stuur per WhatsApp (' + A_WA_D + ') of '
              '<span class="nb">e-mail</span> (' + A_MAIL + ') twee of drie foto’s van de plant en de plantplek, met uw bestelnummer. U hoeft de oorzaak niet aan te tonen.</p>'),
  ('Beoordeling', '<p>U ontvangt binnen twee werkdagen een reactie en binnen 14&nbsp;dagen ons besluit. Twijfelen wij, dan komen wij eerst kijken, zonder kosten voor u.</p>'),

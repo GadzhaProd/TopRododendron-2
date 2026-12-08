@@ -28,7 +28,7 @@ body{display:flex;flex-direction:column;width:210mm;height:297mm;overflow:hidden
   font:400 8.8pt/1.52 Manrope,system-ui,sans-serif;font-feature-settings:"kern";text-rendering:optimizeLegibility}
 a{color:inherit;text-decoration:underline;text-decoration-thickness:.5pt;text-underline-offset:1.6pt;text-decoration-color:rgba(20,20,19,.35)}
 .nb{white-space:nowrap}
-.top{display:flex;align-items:center;justify-content:space-between;padding-bottom:8mm}
+.top{display:flex;align-items:center;justify-content:space-between;padding-bottom:7mm}
 .brand{display:flex;align-items:center;gap:2.6mm;color:#141413;font:600 11pt/1 Manrope,system-ui,sans-serif;letter-spacing:-.02em}
 .brand svg{width:7.4mm;height:7.4mm}
 .site{font-size:8pt;color:#5f5e58;text-decoration:none}
@@ -36,7 +36,7 @@ a{color:inherit;text-decoration:underline;text-decoration-thickness:.5pt;text-un
 .gt-dtop{padding-bottom:5mm;border-bottom:3px double rgba(63,74,55,.45)}
 .gt-dtop h1{font:500 25pt/1.05 Newsreader,Georgia,serif;font-optical-sizing:auto;letter-spacing:-.016em;color:#141413}
 .gt-dsub{margin-top:2mm;font-size:10.4pt;line-height:1.45;color:#45443f}
-.gt-art{display:grid;grid-template-columns:19mm minmax(0,1fr);column-gap:5mm;padding:2.7mm 0;border-bottom:.6pt solid rgba(63,74,55,.18);break-inside:avoid}
+.gt-art{display:grid;grid-template-columns:19mm minmax(0,1fr);column-gap:5mm;padding:2.15mm 0;border-bottom:.6pt solid rgba(63,74,55,.18);break-inside:avoid}
 .gt-art h2{display:contents;font-weight:inherit;font-size:inherit}
 .gt-an{grid-column:1;grid-row:1;font-size:8pt;line-height:1.82;font-weight:600;color:#3f4a37;font-variant-numeric:tabular-nums}
 .gt-at{grid-column:2;grid-row:1;font-size:9.6pt;line-height:1.5;font-weight:600;color:#141413}
