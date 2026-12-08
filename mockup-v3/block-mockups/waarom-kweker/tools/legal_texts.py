@@ -70,8 +70,9 @@ VOORWAARDEN = [
         'Voor substraat heeft u 14 dagen bedenktijd vanaf de dag dat u het ontvangt. In die tijd kunt u de koop zonder '
         'opgave van reden ongedaan maken: laat het ons weten op een van de manieren hierboven. U mag ook het modelformulier '
         'hieronder gebruiken.',
-        'U brengt het substraat terug naar de kwekerij in Wekerom; de kosten daarvan zijn voor u. Is een zak geopend of '
-        'gebruikt, dan mogen wij de waardevermindering verrekenen.',
+        # (owner, 8 Dec: no sealed bags; mostly loose, sometimes in bags they fill themselves) so no "geopend"
+        'U brengt het substraat terug naar de kwekerij in Wekerom; de kosten daarvan zijn voor u. Is het substraat gebruikt '
+        'of vermengd, dan mogen wij de waardevermindering verrekenen.',
         'Heeft u al betaald, dan betalen wij u binnen 14 dagen na uw melding terug. Bij substraat mogen wij wachten tot wij '
         'het terug hebben.',
     ]),
