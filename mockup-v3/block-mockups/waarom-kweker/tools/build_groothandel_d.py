@@ -103,8 +103,14 @@ assert 'met kluit</span>' not in VAR
 # no prices on the wholesale page (owner, 28 Nov): the cards keep the name, the bloom and the size line; the lot price is in the quote
 _n = VAR.count('<span class="sd-v">vanaf</span>')
 VAR = re.sub(r'<span class="sd-v">vanaf</span><b>[^<]*</b>', '', VAR)
-VAR = re.sub(r', vanaf € [0-9]+,[0-9]{2},', ',', VAR)
-assert _n == 7 and 'vanaf' not in VAR, (_n, VAR.count('vanaf'))
+# (8 Dec) the homepage cards name the size of their "vanaf" price ("voor 50–60 cm, met kluit", owner: variant A); without
+# a price that says nothing, so here each card shows the variety's size range, as before (tools/calc3.py, in card order)
+import calc3 as _c3
+_rg = iter([r for _nm, _p, r in _c3.SOORTEN])
+VAR, _k = re.subn(r'<span class="sd-s">voor [^<]*</span>', lambda m: '<span class="sd-s">%d tot %d&nbsp;cm</span>' % next(_rg), VAR)
+_rg = iter([r for _nm, _p, r in _c3.SOORTEN])
+VAR, _k2 = re.subn(r', vanaf € [0-9]+,[0-9]{2} voor [^"]+"', lambda m: ', van %d tot %d cm"' % next(_rg), VAR)
+assert _n == 7 and _k == 7 and _k2 == 7 and 'vanaf' not in VAR, (_n, _k, _k2, VAR.count('vanaf'))
 
 # ---------- 4. the request: the intro and the questions left, A's form in the card right ----------
 FORMBOX = part(r'<div class="gh-r gh-req">.*?</form><div class="gh-done".*?</div></div>')

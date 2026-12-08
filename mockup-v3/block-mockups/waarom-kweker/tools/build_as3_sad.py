@@ -45,20 +45,23 @@ V = sorted(V, key=lambda v: ORDER.index(v['slug']))
 RANGE = {'nova-zembla': (50, 180), 'catawbiense-grandiflorum': (50, 225), 'cunninghams-white': (50, 225),
          'catawbiense-boursault': (40, 180), 'roseum-elegans': (50, 225), 'ponticum': (50, 120), 'ponticum-roseum': (40, 160)}
 assert sorted(RANGE) == sorted(ORDER)
+SLOTS = ['40–50', '50–60', '60–80', '80–100', '100–120']   # the five size slots of tools/calc3.py's prices
 # calc3.SOORTEN stands in the order of the cards; its ranges must be the cards' ranges
 assert len(calc3.SOORTEN) == 7 and [r for n, p, r in calc3.SOORTEN] == [RANGE[k] for k in ORDER]
 for v, (n, p, r) in zip(V, calc3.SOORTEN):
     assert v['name'].replace("'", '’') == n, (v['name'], n)
     v['frm'] = ('%.2f' % calc3.vanaf(p)).replace('.', ',')   # "19,50"
+    # (owner, 8 Dec: variant A) the "vanaf" price names its size, the smallest the variety is sold in: "voor 50–60 cm"
+    v['vsz'] = SLOTS[p.index(calc3.vanaf(p))]
 items = ''
 for v in V:
     lo, hi = RANGE[v['slug']]
-    items += ('<article class="sd-it"><a href="#assortiment" aria-label="' + e(v['name']) + ', vanaf € ' + v['frm'] + ', van ' + str(lo) + ' tot ' + str(hi) + ' cm">'
+    items += ('<article class="sd-it"><a href="#assortiment" aria-label="' + e(v['name']) + ', vanaf € ' + v['frm'] + ' voor ' + v['vsz'] + ' cm">'
               '<div class="sd-ph"><img src="img/' + v['slug'] + '-2-sm.webp" alt="' + e(v['name']) + ', bloeiende struik" loading="lazy"'
               + (' style="object-position:' + POS[v['slug']] + '"' if v['slug'] in POS else '') + '></div>'
               '<h3>' + e(v['name']) + '</h3>'
               '<p class="sd-b">Bloeit ' + e(v['bloei'].lower().replace(' – ', '–')) + '</p>'
-              '<p class="sd-pr"><span class="sd-v">vanaf</span><b>€&nbsp;' + v['frm'] + '</b><span class="sd-s">' + str(lo) + ' tot ' + str(hi) + '&nbsp;cm, met kluit</span></p>'
+              '<p class="sd-pr"><span class="sd-v">vanaf</span><b>€&nbsp;' + v['frm'] + '</b><span class="sd-s">voor ' + v['vsz'].replace('–', '&#8288;–&#8288;') + '&nbsp;cm, met kluit</span></p>'   # the size in one piece
               '</a></article>')
 
 out = ('<section id="as3-1" class="sd" aria-labelledby="h-sd"><div class="in">'
