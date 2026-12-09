@@ -310,6 +310,15 @@ s = s.replace('</body>', '<script id="planttijd-js">(function(){var s=document.g
               'var p=s.querySelector(".jr-now");p.innerHTML="<b>Nu, in "+N[m-1]+":</b> "+t;p.hidden=false;'
               '[].forEach.call(s.querySelectorAll(".jr-b > u"),function(u){u.style.gridColumn=m;u.hidden=false});'
               'var b=s.querySelectorAll(".jr-mh .jr-b > b")[m-1];if(b)b.className="now"})();</script></body>', 1)
+# (owner, 9 Dec: "поменяли у нас на сайте логотип везде") the logo r13 "01 lijn" in the header, its own colour (#5e1d31);
+# the link keeps its label, so the image is decoration; the monogram is the site's icon. Files: img/logo/ (the drawing's own
+# box), the full set in docs/brand/logo-r13/. Styles: tools/logo.css
+s, _nl = re.subn(r'<span class="inline-flex items-center gap-2\.5 text-fg"><svg viewBox="0 0 40 40".*?</svg><span class="flex flex-col leading-none">'
+                 r'<span[^>]*>Top Rhododendrons</span></span></span>',
+                 '<img class="hd-logo" src="img/logo/top-rhododendrons.svg" alt="" width="193" height="40">', s, flags=re.S)
+assert _nl == 1, _nl
+s = s.replace('</head>', '<link rel="icon" type="image/svg+xml" href="img/logo/top-rhododendrons-teken.svg">'
+              '<style id="logo-css">' + (D / 'tools' / 'logo.css').read_text() + '</style></head>', 1)
 # the homepage's description for search (audit, 7 Dec: it had none); the pages built from index.html take it out and put
 # their own in (their builders strip it)
 assert 'name="description"' not in s

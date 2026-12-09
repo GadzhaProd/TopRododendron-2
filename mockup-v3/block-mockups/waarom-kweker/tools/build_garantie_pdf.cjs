@@ -17,9 +17,8 @@ if (!m) throw new Error('no gt-doc in garantie.html');
 // the document as it stands on the page; on paper the title is the page's h1 and the articles its h2
 const doc = m[0].replace(/<h2 id="h-doc">/, '<h1 id="h-doc">').replace('</h2>', '</h1>')
   .replace(/<h3 /g, '<h2 ').replace(/<\/h3>/g, '</h2>');
-const MARK = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#141413"/>'
-  + '<path d="M12 13h16M20 13v15" stroke="#fbfaf8" stroke-width="2.6" stroke-linecap="round"/>'
-  + '<path d="M20 28c0-6 3.5-9.5 9-9.5 0 6-3.5 9.5-9 9.5Z" fill="#fbfaf8"/></svg>';
+// (owner, 9 Dec) the logo r13 "01 lijn" (img/logo/top-rhododendrons.svg, its own colour), drawn into the file as it is
+const LOGO = fs.readFileSync(path.join(D, 'img', 'logo', 'top-rhododendrons.svg'), 'utf8').replace('<svg ', '<svg class="logo" ');
 const CSS = `
 @page{size:A4;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -28,9 +27,9 @@ body{display:flex;flex-direction:column;width:210mm;height:297mm;overflow:hidden
   font:400 8.8pt/1.52 Manrope,system-ui,sans-serif;font-feature-settings:"kern";text-rendering:optimizeLegibility}
 a{color:inherit;text-decoration:underline;text-decoration-thickness:.5pt;text-underline-offset:1.6pt;text-decoration-color:rgba(20,20,19,.35)}
 .nb{white-space:nowrap}
-.top{display:flex;align-items:center;justify-content:space-between;padding-bottom:7mm}
-.brand{display:flex;align-items:center;gap:2.6mm;color:#141413;font:600 11pt/1 Manrope,system-ui,sans-serif;letter-spacing:-.02em}
-.brand svg{width:7.4mm;height:7.4mm}
+.top{display:flex;align-items:center;justify-content:space-between;padding-bottom:5.6mm}
+.brand{display:flex;align-items:center}
+.brand .logo{display:block;width:auto;height:8.6mm}
 .site{font-size:8pt;color:#5f5e58;text-decoration:none}
 .gt-doc{flex:1;display:flex;flex-direction:column}
 .gt-dtop{padding-bottom:5mm;border-bottom:3px double rgba(63,74,55,.45)}
@@ -53,7 +52,7 @@ const HTML = '<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>
   + '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
   + '<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Newsreader:opsz,wght@6..72,500&display=block" rel="stylesheet">'
   + '<style>' + CSS + '</style></head><body>'
-  + '<header class="top"><span class="brand">' + MARK + 'Top Rhododendrons</span>'
+  + '<header class="top"><span class="brand">' + LOGO + '</span>'
   + '<a class="site" href="https://toprhododendrons.nl">toprhododendrons.nl</a></header>'
   + doc + '</body></html>';
 

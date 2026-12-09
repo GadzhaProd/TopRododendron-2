@@ -15,6 +15,9 @@ MAP_OFFICE = 'https://www.google.com/maps/search/?api=1&amp;query=Esserbroekweg%
 EXT = ' target="_blank" rel="noopener noreferrer"'
 MARK = ('<svg class="fz-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="1" y="1" width="38" height="38" rx="11" fill="currentColor"/>'
         '<path class="fz-mk" d="M12 13h16M20 13v15" fill="none" stroke-width="2.6" stroke-linecap="round"/><path class="fz-mf" d="M20 28c0-6 3.5-9.5 9-9.5 0 6-3.5 9.5-9 9.5Z"/></svg>')
+# (owner, 9 Dec) the logo r13 "01 lijn" (docs/brand/logo-r13/): the line monogram TR and the name; on the dark footer its
+# light version (#f3e6e4). The files in img/logo/ have the drawing's own box (no empty margin)
+LOGO = '<img class="fz-logo" src="img/logo/top-rhododendrons-wit.svg" alt="Top Rhododendrons" width="212" height="44">'
 IG = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg>')
 TEL = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>'
 WA = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>'
@@ -57,13 +60,11 @@ def wordmark(cls=''):
     # the viewBox leaves room for the descender of "p" (owner, 23 Nov: the p of "Top" was cut, the word read as something else).
     # At font-size 105 the word in Newsreader 500 is 1000 units wide by itself, so textLength only evens out rounding and the
     # letters keep their own proportions (at 124 it was squeezed by 15 %; independent review, 23 Nov)
-    return (f'<div class="fz-word {cls}" aria-hidden="true"><svg class="fz-w1" viewBox="0 0 1000 122" preserveAspectRatio="xMidYMid meet">'
-            '<text x="0" y="89" textLength="1000" lengthAdjust="spacingAndGlyphs" font-family="Newsreader,Georgia,serif" font-weight="500" font-size="105">Top Rhododendrons</text></svg>'
-            # on the phone in two lines, "Rhododendrons" across the full width (134 is its natural size for 1000 units), so the
-            # name stays large (owner, 23 Nov; at 390 px in one line it was about 45 px high)
-            '<svg class="fz-w2" viewBox="0 0 1000 280" preserveAspectRatio="xMidYMid meet">'
-            '<text font-family="Newsreader,Georgia,serif" font-weight="500" font-size="134"><tspan x="0" y="104">Top</tspan>'
-            '<tspan x="0" y="240" textLength="1000" lengthAdjust="spacingAndGlyphs">Rhododendrons</tspan></text></svg></div>')
+    # (owner, 9 Dec: the new logo everywhere) the logo's own name across the width; on the phone, where one line of it is too
+    # low, the stacked logo (monogram over the name); both in the footer's dim green (img/logo/*-voet.svg)
+    return (f'<div class="fz-word {cls}" aria-hidden="true">'
+            '<img class="fz-w1" src="img/logo/top-rhododendrons-naam-voet.svg" alt="" width="1156" height="80" loading="lazy">'
+            '<img class="fz-w2" src="img/logo/top-rhododendrons-gestapeld-voet.svg" alt="" width="1156" height="700" loading="lazy"></div>')
 TOP = ('<a class="fz-up" href="#root" aria-label="Terug naar boven" title="Terug naar boven"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"/></svg></a>')
 # the large name comes into view calmly; without scripting or with reduced motion it is simply there
 SCRIPT = ('<script>(function(){var w=[].slice.call(document.querySelectorAll(".fz-word"));if(!w.length)return;'
@@ -77,7 +78,7 @@ EXTRA = {}
 
 def parts(home):
     h = home
-    brand = ('<div class="fz-brand"><p class="fz-name">' + MARK + '<span>Top Rhododendrons</span></p><p class="fz-tag">Familiekwekerij in Otterlo, sinds 2001.</p>'
+    brand = ('<div class="fz-brand"><p class="fz-name">' + LOGO + '</p><p class="fz-tag">Familiekwekerij in Otterlo, sinds 2001.</p>'
              '<p class="fz-ig"><a href="https://www.instagram.com/toprhododendrons"' + EXT + '>' + IG + '@toprhododendrons</a></p></div>')
     menu = ('<nav class="fz-menu" aria-label="Menu in de voettekst"><h3>Menu</h3><ul>'
             '<li><a href="/assortiment" data-page="Assortiment">Planten</a></li>'
@@ -126,7 +127,7 @@ def footer_html(n, home=''):
         x = EXTRA
         contact = ('<div class="fz-contact"><h3>Contact</h3>' + x['calls'] + x['more'] + '<h3 class="fz-h2nd">Adressen</h3>' + x['addr'] + '</div>')
         visit = '<div class="fz-visit"><h3>Openingstijden kwekerij</h3>' + x['hours'] + '</div>'
-        side = ('<div class="fz-brand"><p class="fz-name">' + MARK + '<span>Top Rhododendrons</span></p>'
+        side = ('<div class="fz-brand"><p class="fz-name">' + LOGO + '</p>'
                 '<p class="fz-ig"><a href="https://www.instagram.com/toprhododendrons"' + EXT + '>' + IG + '@toprhododendrons</a></p>'
                 '<p class="fz-legal">© 2026 · KvK&nbsp;82480273</p></div>')
         # on desktop (>= 1024 px) the payment row fills the space under menu and service; below that it stays in the low row
