@@ -17,7 +17,9 @@ MARK = ('<svg class="fz-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="
         '<path class="fz-mk" d="M12 13h16M20 13v15" fill="none" stroke-width="2.6" stroke-linecap="round"/><path class="fz-mf" d="M20 28c0-6 3.5-9.5 9-9.5 0 6-3.5 9.5-9 9.5Z"/></svg>')
 # (owner, 9 Dec) the logo r13 "01 lijn" (docs/brand/logo-r13/): the line monogram TR and the name; on the dark footer its
 # light version (#f3e6e4). The files in img/logo/ have the drawing's own box (no empty margin)
-LOGO = '<img class="fz-logo" src="img/logo/top-rhododendrons-wit.svg" alt="Top Rhododendrons" width="212" height="44">'
+# (10 Dec, Fable) the name stands large at the foot, so the brand line keeps only the monogram (web version, light), and on
+# the phone none (the stacked logo closes the footer there)
+LOGO = '<img class="fz-logo" src="img/logo/top-rhododendrons-teken-web-wit.svg" alt="Top Rhododendrons" width="71" height="56">'
 IG = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg>')
 TEL = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>'
 WA = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>'

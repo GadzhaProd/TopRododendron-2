@@ -17,19 +17,19 @@ if (!m) throw new Error('no gt-doc in garantie.html');
 // the document as it stands on the page; on paper the title is the page's h1 and the articles its h2
 const doc = m[0].replace(/<h2 id="h-doc">/, '<h1 id="h-doc">').replace('</h2>', '</h1>')
   .replace(/<h3 /g, '<h2 ').replace(/<\/h3>/g, '</h2>');
-// (owner, 9 Dec) the logo r13 "01 lijn" (img/logo/top-rhododendrons.svg, its own colour), drawn into the file as it is
-const LOGO = fs.readFileSync(path.join(D, 'img', 'logo', 'top-rhododendrons.svg'), 'utf8').replace('<svg ', '<svg class="logo" ');
+// (owner, 9–10 Dec) the logo r13 "01 lijn", its web version (heavier lines; 11.5 mm high), drawn into the file as it is
+const LOGO = fs.readFileSync(path.join(D, 'img', 'logo', 'top-rhododendrons-web.svg'), 'utf8').replace('<svg ', '<svg class="logo" ');
 const CSS = `
 @page{size:A4;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{display:flex;flex-direction:column;width:210mm;height:297mm;overflow:hidden;padding:14mm 17mm 12mm;background:#fbfaf8;color:#45443f;
+body{display:flex;flex-direction:column;width:210mm;height:297mm;overflow:hidden;padding:12mm 17mm 12mm;background:#fbfaf8;color:#45443f;
   font:400 8.8pt/1.52 Manrope,system-ui,sans-serif;font-feature-settings:"kern";text-rendering:optimizeLegibility}
 a{color:inherit;text-decoration:underline;text-decoration-thickness:.5pt;text-underline-offset:1.6pt;text-decoration-color:rgba(20,20,19,.35)}
 .nb{white-space:nowrap}
-.top{display:flex;align-items:center;justify-content:space-between;padding-bottom:5.6mm}
+.top{display:flex;align-items:center;justify-content:space-between;padding-bottom:4.2mm}
 .brand{display:flex;align-items:center}
-.brand .logo{display:block;width:auto;height:8.6mm}
+.brand .logo{display:block;width:auto;height:11.5mm}
 .site{font-size:8pt;color:#5f5e58;text-decoration:none}
 .gt-doc{flex:1;display:flex;flex-direction:column}
 .gt-dtop{padding-bottom:5mm;border-bottom:3px double rgba(63,74,55,.45)}

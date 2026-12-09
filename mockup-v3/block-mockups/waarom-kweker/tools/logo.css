@@ -1,5 +1,8 @@
-/* the logo r13 "01 lijn" in the header (owner, 9 Dec; tools/finalize_main.py). Its name is set in wide capitals, so the
-   logo stands a little taller than the old mark: 36 px on the phone, 40 px from 768 px */
-.hd-logo{display:block;width:auto;height:36px}
-@media (min-width:768px){ .hd-logo{height:40px} }
-@media (max-width:359.98px){ .hd-logo{height:32px} }   /* the narrowest phones: room beside the two round buttons */
+/* the logo r13 "01 lijn", web version (heavier lines for small sizes; owner, 10 Dec), in the header (tools/finalize_main.py).
+   Sizes after Fable's review: 42 px on the phone (32 px below 360 px), 48 px from 768 px at the top of the page, 40 px in the
+   floating pill after scrolling (html.hp-pill, tools/header2.js) */
+.hd-logo{display:block;width:auto;height:42px;transition:height .3s ease}
+@media (min-width:768px){ .hd-logo{height:48px} .hp.hp-pill .hd-logo{height:40px} }
+@media (max-width:767.98px){ .hp.hp-pill .hd-logo{height:38px} }   /* the phone's pill is 56 px: room above the T's flourish */
+@media (max-width:359.98px){ .hd-logo{height:32px} }
+@media (prefers-reduced-motion:reduce){ .hd-logo{transition:none} }

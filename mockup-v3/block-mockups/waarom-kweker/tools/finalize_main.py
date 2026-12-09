@@ -315,9 +315,13 @@ s = s.replace('</body>', '<script id="planttijd-js">(function(){var s=document.g
 # box), the full set in docs/brand/logo-r13/. Styles: tools/logo.css
 s, _nl = re.subn(r'<span class="inline-flex items-center gap-2\.5 text-fg"><svg viewBox="0 0 40 40".*?</svg><span class="flex flex-col leading-none">'
                  r'<span[^>]*>Top Rhododendrons</span></span></span>',
-                 '<img class="hd-logo" src="img/logo/top-rhododendrons.svg" alt="" width="193" height="40">', s, flags=re.S)
+                 '<img class="hd-logo" src="img/logo/top-rhododendrons-web.svg" alt="" width="208" height="42">', s, flags=re.S)
 assert _nl == 1, _nl
-s = s.replace('</head>', '<link rel="icon" type="image/svg+xml" href="img/logo/top-rhododendrons-teken.svg">'
+# (10 Dec) the logo's web version (owner's own, docs/brand/logo-r13-web/): heavier lines that hold at 32–56 px; the icon is
+# the burgundy tile with the light monogram (svg, a 32 px png for older browsers, 180 px for the iPhone home screen)
+s = s.replace('</head>', '<link rel="icon" type="image/svg+xml" href="img/logo/favicon.svg">'
+              '<link rel="icon" type="image/png" sizes="32x32" href="img/logo/favicon-32.png">'
+              '<link rel="apple-touch-icon" href="img/logo/apple-touch-icon.png">'
               '<style id="logo-css">' + (D / 'tools' / 'logo.css').read_text() + '</style></head>', 1)
 # the homepage's description for search (audit, 7 Dec: it had none); the pages built from index.html take it out and put
 # their own in (their builders strip it)

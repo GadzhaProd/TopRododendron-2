@@ -11,7 +11,8 @@
 /* the brand */
 .fz-name{display:flex;align-items:center;gap:10px;font-family:var(--font-display,Manrope),system-ui,sans-serif;font-size:var(--t-lead);line-height:1;font-weight:600;letter-spacing:-.02em;color:var(--fz-fg)}
 .fz-mark{width:32px;height:32px;flex:none}
-.fz-logo{display:block;width:auto;height:44px}   /* the logo r13 (owner, 9 Dec) */
+.fz-logo{display:block;width:auto;height:56px}   /* the monogram of the logo r13, web version (owner, 9–10 Dec) */
+@media (max-width:699.98px){ .fz4 .fz-name{display:none} }   /* on the phone the stacked logo at the foot is the logo */
 .fz-mk{stroke:var(--fz-bg)}.fz-mf{fill:var(--fz-bg)}
 .fz-tag{margin-top:12px}
 .fz-ig{margin-top:10px}
