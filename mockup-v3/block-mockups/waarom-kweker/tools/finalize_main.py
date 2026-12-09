@@ -279,12 +279,14 @@ assert s.count('</main>') == 1
 s = s.replace('</main>', HQ_HTML + '</main>', 1)
 s = s.replace('</head>', '<style id="home-faq-css">' + (D / 'tools' / 'home-faq.css').read_text() + '</style></head>', 1)
 # the seasonal line: the month of the visitor's device picks the text (Fable's texts, true to the plant guide's calendar)
+# (owner, 9 Dec: "делай с названием месяца, чтобы это было … понятно") the month's name first, in moss, then its text
 s = s.replace('</body>', '<script id="sd-now-js">(function(){var e=document.querySelector("[data-now] > span");if(!e)return;'
-              'var m=new Date().getMonth()+1,t=m>=3&&m<=4?"Maart en april zijn de beste maanden om te planten."'
-              ':m>=5&&m<=6?"Mei en juni zijn de bloeimaanden. Planten kan nu ook."'
+              'var M=["Januari","Februari","Maart","April","Mei","Juni","Juli","Augustus","September","Oktober","November","December"],'
+              'm=new Date().getMonth()+1,t=m>=3&&m<=4||m>=9&&m<=10?"Een van de beste maanden om te planten."'
+              ':m>=5&&m<=6?"De bloeitijd van rhododendrons. Planten kan nu ook."'
               ':m>=7&&m<=8?"Planten kan ook in de zomer. Geef bij droog weer ruim water."'
-              ':m>=9&&m<=10?"September en oktober zijn de beste maanden om te planten."'
-              ':"Planten kan ook in de winter, zolang de grond niet bevroren of doorweekt is.";e.textContent=t})();</script></body>', 1)
+              ':"Planten kan ook in de winter, zolang de grond niet bevroren of doorweekt is.";'
+              'e.innerHTML="<b>"+M[m-1]+"</b> · "+t})();</script></body>', 1)
 # the homepage's description for search (audit, 7 Dec: it had none); the pages built from index.html take it out and put
 # their own in (their builders strip it)
 assert 'name="description"' not in s

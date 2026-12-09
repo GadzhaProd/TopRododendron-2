@@ -1597,7 +1597,8 @@ html.fz-js .fz6 .fz-word.is-in text{stroke-dashoffset:0}
    background or sign; the month picks its text (a small script), the text in the html is true in every month.
    The questions: after "Van ons veld naar uw tuin", before the footer; the wholesale page's look (tools/groothandel.css,
    .gh-faq): lines between the questions, a thin chevron, no boxes; two stacks of two from 861 px. */
-.sd-now{margin-top:6px;max-width:44em;font-size:clamp(16px,1.15vw,17px);line-height:1.55;color:var(--soft,#5f5e58);text-wrap:pretty}
+.sd-now{margin-top:6px;max-width:60em;font-size:clamp(16px,1.15vw,17px);line-height:1.55;color:var(--soft,#5f5e58);text-wrap:pretty}
+.sd-now b{color:var(--moss,#3f4a37);font-weight:600}
 .sd-now a{color:var(--color-fg,#141413);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(20,20,19,.35);white-space:nowrap}
 
 .hq{background:var(--page)}
@@ -2158,7 +2159,7 @@ bs.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute(
   window.addEventListener('load', rows);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(rows);
 })();
-</script><script id="sd-now-js">(function(){var e=document.querySelector("[data-now] > span");if(!e)return;var m=new Date().getMonth()+1,t=m>=3&&m<=4?"Maart en april zijn de beste maanden om te planten.":m>=5&&m<=6?"Mei en juni zijn de bloeimaanden. Planten kan nu ook.":m>=7&&m<=8?"Planten kan ook in de zomer. Geef bij droog weer ruim water.":m>=9&&m<=10?"September en oktober zijn de beste maanden om te planten.":"Planten kan ook in de winter, zolang de grond niet bevroren of doorweekt is.";e.textContent=t})();</script><script id="soort-js">/* The page of a variety (tools/soort.py, tools/soort.css): only the buying. The texts and photos are in the markup; the
+</script><script id="sd-now-js">(function(){var e=document.querySelector("[data-now] > span");if(!e)return;var M=["Januari","Februari","Maart","April","Mei","Juni","Juli","Augustus","September","Oktober","November","December"],m=new Date().getMonth()+1,t=m>=3&&m<=4||m>=9&&m<=10?"Een van de beste maanden om te planten.":m>=5&&m<=6?"De bloeitijd van rhododendrons. Planten kan nu ook.":m>=7&&m<=8?"Planten kan ook in de zomer. Geef bij droog weer ruim water.":"Planten kan ook in de winter, zolang de grond niet bevroren of doorweekt is.";e.innerHTML="<b>"+M[m-1]+"</b> · "+t})();</script><script id="soort-js">/* The page of a variety (tools/soort.py, tools/soort.css): only the buying. The texts and photos are in the markup; the
    prices of this variety, the size slots and the bag price come from the build (data-so, written from tools/calc3.py). */
 (function () {
   var main = document.querySelector('[data-so]');

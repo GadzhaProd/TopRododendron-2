@@ -3,7 +3,8 @@
    background or sign; the month picks its text (a small script), the text in the html is true in every month.
    The questions: after "Van ons veld naar uw tuin", before the footer; the wholesale page's look (tools/groothandel.css,
    .gh-faq): lines between the questions, a thin chevron, no boxes; two stacks of two from 861 px. */
-.sd-now{margin-top:6px;max-width:44em;font-size:clamp(16px,1.15vw,17px);line-height:1.55;color:var(--soft,#5f5e58);text-wrap:pretty}
+.sd-now{margin-top:6px;max-width:60em;font-size:clamp(16px,1.15vw,17px);line-height:1.55;color:var(--soft,#5f5e58);text-wrap:pretty}
+.sd-now b{color:var(--moss,#3f4a37);font-weight:600}
 .sd-now a{color:var(--color-fg,#141413);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(20,20,19,.35);white-space:nowrap}
 
 .hq{background:var(--page)}
