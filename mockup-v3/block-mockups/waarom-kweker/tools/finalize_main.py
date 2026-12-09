@@ -279,17 +279,37 @@ assert s.count('</main>') == 1
 s = s.replace('</main>', HQ_HTML + '</main>', 1)
 s = s.replace('</head>', '<style id="home-faq-css">' + (D / 'tools' / 'home-faq.css').read_text() + '</style></head>', 1)
 # the seasonal line: the month of the visitor's device picks the text (Fable's texts, true to the plant guide's calendar)
-# (owner, 9 Dec: "делай с названием месяца, чтобы это было … понятно") the month's name first, in moss, then its text
-s = s.replace('</body>', '<script id="sd-now-js">(function(){var e=document.querySelector("[data-now] > span");if(!e)return;'
-              'var M=["Januari","Februari","Maart","April","Mei","Juni","Juli","Augustus","September","Oktober","November","December"],'
-              # (owner, 9 Dec: "не будет ли это сбивать с толку … только в декабре можно?") every month starts with "Planten kan het
-              # hele jaar", then what is particular now, so the month never reads as "only now"
-              'm=new Date().getMonth()+1,t=m>=3&&m<=4?"Planten kan het hele jaar; maart en april zijn de beste maanden."'
-              ':m>=9&&m<=10?"Planten kan het hele jaar; september en oktober zijn de beste maanden."'
-              ':m>=5&&m<=6?"Planten kan het hele jaar, ook in de bloeitijd."'
-              ':m>=7&&m<=8?"Planten kan het hele jaar, ook in de zomer: geef bij droog weer ruim water."'
-              ':"Planten kan het hele jaar, ook in de winter als de grond niet bevroren is.";'
-              'e.innerHTML="<b>"+M[m-1]+"</b> · "+t})();</script></body>', 1)
+# "Planten kan het hele jaar." (owner, 9 Dec: a visitor must see what this month is good for and the seasons of the year,
+# without crowding the cards; Fable's design, owner: "переноси", the bloom pink, no line about digging all year, the bloom
+# row stays). Its own section right after "Zeven soorten", before the hedge calculator. Without the script: the heading,
+# the calendar and its caption (true in every month); the script adds the line for now and marks the month.
+_MS = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec']
+_u = '<u hidden></u>'
+def _seg(a, b, c):
+    return f'<i class="{c}" style="grid-column:{a}/{b + 1}"></i>'
+JR_HTML = ('<section class="jr" id="planttijd" aria-labelledby="h-jaar"><div class="in"><div class="jr-g">'
+           '<div><h2 id="h-jaar">Planten kan<br>het hele jaar.</h2><p class="jr-now" hidden></p></div>'
+           '<div class="jr-r"><ol class="jr-cal" aria-hidden="true">'
+           '<li class="jr-mh"><span></span><span class="jr-b">' + _u
+           + ''.join(f'<b style="grid-column:{i + 1}"><span class="c">{m[0].upper()}</span><span class="s">{m}</span></b>' for i, m in enumerate(_MS))
+           + '</span></li>'
+           '<li><span class="jr-l">Planten</span><span class="jr-b">' + _u + _seg(1, 12, 'lt') + _seg(3, 4, '') + _seg(9, 10, '') + '</span></li>'
+           '<li><span class="jr-l">Bloei</span><span class="jr-b">' + _u + _seg(4, 4, 'bl lt') + _seg(5, 6, 'bl') + '</span></li>'
+           '</ol><p class="jr-cap"><span>Planten: het best in maart–april en september–oktober.</span> '
+           '<span>Bloei: mei–juni; Cunningham’s White al in april.</span></p></div>'
+           '<p class="jr-more"><a href="plantgids.html#jaar">De hele kalender in de plantgids</a></p></div></div></section>')
+_calc = '<section class="sx" id="haag"'
+assert s.count(_calc) == 1
+s = s.replace(_calc, JR_HTML + _calc, 1)
+s = s.replace('</head>', '<style id="planttijd-css">' + (D / 'tools' / 'planttijd.css').read_text() + '</style></head>', 1)
+s = s.replace('</body>', '<script id="planttijd-js">(function(){var s=document.getElementById("planttijd");if(!s)return;'
+              'var m=new Date().getMonth()+1,N=["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"],'
+              't=m>=11||m<=2?"planten kan, zolang de grond niet bevroren is.":m===3?"het beste moment om te planten."'
+              ':m===4?"het beste moment om te planten. Cunningham’s White bloeit al.":m<=6?"de rhododendrons bloeien. Planten kan ook nu."'
+              ':m<=8?"planten kan; geef bij droog weer ruim water.":"het beste moment om te planten.";'
+              'var p=s.querySelector(".jr-now");p.innerHTML="<b>Nu, in "+N[m-1]+":</b> "+t;p.hidden=false;'
+              '[].forEach.call(s.querySelectorAll(".jr-b > u"),function(u){u.style.gridColumn=m;u.hidden=false});'
+              'var b=s.querySelectorAll(".jr-mh .jr-b > b")[m-1];if(b)b.className="now"})();</script></body>', 1)
 # the homepage's description for search (audit, 7 Dec: it had none); the pages built from index.html take it out and put
 # their own in (their builders strip it)
 assert 'name="description"' not in s

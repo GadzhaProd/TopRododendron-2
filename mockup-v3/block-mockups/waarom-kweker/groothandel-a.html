@@ -1593,13 +1593,9 @@ html.fz-js .fz6 .fz-word.is-in text{stroke-dashoffset:0}
   .sd-subl:focus-visible{outline:2px solid var(--moss,#3f4a37);outline-offset:3px;border-radius:12px}
 }
 </style><style id="home-faq-css">/* ===== the homepage: the seasonal line and "Veelgestelde vragen" (tools/finalize_main.py; Fable's plan, owner 8 Dec) =====
-   The seasonal line: a third line under the lead of "Zeven soorten uit eigen kweek.", the lead's size, a quieter colour, no
-   background or sign; the month picks its text (a small script), the text in the html is true in every month.
+   (The seasonal line that stood under the lead of "Zeven soorten" became its own section, tools/planttijd.css, 9 Dec.)
    The questions: after "Van ons veld naar uw tuin", before the footer; the wholesale page's look (tools/groothandel.css,
    .gh-faq): lines between the questions, a thin chevron, no boxes; two stacks of two from 861 px. */
-.sd-now{margin-top:6px;max-width:60em;font-size:clamp(16px,1.15vw,17px);line-height:1.55;color:var(--soft,#5f5e58);text-wrap:pretty}
-.sd-now b{color:var(--moss,#3f4a37);font-weight:600}
-.sd-now a{color:var(--color-fg,#141413);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(20,20,19,.35);white-space:nowrap}
 
 .hq{background:var(--page)}
 .hq > .in{padding-top:0;padding-bottom:var(--sec)}
@@ -1616,6 +1612,45 @@ html.fz-js .fz6 .fz-word.is-in text{stroke-dashoffset:0}
 .hq-faq summary:focus-visible{outline:2px solid #3f4a37;outline-offset:2px;border-radius:4px}
 .hq-faq details p{padding:0 40px 20px 0;font-size:var(--t-body);line-height:1.6;color:#3d3c37;text-wrap:pretty}
 .hq-faq details a{color:#141413;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(20,20,19,.35)}
+</style><style id="planttijd-css">/* ===== the homepage: "Planten kan het hele jaar." (tools/finalize_main.py), right after "Zeven soorten" =====
+   (owner, 9 Dec: a visitor must see what this month is good for and the seasons of the whole year, without crowding the
+   cards; Fable's design.) The page's own background, no frame or sign. From 861 px two columns: the heading, the line for
+   now and the link on the left, the calendar on the right; on the phone one after the other. The calendar is the plant
+   guide's (tools/plantgids.css) in small: the months, "Planten" (light all year, strong in the best months) and "Bloei"
+   (pink: May–June, light in April), the month we are in as a pale column; a small script sets the month. */
+.jr{background:var(--page)}
+.jr > .in{padding-top:clamp(28px,3.4vw,52px);padding-bottom:clamp(16px,3vw,44px)}
+.jr-g{display:grid;row-gap:24px}
+@media (max-width:860px){ .jr-l b{display:block;margin-bottom:1px} }
+@media (min-width:861px){ .jr-g{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:clamp(48px,7vw,120px);grid-template-rows:auto auto;row-gap:0}
+  .jr-r{grid-column:2;grid-row:1/3;align-self:end} .jr-more{grid-column:1;grid-row:2;margin-top:14px!important} }
+.jr h2{font-family:'Newsreader',Georgia,serif;font-optical-sizing:auto;font-weight:500;font-size:var(--t-h2)!important;line-height:1.08;letter-spacing:-.014em;color:#141413}
+.jr-now{margin-top:clamp(14px,1.4vw,20px);max-width:30em;font-size:var(--t-lead,clamp(17px,1.3vw,20px));line-height:1.55;color:#45443f;text-wrap:pretty}
+.jr-now[hidden]{display:none}
+.jr-now b{font-weight:600;color:#3f4a37}
+.jr-more{margin-top:0;font-size:var(--t-body);line-height:1.5}
+.jr-more a{color:#141413;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(20,20,19,.35)}
+.jr-cal{list-style:none;margin:0;padding:0}
+.jr-cal li{display:grid;grid-template-columns:68px minmax(0,1fr);column-gap:10px;align-items:center;padding:13px 0;border-top:1px solid rgba(63,74,55,.12)}
+@media (min-width:861px){ .jr-cal li{grid-template-columns:92px minmax(0,1fr);column-gap:16px} }
+.jr-cal li.jr-mh{border-top:0;padding:0 0 8px}
+.jr-l{font-size:var(--t-small,14px);line-height:1.3;font-weight:600;color:#141413}
+.jr-b{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:3px;align-items:center;isolation:isolate}
+.jr-b > i{grid-row:1;height:10px;border-radius:999px;background:#b3c39b}
+.jr-b > i.lt{background:rgba(179,195,155,.38)}
+.jr-b > i.bl{background:#dfb1c2}
+.jr-b > i.bl.lt{background:rgba(223,177,194,.45)}
+.jr-mh .jr-b > b{grid-row:1;text-align:center;font:600 11px/1 Manrope,system-ui,sans-serif;letter-spacing:.02em;color:#5f5e58;padding:7px 0 3px}
+.jr-mh .jr-b > b.now{color:#3f4a37}
+.jr-mh .jr-b > b .s{display:none}
+@media (min-width:861px){ .jr-mh .jr-b > b{font-size:12px} .jr-mh .jr-b > b .s{display:inline} .jr-mh .jr-b > b .c{display:none} }
+.jr-b > u{grid-row:1;align-self:stretch;margin:-18px -1px;background:rgba(230,220,176,.6);z-index:-1;text-decoration:none}
+.jr-b > u[hidden]{display:none}
+.jr-mh .jr-b > u{margin-top:0;margin-bottom:-8px;border-radius:7px 7px 0 0}
+.jr-cal li:last-child .jr-b > u{margin-bottom:-13px;border-radius:0 0 7px 7px}
+.jr-cap{margin-top:12px;font-size:var(--t-small,14px);line-height:1.55;color:#5f5e58;text-wrap:pretty}
+.jr-cap span{display:block}
+.jr-r{min-width:0}
 </style><style id="groothandel-css">.ghm{--gh-noise:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 /* ===== The Groothandel page (plan 2.6, 27 Nov): the wholesale page in the new design =====
    Copy: docs/groothandel-tekst-2026-11-26.md (Fable, final 27 Nov). Built by tools/build_groothandel.py from the main mockup
@@ -2065,7 +2100,7 @@ bs.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute(
   window.addEventListener('load', rows);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(rows);
 })();
-</script><script id="sd-now-js">(function(){var e=document.querySelector("[data-now] > span");if(!e)return;var M=["Januari","Februari","Maart","April","Mei","Juni","Juli","Augustus","September","Oktober","November","December"],m=new Date().getMonth()+1,t=m>=3&&m<=4?"Planten kan het hele jaar; maart en april zijn de beste maanden.":m>=9&&m<=10?"Planten kan het hele jaar; september en oktober zijn de beste maanden.":m>=5&&m<=6?"Planten kan het hele jaar, ook in de bloeitijd.":m>=7&&m<=8?"Planten kan het hele jaar, ook in de zomer: geef bij droog weer ruim water.":"Planten kan het hele jaar, ook in de winter als de grond niet bevroren is.";e.innerHTML="<b>"+M[m-1]+"</b> · "+t})();</script><script id="groothandel-js">(function(){
+</script><script id="planttijd-js">(function(){var s=document.getElementById("planttijd");if(!s)return;var m=new Date().getMonth()+1,N=["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"],t=m>=11||m<=2?"planten kan, zolang de grond niet bevroren is.":m===3?"het beste moment om te planten.":m===4?"het beste moment om te planten. Cunningham’s White bloeit al.":m<=6?"de rhododendrons bloeien. Planten kan ook nu.":m<=8?"planten kan; geef bij droog weer ruim water.":"het beste moment om te planten.";var p=s.querySelector(".jr-now");p.innerHTML="<b>Nu, in "+N[m-1]+":</b> "+t;p.hidden=false;[].forEach.call(s.querySelectorAll(".jr-b > u"),function(u){u.style.gridColumn=m;u.hidden=false});var b=s.querySelectorAll(".jr-mh .jr-b > b")[m-1];if(b)b.className="now"})();</script><script id="groothandel-js">(function(){
 var box=document.querySelector('.gh-req');if(!box)return;var f=box.querySelector('form'),btn=f.querySelector('button[type=submit]');
 var MSG={bedrijf:'Vul uw bedrijfsnaam in.',naam:'Vul uw naam in.',email:'Vul een geldig e-mailadres in.',soorten:'Vul in welke soorten u zoekt en hoeveel planten.',wijze:'Kies bezorgen of afhalen.'};
 var plaats=f.querySelector('[data-f=plaats]');
