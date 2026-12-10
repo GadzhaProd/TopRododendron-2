@@ -262,3 +262,8 @@ html.fz-js .fz6 .fz-word.is-in text{stroke-dashoffset:0}
 }
 /* where eight icons do not fit one line under menu and service, two even rows of four */
 @media (min-width:1024px) and (max-width:1365.98px){ .fz4 .fz-pay-up .fz-pays{max-width:208px} }
+
+/* paying (owner, 10 Dec): the checkout's three ways in words, iDEAL's mark beside the first */
+.fz-pv{display:grid;row-gap:8px;margin:4px 0 0;padding:0;list-style:none}
+.fz-pv li{display:flex;align-items:center;gap:12px;font-size:var(--t-small,15px);line-height:1.45;color:var(--fz-2)}
+.fz-pv img{flex:none;width:38px;height:24px;display:block}

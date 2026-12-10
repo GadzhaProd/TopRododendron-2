@@ -219,7 +219,8 @@ SW = ('<div class="bs-wk" data-wk>'
 S3 = ('<div class="bs-pay" role="radiogroup" aria-labelledby="h-s3">'
       + pay('ideal', 'iDEAL | Wero', 'U&nbsp;betaalt direct via uw eigen bank.', icons=('ideal',), checked=True)
       + pay('overschrijving', 'Per overschrijving', 'U&nbsp;krijgt onze rekeninggegevens in de bevestiging. Wij rooien zodra uw betaling binnen is.')
-      + pay('ontvangst', 'Bij ontvangst', 'U&nbsp;betaalt met pin of contant, bij bezorgen of afhalen.', 'pin of contant')
+      # (owner, 10 Dec: no pin terminal) cash, or a payment request on the phone (docs/bestellen-besluiten-2026-11-29.md §2)
+      + pay('ontvangst', 'Bij ontvangst', 'U&nbsp;betaalt contant of met een betaalverzoek, bij bezorgen of afhalen.', 'contant of betaalverzoek')
       + '</div>')
 
 S4 = ('<div class="bs-note"><button class="bs-nt bs-u" type="button" aria-expanded="false" aria-controls="bs-nf">Opmerking toevoegen</button>'
@@ -409,7 +410,7 @@ function draw(){
  isl.hidden=!(del&&island(E.postcode.value.trim()));
  /* when and how the customer pays, directly above the button (once the way is chosen) */
  out('pay',!w?'':pay==='ideal'?'U betaalt nu '+t+' met iDEAL.':pay==='overschrijving'?'U betaalt '+t+' per overschrijving, binnen 7 dagen.':
-  'U betaalt '+t+(del?' bij bezorging':' bij het afhalen')+', met pin of contant.');
+  'U betaalt '+t+(del?' bij bezorging':' bij het afhalen')+', contant of met een betaalverzoek.');
  /* "Na uw bestelling.": worded for the choice */
  out('st1','Wij bellen u binnen één werkdag om de dag af te spreken.');
  out('st2',pick?'Wij rooien uw planten en zetten ze voor u klaar.':'Wij rooien uw planten vlak voor de levering, met kluit.');
@@ -537,7 +538,7 @@ f.addEventListener('submit',function(e){e.preventDefault();
  out('next','Wij bellen u binnen één werkdag om de dag af te spreken.');
  var nr='TR-'+(10000+Math.floor(Math.random()*90000));out('nr',nr);
  out('paid',pay==='ideal'?'Betaald met iDEAL.':pay==='overschrijving'?'Maak '+t+' binnen 7 dagen over naar '+IBAN+' t.n.v. Top Rhododendrons, onder vermelding van '+nr+'.':
-  'U betaalt'+(del?' bij bezorging':' bij het afhalen')+', met pin of contant.');
+  'U betaalt'+(del?' bij bezorging':' bij het afhalen')+', contant of met een betaalverzoek.');
   var v=function(k){return E[k].value.trim()};
  out('rcwt',del?'Bezorgadres':'Afhalen');out('rcw1',del?v('naam'):'Apeldoornseweg, Wekerom');
  out('rcw2',del?v('straat')+' '+v('huisnr')+(v('toev')?' '+v('toev'):''):'');out('rcw3',del?v('postcode')+' '+v('plaats'):'');

@@ -39,7 +39,7 @@ VOORWAARDEN = [
     ('betalen', 'Betalen', [
         ['iDEAL | Wero: u betaalt direct bij het bestellen.',
          'Per overschrijving: u betaalt binnen 7 dagen. Wij rooien uw planten zodra uw betaling binnen is.',
-         'Bij ontvangst: u betaalt met pin of contant, bij bezorging of bij het afhalen.'],
+         'Bij ontvangst: u betaalt contant of met een betaalverzoek op uw telefoon, bij bezorging of bij het afhalen.'],
         'Bestelt u voor € 1.000 of meer en betaalt u bij ontvangst, dan vragen wij telefonisch een aanbetaling van 50%.',
     ]),
     ('bezorgen', 'Bezorgen en afhalen', [

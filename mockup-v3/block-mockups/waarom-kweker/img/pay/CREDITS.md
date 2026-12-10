@@ -7,3 +7,5 @@
   is white with a 7 % outline, as the Maestro mark's card, so it reads on the dark footer; the symbol is unchanged. The other payment icons in the footer are drawn for this project.
 - Which methods the nursery accepts is provisional (owner, 22 Nov: online iDEAL and Visa / Mastercard; on receipt debit
   cards Maestro / V PAY and Visa / Mastercard, or cash; businesses on invoice; to be confirmed by the company owner).
+
+- 10 Dec: the footer shows only `ideal.svg` now, beside the three ways of paying in words (no terminal, no card payment online). The other marks stay here for the older variant pages.
