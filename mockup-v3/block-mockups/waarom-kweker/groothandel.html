@@ -5,7 +5,9 @@
 :root .hero-scrim-photo{background:linear-gradient(to right,rgb(12 14 11/.84) 0,rgb(12 14 11/.74) calc(var(--tc) - 200px),rgb(12 14 11/.56) var(--tc),rgb(12 14 11/.2) calc(var(--tc) + 170px),transparent calc(var(--tc) + 320px)),linear-gradient(to top,rgb(12 14 11/.22) 0%,transparent 24%)}
 /* phones: no overall veil; a dark base only behind the text block (~340px), clear above it */
 /* tablets in portrait: same light centre, a little more weight right behind the text */
-:root .sc-phone{height:500px;max-height:78%;background:linear-gradient(to top,rgb(0 0 0/.88) 0,rgb(0 0 0/.76) 280px,rgb(0 0 0/.62) 360px,rgb(0 0 0/.28) 430px,transparent 500px)}
+/* (owner, 10 Dec: "высветлить центр главного фото" on the phone) the dark base stops just above the H1 (its top line sits 184-259 px
+   above the photo's foot): still .68 there, clear from 410 px, so the middle of the field stays light */
+:root .sc-phone{height:410px;max-height:78%;background:linear-gradient(to top,rgb(0 0 0/.88) 0,rgb(0 0 0/.76) 200px,rgb(0 0 0/.68) 260px,rgb(0 0 0/.36) 310px,rgb(0 0 0/.12) 360px,transparent 410px)}
 @media (max-width:639px),(orientation:landscape){:root .sc-veil{background:transparent}}
 :root .sc-tab{height:62%;background:linear-gradient(to bottom,rgb(0 0 0/.82) 0%,rgb(0 0 0/.6) 52%,rgb(0 0 0/.25) 78%,transparent 100%)}
 
