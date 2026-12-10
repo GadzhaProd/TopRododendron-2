@@ -55,11 +55,11 @@ INVOICE = ('<path d="M12.4 4.2h8.2l3.9 3.9v11.7h-12.1Z" fill="#fff" stroke="#3f4
            '<circle cx="25" cy="16.9" r="3.9" fill="#e07b2a"/>'
            f'<text x="25" y="18.6" font-size="4.8" fill="#fff" {EURO}>€</text>')
 # (owner, 10 Dec: "приведем их в порядок"; no pin terminal) the footer says exactly what the checkout offers, in words, with
-# the one real mark that applies: iDEAL. No Visa / Mastercard (no card payment online, decision of 29 Nov), no Maestro /
+# the one real mark that applies: iDEAL (at the end of its line, so the three lines start on one edge; review, 10 Dec). No Visa / Mastercard (no card payment online, decision of 29 Nov), no Maestro /
 # V PAY (no terminal; in the Netherlands these debit marks are being replaced anyway), no "op factuur" (only for wholesale,
 # through a quote), no drawn icons. The old icon row (_mark, _card) stays above for the older footer variants' history.
 PAY = ('<ul class="fz-pv">'
-       '<li><img src="img/pay/ideal.svg" alt="" width="38" height="24"><span>iDEAL | Wero, direct bij het bestellen</span></li>'
+       '<li><span>iDEAL | Wero, direct bij het bestellen</span><img src="img/pay/ideal.svg" alt="" width="38" height="24"></li>'
        '<li>Per overschrijving, binnen 7&nbsp;dagen</li>'
        '<li>Bij ontvangst: contant of met een betaalverzoek</li></ul>')
 # the name as one very large word across the footer (decoration: the name is already there as text)

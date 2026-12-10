@@ -254,7 +254,7 @@ html.fz-js .fz6 .fz-word.is-in text{stroke-dashoffset:0}
 /* paying (owner, 10 Dec): the checkout's three ways in words, iDEAL's mark beside the first */
 .fz-pv{display:grid;row-gap:8px;margin:4px 0 0;padding:0;list-style:none}
 .fz-pv li{display:flex;align-items:center;gap:12px;font-size:var(--t-small,15px);line-height:1.45;color:var(--fz-2)}
-.fz-pv img{flex:none;width:38px;height:24px;display:block}
+.fz-pv img{flex:none;width:38px;height:24px;display:block;margin-block:-2px}   /* the mark does not make its line taller (review, 10 Dec) */
 
 /* footer 4 (owner, 10 Dec): the logo in one row opens the footer, a hairline under it; at the foot only the ways of paying,
    on wide screens in one row beside "Betalen" */
@@ -274,7 +274,7 @@ html.fz-js .fz6 .fz-word.is-in text{stroke-dashoffset:0}
 @media (min-width:1024px){
   .fz4 .fz-grid{align-items:start}
   .fz4 .fz-grid > .fz-contact{grid-row:1 / span 2}
-  .fz4 .fz-grid > .fz-pay{grid-column:2 / span 2;grid-row:2;align-self:end;padding-top:0;border-top:0}
+  .fz4 .fz-grid > .fz-pay{grid-column:2 / span 2;grid-row:2;align-self:end;margin-bottom:1.5px;padding-top:0;border-top:0}   /* 1.5 px: its last line on the KvK number's baseline (14 against 16 px text) */
   .fz4 .fz-grid > .fz-pay h3{margin:0 0 12px}
 }
 .fz4 > .in{padding-bottom:calc(clamp(30px,3.6vw,52px) + env(safe-area-inset-bottom,0px))}   /* the foot ends with the ways of paying: room under them (10 Dec) */
