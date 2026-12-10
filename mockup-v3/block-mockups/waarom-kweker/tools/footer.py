@@ -143,7 +143,11 @@ def footer_html(n, home=''):
                 '<img class="fz-logo4" src="img/logo/top-rhododendrons-web-wit.svg" alt="" width="218" height="44"></a></div>')
         # (owner, 10 Dec: on the phone the logo at the top looks right, on a computer not: there it closes the footer, centred
         # under the ways of paying)
-        foot = head.replace('class="fz-head4"', 'class="fz-foot4"', 1)
+        # across the whole width (owner, 10 Dec: "крупнее, чтобы больше ширины захватывало"); at that size the original thin
+        # drawing (the web version is for small sizes)
+        foot = (head.replace('class="fz-head4"', 'class="fz-foot4"', 1)
+                .replace('img/logo/top-rhododendrons-web-wit.svg', 'img/logo/top-rhododendrons-wit.svg', 1)
+                .replace('width="218" height="44"', 'width="1702" height="353"', 1))
         body = (head + '<div class="fz-grid">' + contact + visit + menu + service + '</div><div class="fz-low">' + pay + '</div>' + foot)
     elif n == 5:    # a moss card with the name: the motto and a way back up, the columns, the name inside the card
         motto = '<div class="fz-head"><p class="fz-motto">Familiekwekerij in Otterlo, sinds&nbsp;2001.</p>' + TOP + '</div>'
