@@ -2,7 +2,7 @@
 // als pdf" on garantie.html (owner, 7 Dec: "сделай настоящий PDF файл, чтобы можно было его скачать"; on the phone the
 // page shows no text, those who want it download the file). The text is the document on garantie.html itself (the
 // <article class="gt-doc"> that tools/build_garantie4.py writes), so the page and the file never say different things.
-// The look: the sheet of the page on paper: the wordmark, the title in Newsreader, the subtitle closed by the double
+// (owner, 10 Dec) the text face is Nunito Sans, as on the site. The look: the sheet of the page on paper: the wordmark, the title in Newsreader, the subtitle closed by the double
 // rule, eight articles with "Artikel n" in the margin, the issuer at the foot of the page. One A4 page (the script
 // stops if the text no longer fits). Links stay links in the file.
 // Run after tools/build_garantie4.py. Needs the network for the two Google fonts (embedded in the file).
@@ -24,7 +24,7 @@ const CSS = `
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{display:flex;flex-direction:column;width:210mm;height:297mm;overflow:hidden;padding:12mm 17mm 12mm;background:#fbfaf8;color:#45443f;
-  font:400 8.8pt/1.52 Manrope,system-ui,sans-serif;font-feature-settings:"kern";text-rendering:optimizeLegibility}
+  font:400 8.8pt/1.52 "Nunito Sans",system-ui,sans-serif;font-feature-settings:"kern";text-rendering:optimizeLegibility}
 a{color:inherit;text-decoration:underline;text-decoration-thickness:.5pt;text-underline-offset:1.6pt;text-decoration-color:rgba(20,20,19,.35)}
 .nb{white-space:nowrap}
 .top{display:flex;align-items:center;justify-content:space-between;padding-bottom:4.2mm}
@@ -50,7 +50,7 @@ a{color:inherit;text-decoration:underline;text-decoration-thickness:.5pt;text-un
 `;
 const HTML = '<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Garantievoorwaarden · Top Rhododendrons</title>'
   + '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-  + '<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Newsreader:opsz,wght@6..72,500&display=block" rel="stylesheet">'
+  + '<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;650&family=Newsreader:opsz,wght@6..72,500&display=block" rel="stylesheet">'
   + '<style>' + CSS + '</style></head><body>'
   + '<header class="top"><span class="brand">' + LOGO + '</span>'
   + '<a class="site" href="https://toprhododendrons.nl">toprhododendrons.nl</a></header>'
@@ -61,7 +61,7 @@ const HTML = '<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>
   const p = await b.newPage();
   await p.setContent(HTML, { waitUntil: 'networkidle' });
   await p.evaluate(() => document.fonts.ready);
-  const ok = await p.evaluate(() => ['400 10px Manrope', '600 10px Manrope', '500 10px Newsreader'].every(f => document.fonts.check(f)));
+  const ok = await p.evaluate(() => ['400 10px "Nunito Sans"', '600 10px "Nunito Sans"', '500 10px Newsreader'].every(f => document.fonts.check(f)));
   if (!ok) throw new Error('fonts not loaded');
   // the issuer's line is pushed to the foot (margin-top:auto) and not squeezed: the last article ends above it, and that line stays inside the page's bottom margin
   const fit = await p.evaluate(() => { const d = document.querySelector('.gt-doc'), f = d.querySelector('.gt-dfoot'), l = f.previousElementSibling;
