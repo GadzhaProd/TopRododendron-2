@@ -1533,16 +1533,17 @@ html.fz-js .fz6 .fz-word.is-in text{stroke-dashoffset:0}
 .fz4 .fz-logo4{display:block;width:auto;height:clamp(64px,6.2vw,96px);max-width:100%}
 @media (max-width:699.98px){ .fz4 .fz-home{width:100%} .fz4 .fz-logo4{width:100%;max-width:400px;height:auto;margin:0 auto} }   /* on the phone across the column */
 .fz4 .fz-contact .fz-ig{margin-top:18px}
-/* (owner, 10 Dec: "справа под графиком") the ways of paying inside the columns, so the footer is shorter. From 1024 px a short
-   list under menu and service, its foot level with the KvK number (one row across hours, menu and service wrapped unevenly
-   at 1280 and 1920 px); narrower, last, across the width, a hairline above */
+/* (owner, 10 Dec: "справа под графиком", then "поставь под расписание") the ways of paying inside the columns, so the footer is
+   shorter. From 1024 px a short list under the opening hours, its foot level with the KvK number; it may run on under the menu
+   column, so no line wraps (one row across hours, menu and service wrapped unevenly at 1280 and 1920 px); narrower, last,
+   across the width, a hairline above */
 .fz4 .fz-grid > .fz-pay{grid-column:1 / -1;display:block;margin-top:0;padding-top:clamp(22px,2.4vw,32px);border-top:1px solid var(--fz-ln)}
 .fz4 .fz-grid > .fz-pay h3{margin:0 0 10px}
 @media (max-width:699.98px){ .fz4 .fz-grid > .fz-pay{margin-top:6px} }
 @media (min-width:1024px){
   .fz4 .fz-grid{align-items:start}
   .fz4 .fz-grid > .fz-contact{grid-row:1 / span 2}
-  .fz4 .fz-grid > .fz-pay{grid-column:3 / -1;grid-row:2;align-self:end;padding-top:0;border-top:0}
+  .fz4 .fz-grid > .fz-pay{grid-column:2 / span 2;grid-row:2;align-self:end;padding-top:0;border-top:0}
   .fz4 .fz-grid > .fz-pay h3{margin:0 0 12px}
 }
 .fz4 > .in{padding-bottom:calc(clamp(30px,3.6vw,52px) + env(safe-area-inset-bottom,0px))}   /* the foot ends with the ways of paying: room under them (10 Dec) */
