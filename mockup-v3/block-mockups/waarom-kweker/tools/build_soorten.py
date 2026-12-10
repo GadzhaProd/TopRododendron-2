@@ -31,30 +31,15 @@ def links(t):
 
 head, tail = links(head), links(tail)
 tail = tail.replace('</body>', '<script id="soort-js">' + soort.js() + '</script></body>')
-# The owner fixed the layout "Сейчас" for now (25 Nov: "let's fix Сейчас, we'll see later"): soort-<slug>.html is that
-# page, without any review bar; the homepage cards open it. The layout "Галерея" stays as a draft for later,
-# soort-<slug>-galerij.html (not linked from the site), with a small black bar back to the main page.
-REVIEW = '''body{padding-top:48px}header.fixed{top:48px}
-.rvs{position:fixed;z-index:1000;left:0;right:0;top:0;height:48px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;background:#111;color:#fff;font:500 13px/1 Manrope,system-ui,sans-serif;white-space:nowrap}
-.rvs i{font-style:normal;color:#b9b9b4;margin-right:4px}
-.rvs a{display:inline-flex;align-items:center;height:32px;padding:0 14px;border:1px solid #555;border-radius:999px;color:#fff;text-decoration:none}
-.rvs a[aria-current]{background:#fff;border-color:#fff;color:#111}
-.rvs a:focus-visible{outline:2px solid #fff;outline-offset:2px}
-@media (max-width:480px){ .rvs i{display:none} }
-'''
+# The owner fixed the layout "Сейчас" (25 Nov): soort-<slug>.html is that page; the homepage cards open it. The draft layout
+# "Галерея" (thumbnails, a photo slider) was built as soort-<slug>-galerij.html until 10 Dec, when the owner dropped it: "когда
+# появится больше фотографий можно будет сделать листание". Its layout code stays in soort.py / soort.js (layout 'galerij')
+# for that day; it is no longer built.
 assert tail.count('<div id="root">') + head.count('<div id="root">') == 1
 for slug in soort.SLUGS:
-    for layout, sfx in (('nu', ''), ('galerij', '-galerij')):
-        h = re.sub(r'<title>[^<]*</title>', '<title>' + html.escape(soort.title(slug)) + '</title><meta name="description" content="'
-                   + html.escape(soort.description(slug), quote=True) + '">', head, count=1)
-        page_css = '<style id="soort-css">' + soort.css() + '</style>'
-        if sfx:   # the draft: a review bar back to the main page
-            page_css += '<style id="soort-review">' + REVIEW + '</style>'
-        h = h.replace('</head>', page_css + '</head>')
-        page = h + soort.main_html(slug, layout, sfx) + tail
-        if sfx:
-            bar = ('<div class="rvs" role="group" aria-label="Варианты страницы сорта"><i>Черновик</i>'
-                   f'<a href="soort-{slug}.html">Сейчас (основной)</a><a href="soort-{slug}-galerij.html" aria-current="page">Галерея</a></div>')
-            page = page.replace('<div id="root">', bar + '<div id="root">')
-        (D / f'soort-{slug}{sfx}.html').write_text(page)
-        print(f'soort-{slug}{sfx}.html', len(page))
+    h = re.sub(r'<title>[^<]*</title>', '<title>' + html.escape(soort.title(slug)) + '</title><meta name="description" content="'
+               + html.escape(soort.description(slug), quote=True) + '">', head, count=1)
+    h = h.replace('</head>', '<style id="soort-css">' + soort.css() + '</style></head>')
+    page = h + soort.main_html(slug, 'nu', '') + tail
+    (D / f'soort-{slug}.html').write_text(page)
+    print(f'soort-{slug}.html', len(page))
