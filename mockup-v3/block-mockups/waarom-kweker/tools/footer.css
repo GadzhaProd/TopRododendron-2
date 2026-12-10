@@ -267,3 +267,14 @@ html.fz-js .fz6 .fz-word.is-in text{stroke-dashoffset:0}
 .fz-pv{display:grid;row-gap:8px;margin:4px 0 0;padding:0;list-style:none}
 .fz-pv li{display:flex;align-items:center;gap:12px;font-size:var(--t-small,15px);line-height:1.45;color:var(--fz-2)}
 .fz-pv img{flex:none;width:38px;height:24px;display:block}
+
+/* footer 4 (owner, 10 Dec): the logo in one row opens the footer, a hairline under it; at the foot only the ways of paying,
+   on wide screens in one row beside "Betalen" */
+.fz4 .fz-head4{padding-bottom:clamp(26px,3vw,40px);margin-bottom:clamp(30px,3.4vw,48px);border-bottom:1px solid var(--fz-ln)}
+.fz4 .fz-home{display:inline-block;text-decoration:none}
+.fz4 .fz-logo4{display:block;width:auto;height:44px}
+@media (max-width:699.98px){ .fz4 .fz-logo4{height:38px} }
+.fz4 .fz-contact .fz-ig{margin-top:18px}
+.fz4 .fz-low{grid-template-columns:minmax(0,1fr)}
+@media (min-width:860px){ .fz4 .fz-low .fz-pay{display:flex;align-items:center;gap:28px} .fz4 .fz-low .fz-pv{display:flex;flex-wrap:wrap;align-items:center;gap:10px 32px;margin:0} }
+.fz4 > .in{padding-bottom:calc(clamp(30px,3.6vw,52px) + env(safe-area-inset-bottom,0px))}   /* the foot ends with the ways of paying: room under them (10 Dec) */

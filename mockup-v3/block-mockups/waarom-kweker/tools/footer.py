@@ -131,16 +131,17 @@ def footer_html(n, home=''):
         # (owner, 23 Nov: the name only, no tagline; Instagram and the KvK line under the name, not in one long row)
         # desktop balance (owner, 23 Nov: too much empty space under the numbers and on the right): the contacts and both
         # addresses in the first column, the hours in their own column, then menu and service
+        # (owner, 10 Dec) the footer opens with the logo in one row (monogram and name side by side), and the logo at the
+        # foot goes (the brand line, the large name and, on the phone, the stacked logo); the KvK number stands with the
+        # office address; Instagram with the contacts; at the foot only the ways of paying
         x = EXTRA
-        contact = ('<div class="fz-contact"><h3>Contact</h3>' + x['calls'] + x['more'] + '<h3 class="fz-h2nd">Adressen</h3>' + x['addr'] + '</div>')
+        ig = '<p class="fz-ig"><a href="https://www.instagram.com/toprhododendrons"' + EXT + '>' + IG + '@toprhododendrons</a></p>'
+        addr = x['addr'].replace('</dl>', '<div><dt>KvK-nummer</dt><dd>82480273</dd></div></dl>', 1)
+        contact = ('<div class="fz-contact"><h3>Contact</h3>' + x['calls'] + x['more'] + ig + '<h3 class="fz-h2nd">Adressen</h3>' + addr + '</div>')
         visit = '<div class="fz-visit"><h3>Openingstijden kwekerij</h3>' + x['hours'] + '</div>'
-        side = ('<div class="fz-brand"><p class="fz-name">' + LOGO + '</p>'
-                '<p class="fz-ig"><a href="https://www.instagram.com/toprhododendrons"' + EXT + '>' + IG + '@toprhododendrons</a></p>'
-                '<p class="fz-legal">© 2026 · KvK&nbsp;82480273</p></div>')
-        # on desktop (>= 1024 px) the payment row fills the space under menu and service; below that it stays in the low row
-        pay_up = pay.replace('class="fz-pay"', 'class="fz-pay fz-pay-up"', 1)
-        pay_low = pay.replace('class="fz-pay"', 'class="fz-pay fz-pay-low"', 1)
-        body = ('<div class="fz-grid">' + contact + visit + menu + service + pay_up + '</div><div class="fz-low">' + side + pay_low + '</div>' + wordmark())
+        head = ('<div class="fz-head4"><a class="fz-home" href="index.html" aria-label="Top Rhododendrons, naar de homepage">'
+                '<img class="fz-logo4" src="img/logo/top-rhododendrons-web-wit.svg" alt="" width="218" height="44"></a></div>')
+        body = (head + '<div class="fz-grid">' + contact + visit + menu + service + '</div><div class="fz-low">' + pay + '</div>')
     elif n == 5:    # a moss card with the name: the motto and a way back up, the columns, the name inside the card
         motto = '<div class="fz-head"><p class="fz-motto">Familiekwekerij in Otterlo, sinds&nbsp;2001.</p>' + TOP + '</div>'
         body = ('<div class="fz-card">' + motto + '<div class="fz-grid">' + contact + visit + menu + service + '</div><div class="fz-low">' + pay
