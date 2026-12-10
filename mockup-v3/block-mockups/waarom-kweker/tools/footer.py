@@ -59,7 +59,7 @@ INVOICE = ('<path d="M12.4 4.2h8.2l3.9 3.9v11.7h-12.1Z" fill="#fff" stroke="#3f4
 # V PAY (no terminal; in the Netherlands these debit marks are being replaced anyway), no "op factuur" (only for wholesale,
 # through a quote), no drawn icons. The old icon row (_mark, _card) stays above for the older footer variants' history.
 PAY = ('<ul class="fz-pv">'
-       '<li><img src="img/pay/ideal.svg" alt="" width="38" height="24" loading="lazy"><span>iDEAL | Wero, direct bij het bestellen</span></li>'
+       '<li><img src="img/pay/ideal.svg" alt="" width="38" height="24"><span>iDEAL | Wero, direct bij het bestellen</span></li>'
        '<li>Per overschrijving, binnen 7&nbsp;dagen</li>'
        '<li>Bij ontvangst: contant of met een betaalverzoek</li></ul>')
 # the name as one very large word across the footer (decoration: the name is already there as text)
@@ -148,7 +148,9 @@ def footer_html(n, home=''):
         foot = (head.replace('class="fz-head4"', 'class="fz-foot4"', 1)
                 .replace('img/logo/top-rhododendrons-web-wit.svg', 'img/logo/top-rhododendrons-naam-wit.svg', 1)
                 .replace('width="218" height="44"', 'width="1147" height="72"', 1))
-        body = (head + '<div class="fz-grid">' + contact + visit + menu + service + '</div><div class="fz-low">' + pay + '</div>' + foot)
+        # the ways of paying inside the columns (owner, 10 Dec: "справа под графиком … сделаем карточку чуть-чуть короче"): on wide
+        # screens under the hours, menu and service; narrower, last, across the width
+        body = (head + '<div class="fz-grid">' + contact + visit + menu + service + pay + '</div>' + foot)
     elif n == 5:    # a moss card with the name: the motto and a way back up, the columns, the name inside the card
         motto = '<div class="fz-head"><p class="fz-motto">Familiekwekerij in Otterlo, sinds&nbsp;2001.</p>' + TOP + '</div>'
         body = ('<div class="fz-card">' + motto + '<div class="fz-grid">' + contact + visit + menu + service + '</div><div class="fz-low">' + pay
