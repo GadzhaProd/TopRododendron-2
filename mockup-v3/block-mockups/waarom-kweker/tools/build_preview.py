@@ -10,11 +10,17 @@
 # confirmation page (see PATCH).
 # A pdf the pages link to (the guarantee conditions, owner 7 Dec) cannot be downloaded in the viewer, so a tap on it shows
 # its pages as pictures (made with pdftoppm), with a way back; on the site the same tap downloads the file.
-# Usage: python3 tools/build_preview.py [dir] [out.html]   (dir: the folder with the built pages; out: where to write)
+# Usage: python3 tools/build_preview.py [dir] [out.html] [variant]   (dir: the folder with the built pages; out: where to
+# write; variant: "nunito" sets every page in Nunito Sans, tools/font_nunito.py, a separate mockup to compare typefaces)
 import base64, html, json, pathlib, re, subprocess, sys, tempfile
 
 D = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')
 OUT = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else D / 'maket-preview.html')
+VARIANT = sys.argv[3] if len(sys.argv) > 3 else ''
+if VARIANT:
+    sys.path.insert(0, str(pathlib.Path(__file__).parent))
+    import importlib
+    _fv = importlib.import_module('font_' + VARIANT)
 PAGES = ['index.html', 'assortiment.html', 'soort-nova-zembla.html', 'soort-catawbiense-grandiflorum.html',
          'soort-cunninghams-white.html', 'soort-catawbiense-boursault.html', 'soort-roseum-elegans.html',
          'soort-ponticum.html', 'soort-ponticum-roseum.html', 'substraat.html', 'bestellen.html',
@@ -29,6 +35,8 @@ PATCH = [('.exec(location.search)', '.exec(window.__tbQ||location.search)'),
 blocks, index, pages, imgs = [], {}, {}, set()
 for name in PAGES:
     s = (D / name).read_text()
+    if VARIANT:
+        s = _fv.apply(s)
     for old, new in PATCH:
         s = s.replace(old, new)
     imgs |= set(IMG.findall(s))
@@ -145,7 +153,7 @@ ROUTER = r'''
 
 doc = ('<!doctype html><html lang="nl"><head><meta charset="utf-8">'
        '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
-       '<title>Top Rhododendrons · maket</title>'
+       '<title>Top Rhododendrons · maket' + (' · ' + VARIANT if VARIANT else '') + '</title>'
        '<meta name="description" content="Het hele mockup in één bestand: alle pagina\'s en foto\'s, ook op een telefoon.">'
        '<style>:root{--bg:#f3f1ec}html,body{margin:0;height:100%;background:var(--bg)}'
        '#tb-box,#tb-box iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:var(--bg)}</style>'
