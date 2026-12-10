@@ -1734,6 +1734,10 @@ html.fz-js .fz6 .fz-word.is-in text{stroke-dashoffset:0}
 .so-set b{font-weight:500}
 .so-set input:checked + span{background:var(--so-on)}
 .so-set input:checked + span::after{content:"";flex:none;width:14px;height:14px;background:var(--so-tick) center/contain no-repeat}
+/* the guarantee's condition under the substrate tiles: one quiet line (owner, 10 Dec); width 0 + min-width 100%: it takes the
+   field's width and never widens it, so the number and the substrate stay side by side where they were */
+.so-gar{clear:both;width:0;min-width:100%;margin-top:10px;font-size:var(--t-small);line-height:1.45;color:var(--so-2);text-wrap:pretty}
+.so-gar a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
 .so-set label:active > span,.so-step button:active,.so-add:active{filter:brightness(.97)}
 /* a size: its price under it, the tick beside the price. Four or five sizes (data-n): one even row where the column holds
    it, otherwise a grid without a hole: two by two for four; for five the two small sizes above and three below

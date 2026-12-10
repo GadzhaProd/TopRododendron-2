@@ -101,6 +101,10 @@ def buy(slug):
            f'<button type="button" data-step="1" aria-label="Eén plant meer">{PLUS}</button></div></div>')
     sub = _tiles('sub', [('1', '<b>Ja, erbij</b>'), ('0', '<b>Nee, niet nodig</b>')], '0', 'so-subst',
                  'Tuinturf-substraat<span>, 1&nbsp;zak (40&nbsp;L) per&nbsp;plant, ' + calc3.euro(calc3.BAG).replace(' ', '&nbsp;') + '&nbsp;per&nbsp;zak</span>')
+    # (owner, 10 Dec) at the moment of choosing: the guarantee's condition, in the words used on the substrate page, the
+    # calculator and the guarantee (Artikel 3)
+    sub = sub.replace('</fieldset>', '<p class="so-gar">Is uw grond niet van zichzelf zuur en humusrijk, dan is substraat een voorwaarde '
+                      'voor de <a href="garantie.html">aangroeigarantie</a>.</p></fieldset>', 1)
     tot = (f'<div class="so-tot"><p class="so-totl">Totaal<small>{calc3.EXCL}</small></p><p class="so-totv" data-o="total">' + calc3.euro(s['p'][slots[0]]) + '</p></div>')
     add = '<button type="button" class="so-add" data-add>In winkelwagen</button><p class="so-vh" data-o="status" role="status"></p>'
     return '<div class="so-buy" role="group" aria-label="Bestellen">' + maat + '<div class="so-row">' + qty + sub + '</div>' + tot + add + '</div>'
