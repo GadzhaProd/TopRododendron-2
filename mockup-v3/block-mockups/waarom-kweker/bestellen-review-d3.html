@@ -1539,10 +1539,11 @@ html.fz-js .fz6 .fz-word.is-in text{stroke-dashoffset:0}
 
 /* footer 4 (owner, 10 Dec): the logo in one row opens the footer, a hairline under it; at the foot only the ways of paying,
    on wide screens in one row beside "Betalen" */
-.fz4 .fz-head4{padding-bottom:clamp(26px,3vw,40px);margin-bottom:clamp(30px,3.4vw,48px);border-bottom:1px solid var(--fz-ln)}
-.fz4 .fz-home{display:inline-block;text-decoration:none}
-.fz4 .fz-logo4{display:block;width:auto;height:44px}
-@media (max-width:699.98px){ .fz4 .fz-logo4{height:38px} }
+/* (owner, 10 Dec: "централизовать, растянуть логотип") the logo centred and large, the footer's opening sign */
+.fz4 .fz-head4{display:flex;justify-content:center;padding:clamp(4px,1vw,12px) 0 clamp(30px,3.6vw,52px);margin-bottom:clamp(30px,3.4vw,48px);border-bottom:1px solid var(--fz-ln)}
+.fz4 .fz-home{display:block;text-decoration:none}
+.fz4 .fz-logo4{display:block;width:auto;height:clamp(64px,6.2vw,96px);max-width:100%}
+@media (max-width:699.98px){ .fz4 .fz-home{width:100%} .fz4 .fz-logo4{width:100%;max-width:400px;height:auto;margin:0 auto} }   /* on the phone across the column */
 .fz4 .fz-contact .fz-ig{margin-top:18px}
 .fz4 .fz-low{grid-template-columns:minmax(0,1fr)}
 @media (min-width:860px){ .fz4 .fz-low .fz-pay{display:flex;align-items:center;gap:28px} .fz4 .fz-low .fz-pv{display:flex;flex-wrap:wrap;align-items:center;gap:10px 32px;margin:0} }
