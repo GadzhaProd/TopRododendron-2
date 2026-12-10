@@ -255,6 +255,7 @@ html.fz-js .fz6 .fz-word.is-in text{stroke-dashoffset:0}
 .fz-pv{display:grid;row-gap:8px;margin:4px 0 0;padding:0;list-style:none}
 .fz-pv li{display:flex;align-items:center;gap:12px;font-size:var(--t-small,15px);line-height:1.45;color:var(--fz-2)}
 .fz-pv img{flex:none;width:38px;height:24px;display:block;margin-block:-2px}   /* the mark does not make its line taller (review, 10 Dec) */
+.fz-pv li + li{padding-left:50px}   /* the other two lines start where the text after iDEAL's mark starts (owner, 10 Dec): 38 px mark + 12 px gap */
 
 /* footer 4 (owner, 10 Dec): the logo in one row opens the footer, a hairline under it; at the foot only the ways of paying,
    on wide screens in one row beside "Betalen" */
