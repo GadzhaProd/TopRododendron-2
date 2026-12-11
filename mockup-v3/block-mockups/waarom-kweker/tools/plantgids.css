@@ -70,7 +70,7 @@
    where the text column is 560 px or wider the card stands beside the text, narrower it sits under the paragraph before it */
 .lg-ab{container-type:inline-size}
 .lg-ab::after{content:"";display:block;clear:both}
-.pg-fig{--gr:.3;--gb:overlay;position:relative;isolation:isolate;max-width:360px;margin:18px 0 0;padding:10px 10px 14px;border-radius:22px;
+.pg-fig{--gr:.3;--gb:overlay;position:relative;isolation:isolate;max-width:360px;margin:18px 0 0;padding:16px 10px 14px;border-radius:22px;
   background:radial-gradient(75% 38% at 50% -4%,#e4e9d8 0%,transparent 70%),radial-gradient(34% 20% at 88% 20%,#ecd6d2 0%,transparent 70%),
     radial-gradient(78% 50% at -6% 46%,#adbb98 0%,transparent 68%),radial-gradient(46% 32% at 30% 100%,#c2cca9 0%,transparent 68%),
     radial-gradient(120% 34% at 50% 104%,#eae1bf 0%,transparent 72%),radial-gradient(52% 34% at 102% 102%,#e0d7ad 0%,transparent 70%),
