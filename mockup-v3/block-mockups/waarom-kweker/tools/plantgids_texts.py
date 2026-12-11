@@ -132,7 +132,7 @@ SECTIONS = [
               'voor de winter.'),
         # (owner, 11 Dec) the owner's own photo: a nest in one of the nursery's rhododendrons, Wekerom, May (the birds unknown)
         ('fig', 'nest-wekerom', 'Nest met jonge vogels tussen de bladeren van een rhododendron',
-         'Een nest in een van onze rhododendrons. Wekerom, mei.'),
+         '<b>Een nest in een van onze rhododendrons.</b> Wekerom, mei.'),
         ('p', 'Kijk voor u snoeit eerst rustig tussen de takken. Een rhododendron is dicht en altijd groen; vogels bouwen er hun nest in, ook bij ons '
               'op het veld. Een nest dat in gebruik is, mag u niet verstoren: wacht dan met snoeien tot de jongen zijn uitgevlogen.'),
         ('sub', 'Een oude, kale struik verjongen'),
