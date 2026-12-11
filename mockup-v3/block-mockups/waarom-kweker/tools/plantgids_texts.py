@@ -130,6 +130,11 @@ SECTIONS = [
         ('p', 'Wilt u hem in vorm houden, snoei dan direct na de bloei, van eind mei tot begin juli. Daarna maakt de plant de bloemknoppen voor '
               'volgend jaar; wie later snoeit, knipt die weg. Snoei niet in de nazomer of de herfst: nieuwe scheuten worden dan niet op tijd hard '
               'voor de winter.'),
+        # (owner, 11 Dec) the owner's own photo: a nest in one of the nursery's rhododendrons, Wekerom, May (the birds unknown)
+        ('fig', 'nest-wekerom', 'Nest met jonge vogels tussen de bladeren van een rhododendron',
+         'Een nest in een van onze rhododendrons. Wekerom, mei.'),
+        ('p', 'Kijk voor u snoeit eerst rustig tussen de takken. Een rhododendron is dicht en altijd groen; vogels bouwen er hun nest in, ook bij ons '
+              'op het veld. Een nest dat in gebruik is, mag u niet verstoren: wacht dan met snoeien tot de jongen zijn uitgevlogen.'),
         ('sub', 'Een oude, kale struik verjongen'),
         ('p', 'Een rhododendron die onderin kaal is geworden, kunt u flink terugsnoeien. Het veiligst gaat dat in drie jaar: zaag elk jaar ongeveer '
               'een derde van de oudste takken laag af. Alles in één keer kan ook, vroeg in het voorjaar (half maart – begin april), tot 20–25&nbsp;cm '
@@ -144,8 +149,7 @@ SECTIONS = [
               'volgroeid heeft. Hoeveel planten en zakken substraat u nodig heeft, rekent u uit met de <a href="index.html#haag">calculator op de '
               'homepage</a>.'),
         ('p', 'Een haag knipt u na de bloei, het liefst met een snoeischaar per tak: een heggenschaar knipt door de grote bladeren, en die worden '
-              'bruin aan de randen. Kijk voordat u knipt of er vogels broeden: tot in de zomer nestelen vogels vaak in een haag, en een bezet nest mag '
-              'u niet verstoren.'),
+              'bruin aan de randen. Kijk ook hier eerst of er vogels broeden (zie <a href="#snoeien">Snoeien</a>).'),
     ]),
     ('winter', 'De winter', 'December–februari', [
         ('p', 'Onze rhododendrons zijn winterhard (zie <a href="#soorten">de zeven soorten</a>). Bij strenge vorst rollen de bladeren op en hangen '

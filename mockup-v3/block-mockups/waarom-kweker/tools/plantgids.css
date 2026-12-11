@@ -64,3 +64,13 @@
   /* the name stands above its bar: the month's cell reaches up behind the name too */
   .pg-cal li:not(.pg-mh) .pg-cb > u{margin-top:-33px}
 }
+
+/* (owner, 11 Dec) the guide's one photo, the owner's own: a nest in one of our rhododendrons. Upright 3:4; where the text
+   column is 560 px or wider it stands beside the text (at most 280 px), narrower it sits under the paragraph before it */
+.lg-ab{container-type:inline-size}
+.lg-ab::after{content:"";display:block;clear:both}
+.pg-fig{max-width:340px;margin:18px 0 0}
+.pg-fig img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:14px;background:#e9e8e2}
+.lg-ab .pg-fig + p{margin-top:10px}   /* the paragraph after the photo keeps the text's own 10 px step */
+.pg-fig figcaption{margin-top:8px;font-size:var(--t-small);line-height:1.45;color:var(--soft,#5f5e58)}
+@container (min-width:560px){ .pg-fig{float:right;width:42%;max-width:280px;margin:6px 0 14px 28px} }

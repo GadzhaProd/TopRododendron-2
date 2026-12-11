@@ -86,6 +86,11 @@ def block(b):
         return table(b[1], b[2], b[3])
     if kind == 'soorten':
         return soorten()
+    if kind == 'fig':   # a photo of ours, upright 3:4: beside the text where the column is wide enough, else under it
+        _, name, alt, cap = b
+        return (f'<figure class="pg-fig"><img src="img/{name}-lg.webp" srcset="img/{name}-sm.webp 576w, img/{name}-lg.webp 864w" '
+                f'sizes="(min-width:1024px) 340px, 92vw" width="864" height="1152" alt="{html.escape(alt, quote=True)}" loading="lazy">'
+                f'<figcaption>{cap}</figcaption></figure>')
     raise ValueError(kind)
 
 
