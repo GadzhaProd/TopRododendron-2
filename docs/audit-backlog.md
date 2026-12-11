@@ -26,6 +26,12 @@ Evidence labels from the review: strong (Baymard, NN/g, meta-analyses), medium, 
 
 > **Статус 07.12.2026** (сверка с макетом): пункты 5, 6, 8, 10, 11, 15, 17 и 19 закрыты этапом 1 плана исправлений (`docs/plan-verbeteringen.md`, статус 18.11), хотя ниже ещё значатся как open; 12 и 14 ждут фото и подтверждения фактов от владельца.
 
+**Status 11 Dec 2026 (full check against the owner's messages and docs/mockup-decisions.md):** this backlog is from November
+and is superseded by docs/mockup-decisions.md. Done or decided by the owner since: 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 13, 15, 16, 17
+(the item texts below keep their old status lines for history). Still open: 9 (an "incl. btw" line by the prices: optional,
+the owner confirms that prices include btw), 12 and 14 (the owner's photos and facts, in docs/anketa-vladelca.md),
+18 (code transfer).
+
 ## High priority
 
 1. Contact with Gert wherever it is promised: header (number on desktop, icon on phone), the advice reason in Waarom wij
@@ -93,15 +99,16 @@ Evidence labels from the review: strong (Baymard, NN/g, meta-analyses), medium, 
 11. Cart in the header on desktop and phone, a phone icon on phone. Status: open.
 12. Photo proof: the root ball in Waarom wij; a real 40–60 cm plant to scale on the product page. Status: waiting for
     owner (photos).
-13. Footer and legal: address, KvK, BTW, conditions, payment, returns (returns need a legal check). Status: open (most
-    data exists; BTW number, payment and returns from the owner).
+13. Footer and legal: address, KvK, BTW, conditions, payment, returns (returns need a legal check). Status (11 Dec): done in
+    the mockup (footer 4: logo, contacts, addresses, KvK 82480273, hours, menu, service links incl. Algemene voorwaarden,
+    Annuleren en bedenktijd, Privacy, the ways of paying). Open for the live site: BTW number (owner), the lawyer's check.
 14. Fact checks: "veenrijke bodem"; "10.000 planten op voorraad" vs "op ons veld"; the delivery area. Status: waiting
-    for owner.
+    for owner (in docs/anketa-vladelca.md, section 3, since 11 Dec).
 
 ## Low priority
 
 15. Quieter headings: H2 44–48 px, the founder's name about 48 px. Status: open.
-16. Remove the pink spots and simplify the gradients. Status: open.
+16. Remove the pink spots and simplify the gradients. Status: closed (11 Dec): the owner approved the current fields (the facts card, the house card) later; nothing to do.
 17. "Bekijk alle planten" → "Alle maten en prijzen", and repeat the link under the grid. Status: open.
 18. The headline word animation in the production code: static or very short. Status: open (code transfer).
 19. Hero photo alt text: "Ons rhododendronveld in Otterlo". Status: open.
