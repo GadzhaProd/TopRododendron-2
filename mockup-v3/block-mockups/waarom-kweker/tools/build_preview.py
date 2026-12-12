@@ -24,7 +24,8 @@ if VARIANT:
 PAGES = ['index.html', 'assortiment.html', 'soort-nova-zembla.html', 'soort-catawbiense-grandiflorum.html',
          'soort-cunninghams-white.html', 'soort-catawbiense-boursault.html', 'soort-roseum-elegans.html',
          'soort-ponticum.html', 'soort-ponticum-roseum.html', 'substraat.html', 'bestellen.html',
-         'bestellen-bedankt.html', 'garantie.html', 'groothandel.html', 'voorwaarden.html', 'privacy.html', 'plantgids.html']
+         'bestellen-bedankt.html', 'garantie.html', 'groothandel.html', 'voorwaarden.html', 'privacy.html', 'plantgids.html',
+         'annuleren.html']
 IMG = re.compile(r'img/[\w./-]+?\.(?:webp|jpg|png|svg)')
 MIME = {'webp': 'image/webp', 'jpg': 'image/jpeg', 'png': 'image/png', 'svg': 'image/svg+xml'}
 # (old, new, how many times on a page that has it)

@@ -97,7 +97,7 @@ def parts(home):
                '<li><a href="garantie.html">Aangroeigarantie</a></li>'
                f'<li><a href="{h}#hoe">Hoe bestellen</a></li>'
                '<li><a href="/voorwaarden" data-page="Algemene voorwaarden">Algemene voorwaarden</a></li>'
-               '<li><a href="voorwaarden.html#bedenktijd">Annuleren en bedenktijd</a></li>'   # (owner, 7 Dec: no separate cancellation page)
+               '<li><a href="annuleren.html">Koop ongedaan maken</a></li>'   # (owner, 12 Dec: the withdrawal function after all, a small link here; 7 Dec it was dropped)
                '<li><a href="/privacy" data-page="Privacy">Privacy</a></li></ul></nav>')
     # both places together (owner, 23 Nov: the field and the office were in two columns, one at the top, one at the bottom):
     # the field (visits and pick-up) and the office, then the field's hours

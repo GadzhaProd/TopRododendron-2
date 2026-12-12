@@ -1,4 +1,5 @@
-# NOT BUILT (owner, 7 Dec: "давай уберем эту страницу"); kept in case the lawyer asks for it.
+# Dropped 7 Dec (owner: "давай уберем эту страницу"), back 12 Dec (owner: "давай тогда вариант один": the law asks for it while
+# substrate is sold online to private buyers; a small link in the footer, nothing on the homepage).
 # Mockup tool (not site code): annuleren.html, "Koop ongedaan maken", the withdrawal function a web shop must have since
 # 19 June 2026 (owner, 7 Dec: "Да, делай так"). Living plants have no withdrawal right after delivery (BW 6:230p, onder f;
 # the European Commission's guidance 2021/C 525/01, 5.11.3; to be confirmed by the lawyer), but cancelling costs nothing
@@ -55,7 +56,7 @@ S1 = ('<form class="an-step an-s1" novalidate aria-labelledby="h-s1"><h2 id="h-s
       + field('email', 'E-mailadres', 'email', auto='email', hint='Waarmee u bestelde.')
       + '</div><fieldset class="an-what"><legend>Wat wilt u annuleren?</legend><div class="an-tiles">'
       + tile('heel', 'De hele bestelling', True) + tile('deel', 'Een deel') + '</div></fieldset>'
-      '<div class="an-f an-deel" data-deel hidden><label for="deel">Welke planten of zakken?</label>'
+      '<div class="an-f an-deel" data-deel hidden><label for="deel">Welke planten of hoeveel substraat?</label>'
       '<textarea id="deel" name="deel" rows="3" aria-describedby="e-deel" placeholder="Bijvoorbeeld: 2 × Nova Zembla, 80–100 cm"></textarea>'
       '<p class="an-err" id="e-deel" aria-live="polite"></p></div>'
       '<div class="an-do"><button class="an-pill" type="submit">Verder</button></div></form>')
@@ -78,7 +79,7 @@ S3 = ('<div class="an-step an-s3" hidden><h2 id="h-s3" tabindex="-1">Ontvangen.<
       + '<p class="an-mock">Dit is een voorbeeld: er is niets verstuurd.</p></div>')
 HOW = ('<aside class="an-how" aria-labelledby="h-how"><h2 id="h-how">Zo werkt het.</h2><dl>'
        '<div><dt>Planten</dt><dd>Kosteloos annuleren kan tot wij rooien, vlak voor de afgesproken dag. Na de levering geldt voor levende planten geen bedenktijd.</dd></div>'
-       '<div><dt>Substraat</dt><dd>14 dagen bedenktijd na ontvangst. U brengt het terug naar de kwekerij in Wekerom.</dd></div>'
+       '<div><dt>Substraat</dt><dd>14 dagen bedenktijd na ontvangst. U brengt het op eigen kosten terug naar de kwekerij in Wekerom.</dd></div>'
        '<div><dt>Terugbetalen</dt><dd>Heeft u al betaald, dan krijgt u uw geld binnen 14 dagen terug.</dd></div></dl>'
        '<p><a href="voorwaarden.html#bedenktijd">Alles over annuleren en bedenktijd</a></p>'
        f'<p>Liever persoonlijk? Bel {TEL} of stuur een {WA}.</p></aside>')
@@ -100,7 +101,7 @@ function err(el,t){var e=document.getElementById('e-'+el.name);e.textContent=t;i
 function check(){var ok=true,first=null;
  [[q('nr'),q('nr').value.trim()?'':'Vul uw bestelnummer in.'],
   [q('email'),!q('email').value.trim()?'Vul uw e-mailadres in.':/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(q('email').value.trim())?'':'Vul een geldig e-mailadres in.'],
-  [q('deel'),wat()==='deel'&&!q('deel').value.trim()?'Schrijf welke planten of zakken u wilt annuleren.':'']
+  [q('deel'),wat()==='deel'&&!q('deel').value.trim()?'Schrijf welke planten of hoeveel substraat u wilt annuleren.':'']
  ].forEach(function(x){if(!err(x[0],x[1])){ok=false;if(!first)first=x[0]}});
  if(first)first.focus();return ok}
 [q('nr'),q('email'),q('deel')].forEach(function(el){el.addEventListener('input',function(){if(el.getAttribute('aria-invalid'))err(el,'')})});

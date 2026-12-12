@@ -270,7 +270,7 @@ HQ = [
      '<a href="garantie.html">aangroeigarantie</a>.'),
     ('Kan ik mijn bestelling nog annuleren?',
      'Ja, kosteloos, tot wij rooien, vlak voor de afgesproken dag; helemaal of voor een deel. Na de levering geldt voor planten geen '
-     'bedenktijd: het zijn levende planten. Zie de <a href="voorwaarden.html#bedenktijd">voorwaarden</a>.'),
+     'bedenktijd: het zijn levende planten. Annuleren doet u via <a href="annuleren.html">Koop ongedaan maken</a>, per e-mail of telefonisch.'),
 ]
 _qs = [f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in HQ]
 HQ_HTML = ('<section class="hq" id="vragen" aria-labelledby="h-vragen"><div class="in"><h2 id="h-vragen">Veelgestelde vragen.</h2>'

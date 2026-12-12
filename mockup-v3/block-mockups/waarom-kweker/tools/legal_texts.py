@@ -58,11 +58,11 @@ VOORWAARDEN = [
     ]),
     # (owner, 7 Dec: "Да, делай так") plants: cancelling costs nothing until they are dug; after delivery living plants have no
     # withdrawal right (BW 6:230p, onder f; the European Commission's guidance 2021/C 525/01, 5.11.3); to be confirmed by
-    # the lawyer. Substrate keeps its 14 days (the law); the separate cancellation page was removed (owner, 7 Dec), see
-    # docs/bestellen-besluiten-2026-11-29.md §5 for the risk.
+    # the lawyer. Substrate keeps its 14 days (the law), so the site needs the withdrawal function: annuleren.html (removed
+    # 7 Dec, back 12 Dec at the owner's word, as a small footer link), see docs/bestellen-besluiten-2026-11-29.md §5.
     ('bedenktijd', 'Annuleren en bedenktijd', [
         'Wij rooien uw planten vlak voor de afgesproken dag. Tot dat moment kunt u uw bestelling kosteloos annuleren, '
-        f'helemaal of voor een deel. Laat het ons zo vroeg mogelijk weten, per e-mail ({MAIL}), per WhatsApp of telefonisch.',
+        f'helemaal of voor een deel. Laat het ons zo vroeg mogelijk weten: via <a href="annuleren.html">Koop ongedaan maken</a>, per e-mail ({MAIL}), per WhatsApp of telefonisch.',
         'Planten zijn levend en gaan zonder goede verzorging snel achteruit. Daarom geldt voor planten geen bedenktijd '
         '(artikel 6:230p, onder f, van het Burgerlijk Wetboek): na de levering kunt u de koop van planten niet zonder '
         'opgave van reden ongedaan maken. Is er iets mis met een plant, dan gelden uw wettelijke rechten en de aangroeigarantie '
