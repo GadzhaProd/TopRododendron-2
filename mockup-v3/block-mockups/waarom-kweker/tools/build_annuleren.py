@@ -114,7 +114,7 @@ f.addEventListener('submit',function(e){e.preventDefault();if(!check())return;
 s2.querySelector('[data-back]').addEventListener('click',function(){show(s2,f)});
 s2.querySelector('[data-confirm]').addEventListener('click',function(){var d=new Date();
  V.when=d.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' om '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
- fill();show(s2,s3)});
+ fill();m.classList.add('an-done');show(s2,s3)});
 })();</script>'''
 head = re.sub(r'<title>[^<]*</title>', '<title>Koop ongedaan maken | Top Rhododendrons</title><meta name="description" content="'
               + html.escape('Toch anders besloten? Annuleer uw bestelling bij Top Rhododendrons, helemaal of voor een deel. '
