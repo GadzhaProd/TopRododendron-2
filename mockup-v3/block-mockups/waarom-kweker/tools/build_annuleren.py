@@ -51,7 +51,7 @@ def tile(v, label, checked=False):
             f'<span><i class="an-dot" aria-hidden="true"></i>{label}</span></label>')
 
 
-S1 = ('<form class="an-step an-s1" novalidate aria-labelledby="h-s1"><h2 id="h-s1">Uw bestelling.</h2><div class="an-fs">'
+S1 = ('<form class="an-step an-s1" novalidate aria-labelledby="h-s1"><p class="an-no">Stap 1 van 2</p><h2 id="h-s1">Uw bestelling.</h2><div class="an-fs">'
       + field('nr', 'Bestelnummer', auto='off', hint='Staat in uw orderbevestiging, bijvoorbeeld TR-10423.', extra=' autocapitalize="characters" spellcheck="false"')
       + field('email', 'E-mailadres', 'email', auto='email', hint='Waarmee u bestelde.')
       + '</div><fieldset class="an-what"><legend>Wat wilt u annuleren?</legend><div class="an-tiles">'
@@ -60,7 +60,7 @@ S1 = ('<form class="an-step an-s1" novalidate aria-labelledby="h-s1"><h2 id="h-s
       '<textarea id="deel" name="deel" rows="3" aria-describedby="e-deel" placeholder="Bijvoorbeeld: 2 × Nova Zembla, 80–100 cm"></textarea>'
       '<p class="an-err" id="e-deel" aria-live="polite"></p></div>'
       '<div class="an-do"><button class="an-pill" type="submit">Verder</button></div></form>')
-S2 = ('<div class="an-step an-s2" hidden><h2 id="h-s2" tabindex="-1">Klopt dit?</h2>'
+S2 = ('<div class="an-step an-s2" hidden><p class="an-no">Stap 2 van 2</p><h2 id="h-s2" tabindex="-1">Klopt dit?</h2>'
       '<dl class="an-sum"><div><dt>Bestelnummer</dt><dd data-v="nr"></dd></div><div><dt>E-mailadres</dt><dd data-v="email"></dd></div>'
       '<div><dt>U annuleert</dt><dd data-v="wat"></dd></div></dl>'
       '<div class="an-do"><button class="an-pill" type="button" data-confirm>Bevestig annulering</button>'

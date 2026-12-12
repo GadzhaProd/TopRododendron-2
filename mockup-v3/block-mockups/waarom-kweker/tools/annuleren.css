@@ -74,3 +74,32 @@
 .an-how p{margin-top:12px;font-size:var(--t-small);line-height:1.6;color:var(--color-fg-2,#45443f)}
 .an-how a{font-weight:600;color:var(--color-fg,#141413)}
 .an-how .an-tel{white-space:nowrap}
+
+/* (owner, 12 Dec: "оформи левую часть тоже как-то красиво … белые пилюли не смотрятся … по-колхозному") the form in a card of
+   its own: a light paper sheet with a soft shadow (as the e-mail sheet), beside the moss card with the rules; a quiet step line
+   above the heading; filled fields without a hard outline; the choice as the variety pages' tiles (paper, the moss-and-sand
+   field and a tick when chosen); the button the variety pages' full pill */
+.an-flow{padding:clamp(22px,3vw,38px);border-radius:24px;background:#fbfaf7;
+  box-shadow:0 0 0 1px rgba(63,74,55,.08),0 2px 4px rgba(63,74,55,.04),0 34px 64px -46px rgba(63,74,55,.4)}
+.an-how{border-radius:24px}
+.an-step{max-width:none}
+.an-no{margin:0 0 6px;font-size:var(--t-small);line-height:1.4;font-weight:600;letter-spacing:.01em;color:var(--soft,#5f5e58)}
+.an-f input,.an-f textarea{min-height:50px;border-color:transparent;background:#f1f0ea}
+.an-f input:hover,.an-f textarea:hover{background:#eeede6}
+.an-f input:focus,.an-f textarea:focus{border-color:#3f4a37;background:#fff;box-shadow:0 0 0 3px rgba(63,74,55,.12)}
+.an-f [aria-invalid="true"]{border-color:var(--an-err);background:#fff}
+.an-tiles{gap:8px}
+.an-tiles label > span{justify-content:space-between;min-height:52px;padding:12px 18px;border-radius:14px;background:#f1f0ea;box-shadow:none;font-weight:500}
+.an-tiles label:hover > span{background:#eeede6}
+.an-tiles .an-dot{display:none}
+.an-tiles input:checked + span{box-shadow:none;background:radial-gradient(ellipse 70% 130% at 4% 40%,#c3cfae 0%,transparent 70%),radial-gradient(ellipse 60% 130% at 100% 70%,#eae1bf 0%,transparent 72%),#e4e9d8}
+.an-tiles input:checked + span::after{content:"";flex:none;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%233f4a37' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E") center/contain no-repeat}
+.an-do{flex-direction:column;align-items:stretch;gap:14px;margin-top:28px}
+.an-pill{width:100%;height:54px}
+.an-back{align-self:center}
+.an-sum > div:first-child{border-top:0}
+.an-mail{box-shadow:0 0 0 1px rgba(63,74,55,.1)}
+/* the two cards side by side without a hole between them: the form takes the room, the rules card keeps its width */
+@media (min-width:1024px){ .an-grid{grid-template-columns:minmax(0,1fr) minmax(0,380px);justify-content:stretch;column-gap:clamp(28px,3vw,44px)} }
+/* on the phone the two choices one under the other: side by side "De hele bestelling" broke over two lines */
+@media (max-width:479.98px){ .an-tiles{grid-template-columns:minmax(0,1fr)} }
