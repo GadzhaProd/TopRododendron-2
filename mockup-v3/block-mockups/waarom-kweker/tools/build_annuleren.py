@@ -82,12 +82,14 @@ S3 = ('<div class="an-step an-s3" hidden><h2 id="h-s3" tabindex="-1">Ontvangen.<
 HOW = ('<aside class="an-how" aria-labelledby="h-how">'
        '<h2 id="h-how">Zo werkt het.</h2><ol class="tl"><li><h3>Tot het rooien</h3><p><b>Planten</b> annuleert u kosteloos, de hele bestelling of een deel. Wij rooien vlak voor de afgesproken dag.</p></li><li><h3>Na de levering</h3><p><b>Planten</b> hebben geen bedenktijd: het zijn levende planten. De aangroeigarantie van 3&nbsp;maanden blijft gelden.</p></li><li><h3>Tot 14 dagen na ontvangst</h3><p><b>Substraat</b> mag terug. U brengt het op eigen kosten naar de kwekerij in Wekerom.</p></li><li><h3>Binnen 14 dagen na uw melding</h3><p><b>Uw geld terug,</b> als u al betaald had. Bij substraat mogen wij wachten tot het terug is.</p></li></ol><div class="tl-end"><p class="tl-more"><a href="voorwaarden.html#bedenktijd">Alles over annuleren en bedenktijd</a></p><p class="tl-contact"><span>Liever persoonlijk?</span> Bel <a class="an-tel" href="tel:+31620104312">06&nbsp;20&nbsp;10&nbsp;43&nbsp;12</a> of stuur een <a href="https://wa.me/31620297849">WhatsApp</a>.</p></div>'
        '</aside>')
+# one grid for the whole page (owner, 12 Dec: "подтяни текст, выровняй"): the title and the form on the left, the rules
+# beside both from the title down, so no empty corner above them; on the phone: title, form, rules
 MAIN = ('<main id="main" tabindex="-1" class="lg an">'
-        '<section class="lg-head" aria-labelledby="h-lg"><div class="in">'
-        '<nav class="lg-crumb" aria-label="Kruimelpad"><a href="index.html">Home</a><span aria-hidden="true">›</span><span aria-current="page">Koop ongedaan maken</span></nav>'
+        '<section class="lg-head" aria-labelledby="h-lg"><div class="in an-grid">'
+        '<div class="an-intro"><nav class="lg-crumb" aria-label="Kruimelpad"><a href="index.html">Home</a><span aria-hidden="true">›</span><span aria-current="page">Koop ongedaan maken</span></nav>'
         '<h1 id="h-lg">Koop ongedaan maken.</h1><p class="lg-lead">Toch anders besloten? Hier annuleert u uw bestelling, helemaal of voor een deel. '
-        'U krijgt meteen een bevestiging per e-mail.</p></div></section>'
-        '<section class="lg-body" aria-label="Annuleren"><div class="in an-grid"><div class="an-flow">' + S1 + S2 + S3 + '</div>' + HOW + '</div></section></main>')
+        'U krijgt meteen een bevestiging per e-mail.</p></div>'
+        '<div class="an-flow">' + S1 + S2 + S3 + '</div>' + HOW + '</div></section></main>')
 # the steps: the order (validated as in the checkout), "Klopt dit?", and on "Bevestig annulering" the moment it was received
 JS = r'''<script id="annuleren-js">(function(){var m=document.querySelector('.an');if(!m)return;
 var f=m.querySelector('.an-s1'),s2=m.querySelector('.an-s2'),s3=m.querySelector('.an-s3'),deel=m.querySelector('[data-deel]'),V={};

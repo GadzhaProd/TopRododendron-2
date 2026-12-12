@@ -153,3 +153,15 @@
   box-shadow:inset 0 0 0 1px rgba(63,74,55,.18)}
 .an-how .tl li:not(:last-child)::after{left:calc((var(--tl-dot) - 2px) / 2);top:24px;bottom:-2px;width:2px;border-radius:2px;
   background:linear-gradient(var(--c),var(--n));opacity:.75}
+
+/* (owner, 12 Dec: "подтяни текст, выровняй по нормальному") one grid: the title and the form on the left; the rules from the
+   title's line down on the right, so the corner above them is no longer empty. The form keeps its distance from the lead */
+.an-grid{row-gap:0}
+.an .an-flow{margin-top:clamp(26px,3vw,44px)}
+.an .an-how{margin-top:clamp(36px,4vw,48px)}
+@media (min-width:1024px){
+  .an-grid{grid-template-columns:minmax(0,1fr) minmax(0,380px);grid-template-rows:auto auto;align-items:start}
+  .an-intro{grid-column:1;grid-row:1}
+  .an .an-flow{grid-column:1;grid-row:2}
+  .an .an-how{grid-column:2;grid-row:1 / span 2;margin-top:0;padding-top:var(--an-crumb,40px);position:static}
+}
