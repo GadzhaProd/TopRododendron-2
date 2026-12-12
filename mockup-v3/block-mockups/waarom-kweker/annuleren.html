@@ -1866,7 +1866,7 @@ html.fz-js .fz6 .fz-word.is-in text{stroke-dashoffset:0}
 .an-f [aria-invalid="true"]{border-color:var(--an-err);background:#fff}
 .an-tiles{gap:8px}
 .an-tiles label > span{justify-content:space-between;min-height:52px;padding:12px 18px;border-radius:14px;background:#f1f0ea;box-shadow:none;font-weight:500}
-.an-tiles label:hover > span{background:#eeede6}
+.an-tiles label:hover > input:not(:checked) + span{background:#eeede6}   /* hover only on the tile not chosen: it took the chosen tile's field away */
 .an-tiles .an-dot{display:none}
 .an-tiles input:checked + span{box-shadow:none;background:radial-gradient(ellipse 70% 130% at 4% 40%,#c3cfae 0%,transparent 70%),radial-gradient(ellipse 60% 130% at 100% 70%,#eae1bf 0%,transparent 72%),#e4e9d8}
 .an-tiles input:checked + span::after{content:"";flex:none;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%233f4a37' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -2177,7 +2177,20 @@ bs.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute(
   window.addEventListener('load', rows);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(rows);
 })();
-</script><script id="planttijd-js">(function(){var s=document.getElementById("planttijd");if(!s)return;var m=new Date().getMonth()+1,N=["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"],t=m>=11||m<=2?"planten kan, zolang de grond niet bevroren is.":m===3?"het beste moment om te planten.":m===4?"het beste moment om te planten. Cunningham’s White bloeit al.":m<=6?"de rhododendrons bloeien. Planten kan ook nu.":m<=8?"planten kan; geef bij droog weer ruim water.":"het beste moment om te planten.";var p=s.querySelector(".jr-now");p.innerHTML="<b>Nu, in "+N[m-1]+":</b> "+t;p.hidden=false;[].forEach.call(s.querySelectorAll(".jr-b > u"),function(u){u.style.gridColumn=m;u.hidden=false});var b=s.querySelectorAll(".jr-mh .jr-b > b")[m-1];if(b)b.className="now"})();</script><script id="annuleren-js">(function(){var m=document.querySelector('.an');if(!m)return;
+</script><script id="planttijd-js">(function(){var s=document.getElementById("planttijd");if(!s)return;var m=new Date().getMonth()+1,N=["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"],t=m>=11||m<=2?"planten kan, zolang de grond niet bevroren is.":m===3?"het beste moment om te planten.":m===4?"het beste moment om te planten. Cunningham’s White bloeit al.":m<=6?"de rhododendrons bloeien. Planten kan ook nu.":m<=8?"planten kan; geef bij droog weer ruim water.":"het beste moment om te planten.";var p=s.querySelector(".jr-now");p.innerHTML="<b>Nu, in "+N[m-1]+":</b> "+t;p.hidden=false;[].forEach.call(s.querySelectorAll(".jr-b > u"),function(u){u.style.gridColumn=m;u.hidden=false});var b=s.querySelectorAll(".jr-mh .jr-b > b")[m-1];if(b)b.className="now"})();</script><script id="font-tune">(function(){
+function tune(root){var els=(root||document.body).querySelectorAll('*');
+ for(var i=0;i<els.length;i++){var el=els[i];if(el.closest('svg'))continue;
+  var own=false;for(var c=el.firstChild;c;c=c.nextSibling){if(c.nodeType===3&&c.textContent.trim()){own=true;break}}
+  if(!own&&el.tagName!=='INPUT'&&el.tagName!=='BUTTON')continue;
+  var cs=getComputedStyle(el),fam=cs.fontFamily.split(',')[0];if(/Newsreader|mono/i.test(fam))continue;
+  var fs=parseFloat(cs.fontSize),w=+cs.fontWeight,ls=parseFloat(cs.letterSpacing)||0;
+  if(!el.closest('.cd-q'))el.style.fontVariantNumeric='normal';
+  if(fs>=22&&ls/fs<-0.025)el.style.letterSpacing='-.02em';
+  if(w===600)el.style.fontWeight=650;
+  if(fs<=14.5&&w===400)el.style.fontWeight=430;
+  if(fs<22&&ls<0)el.style.letterSpacing='-.005em'}}
+tune();var t=0;new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=0;tune()},80)}).observe(document.body,{childList:true,subtree:true});
+})();</script><script id="annuleren-js">(function(){var m=document.querySelector('.an');if(!m)return;
 var f=m.querySelector('.an-s1'),s2=m.querySelector('.an-s2'),s3=m.querySelector('.an-s3'),deel=m.querySelector('[data-deel]'),V={};
 function q(n){return f.elements[n]}
 var pre=/[?&]nr=([^&#]*)/.exec(location.search);if(pre)q('nr').value=decodeURIComponent(pre[1]).toUpperCase();
@@ -2201,17 +2214,4 @@ s2.querySelector('[data-back]').addEventListener('click',function(){show(s2,f)})
 s2.querySelector('[data-confirm]').addEventListener('click',function(){var d=new Date();
  V.when=d.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' om '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
  fill();show(s2,s3)});
-})();</script><script id="font-tune">(function(){
-function tune(root){var els=(root||document.body).querySelectorAll('*');
- for(var i=0;i<els.length;i++){var el=els[i];if(el.closest('svg'))continue;
-  var own=false;for(var c=el.firstChild;c;c=c.nextSibling){if(c.nodeType===3&&c.textContent.trim()){own=true;break}}
-  if(!own&&el.tagName!=='INPUT'&&el.tagName!=='BUTTON')continue;
-  var cs=getComputedStyle(el),fam=cs.fontFamily.split(',')[0];if(/Newsreader|mono/i.test(fam))continue;
-  var fs=parseFloat(cs.fontSize),w=+cs.fontWeight,ls=parseFloat(cs.letterSpacing)||0;
-  if(!el.closest('.cd-q'))el.style.fontVariantNumeric='normal';
-  if(fs>=22&&ls/fs<-0.025)el.style.letterSpacing='-.02em';
-  if(w===600)el.style.fontWeight=650;
-  if(fs<=14.5&&w===400)el.style.fontWeight=430;
-  if(fs<22&&ls<0)el.style.letterSpacing='-.005em'}}
-tune();var t=0;new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=0;tune()},80)}).observe(document.body,{childList:true,subtree:true});
 })();</script></body></html>
