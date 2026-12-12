@@ -103,3 +103,17 @@
 @media (min-width:1024px){ .an-grid{grid-template-columns:minmax(0,1fr) minmax(0,380px);justify-content:stretch;column-gap:clamp(28px,3vw,44px)} }
 /* on the phone the two choices one under the other: side by side "De hele bestelling" broke over two lines */
 @media (max-width:479.98px){ .an-tiles{grid-template-columns:minmax(0,1fr)} }
+/* (owner, 12 Dec: "не сильно нравится белая карточка"; of two looks he chose A) the form in the house card: the moss-and-sand
+   field of the facts card (without its pink spot), the fields and tiles in translucent white, the chosen tile white with a
+   dark hairline and the tick, "Verder" in dark moss; the rules beside it as plain text, so the page has one card */
+.an-flow{background:radial-gradient(75% 38% at 50% -4%,#e4e9d8 0%,transparent 70%),radial-gradient(78% 50% at -6% 46%,#adbb98 0%,transparent 68%),radial-gradient(46% 32% at 30% 100%,#c2cca9 0%,transparent 68%),radial-gradient(120% 34% at 50% 104%,#eae1bf 0%,transparent 72%),radial-gradient(52% 34% at 102% 102%,#e0d7ad 0%,transparent 70%),linear-gradient(#dee4d1 0%,#ebece3 46%,#ede8d4 100%);box-shadow:none}
+.an-f input,.an-f textarea{background:rgba(255,255,255,.7)}
+.an-f input:hover,.an-f textarea:hover{background:rgba(255,255,255,.85)}
+.an-tiles label > span{background:rgba(255,255,255,.5)}
+.an-tiles label:hover > input:not(:checked) + span{background:rgba(255,255,255,.7)}
+.an-tiles input:checked + span{background:#fff;box-shadow:inset 0 0 0 1.5px #3f4a37}
+.an-no{color:#4f5a45}
+.an-pill{background:#3f4a37;color:#fff;box-shadow:none}
+.an-pill:hover{background:#343e2d;box-shadow:0 10px 26px -12px rgba(47,56,41,.6)}
+.an-how{background:none;box-shadow:none;padding:clamp(22px,3vw,38px) 0 0}
+.an-mail{background:rgba(255,255,255,.75)}
