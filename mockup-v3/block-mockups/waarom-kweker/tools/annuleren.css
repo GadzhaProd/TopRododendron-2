@@ -195,3 +195,9 @@
   .an .an-how .tl{margin-bottom:26px}
   .an .an-how .tl-end{margin-top:auto}
 }
+/* (owner, 12 Dec, marked screenshot: "опусти текст ниже") no empty band above the terms link: the room is shared out between
+   the moments, the line simply runs longer from dot to dot */
+@media (min-width:1024px){
+  .an .an-how .tl{flex:1 0 auto;display:flex;flex-direction:column}
+  .an .an-how .tl li:not(:last-child){flex:1 0 auto}
+}
