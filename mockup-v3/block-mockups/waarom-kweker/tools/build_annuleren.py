@@ -77,12 +77,11 @@ S3 = ('<div class="an-step an-s3" hidden><h2 id="h-s3" tabindex="-1">Ontvangen.<
       '<p>Uw annulering is ontvangen op <b data-v="when"></b>. Wij hebben een bevestiging gestuurd naar <b data-v="email"></b>.</p>'
       '<p>Heeft u al betaald, dan betalen wij u binnen 14 dagen terug.</p>' + MAIL
       + '<p class="an-mock">Dit is een voorbeeld: er is niets verstuurd.</p></div>')
-HOW = ('<aside class="an-how" aria-labelledby="h-how"><h2 id="h-how">Zo werkt het.</h2><dl>'
-       '<div><dt>Planten</dt><dd>Kosteloos annuleren kan tot wij rooien, vlak voor de afgesproken dag. Na de levering geldt voor levende planten geen bedenktijd.</dd></div>'
-       '<div><dt>Substraat</dt><dd>14 dagen bedenktijd na ontvangst. U brengt het op eigen kosten terug naar de kwekerij in Wekerom.</dd></div>'
-       '<div><dt>Terugbetalen</dt><dd>Heeft u al betaald, dan krijgt u uw geld binnen 14 dagen terug.</dd></div></dl>'
-       '<p><a href="voorwaarden.html#bedenktijd">Alles over annuleren en bedenktijd</a></p>'
-       f'<p>Liever persoonlijk? Bel {TEL} of stuur een {WA}.</p></aside>')
+# the rules as four moments on a line (owner, 12 Dec: the timeline; designed by an independent review, the line and the dots
+# in the brand's sage-to-sand at the owner's word); "rooien" is about plants only, substrate has its own 14 days
+HOW = ('<aside class="an-how" aria-labelledby="h-how">'
+       '<h2 id="h-how">Zo werkt het.</h2><ol class="tl"><li><h3>Tot het rooien</h3><p><b>Planten</b> annuleert u kosteloos, de hele bestelling of een deel. Wij rooien vlak voor de afgesproken dag.</p></li><li><h3>Na de levering</h3><p><b>Planten</b> hebben geen bedenktijd: het zijn levende planten. De aangroeigarantie van 3&nbsp;maanden blijft gelden.</p></li><li><h3>Tot 14 dagen na ontvangst</h3><p><b>Substraat</b> mag terug. U brengt het op eigen kosten naar de kwekerij in Wekerom.</p></li><li><h3>Binnen 14 dagen na uw melding</h3><p><b>Uw geld terug,</b> als u al betaald had. Bij substraat mogen wij wachten tot het terug is.</p></li></ol><div class="tl-end"><p class="tl-more"><a href="voorwaarden.html#bedenktijd">Alles over annuleren en bedenktijd</a></p><p class="tl-contact"><span>Liever persoonlijk?</span> Bel <a class="an-tel" href="tel:+31620104312">06&nbsp;20&nbsp;10&nbsp;43&nbsp;12</a> of stuur een <a href="https://wa.me/31620297849">WhatsApp</a>.</p></div>'
+       '</aside>')
 MAIN = ('<main id="main" tabindex="-1" class="lg an">'
         '<section class="lg-head" aria-labelledby="h-lg"><div class="in">'
         '<nav class="lg-crumb" aria-label="Kruimelpad"><a href="index.html">Home</a><span aria-hidden="true">›</span><span aria-current="page">Koop ongedaan maken</span></nav>'
