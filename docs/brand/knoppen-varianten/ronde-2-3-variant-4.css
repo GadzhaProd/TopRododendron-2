@@ -1,0 +1,103 @@
+/* Top Rhododendrons — primary action button, round 2, variant 4
+   Schemer — deep moss pill with a cool sage and blossom-rose glow (no gold), drifting on hover
+   Only background / box-shadow / colour are touched; size, radius and type stay as in the pages.
+   !important is needed because the pages' own rules (header button, :hover) use it or are more specific. */
+.hb-in > a,
+.mm-acts a.mm-cta,
+.som .so-add,
+.som .so-bar .so-add,
+.sx .sx-add,
+.bs-pill,
+.gh-btn,
+.cd-btn,
+.an .an-pill{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .45 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg,rgba(243,230,228,.12) 0%,rgba(243,230,228,.03) 40%,rgba(243,230,228,0) 58%,rgba(18,24,14,.22) 100%),
+    radial-gradient(ellipse 28% 150% at 78% 112%,rgba(236,190,186,.34) 0%,rgba(236,190,186,.13) 46%,transparent 76%),
+    radial-gradient(ellipse 34% 160% at 14% -6%,rgba(173,187,152,.42) 0%,rgba(173,187,152,.16) 46%,transparent 78%),
+    radial-gradient(ellipse 40% 170% at 50% 50%,rgba(34,42,28,.55) 0%,transparent 76%) !important;
+  background-color:#3a4532 !important;
+  background-size:120px 120px,100% 100%,170% 100%,160% 100%,100% 100% !important;
+  background-position:0 0,0 0,100% 0,0% 0,0 0 !important;
+  background-repeat:repeat,no-repeat,no-repeat,no-repeat,no-repeat !important;
+  border-color:transparent !important;
+  color:#fbfaf3 !important;
+  text-shadow:0 1px 1px rgba(24,30,19,.45);
+  box-shadow:inset 0 1px 0 rgba(243,230,228,.26),inset 0 0 0 1px rgba(243,230,228,.09),inset 0 -1px 0 rgba(18,24,14,.35),0 1px 2px rgba(40,48,34,.25),0 12px 24px -14px rgba(40,48,34,.8) !important;
+  filter:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.hb-in > a:hover,
+.mm-acts a.mm-cta:hover,
+.som .so-add:hover,
+.som .so-bar .so-add:hover,
+.sx .sx-add:hover,
+.bs-pill:hover,
+.gh-btn:hover,
+.cd-btn:hover,
+.an .an-pill:hover{
+  background-position:0 0,0 0,30% 0,60% 0,0 0 !important;
+  box-shadow:inset 0 1px 0 rgba(243,230,228,.34),inset 0 0 0 1px rgba(243,230,228,.13),inset 0 -1px 0 rgba(18,24,14,.35),0 1px 2px rgba(40,48,34,.28),0 16px 28px -14px rgba(40,48,34,.9) !important;
+  opacity:1 !important;
+}
+.hb-in > a:active,
+.mm-acts a.mm-cta:active,
+.som .so-add:active,
+.som .so-bar .so-add:active,
+.sx .sx-add:active,
+.bs-pill:active,
+.gh-btn:active,
+.cd-btn:active,
+.an .an-pill:active{
+  filter:brightness(.95) !important;
+  box-shadow:inset 0 2px 6px rgba(16,20,12,.5),inset 0 0 0 1px rgba(243,230,228,.06) !important;
+}
+.hb-in > a:focus-visible,
+.mm-acts a.mm-cta:focus-visible,
+.som .so-add:focus-visible,
+.som .so-bar .so-add:focus-visible,
+.sx .sx-add:focus-visible,
+.bs-pill:focus-visible,
+.gh-btn:focus-visible,
+.cd-btn:focus-visible,
+.an .an-pill:focus-visible{
+  outline:2px solid #3f4a37 !important;
+  outline-offset:3px !important;
+}
+.hb-in > a[disabled],
+.mm-acts a.mm-cta[disabled],
+.som .so-add[disabled],
+.som .so-bar .so-add[disabled],
+.sx .sx-add[disabled],
+.bs-pill[disabled],
+.gh-btn[disabled],
+.cd-btn[disabled],
+.an .an-pill[disabled],
+.hb-in > a[aria-disabled="true"],
+.mm-acts a.mm-cta[aria-disabled="true"],
+.som .so-add[aria-disabled="true"],
+.som .so-bar .so-add[aria-disabled="true"],
+.sx .sx-add[aria-disabled="true"],
+.bs-pill[aria-disabled="true"],
+.gh-btn[aria-disabled="true"],
+.cd-btn[aria-disabled="true"],
+.an .an-pill[aria-disabled="true"]{
+  filter:saturate(.45) !important;
+  opacity:.55;
+  box-shadow:inset 0 0 0 1px rgba(63,74,55,.2) !important;
+  cursor:not-allowed;
+}
+/* the glow drifts on hover; honours reduced motion and the pages' own print/reduced-motion resets */
+@media (prefers-reduced-motion:no-preference){
+.hb-in > a,
+.mm-acts a.mm-cta,
+.som .so-add,
+.som .so-bar .so-add,
+.sx .sx-add,
+.bs-pill,
+.gh-btn,
+.cd-btn,
+.an .an-pill{
+  transition:background-position .7s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,filter .2s ease,opacity .3s ease .12s,transform .5s cubic-bezier(.2,.7,.2,1);
+}
+}

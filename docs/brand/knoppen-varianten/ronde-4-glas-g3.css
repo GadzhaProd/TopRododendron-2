@@ -1,0 +1,131 @@
+/* Top Rhododendrons — primary action button, round 4, variant g3
+   Zandglans — moss glass with a whisper of warm sand in the reflection (no rim); the reflection glides on hover
+   Deep moss glass. Every glow uses eased (cosine) stops, so there are no bands, rims or glow edges.
+   Only background / box-shadow / colour / backdrop-filter are touched; size, radius and type stay as in the pages.
+   Inject after the pages' own rules and after #buttons-css: same selectors, every property it sets is overridden here. */
+.hb-in > a,
+.mm-acts a.mm-cta,
+.som .so-add,
+.som .so-bar .so-add,
+.sx .sx-add,
+.bs-pill,
+.gh-btn,
+.cd-btn,
+.an .an-pill{
+  background-image:radial-gradient(ellipse 30% 112% at 30% -30%,rgba(244,232,190,0.460) 0.0%,rgba(244,232,190,0.446) 11.1%,rgba(244,232,190,0.406) 22.2%,rgba(244,232,190,0.345) 33.3%,rgba(244,232,190,0.270) 44.4%,rgba(244,232,190,0.190) 55.6%,rgba(244,232,190,0.115) 66.7%,rgba(244,232,190,0.054) 77.8%,rgba(244,232,190,0.014) 88.9%,rgba(244,232,190,0.000) 100.0%),
+    radial-gradient(ellipse 32% 84% at 72% 136%,rgba(226,205,132,0.360) 0.0%,rgba(226,205,132,0.349) 11.1%,rgba(226,205,132,0.318) 22.2%,rgba(226,205,132,0.270) 33.3%,rgba(226,205,132,0.211) 44.4%,rgba(226,205,132,0.149) 55.6%,rgba(226,205,132,0.090) 66.7%,rgba(226,205,132,0.042) 77.8%,rgba(226,205,132,0.011) 88.9%,rgba(226,205,132,0.000) 100.0%),
+    linear-gradient(104deg,rgba(246,236,200,0.000) 24.0%,rgba(246,236,200,0.003) 27.3%,rgba(246,236,200,0.011) 30.5%,rgba(246,236,200,0.023) 33.8%,rgba(246,236,200,0.038) 37.0%,rgba(246,236,200,0.052) 40.3%,rgba(246,236,200,0.064) 43.5%,rgba(246,236,200,0.072) 46.8%,rgba(246,236,200,0.075) 50.0%,rgba(246,236,200,0.072) 53.3%,rgba(246,236,200,0.064) 56.5%,rgba(246,236,200,0.052) 59.8%,rgba(246,236,200,0.038) 63.0%,rgba(246,236,200,0.023) 66.3%,rgba(246,236,200,0.011) 69.5%,rgba(246,236,200,0.003) 72.8%,rgba(246,236,200,0.000) 76.0%),
+    linear-gradient(180deg,rgba(250,244,220,0.070) 0.0%,rgba(250,244,220,0.068) 6.1%,rgba(250,244,220,0.062) 12.2%,rgba(250,244,220,0.053) 18.3%,rgba(250,244,220,0.041) 24.4%,rgba(250,244,220,0.029) 30.6%,rgba(250,244,220,0.018) 36.7%,rgba(250,244,220,0.008) 42.8%,rgba(250,244,220,0.002) 48.9%,rgba(250,244,220,0.000) 55.0%) !important;
+  background-color:#313b2a !important; /* solid fallback */
+  background-size:180% 100%,180% 100%,300% 100%,100% 100% !important;
+  background-position:12% 0,88% 0,80% 0,0 0 !important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat !important;
+  background-clip:border-box !important;
+  border-color:transparent !important;
+  color:#fbfaf3 !important;
+  text-shadow:0 1px 1px rgba(20,26,16,.4) !important;
+  box-shadow:inset 0 1px 0 rgba(250,240,208,.4),inset 0 3px 6px -3px rgba(250,240,208,.2),inset 0 -4px 9px -5px rgba(226,205,132,.26),inset 0 0 0 1px rgba(250,240,208,.05),0 1px 2px rgba(34,42,28,.2),0 14px 28px -14px rgba(34,42,28,.62) !important;
+  filter:none !important;
+  outline-color:#3f4a37;
+  -webkit-tap-highlight-color:transparent;
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+.hb-in > a,
+.mm-acts a.mm-cta,
+.som .so-add,
+.som .so-bar .so-add,
+.sx .sx-add,
+.bs-pill,
+.gh-btn,
+.cd-btn,
+.an .an-pill{
+  background-color:rgba(34,43,28,.90) !important;
+  -webkit-backdrop-filter:blur(14px) saturate(1.6) !important;
+  backdrop-filter:blur(14px) saturate(1.6) !important;
+}
+}
+.hb-in > a:hover,
+.mm-acts a.mm-cta:hover,
+.som .so-add:hover,
+.som .so-bar .so-add:hover,
+.sx .sx-add:hover,
+.bs-pill:hover,
+.gh-btn:hover,
+.cd-btn:hover,
+.an .an-pill:hover{
+  background-position:62% 0,40% 0,24% 0,0 0 !important;
+  box-shadow:inset 0 1px 0 rgba(250,240,208,.48),inset 0 4px 7px -3px rgba(250,240,208,.24),inset 0 -5px 10px -5px rgba(226,205,132,.32),inset 0 0 0 1px rgba(250,240,208,.07),0 1px 2px rgba(34,42,28,.22),0 18px 32px -14px rgba(34,42,28,.7) !important;
+  opacity:1 !important;
+}
+.hb-in > a:active,
+.mm-acts a.mm-cta:active,
+.som .so-add:active,
+.som .so-bar .so-add:active,
+.sx .sx-add:active,
+.bs-pill:active,
+.gh-btn:active,
+.cd-btn:active,
+.an .an-pill:active{
+  filter:brightness(.93) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 3px 9px -2px rgba(14,19,10,.55),inset 0 0 0 1px rgba(255,255,255,.04),0 1px 2px rgba(34,42,28,.18),0 6px 14px -10px rgba(34,42,28,.5) !important;
+}
+.hb-in > a:focus-visible,
+.mm-acts a.mm-cta:focus-visible,
+.som .so-add:focus-visible,
+.som .so-bar .so-add:focus-visible,
+.sx .sx-add:focus-visible,
+.bs-pill:focus-visible,
+.gh-btn:focus-visible,
+.cd-btn:focus-visible,
+.an .an-pill:focus-visible{
+  outline:2px solid #3f4a37 !important;
+  outline-offset:3px !important;
+}
+.hb-in > a[disabled],
+.mm-acts a.mm-cta[disabled],
+.som .so-add[disabled],
+.som .so-bar .so-add[disabled],
+.sx .sx-add[disabled],
+.bs-pill[disabled],
+.gh-btn[disabled],
+.cd-btn[disabled],
+.an .an-pill[disabled],
+.hb-in > a[aria-disabled="true"],
+.mm-acts a.mm-cta[aria-disabled="true"],
+.som .so-add[aria-disabled="true"],
+.som .so-bar .so-add[aria-disabled="true"],
+.sx .sx-add[aria-disabled="true"],
+.bs-pill[aria-disabled="true"],
+.gh-btn[aria-disabled="true"],
+.cd-btn[aria-disabled="true"],
+.an .an-pill[aria-disabled="true"]{
+  filter:saturate(.5) !important;
+  opacity:.5 !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2) !important;
+  cursor:not-allowed;
+}
+/* the highlight drifts slowly on hover; honours reduced motion */
+@media (prefers-reduced-motion:no-preference){
+.hb-in > a,
+.mm-acts a.mm-cta,
+.som .so-add,
+.som .so-bar .so-add,
+.sx .sx-add,
+.bs-pill,
+.gh-btn,
+.cd-btn,
+.an .an-pill{
+  transition:background-position 1.1s cubic-bezier(.22,.61,.36,1),box-shadow .6s cubic-bezier(.22,.61,.36,1),background-color .6s ease,filter .25s ease,opacity .3s ease .12s,transform .5s cubic-bezier(.2,.7,.2,1) !important;
+}
+}
+@media (prefers-reduced-motion:reduce){
+.hb-in > a,
+.mm-acts a.mm-cta,
+.som .so-add,
+.som .so-bar .so-add,
+.sx .sx-add,
+.bs-pill,
+.gh-btn,
+.cd-btn,
+.an .an-pill{transition:none !important}
+}

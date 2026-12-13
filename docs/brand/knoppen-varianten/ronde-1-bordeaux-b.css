@@ -1,0 +1,100 @@
+/* Top Rhododendrons — primary action button, variant B
+   Zijde — silk: tonal sweep with a soft diagonal sheen that glides on hover
+   Only background / box-shadow / colour are touched; size, radius and type stay as in the pages.
+   !important is needed because the pages' own rules (header button, :hover) use it or are more specific. */
+.hb-in > a,
+.mm-acts a.mm-cta,
+.som .so-add,
+.som .so-bar .so-add,
+.sx .sx-add,
+.bs-pill,
+.gh-btn,
+.cd-btn,
+.an .an-pill{
+  background-image:linear-gradient(180deg,rgba(255,196,208,.13) 0%,rgba(255,196,208,.04) 36%,rgba(255,196,208,0) 58%,rgba(40,6,18,.16) 100%),
+    linear-gradient(112deg,rgba(206,104,136,0) 34%,rgba(206,104,136,.26) 44%,rgba(216,122,150,.36) 49.5%,rgba(206,104,136,.2) 55%,rgba(206,104,136,0) 66%),
+    radial-gradient(ellipse 40% 150% at 100% 100%,rgba(52,10,24,.8) 0%,transparent 75%),
+    linear-gradient(98deg,#853450 0%,#742740 28%,#5e1d31 62%,#491425 100%) !important;
+  background-color:#5e1d31 !important;
+  background-size:100% 100%,260% 100%,100% 100%,100% 100% !important;
+  background-position:0 0,66% 0,0 0,0 0 !important;
+  background-repeat:no-repeat !important;
+  border-color:transparent !important;
+  color:#fdf1f0 !important;
+  text-shadow:0 1px 1px rgba(48,8,22,.35);
+  box-shadow:inset 0 1px 0 rgba(255,228,226,.24),inset 0 0 0 1px rgba(255,228,226,.07),inset 0 -1px 0 rgba(40,6,18,.3),0 1px 2px rgba(74,21,38,.22),0 12px 24px -14px rgba(94,29,49,.75) !important;
+  filter:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.hb-in > a:hover,
+.mm-acts a.mm-cta:hover,
+.som .so-add:hover,
+.som .so-bar .so-add:hover,
+.sx .sx-add:hover,
+.bs-pill:hover,
+.gh-btn:hover,
+.cd-btn:hover,
+.an .an-pill:hover{
+  background-position:0 0,34% 0,0 0,0 0 !important;
+  box-shadow:inset 0 1px 0 rgba(255,228,226,.3),inset 0 0 0 1px rgba(255,228,226,.1),inset 0 -1px 0 rgba(40,6,18,.3),0 1px 2px rgba(74,21,38,.25),0 16px 28px -14px rgba(94,29,49,.85) !important;
+  opacity:1 !important;
+}
+.hb-in > a:active,
+.mm-acts a.mm-cta:active,
+.som .so-add:active,
+.som .so-bar .so-add:active,
+.sx .sx-add:active,
+.bs-pill:active,
+.gh-btn:active,
+.cd-btn:active,
+.an .an-pill:active{
+  filter:brightness(.94) !important;
+  box-shadow:inset 0 2px 5px rgba(40,6,18,.4),inset 0 0 0 1px rgba(255,228,226,.06),0 6px 14px -12px rgba(94,29,49,.7) !important;
+}
+.hb-in > a:focus-visible,
+.mm-acts a.mm-cta:focus-visible,
+.som .so-add:focus-visible,
+.som .so-bar .so-add:focus-visible,
+.sx .sx-add:focus-visible,
+.bs-pill:focus-visible,
+.gh-btn:focus-visible,
+.cd-btn:focus-visible,
+.an .an-pill:focus-visible{
+  outline:2px solid #5e1d31 !important;
+  outline-offset:3px !important;
+}
+.hb-in > a[disabled],
+.mm-acts a.mm-cta[disabled],
+.som .so-add[disabled],
+.som .so-bar .so-add[disabled],
+.sx .sx-add[disabled],
+.bs-pill[disabled],
+.gh-btn[disabled],
+.cd-btn[disabled],
+.an .an-pill[disabled],
+.hb-in > a[aria-disabled="true"],
+.mm-acts a.mm-cta[aria-disabled="true"],
+.som .so-add[aria-disabled="true"],
+.som .so-bar .so-add[aria-disabled="true"],
+.sx .sx-add[aria-disabled="true"],
+.bs-pill[aria-disabled="true"],
+.gh-btn[aria-disabled="true"],
+.cd-btn[aria-disabled="true"],
+.an .an-pill[aria-disabled="true"]{
+  filter:saturate(.7) !important;
+  opacity:.6;
+}
+/* the glow drifts on hover; honours reduced motion and the pages' own print/reduced-motion resets */
+@media (prefers-reduced-motion:no-preference){
+.hb-in > a,
+.mm-acts a.mm-cta,
+.som .so-add,
+.som .so-bar .so-add,
+.sx .sx-add,
+.bs-pill,
+.gh-btn,
+.cd-btn,
+.an .an-pill{
+  transition:background-position .7s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,filter .2s ease,opacity .3s ease .12s,transform .5s cubic-bezier(.2,.7,.2,1);
+}
+}
