@@ -324,6 +324,8 @@ s = s.replace('</head>', '<link rel="icon" type="image/svg+xml" href="img/logo/f
               '<link rel="icon" type="image/png" sizes="16x16" href="img/logo/favicon-16.png">'   # (owner, 13 Dec) the T and the R apart from 32 px up; at 16 px still joined
               '<link rel="apple-touch-icon" href="img/logo/apple-touch-icon.png">'
               '<style id="logo-css">' + (D / 'tools' / 'logo.css').read_text() + '</style></head>', 1)
+# the primary action buttons, "Goudrand" (owner, 13 Dec): tools/buttons.css, last in the shared head
+s = s.replace('</head>', '<style id="buttons-css">' + (D / 'tools' / 'buttons.css').read_text() + '</style></head>', 1)
 # the homepage's description for search (audit, 7 Dec: it had none); the pages built from index.html take it out and put
 # their own in (their builders strip it)
 assert 'name="description"' not in s

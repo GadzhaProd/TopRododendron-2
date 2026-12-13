@@ -1691,6 +1691,110 @@ html.fz-js .fz6 .fz-word.is-in text{stroke-dashoffset:0}
 @media (max-width:767.98px){ .hp.hp-pill .hd-logo{height:38px} }   /* the phone's pill is 56 px: room above the T's flourish */
 @media (max-width:359.98px){ .hd-logo{height:32px} }
 @media (prefers-reduced-motion:reduce){ .hd-logo{transition:none} }
+</style><style id="buttons-css">/* ===== tools/buttons.css: the primary action buttons, "Goudrand" (owner, 13 Dec: "нужна изюминка"; burgundy was
+   beautiful but foreign to the pages; of five variants in the pages' own palette, designed by an independent review, the
+   owner tried 5): a calm deep-moss body with a luminous sand rim and a sand light that runs along the rim on hover.
+   Primary actions only (Bestellen, In winkelwagen, the cart, the checkout, the wholesale request, the cancellation);
+   secondary pills ("Alle maten en prijzen", "Reken het aantal planten uit") keep the sage field. Injected by
+   tools/finalize_main.py into the head every page shares. ===== */
+.hb-in > a,
+.mm-acts a.mm-cta,
+.som .so-add,
+.som .so-bar .so-add,
+.sx .sx-add,
+.bs-pill,
+.gh-btn,
+.cd-btn,
+.an .an-pill{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .45 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 34% 62% at 26% 104%,rgba(238,222,160,.85) 0%,rgba(230,212,150,.34) 44%,transparent 78%),
+    radial-gradient(ellipse 30% 56% at 76% -6%,rgba(240,228,190,.62) 0%,rgba(234,225,191,.22) 46%,transparent 78%),
+    linear-gradient(180deg,#3d4835 0%,#333d2c 55%,#2b3425 100%) !important;
+  background-color:#333d2c !important;
+  background-size:120px 120px,180% 100%,180% 100%,100% 100% !important;
+  background-position:0 0,0% 0,100% 0,0 0 !important;
+  background-repeat:repeat,no-repeat,no-repeat,no-repeat !important;
+  border-color:transparent !important;
+  color:#fbfaf3 !important;
+  text-shadow:0 1px 1px rgba(20,26,16,.5);
+  box-shadow:inset 0 0 0 1.5px rgba(232,218,165,.78),inset 0 0 6px 1px rgba(232,218,165,.22),0 1px 2px rgba(40,48,34,.25),0 12px 24px -14px rgba(40,48,34,.8) !important;
+  filter:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.hb-in > a:hover,
+.mm-acts a.mm-cta:hover,
+.som .so-add:hover,
+.som .so-bar .so-add:hover,
+.sx .sx-add:hover,
+.bs-pill:hover,
+.gh-btn:hover,
+.cd-btn:hover,
+.an .an-pill:hover{
+  background-position:0 0,72% 0,28% 0,0 0 !important;
+  box-shadow:inset 0 0 0 1.5px rgba(240,228,180,.95),inset 0 0 9px 1px rgba(232,218,165,.32),0 1px 2px rgba(40,48,34,.28),0 16px 28px -14px rgba(40,48,34,.9) !important;
+  opacity:1 !important;
+}
+.hb-in > a:active,
+.mm-acts a.mm-cta:active,
+.som .so-add:active,
+.som .so-bar .so-add:active,
+.sx .sx-add:active,
+.bs-pill:active,
+.gh-btn:active,
+.cd-btn:active,
+.an .an-pill:active{
+  filter:brightness(.95) !important;
+  box-shadow:inset 0 0 0 1.5px rgba(232,218,165,.7),inset 0 2px 7px rgba(14,18,10,.6) !important;
+}
+.hb-in > a:focus-visible,
+.mm-acts a.mm-cta:focus-visible,
+.som .so-add:focus-visible,
+.som .so-bar .so-add:focus-visible,
+.sx .sx-add:focus-visible,
+.bs-pill:focus-visible,
+.gh-btn:focus-visible,
+.cd-btn:focus-visible,
+.an .an-pill:focus-visible{
+  outline:2px solid #3f4a37 !important;
+  outline-offset:3px !important;
+}
+.hb-in > a[disabled],
+.mm-acts a.mm-cta[disabled],
+.som .so-add[disabled],
+.som .so-bar .so-add[disabled],
+.sx .sx-add[disabled],
+.bs-pill[disabled],
+.gh-btn[disabled],
+.cd-btn[disabled],
+.an .an-pill[disabled],
+.hb-in > a[aria-disabled="true"],
+.mm-acts a.mm-cta[aria-disabled="true"],
+.som .so-add[aria-disabled="true"],
+.som .so-bar .so-add[aria-disabled="true"],
+.sx .sx-add[aria-disabled="true"],
+.bs-pill[aria-disabled="true"],
+.gh-btn[aria-disabled="true"],
+.cd-btn[aria-disabled="true"],
+.an .an-pill[aria-disabled="true"]{
+  filter:saturate(.45) !important;
+  opacity:.55;
+  box-shadow:inset 0 0 0 1px rgba(63,74,55,.2) !important;
+  cursor:not-allowed;
+}
+/* the glow drifts on hover; honours reduced motion and the pages' own print/reduced-motion resets */
+@media (prefers-reduced-motion:no-preference){
+.hb-in > a,
+.mm-acts a.mm-cta,
+.som .so-add,
+.som .so-bar .so-add,
+.sx .sx-add,
+.bs-pill,
+.gh-btn,
+.cd-btn,
+.an .an-pill{
+  transition:background-position .7s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,filter .2s ease,opacity .3s ease .12s,transform .5s cubic-bezier(.2,.7,.2,1);
+}
+}
 </style><style id="groothandel-css">.ghm{--gh-noise:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 /* ===== The Groothandel page (plan 2.6, 27 Nov): the wholesale page in the new design =====
    Copy: docs/groothandel-tekst-2026-11-26.md (Fable, final 27 Nov). Built by tools/build_groothandel.py from the main mockup
