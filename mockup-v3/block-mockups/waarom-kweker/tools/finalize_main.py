@@ -321,6 +321,7 @@ assert _nl == 1, _nl
 # the burgundy tile with the light monogram (svg, a 32 px png for older browsers, 180 px for the iPhone home screen)
 s = s.replace('</head>', '<link rel="icon" type="image/svg+xml" href="img/logo/favicon.svg">'
               '<link rel="icon" type="image/png" sizes="32x32" href="img/logo/favicon-32.png">'
+              '<link rel="icon" type="image/png" sizes="16x16" href="img/logo/favicon-16.png">'   # (owner, 13 Dec) the T and the R apart from 32 px up; at 16 px still joined
               '<link rel="apple-touch-icon" href="img/logo/apple-touch-icon.png">'
               '<style id="logo-css">' + (D / 'tools' / 'logo.css').read_text() + '</style></head>', 1)
 # the homepage's description for search (audit, 7 Dec: it had none); the pages built from index.html take it out and put
