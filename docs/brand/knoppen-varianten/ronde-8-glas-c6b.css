@@ -1,0 +1,131 @@
+/* Top Rhododendrons — primary action button, round 8, variant c6b
+   Bloesemglas Petal — clean blossom pink close to the calendar's #dfb1c2 — clean pink, seamless.
+   One body: a wide top bloom and one monotonic top-to-bottom gradient (24 smootherstep stops each), a fine noise layer
+   against 8-bit banding. No refraction band, no bottom glow, no hairline or ring shadows.
+   Only background / box-shadow / colour / backdrop-filter are touched; size, radius and type stay as in the pages.
+   Inject after the pages' own rules and after #buttons-css: same selectors, every property it sets is overridden here. */
+.hb-in > a,
+.mm-acts a.mm-cta,
+.som .so-add,
+.som .so-bar .so-add,
+.sx .sx-add,
+.bs-pill,
+.gh-btn,
+.cd-btn,
+.an .an-pill{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.875 0 0 0 0 0.694 0 0 0 0 0.761 0.05 0 0 0 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 58% 135% at 50% -28%,rgba(255,250,252,0.5500) 0.00%,rgba(255,250,252,0.5496) 4.17%,rgba(255,250,252,0.5472) 8.33%,rgba(255,250,252,0.5412) 12.50%,rgba(255,250,252,0.5305) 16.67%,rgba(255,250,252,0.5145) 20.83%,rgba(255,250,252,0.4931) 25.00%,rgba(255,250,252,0.4663) 29.17%,rgba(255,250,252,0.4346) 33.33%,rgba(255,250,252,0.3986) 37.50%,rgba(255,250,252,0.3594) 41.67%,rgba(255,250,252,0.3178) 45.83%,rgba(255,250,252,0.2750) 50.00%,rgba(255,250,252,0.2322) 54.17%,rgba(255,250,252,0.1906) 58.33%,rgba(255,250,252,0.1514) 62.50%,rgba(255,250,252,0.1154) 66.67%,rgba(255,250,252,0.0837) 70.83%,rgba(255,250,252,0.0569) 75.00%,rgba(255,250,252,0.0355) 79.17%,rgba(255,250,252,0.0195) 83.33%,rgba(255,250,252,0.0088) 87.50%,rgba(255,250,252,0.0028) 91.67%,rgba(255,250,252,0.0004) 95.83%,rgba(255,250,252,0.0000) 100.00%),
+    linear-gradient(180deg,rgba(255,250,252,0.2200) 0.00%,rgba(255,250,252,0.2199) 3.83%,rgba(255,250,252,0.2189) 7.67%,rgba(255,250,252,0.2165) 11.50%,rgba(255,250,252,0.2122) 15.33%,rgba(255,250,252,0.2058) 19.17%,rgba(255,250,252,0.1972) 23.00%,rgba(255,250,252,0.1865) 26.83%,rgba(255,250,252,0.1738) 30.67%,rgba(255,250,252,0.1595) 34.50%,rgba(255,250,252,0.1437) 38.33%,rgba(255,250,252,0.1271) 42.17%,rgba(255,250,252,0.1100) 46.00%,rgba(255,250,252,0.0929) 49.83%,rgba(255,250,252,0.0763) 53.67%,rgba(255,250,252,0.0605) 57.50%,rgba(255,250,252,0.0462) 61.33%,rgba(255,250,252,0.0335) 65.17%,rgba(255,250,252,0.0228) 69.00%,rgba(255,250,252,0.0142) 72.83%,rgba(255,250,252,0.0078) 76.67%,rgba(255,250,252,0.0035) 80.50%,rgba(255,250,252,0.0011) 84.33%,rgba(255,250,252,0.0001) 88.17%,rgba(255,250,252,0.0000) 92.00%),
+    linear-gradient(0deg,rgba(215,154,178,0.6000) 0.00%,rgba(215,154,178,0.5996) 4.00%,rgba(215,154,178,0.5969) 8.00%,rgba(215,154,178,0.5904) 12.00%,rgba(215,154,178,0.5787) 16.00%,rgba(215,154,178,0.5613) 20.00%,rgba(215,154,178,0.5379) 24.00%,rgba(215,154,178,0.5087) 28.00%,rgba(215,154,178,0.4741) 32.00%,rgba(215,154,178,0.4349) 36.00%,rgba(215,154,178,0.3920) 40.00%,rgba(215,154,178,0.3467) 44.00%,rgba(215,154,178,0.3000) 48.00%,rgba(215,154,178,0.2533) 52.00%,rgba(215,154,178,0.2080) 56.00%,rgba(215,154,178,0.1651) 60.00%,rgba(215,154,178,0.1259) 64.00%,rgba(215,154,178,0.0913) 68.00%,rgba(215,154,178,0.0621) 72.00%,rgba(215,154,178,0.0387) 76.00%,rgba(215,154,178,0.0213) 80.00%,rgba(215,154,178,0.0096) 84.00%,rgba(215,154,178,0.0031) 88.00%,rgba(215,154,178,0.0004) 92.00%,rgba(215,154,178,0.0000) 96.00%) !important;
+  background-color:#dfb1c2 !important; /* solid fallback */
+  background-size:160px 160px,170% 100%,100% 100%,100% 100% !important;
+  background-position:0 0,22% 0,0 0,0 0 !important;
+  background-repeat:repeat,no-repeat,no-repeat,no-repeat !important;
+  background-clip:border-box !important;
+  border-color:transparent !important;
+  color:#4a1526 !important;
+  text-shadow:0 1px 0 rgba(255,250,252,.35) !important;
+  box-shadow:inset 0 14px 18px -14px rgba(255,250,252,0.50),inset 0 -16px 22px -16px rgba(215,154,178,0.30),0 3px 6px -2px rgba(207,110,145,0.20),0 10px 18px -8px rgba(207,110,145,0.30),0 22px 34px -18px rgba(207,110,145,0.42) !important;
+  filter:none !important;
+  -webkit-tap-highlight-color:transparent;
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+.hb-in > a,
+.mm-acts a.mm-cta,
+.som .so-add,
+.som .so-bar .so-add,
+.sx .sx-add,
+.bs-pill,
+.gh-btn,
+.cd-btn,
+.an .an-pill{
+  background-color:rgba(223,177,194,0.94) !important;
+  -webkit-backdrop-filter:blur(14px) saturate(1.5) !important;
+  backdrop-filter:blur(14px) saturate(1.5) !important;
+}
+}
+.hb-in > a:hover,
+.mm-acts a.mm-cta:hover,
+.som .so-add:hover,
+.som .so-bar .so-add:hover,
+.sx .sx-add:hover,
+.bs-pill:hover,
+.gh-btn:hover,
+.cd-btn:hover,
+.an .an-pill:hover{
+  background-position:0 0,72% 0,0 0,0 0 !important;
+  box-shadow:inset 0 14px 18px -14px rgba(255,250,252,0.65),inset 0 -16px 22px -16px rgba(215,154,178,0.39),0 3px 6px -2px rgba(207,110,145,0.24),0 10px 18px -8px rgba(207,110,145,0.35),0 22px 34px -18px rgba(207,110,145,0.50) !important;
+  opacity:1 !important;
+}
+.hb-in > a:active,
+.mm-acts a.mm-cta:active,
+.som .so-add:active,
+.som .so-bar .so-add:active,
+.sx .sx-add:active,
+.bs-pill:active,
+.gh-btn:active,
+.cd-btn:active,
+.an .an-pill:active{
+  filter:brightness(0.96) !important;
+  box-shadow:inset 0 10px 16px -8px rgba(207,110,145,.45),0 3px 6px -2px rgba(207,110,145,0.12),0 10px 18px -8px rgba(207,110,145,0.18),0 22px 34px -18px rgba(207,110,145,0.25) !important;
+}
+.hb-in > a:focus-visible,
+.mm-acts a.mm-cta:focus-visible,
+.som .so-add:focus-visible,
+.som .so-bar .so-add:focus-visible,
+.sx .sx-add:focus-visible,
+.bs-pill:focus-visible,
+.gh-btn:focus-visible,
+.cd-btn:focus-visible,
+.an .an-pill:focus-visible{
+  outline:2px solid #5e1d31 !important;
+  outline-offset:3px !important;
+}
+.hb-in > a[disabled],
+.mm-acts a.mm-cta[disabled],
+.som .so-add[disabled],
+.som .so-bar .so-add[disabled],
+.sx .sx-add[disabled],
+.bs-pill[disabled],
+.gh-btn[disabled],
+.cd-btn[disabled],
+.an .an-pill[disabled],
+.hb-in > a[aria-disabled="true"],
+.mm-acts a.mm-cta[aria-disabled="true"],
+.som .so-add[aria-disabled="true"],
+.som .so-bar .so-add[aria-disabled="true"],
+.sx .sx-add[aria-disabled="true"],
+.bs-pill[aria-disabled="true"],
+.gh-btn[aria-disabled="true"],
+.cd-btn[aria-disabled="true"],
+.an .an-pill[aria-disabled="true"]{
+  filter:saturate(.45) !important;
+  opacity:.5 !important;
+  box-shadow:0 3px 8px -3px rgba(207,110,145,.25) !important;
+  cursor:not-allowed;
+}
+/* the bloom drifts slowly on hover; honours reduced motion */
+@media (prefers-reduced-motion:no-preference){
+.hb-in > a,
+.mm-acts a.mm-cta,
+.som .so-add,
+.som .so-bar .so-add,
+.sx .sx-add,
+.bs-pill,
+.gh-btn,
+.cd-btn,
+.an .an-pill{
+  transition:background-position 1.2s cubic-bezier(.22,.61,.36,1),box-shadow .7s cubic-bezier(.22,.61,.36,1),background-color .6s ease,filter .25s ease,opacity .3s ease .12s,transform .5s cubic-bezier(.2,.7,.2,1) !important;
+}
+}
+@media (prefers-reduced-motion:reduce){
+.hb-in > a,
+.mm-acts a.mm-cta,
+.som .so-add,
+.som .so-bar .so-add,
+.sx .sx-add,
+.bs-pill,
+.gh-btn,
+.cd-btn,
+.an .an-pill{transition:none !important}
+}
