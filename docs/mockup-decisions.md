@@ -1807,3 +1807,6 @@ Owner: "Да, начинай со страницы оформления зака
   cards and bars is now the plain wine #7b2843 with white text and a soft shadow (hover #87304f, pressed #6e2440); no
   light spot, no grain. Only the hero pill on the dark photo keeps a quiet gradient. Outlined pills stay outlined.
   tools/buttons.css.
+- Owner (14 Dec, after seeing it): "откатись назад до предыдущего варианта". Rolled back to the state before the flat
+  buttons: the hero keeps the smoother version (about 1.6:1), light zones keep the E1 gradient. The flat wine #7b2843
+  (commit 8009bff) stays in the history if it is wanted later.
