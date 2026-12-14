@@ -1797,3 +1797,7 @@ Owner: "Да, начинай со страницы оформления зака
   rejected as murky); on "Koop ongedaan maken" from 768 px the form's button is 300 px instead of the whole card and
   "Wijzig" sits beside it; on Groothandel "Alle maten en prijzen" is outlined in the same wine (the page's lead is
   "Vraag een offerte aan"); every button label 650; "Bekijk de planten" on the order page has the arrow it has elsewhere.
+- Owner (14 Dec, on his phone, the hero pill circled): it starts too light and then falls into the deep wine, "не хватает
+  плавности". The hero pill no longer brightens the site's light spot with a filter: a lifted body (#86304f), a broad weak
+  light on the left and a broad weak depth on the right with eased stops; left-to-right luminance 1.6:1 instead of 2.2:1.
+  The thin light rim and neutral shadow stay, so the edge still holds on the dark photo. tools/buttons.css.
