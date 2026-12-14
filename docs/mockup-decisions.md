@@ -1820,3 +1820,7 @@ Owner: "Да, начинай со страницы оформления зака
   (about 1.36:1), every other button the E1 gradient; the light flat #974a62 (commit 9dc9218) and the dark flat #7b2843
   (commit 8009bff) stay in the history. Reasons given: the light flat drifts to dusty rose (the direction he disliked
   before), the gradient stays in the logo's wine and matches the soft gradients of the cards, two blind reviews chose it.
+- Owner (14 Dec): the action buttons look flat; look on 21st.dev. Three depth techniques from 21st components were tried
+  with shadows only (colour and gradient unchanged); he chose "Подушка" (after Gradient CTA by mengto): a soft light
+  along the top edge, an inner shade along the bottom, a warm shadow under the pill, a 1 px lift on hover and a slight
+  sink on press; the hero pill gets the same volume with its dark shadow. Credited in tools/buttons.css.

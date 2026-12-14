@@ -1912,6 +1912,51 @@ html:not(.hb-on) .hb-in{padding-inline:0;margin-inline:0}
 .hb-in > a,#hero a.bg-white{font-weight:650 !important}
 /* "Bekijk de planten" on the order page now carries the arrow it has in the cart and the hero. */
 .bs-pill svg{flex:none;width:16px;height:16px;margin-left:8px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== Depth, "Подушка" (owner, 14 Dec: "каждая кнопка действия выглядит как-то плоско… используй 21st"; he chose 1 of 3).
+   The gradient ran only left to right, so the eye read no volume. Vertical modelling added with shadows only (colour and
+   gradient unchanged): a soft light along the top edge, an inner shade along the bottom, a warm shadow under the pill; it
+   lifts 1 px on hover and sinks on press. Technique adapted from "Gradient CTA Button" by mengto on 21st.dev
+   (https://21st.dev/@mengto/components/gradient-cta), not its code. ===== */
+.hb-in > a,
+.mm-acts a.mm-cta,
+.som .so-add,
+.som .so-bar .so-add,
+.sx .sx-add,
+.bs-pill,
+.gh-btn,
+.cd-btn,
+.an .an-pill,
+.sd-more,
+.pam .pa-pill,
+.sx-mini em{box-shadow:inset 0 3px 6px rgba(255,214,224,.30),inset 0 -4px 7px rgba(45,6,20,.42),0 1px 2px rgba(60,14,30,.22),0 14px 28px -14px rgba(94,29,49,.70) !important}
+.hb-in > a:hover,
+.mm-acts a.mm-cta:hover,
+.som .so-add:hover,
+.som .so-bar .so-add:hover,
+.sx .sx-add:hover,
+.bs-pill:hover,
+.gh-btn:hover,
+.cd-btn:hover,
+.an .an-pill:hover,
+.sd-more:hover,
+.pam .pa-pill:hover,
+.sx-mini em:hover{box-shadow:inset 0 3px 6px rgba(255,214,224,.36),inset 0 -4px 7px rgba(45,6,20,.42),0 1px 2px rgba(60,14,30,.24),0 18px 32px -14px rgba(94,29,49,.80) !important;transform:translateY(-1px)}
+.hb-in > a:active,
+.mm-acts a.mm-cta:active,
+.som .so-add:active,
+.som .so-bar .so-add:active,
+.sx .sx-add:active,
+.bs-pill:active,
+.gh-btn:active,
+.cd-btn:active,
+.an .an-pill:active,
+.sd-more:active,
+.pam .pa-pill:active,
+.sx-mini em:active{box-shadow:inset 0 2px 5px rgba(45,6,20,.45),inset 0 -1px 2px rgba(255,214,224,.18),0 1px 2px rgba(60,14,30,.25) !important;transform:translateY(0) scale(.99)}
+#hero a.bg-white{box-shadow:inset 0 0 0 1px rgba(255,214,222,.34),inset 0 3px 6px rgba(255,214,224,.30),inset 0 -4px 7px rgba(30,4,14,.45),0 8px 22px -8px rgba(0,0,0,.6) !important}
+#hero a.bg-white:hover{box-shadow:inset 0 0 0 1px rgba(255,214,222,.34),inset 0 3px 6px rgba(255,214,224,.30),inset 0 -4px 7px rgba(30,4,14,.45),0 8px 22px -8px rgba(0,0,0,.6) !important;transform:translateY(-1px)}
+#hero a.bg-white:active{transform:translateY(0) scale(.99)}
 </style><style id="bestellen-d2-css">/* ===== bestellen-d2.html, direction D2 «Brief van de kweker» (tools/build_bestellen_d2.py) =====
    The checkout as a letter from the nursery. One sheet of warm paper on the homepage's gradient field: the grower's
    letterhead, the H1, then the form as a printed order form (fields are lines, choices are hairline rows, the typed text in
