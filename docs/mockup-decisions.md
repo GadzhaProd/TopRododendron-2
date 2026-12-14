@@ -1810,3 +1810,5 @@ Owner: "Да, начинай со страницы оформления зака
 - Owner (14 Dec, after seeing it): "откатись назад до предыдущего варианта". Rolled back to the state before the flat
   buttons: the hero keeps the smoother version (about 1.6:1), light zones keep the E1 gradient. The flat wine #7b2843
   (commit 8009bff) stays in the history if it is wanted later.
+- Owner (14 Dec): "собери вариант новый 2 ещё спокойнее". The hero takes the calmer version (about 1.36:1 left to
+  right); every other button keeps the E1 gradient (not flat). tools/buttons.css.
