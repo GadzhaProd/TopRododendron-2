@@ -155,7 +155,7 @@ EMPTY = ('<section class="bs-head bs-empty" hidden><div class="in">'
          '<nav class="bs-crumb" aria-label="Kruimelpad"><a href="index.html">Home</a><span aria-hidden="true">›</span>'
          '<span aria-current="page">Bestellen</span></nav>'
          '<h1>Uw winkelwagen is nog leeg.</h1><p class="bs-lead">Kies een soort en een maat. U&nbsp;bestelt vanaf 1&nbsp;plant.</p>'
-         '<div class="bs-do"><a class="bs-pill" href="assortiment.html">Bekijk de planten</a></div>'
+         '<div class="bs-do"><a class="bs-pill" href="assortiment.html">Bekijk de planten<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>'
          '<figure class="bs-band"><img src="img/hw-veld.webp" alt="Het veld van Top Rhododendrons in bloei" width="2048" height="615" decoding="async"></figure>'
          '</div></section>')
 

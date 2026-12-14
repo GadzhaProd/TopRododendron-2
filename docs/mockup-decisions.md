@@ -1790,3 +1790,10 @@ Owner: "Да, начинай со страницы оформления зака
   (the menu's "Bellen" and "WhatsApp", the guarantee's pdf on phones) stay outlined so the main step keeps the lead, in
   the same wine. Choices (size chips, Ja/Nee, quantity, tabs) and text links with an arrow are not buttons and keep
   their look. tools/buttons.css.
+- Independent review of every block with a button (14 Dec; a new reviewer on a copy of the site without comments, no
+  owner words): 21 blocks, none "does not fit", four fixes, all made at the owner's word ("внеси все правки"): the home
+  hero's pill is the same wine lifted about 12 % with a thin light rim, a neutral dark shadow and white 650 text (on the
+  dark photo it had lost its edge and sat quieter than the white "Groothandel" link; translucent glass was tested and
+  rejected as murky); on "Koop ongedaan maken" from 768 px the form's button is 300 px instead of the whole card and
+  "Wijzig" sits beside it; on Groothandel "Alle maten en prijzen" is outlined in the same wine (the page's lead is
+  "Vraag een offerte aan"); every button label 650; "Bekijk de planten" on the order page has the arrow it has elsewhere.

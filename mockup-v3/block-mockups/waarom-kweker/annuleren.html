@@ -1853,6 +1853,53 @@ html:not(.hb-on) .hb-in{padding-inline:0;margin-inline:0}
 .mm-acts a:not(.mm-cta){border-color:rgba(123,40,67,.42) !important;color:#6e2440 !important}
 .mm-acts a:not(.mm-cta):hover{border-color:#7b2843 !important;background:rgba(123,40,67,.05)}
 .mm-acts a:not(.mm-cta):focus-visible,.gt-lpdf .gt-pdfa:focus-visible{outline:2px solid #5e1d31;outline-offset:3px}
+
+
+/* ===== Fixes from an independent review of every block with a button (owner, 14 Dec: "внеси все правки"). =====
+   Home hero: the wine pill on the dark photo lost its edge and sat quieter than the white "Groothandel" link next to it.
+   It stays the site's wine, lifted about 12 %, with a thin light rim and a neutral dark shadow (a wine shadow vanishes
+   on black), white bold text. */
+#hero a.bg-white{
+  background-color:#8a2d4b !important;
+  color:#fff !important;
+  font-weight:650 !important;
+  filter:brightness(1.12) saturate(1.05);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,214,222,.34),
+    inset 0 12px 16px -12px rgba(255,226,228,.30),
+    0 8px 22px -8px rgba(0,0,0,.60) !important;
+}
+#hero a.bg-white:hover{
+  filter:brightness(1.22) saturate(1.08) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(255,214,222,.46),
+    inset 0 12px 16px -12px rgba(255,226,228,.36),
+    0 10px 26px -8px rgba(0,0,0,.66) !important;
+}
+#hero a.bg-white:active{filter:brightness(1.02) !important}
+#hero a.bg-white:focus-visible{outline-color:#fff !important}
+/* "Koop ongedaan maken" from 768 px: the form's button no longer runs the whole card (826 px at 1440 read as a band);
+   300 px like "Bestellen en betalen", and "Wijzig" sits beside it on step 2. */
+@media (min-width:768px){
+  .an .an-pill{width:auto !important;min-width:300px;padding-inline:40px;align-self:flex-start}
+  .an .an-do{flex-direction:row !important;align-items:center !important;gap:28px !important}
+  .an .an-do .an-back{align-self:center}
+}
+/* Groothandel: "Alle maten en prijzen" is the page's second action ("Vraag een offerte aan" leads), so it is outlined in
+   the same wine; on the home page it stays filled (it is the only action of its block there). */
+.ghd-sd .sd-more{
+  background-image:none !important;
+  background-color:transparent !important;
+  border:1px solid rgba(123,40,67,.42) !important;
+  color:#6e2440 !important;
+  text-shadow:none !important;
+  box-shadow:none !important;
+}
+.ghd-sd .sd-more:hover{border-color:#7b2843 !important;background-color:rgba(123,40,67,.05) !important;filter:none !important;box-shadow:none !important}
+/* One weight on every button: the header's and the hero's labels were 500, the rest 650. */
+.hb-in > a,#hero a.bg-white{font-weight:650 !important}
+/* "Bekijk de planten" on the order page now carries the arrow it has in the cart and the hero. */
+.bs-pill svg{flex:none;width:16px;height:16px;margin-left:8px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 </style><style id="annuleren-css">/* ===== voorwaarden.html and privacy.html (tools/build_legal.py) =====
    One calm sheet on the page, like the guarantee page's terms: "Artikel n" in the margin in the moss of the site, the title
    and the text in one reading column (at most about 68 characters). From 1024 px the contents stay beside the sheet; on the

@@ -97,7 +97,7 @@ LH = ('<div class="bl-lh"><img src="img/owner-portrait-m.webp" alt="" width="120
 H1 = '<h1 id="h-bs" tabindex="-1">Bestellen.</h1>'
 # the empty cart (the drawer's own words)
 EMPTY = ('<div class="bs-say bs-empty" hidden><p>Kies een soort en een maat. U&nbsp;bestelt vanaf 1&nbsp;plant.</p>'
-         '<div class="bs-do"><a class="bs-pill" href="assortiment.html">Bekijk de planten</a></div></div>')
+         '<div class="bs-do"><a class="bs-pill" href="assortiment.html">Bekijk de planten<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>')
 # the confirmation (the receipt idea of 21st.dev 30337, in our language): number, e-mail and the next step; then the order
 # card as the receipt (its lines, two small cards for the address or the pick-up and for the payment, the total); then the
 # nursery, the way home and the mock note. On desktop the words stand left of the receipt.
