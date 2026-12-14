@@ -1812,3 +1812,7 @@ Owner: "Да, начинай со страницы оформления зака
   (commit 8009bff) stays in the history if it is wanted later.
 - Owner (14 Dec): "собери вариант новый 2 ещё спокойнее". The hero takes the calmer version (about 1.36:1 left to
   right); every other button keeps the E1 gradient (not flat). tools/buttons.css.
+- Owner (14 Dec, on his phone, pointing at "Alle maten en prijzen"): the hero stays as it is; on the light backgrounds
+  one flat colour, "такой как левая часть светлее". Every button on the light pages, cards and bars is now the plain
+  #974a62 (the gradient's lighter left part as he saw it), white text 6:1, soft shadow; hover #8b4058, pressed #7d3550.
+  The hero pill keeps the calm gradient; outlined pills stay outlined. tools/buttons.css.
