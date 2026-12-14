@@ -1816,3 +1816,7 @@ Owner: "Да, начинай со страницы оформления зака
   one flat colour, "такой как левая часть светлее". Every button on the light pages, cards and bars is now the plain
   #974a62 (the gradient's lighter left part as he saw it), white text 6:1, soft shadow; hover #8b4058, pressed #7d3550.
   The hero pill keeps the calm gradient; outlined pills stay outlined. tools/buttons.css.
+- Owner (14 Dec, after a side-by-side on the phone): "давай 69". Final for now: the hero keeps the calm gradient
+  (about 1.36:1), every other button the E1 gradient; the light flat #974a62 (commit 9dc9218) and the dark flat #7b2843
+  (commit 8009bff) stay in the history. Reasons given: the light flat drifts to dusty rose (the direction he disliked
+  before), the gradient stays in the logo's wine and matches the soft gradients of the cards, two blind reviews chose it.
