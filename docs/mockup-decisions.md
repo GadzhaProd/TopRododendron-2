@@ -1801,3 +1801,4 @@ Owner: "Да, начинай со страницы оформления зака
   плавности". The hero pill no longer brightens the site's light spot with a filter: a lifted body (#86304f), a broad weak
   light on the left and a broad weak depth on the right with eased stops; left-to-right luminance 1.6:1 instead of 2.2:1.
   The thin light rim and neutral shadow stay, so the edge still holds on the dark photo. tools/buttons.css.
+  Owner confirmed this version ("Давай 1"); the calmer alternative (weaker light and depth) was not taken.
