@@ -1784,3 +1784,9 @@ Owner: "Да, начинай со страницы оформления зака
   seams on the small header and phone-bar buttons), hover brightens about 9 %. Text contrast from 5.9:1. The header slot
   now has room on every side, so the shadow under "Bestellen" is no longer clipped; the room ignores clicks and the button
   does not move. tools/buttons.css; all rounds in docs/brand/knoppen-varianten/. Secondary pills keep the sage field.
+- Owner (14 Dec): "на все кнопки сделать одним цветом" — not only the primary ones. E1 now also fills the home hero's
+  "Bekijk de planten" (was white), "Alle maten en prijzen" and "Reken het aantal planten uit" (were sage) and, on phones,
+  the hedge calculator's bar ("Bekijk de berekening" is now a wine pill, like the variety pages' bar). The outlined pills
+  (the menu's "Bellen" and "WhatsApp", the guarantee's pdf on phones) stay outlined so the main step keeps the lead, in
+  the same wine. Choices (size chips, Ja/Nee, quantity, tabs) and text links with an arrow are not buttons and keep
+  their look. tools/buttons.css.
