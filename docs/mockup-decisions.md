@@ -1802,3 +1802,8 @@ Owner: "Да, начинай со страницы оформления зака
   light on the left and a broad weak depth on the right with eased stops; left-to-right luminance 1.6:1 instead of 2.2:1.
   The thin light rim and neutral shadow stay, so the edge still holds on the dark photo. tools/buttons.css.
   Owner confirmed this version ("Давай 1"); the calmer alternative (weaker light and depth) was not taken.
+- Owner (14 Dec): the hero takes the calmer version after all (weaker light and depth, about 1.36:1 left to right), and
+  "там, где идут светлые зоны на страницах, не надо делать с переливом… однотонный". Every button on the light pages,
+  cards and bars is now the plain wine #7b2843 with white text and a soft shadow (hover #87304f, pressed #6e2440); no
+  light spot, no grain. Only the hero pill on the dark photo keeps a quiet gradient. Outlined pills stay outlined.
+  tools/buttons.css.
