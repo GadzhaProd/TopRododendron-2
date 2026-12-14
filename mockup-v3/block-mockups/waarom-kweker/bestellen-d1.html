@@ -1957,6 +1957,11 @@ html:not(.hb-on) .hb-in{padding-inline:0;margin-inline:0}
 #hero a.bg-white{box-shadow:inset 0 0 0 1px rgba(255,214,222,.34),inset 0 3px 6px rgba(255,214,224,.30),inset 0 -4px 7px rgba(30,4,14,.45),0 8px 22px -8px rgba(0,0,0,.6) !important}
 #hero a.bg-white:hover{box-shadow:inset 0 0 0 1px rgba(255,214,222,.34),inset 0 3px 6px rgba(255,214,224,.30),inset 0 -4px 7px rgba(30,4,14,.45),0 8px 22px -8px rgba(0,0,0,.6) !important;transform:translateY(-1px)}
 #hero a.bg-white:active{transform:translateY(0) scale(.99)}
+
+/* ===== No arrows (owner, 14 Dec: after arrows in a circle, a thin arrow, a dot and a text roll from 21st.dev, "давай
+   тогда без ничего"). Every action button is text only, like "In winkelwagen" and "Verder" already were. The contact
+   pills (Bellen, WhatsApp) keep their icons: those say what the button does. ===== */
+:is(#hero a.bg-white,.sd-more,.gh-btn,.cd-btn,.bs-pill) svg{display:none !important}
 </style><style id="bestellen-d1-css">/* ===== bestellen-d1.html, direction D1 «Veld en foto» (tools/build_bestellen_d1.py) =====
    The base below is that of bestellen-2.html (tools/bestellen_a.css), unchanged; the direction itself is the last block.
    The checkout on one page, in the site's own language: Newsreader headings as sentences, Manrope text and figures (tabular),

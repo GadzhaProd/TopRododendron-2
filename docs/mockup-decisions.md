@@ -1824,3 +1824,9 @@ Owner: "Да, начинай со страницы оформления зака
   with shadows only (colour and gradient unchanged); he chose "Подушка" (after Gradient CTA by mengto): a soft light
   along the top edge, an inner shade along the bottom, a warm shadow under the pill, a 1 px lift on hover and a slight
   sink on press; the hero pill gets the same volume with its dark shadow. Credited in tools/buttons.css.
+- Owner (14 Dec): replace the arrows in the buttons; from 21st.dev an arrow in a circle and a thin long arrow ("зачем
+  менять стрелки на стрелки"), then a bud dot (Interactive Hover Button, Magic UI) and a letter roll (Text Roll) were
+  shown; he chose "без ничего". The five buttons that had an arrow (hero and cart "Bekijk de planten", "Alle maten en
+  prijzen", "Vraag een offerte aan", "Verstuur aanvraag", the order page's "Bekijk de planten") are text only now, like
+  every other action button. The contact pills keep their phone and WhatsApp icons. tools/buttons.css (the svg stays in
+  the markup, hidden; the live site can drop it).
