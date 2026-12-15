@@ -1858,3 +1858,7 @@ Owner: "Да, начинай со страницы оформления зака
   its right in view. On phones (below 640 px) the crop is 54 % instead of 45 % (60 % and 66 % showed bare soil between
   the rows); tablets and desktop unchanged. varianten.html (source of index.html).
   Owner then (15 Dec, iPhone Pro Max screenshot): "чуть-чуть левее" — the phone crop is 50 % (checked at 430 × 818 too).
+- Owner (15 Dec): the truck photo on Groothandel replaced by his new one with the logo on the trailer (the TR mark and
+  "Top Rhododendrons" on the curtain, white rhododendrons, the cab's light board). img/gh-truck.webp, 1376 × 768 (the size
+  he sent; re-encoded, metadata dropped); crops unchanged and checked at 390, 430, 768 and 1440 px. A larger original
+  would be sharper on large retina screens.

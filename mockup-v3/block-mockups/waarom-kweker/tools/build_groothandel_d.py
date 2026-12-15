@@ -46,7 +46,7 @@ CTA = CTA.replace(_tel_old.group(0), '', 1)
 HEAD = ('<section class="in gh-head ghd-head" aria-labelledby="h-gh">' + CRUMB + H1
         # one plain src (the 2000 px file, sharp on desktop): the artifact viewer on the owner's phone did not load the srcset candidates (28 Nov)
         + '<figure class="gh-photo ghd-photo"><img src="img/gh-truck.webp" alt="Vrachtwagen van Top Rhododendrons op een polderweg" '
-          'width="2000" height="1116" fetchpriority="high" decoding="async"></figure>'
+          'width="1376" height="768" fetchpriority="high" decoding="async"></figure>'
         + LEAD + CTA + '</section>')
 
 # ---------- 2. what you get | how it works ----------

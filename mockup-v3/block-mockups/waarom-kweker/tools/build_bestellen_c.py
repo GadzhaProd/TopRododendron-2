@@ -82,7 +82,7 @@ def opt(value, img, w, h, alt, name, price, sub):
 
 # gh-truck.webp is the generated placeholder of the wholesale page until the owner's own photo of the lorry
 CHOICE = ('<div class="bs-choice" role="radiogroup" aria-labelledby="h-bs" aria-describedby="e-wijze">'
-          + opt('bezorgen', 'gh-truck.webp', 2000, 1116, 'Vrachtwagen van Top Rhododendrons', 'Bezorgen', '€&nbsp;75',
+          + opt('bezorgen', 'gh-truck.webp', 1376, 768, 'Vrachtwagen van Top Rhododendrons', 'Bezorgen', '€&nbsp;75',
                 'In heel Nederland, met eigen transport.')
           + opt('afhalen', 'hero-field.jpg', 2048, 1143, 'Bloeiende rhododendrons op het veld in Wekerom', 'Zelf afhalen in Wekerom', 'Gratis',
                 'Op ons veld, zes dagen per week.')
