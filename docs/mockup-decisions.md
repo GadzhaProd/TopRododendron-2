@@ -1847,3 +1847,4 @@ Owner: "Да, начинай со страницы оформления зака
   more text field"; sage matches the same question in the order steps and does not read as a second button. Restored;
   the full-width layout on phones stays. Noted for later: "Koop ongedaan maken" is now the only place with a white
   chosen state (with a tick). tools/groothandel_d.css.
+- Owner (15 Dec): no "pillow" volume on chosen choices — volume stays the mark of buttons, choices stay flat ("тогда оставляем").
