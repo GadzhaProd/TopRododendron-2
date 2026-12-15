@@ -1842,3 +1842,8 @@ Owner: "Да, начинай со страницы оформления зака
   wine one. Turning every chosen state wine was shown and refused ("акценты это кнопки, всё бордовым делать не надо").
   The chosen option is now a white pill with a dark ring and a tick, as on "Koop ongedaan maken"; no green fill, no
   wine. Other choices on the site (size tiles, Ja/Nee, the order steps) are unchanged. tools/groothandel_d.css.
+- Owner (15 Dec): no tick; maybe the original green after all, ask Fable. Blind review (white ring vs original sage, no
+  owner words): the original pale sage fill with the moss ring, no tick. White "hardly reads as chosen and looks like one
+  more text field"; sage matches the same question in the order steps and does not read as a second button. Restored;
+  the full-width layout on phones stays. Noted for later: "Koop ongedaan maken" is now the only place with a white
+  chosen state (with a tick). tools/groothandel_d.css.
