@@ -1838,3 +1838,7 @@ Owner: "Да, начинай со страницы оформления зака
   were three pills of three widths stepping down the card (the button had become narrower when its arrow went). Up to
   560 px the choices and the button now run the full width of the card, like the order and cancellation forms.
   tools/groothandel_d.css.
+- Owner (15 Dec, same form): the chosen delivery option was a green filled pill that read as a green button next to the
+  wine one. Turning every chosen state wine was shown and refused ("акценты это кнопки, всё бордовым делать не надо").
+  The chosen option is now a white pill with a dark ring and a tick, as on "Koop ongedaan maken"; no green fill, no
+  wine. Other choices on the site (size tiles, Ja/Nee, the order steps) are unchanged. tools/groothandel_d.css.

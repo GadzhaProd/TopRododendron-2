@@ -142,3 +142,9 @@ header a[aria-current="page"],.mm a[aria-current="page"]{color:#141413!important
   .ghd-formcard .gh-send{align-items:stretch}
   .ghd-formcard .gh-send .gh-btn{width:100%}
 }
+/* The chosen delivery option (owner, 15 Dec): a green filled pill read as a green button next to the wine one, and the
+   accent belongs to the buttons alone ("акценты это кнопки, всё бордовым делать не надо"). Chosen = white pill with a
+   dark ring and a tick, as on "Koop ongedaan maken"; not chosen stays pale. No green fill, no wine. */
+.ghd-formcard .gh-pick span{justify-content:space-between;gap:12px}
+.ghd-formcard .gh-pick input:checked + span{background:#fff;box-shadow:inset 0 0 0 1.5px #3f4a37}
+.ghd-formcard .gh-pick input:checked + span::after{content:"";flex:none;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%233f4a37' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E") center/contain no-repeat}
