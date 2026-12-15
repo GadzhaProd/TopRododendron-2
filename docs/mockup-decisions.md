@@ -1830,3 +1830,7 @@ Owner: "Да, начинай со страницы оформления зака
   prijzen", "Vraag een offerte aan", "Verstuur aanvraag", the order page's "Bekijk de planten") are text only now, like
   every other action button. The contact pills keep their phone and WhatsApp icons. tools/buttons.css (the svg stays in
   the markup, hidden; the live site can drop it).
+- Owner (15 Dec): the outlined pills get volume too. Blind review of flat vs volume preferred volume and refined it (C):
+  paper-light fill near the page, a firmer wine edge (.5), a short light shadow; hover tints the fill wine only on
+  devices with a mouse, a press sinks 1 px. The phone menu has 14 px between "Bestellen" and the contact pills (was
+  10) so its shadow no longer lies on them. "If it is too bright or dirty we go back." tools/buttons.css.

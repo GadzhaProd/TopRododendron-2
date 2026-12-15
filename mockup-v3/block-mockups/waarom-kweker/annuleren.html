@@ -1962,6 +1962,29 @@ html:not(.hb-on) .hb-in{padding-inline:0;margin-inline:0}
    тогда без ничего"). Every action button is text only, like "In winkelwagen" and "Verder" already were. The contact
    pills (Bellen, WhatsApp) keep their icons: those say what the button does. ===== */
 :is(#hero a.bg-white,.sd-more,.gh-btn,.cd-btn,.bs-pill) svg{display:none !important}
+
+/* ===== Outlined pills with volume (owner, 15 Dec: after a blind review that preferred the volume version and refined it,
+   "ставь вариант ревьюера и увеличь зазор в меню"). Paper-light fill close to the page, a firmer wine edge, a short
+   light shadow; on devices with a mouse the hover tints the fill wine, a press sinks 1 px. The menu gets 14 px between
+   "Bestellen" and the contact pills so its shadow no longer lies on them. ===== */
+.mm-acts a:not(.mm-cta),.ghd-sd .sd-more,.gt-lpdf .gt-pdfa{
+  background:linear-gradient(180deg,#fbf9f6 0%,#f3eee8 100%) !important;
+  border-color:rgba(123,40,67,.5) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 4px rgba(123,40,67,.06),0 1px 1.5px rgba(60,14,30,.10),0 6px 12px -9px rgba(94,29,49,.34) !important;
+  transition:background .25s ease,border-color .25s ease,box-shadow .3s ease,transform .3s cubic-bezier(.2,.7,.2,1) !important}
+@media (hover:hover){
+  .mm-acts a:not(.mm-cta):hover,.ghd-sd .sd-more:hover,.gt-lpdf .gt-pdfa:hover{
+    background:linear-gradient(180deg,#fbf5f4 0%,#f2e6e6 100%) !important;
+    border-color:#7b2843 !important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 4px rgba(123,40,67,.08),0 1px 1.5px rgba(60,14,30,.12),0 9px 16px -10px rgba(94,29,49,.42) !important}
+}
+.mm-acts a:not(.mm-cta):active,.ghd-sd .sd-more:active,.gt-lpdf .gt-pdfa:active{
+  background:linear-gradient(180deg,#f1e7e6 0%,#f5ecea 100%) !important;
+  border-color:#7b2843 !important;
+  box-shadow:inset 0 2px 4px rgba(94,29,49,.16),0 0 0 rgba(0,0,0,0) !important;
+  transform:translateY(1px)}
+.ghd-sd .sd-more:hover{transform:none}
+.mm-acts{row-gap:14px}
 </style><style id="annuleren-css">/* ===== voorwaarden.html and privacy.html (tools/build_legal.py) =====
    One calm sheet on the page, like the guarantee page's terms: "Artikel n" in the margin in the moss of the site, the title
    and the text in one reading column (at most about 68 characters). From 1024 px the contents stay beside the sheet; on the
