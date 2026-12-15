@@ -1834,3 +1834,7 @@ Owner: "Да, начинай со страницы оформления зака
   paper-light fill near the page, a firmer wine edge (.5), a short light shadow; hover tints the fill wine only on
   devices with a mouse, a press sinks 1 px. The phone menu has 14 px between "Bestellen" and the contact pills (was
   10) so its shadow no longer lies on them. "If it is too bright or dirty we go back." tools/buttons.css.
+- Owner (15 Dec, phone screenshot of the Groothandel request form): the two delivery choices and "Verstuur aanvraag"
+  were three pills of three widths stepping down the card (the button had become narrower when its arrow went). Up to
+  560 px the choices and the button now run the full width of the card, like the order and cancellation forms.
+  tools/groothandel_d.css.

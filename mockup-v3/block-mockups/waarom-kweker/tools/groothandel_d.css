@@ -133,3 +133,12 @@ header a[aria-current="page"],.mm a[aria-current="page"]{color:#141413!important
 @media (max-width:1279px){ .ghd-sd .sd-grid .sd-it:nth-child(5) > a{grid-column:2 / span 2} }
 @media (max-width:767px){ .ghd-sd .sd-grid .sd-it:nth-child(5) > a{grid-column:span 2} .ghd-sd .sd-grid .sd-it:nth-child(7) > a{grid-column:2 / span 2} }
 
+/* Phone (owner, 15 Dec, screenshot of the request form pointing at the mistake): the two delivery choices and the
+   submit button were three pills of three widths stepping down the card (the button got narrower when its arrow went).
+   Up to 560 px they now run the full width of the card, like the order and cancellation forms. */
+@media (max-width:560px){
+  .ghd-formcard .gh-pick{flex-direction:column}
+  .ghd-formcard .gh-pick label,.ghd-formcard .gh-pick span{display:flex;width:100%}
+  .ghd-formcard .gh-send{align-items:stretch}
+  .ghd-formcard .gh-send .gh-btn{width:100%}
+}
