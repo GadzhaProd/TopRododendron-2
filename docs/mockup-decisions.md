@@ -1854,3 +1854,6 @@ Owner: "Да, начинай со страницы оформления зака
 - Owner (15 Dec): the chosen delivery option on Groothandel takes "наш фирменный градиент" — the sage-to-sand gradient of
   the same choice in the order steps (and the chosen sizes on the variety pages); flat, moss ring, no tick. This is the
   blind reviewer's C (he preferred flat sage as slightly calmer, C as the literal match). tools/groothandel_d.css.
+- Owner (15 Dec, phone): the hero photo a little to the right, the central row in the middle and the pinkish flowers on
+  its right in view. On phones (below 640 px) the crop is 54 % instead of 45 % (60 % and 66 % showed bare soil between
+  the rows); tablets and desktop unchanged. varianten.html (source of index.html).
