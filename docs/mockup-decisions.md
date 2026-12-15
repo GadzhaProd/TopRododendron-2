@@ -1862,3 +1862,8 @@ Owner: "Да, начинай со страницы оформления зака
   "Top Rhododendrons" on the curtain, white rhododendrons, the cab's light board). img/gh-truck.webp, 1376 × 768 (the size
   he sent; re-encoded, metadata dropped); crops unchanged and checked at 390, 430, 768 and 1440 px. A larger original
   would be sharper on large retina screens.
+- Owner (15 Dec): the logo more saturated, "такой как у кнопки, плюс-минус, не такой же насыщенный". Site logo files
+  recoloured: header (img/logo/top-rhododendrons-web.svg) #5e1d31 → #6e2440 (between the logo's wine and the button's
+  #7b2843); footer (top-rhododendrons-web-wit.svg, -naam-wit.svg) #f3e6e4 → #dfa8b7 (powder rose, contrast 7.8:1 on the
+  dark footer). The brand originals in docs/brand/ are unchanged: if this stays, the logo files, the truck and print
+  need the same two colours. Favicon unchanged.
