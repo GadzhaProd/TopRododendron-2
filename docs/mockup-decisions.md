@@ -1870,3 +1870,8 @@ Owner: "Да, начинай со страницы оформления зака
 - Owner (15 Dec): the browser-tab icon in the new colour too. img/logo/favicon.svg, favicon-32.png, favicon-16.png and
   apple-touch-icon.png: the wine ground #5e1d31 → #6e2440 (the header logo's new wine), the light TR mark unchanged for
   crispness at 16 px; the PNGs were recoloured pixel by pixel along the wine-to-light line, edges kept.
+- Owner (15 Dec, photo of the desktop): the header fixed in its pill form from the start — no full-width bar that eases
+  into the pill on scroll ("hp-pill" is now in the page and always set by tools/header2.js); and set off from light pages,
+  where it melted into the page: the pill is a paper fill a step lighter than the page (rgba(252,251,248,.94)), with a
+  firmer hairline (.2) and a clearer shadow. The phone pill still slides away on the way down and back on the way up;
+  the phone menu still opens as the full-width bar. tools/header2.css, tools/header2.js, tools/header_pill.py.

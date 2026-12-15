@@ -1,5 +1,5 @@
 /* The header: a pill after scrolling (see tools/header2.css). Sets on <html>:
-   hp-pill  the page has moved more than 24 px
+   hp-pill  always (set in the page and here; the pill from the start since 15 Dec)
    hp-menu  the phone menu is open
    hp-away  the page is moving down (more than 8 px since the last turn), not near the top, the menu is closed and the
             keyboard focus is not in the header; any move up removes it */
@@ -17,7 +17,7 @@
   function apply() {
     waiting = false;
     var y = window.pageYOffset;
-    root.classList.toggle('hp-pill', y > 24);
+    root.classList.add('hp-pill');   // the pill from the start (owner, 15 Dec: no full-width bar that turns into it)
     if (y < lastY) { turnY = y; root.classList.remove('hp-away'); }           // any move up: the header is back
     else if (y > lastY) {
       if (root.classList.contains('hp-away')) turnY = y;
