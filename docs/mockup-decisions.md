@@ -1867,3 +1867,6 @@ Owner: "Да, начинай со страницы оформления зака
   #7b2843); footer (top-rhododendrons-web-wit.svg, -naam-wit.svg) #f3e6e4 → #dfa8b7 (powder rose, contrast 7.8:1 on the
   dark footer). The brand originals in docs/brand/ are unchanged: if this stays, the logo files, the truck and print
   need the same two colours. Favicon unchanged.
+- Owner (15 Dec): the browser-tab icon in the new colour too. img/logo/favicon.svg, favicon-32.png, favicon-16.png and
+  apple-touch-icon.png: the wine ground #5e1d31 → #6e2440 (the header logo's new wine), the light TR mark unchanged for
+  crispness at 16 px; the PNGs were recoloured pixel by pixel along the wine-to-light line, edges kept.
