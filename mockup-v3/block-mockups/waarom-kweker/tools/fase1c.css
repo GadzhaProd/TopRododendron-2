@@ -192,3 +192,8 @@ html.cd-open{overflow:hidden}
   header div:has(> .hc-tel){gap:8px}
   #hero h1[class]{font-size:min(var(--t-display),9.2vw)!important}
 }
+/* the remove control as a bin icon (owner, 15 Dec): a quiet 44 px tap area, the icon's right edge on the line of the price */
+.cd-rm{display:inline-grid;place-items:center;justify-self:end;width:44px;height:44px;margin-right:-11px;border-radius:50%;text-decoration:none;color:#5b5a55;transition:color .2s,background-color .2s}
+.cd-rm svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){ .cd-rm:hover{color:#141413;background:rgba(20,20,19,.06)} }
+.cd-rm:focus-visible{outline:2px solid #5e1d31;outline-offset:2px}

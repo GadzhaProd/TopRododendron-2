@@ -145,6 +145,9 @@
     list.textContent = '';
     /* a line: what and its price per piece, the amount, then the number with minus and plus (owner, 2 Dec: "плюс-минус
        тоже в корзине") and a way to remove it; minus stops at 1, removing is "Verwijder" */
+    /* the remove control is a bin icon (owner, 15 Dec: "вместо Verwijder значок корзина… так понятнее"); its name stays in
+       aria-label and title */
+    var TRASH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.8c0-.4.4-.8.8-.8h4.4c.4 0 .8.4.8.8V7M6.5 7l.8 12.2c.1 1 .9 1.8 1.9 1.8h5.6c1 0 1.8-.8 1.9-1.8L17.5 7M10 11v6M14 11v6"/></svg>';
     var MINUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>', PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>';
     function row(title, sub, qty, amount, key, unit) {
       var li = document.createElement('li'), t = document.createElement('p'), b = document.createElement('b'), s = document.createElement('span'),
@@ -154,7 +157,7 @@
       c.className = 'cd-ctl'; q.className = 'cd-q'; q.setAttribute('role', 'group'); q.setAttribute('aria-label', 'Aantal ' + title);
       q.innerHTML = '<button type="button" data-dec="' + key + '" aria-label="Eén ' + unit + ' minder"' + (qty <= 1 ? ' disabled' : '') + '>' + MINUS + '</button>'
         + '<span aria-live="polite">' + qty + '</span><button type="button" data-inc="' + key + '" aria-label="Eén ' + unit + ' meer"' + (qty >= 999 ? ' disabled' : '') + '>' + PLUS + '</button>';
-      x.type = 'button'; x.className = 'cd-rm'; x.textContent = 'Verwijder'; x.setAttribute('aria-label', title + ' verwijderen'); x.setAttribute('data-rm', key);
+      x.type = 'button'; x.className = 'cd-rm'; x.innerHTML = TRASH; x.title = 'Verwijder'; x.setAttribute('aria-label', title + ' verwijderen'); x.setAttribute('data-rm', key);
       c.appendChild(q); c.appendChild(x);
       li.appendChild(t); li.appendChild(a); li.appendChild(c); list.appendChild(li);
     }

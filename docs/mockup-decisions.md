@@ -1848,3 +1848,6 @@ Owner: "Да, начинай со страницы оформления зака
   the full-width layout on phones stays. Noted for later: "Koop ongedaan maken" is now the only place with a white
   chosen state (with a tick). tools/groothandel_d.css.
 - Owner (15 Dec): no "pillow" volume on chosen choices — volume stays the mark of buttons, choices stay flat ("тогда оставляем").
+- Owner (15 Dec, phone screenshot of the cart): "вместо Verwijder поставить значок корзина… так понятнее". The remove
+  control in every cart line is a bin icon now (20 px in a 44 px tap area, quiet grey, darker on hover with a mouse),
+  its right edge on the line of the price; its name stays in aria-label and title. tools/fase1c.js, tools/fase1c.css.
