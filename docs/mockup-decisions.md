@@ -1857,3 +1857,4 @@ Owner: "Да, начинай со страницы оформления зака
 - Owner (15 Dec, phone): the hero photo a little to the right, the central row in the middle and the pinkish flowers on
   its right in view. On phones (below 640 px) the crop is 54 % instead of 45 % (60 % and 66 % showed bare soil between
   the rows); tablets and desktop unchanged. varianten.html (source of index.html).
+  Owner then (15 Dec, iPhone Pro Max screenshot): "чуть-чуть левее" — the phone crop is 50 % (checked at 430 × 818 too).
