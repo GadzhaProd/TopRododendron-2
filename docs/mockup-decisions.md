@@ -1880,3 +1880,8 @@ Owner: "Да, начинай со страницы оформления зака
   crisp edge to edge (no fade, no multiply); computer and tablet show the four verbs without the line after each; on the
   phone the stem-and-branch is gone and a hairline separates the steps. Shown and not taken: a rounded photo on the text
   column (2) and sage step numbers (3). tools/hoe-werkt-main.css.
+- Owner (16 Dec, marked screenshot): the four steps "как нашу фирменную карточку… хорошее завершение в конце сайта". The
+  steps stand in the house card under the photo: radius 22, the facts card's grain; on the phone the tall card's
+  moss-and-sand field (as the cancellation form) with hairlines between the steps; from the tablet up the card is wide,
+  so the same colours run across (sage from the left, sand toward the right) instead of stretching into bands.
+  tools/hoe-werkt-main.css.

@@ -96,3 +96,22 @@
   .hw-route li:first-child{border-top:0;padding-top:0}
   .hw-route li:last-child{padding-bottom:0}
 }
+
+/* ===== The steps in the house card (owner, 16 Dec: "оформим как нашу фирменную карточку… хорошее завершение в конце
+   сайта"): the facts card's moss-and-sand field with its grain (as the cancellation form's card), radius 22, under the
+   photo; the four verbs in a row inside it on the computer, two by two on the tablet, one under another with hairlines
+   on the phone. ===== */
+.hw .hw-route{position:relative;isolation:isolate;--gr:.3;--gb:overlay;border-radius:22px;
+  padding:clamp(24px,2.8vw,40px) clamp(22px,2.8vw,40px);
+  background:radial-gradient(75% 38% at 50% -4%,#e4e9d8 0%,transparent 70%),radial-gradient(78% 50% at -6% 46%,#adbb98 0%,transparent 68%),radial-gradient(46% 32% at 30% 100%,#c2cca9 0%,transparent 68%),radial-gradient(120% 34% at 50% 104%,#eae1bf 0%,transparent 72%),radial-gradient(52% 34% at 102% 102%,#e0d7ad 0%,transparent 70%),linear-gradient(#dee4d1 0%,#ebece3 46%,#ede8d4 100%)}
+.hw .hw-route::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px 220px;opacity:var(--gr);mix-blend-mode:var(--gb)}
+.hw .hw-route p,.hw .hw-route .hw-m{color:#4f5a45}
+@media (max-width:599px){
+  .hw .hw-route{padding:22px 20px}
+  .hw-route li{border-top-color:rgba(63,74,55,.18)}
+}
+/* the card is wide from the tablet up: the tall card's field stretched into horizontal bands there, so the same colours
+   run across instead (sage from the left, sand toward the right, a light top), as the chosen sage-to-sand choices do */
+@media (min-width:600px){
+  .hw .hw-route{background:radial-gradient(ellipse 55% 160% at 0% 30%,#c9d4b4 0%,transparent 70%),radial-gradient(ellipse 50% 170% at 100% 85%,#ebe1bd 0%,transparent 72%),radial-gradient(ellipse 70% 120% at 50% -30%,#eef0e6 0%,transparent 70%),linear-gradient(90deg,#dde4d0 0%,#e8eadf 50%,#ebe6d2 100%)}
+}
