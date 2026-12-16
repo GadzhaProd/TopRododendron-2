@@ -77,3 +77,22 @@
     width:1px;background:rgba(63,74,55,.4)}
   .hw-route p{max-width:none}
 }
+
+/* ===== Owner, 16 Dec (phone screenshot): "это нижнее растворение мне не нравится, выглядит чужеродно, и эти скобы возле
+   текста". Of three options he took 1, and on the computer without the lines. The field is a crisp photo edge to edge:
+   no fade at the top or bottom and no multiply (the sky is the photo's own); the steps stand clear below it. Computer and
+   tablet: the four verbs without the line after each. Phone: no stem and branches; a hairline between the steps. ===== */
+.hwo-band img{-webkit-mask-image:none;mask-image:none;mix-blend-mode:normal}
+.hw .hw-route{margin-top:clamp(24px,2.8vw,44px)}
+.hw-route h3::after{display:none}
+@media (max-width:860px){
+  .hwo-band img{-webkit-mask-image:none;mask-image:none}
+  .hw .hw-route{margin-top:24px}
+}
+@media (max-width:599px){
+  .hw .hw-route{padding-left:0}
+  .hw-route li::before,.hw-route li:not(:last-child)::after{display:none}
+  .hw-route li{padding:18px 0;border-top:1px solid rgba(63,74,55,.16)}
+  .hw-route li:first-child{border-top:0;padding-top:0}
+  .hw-route li:last-child{padding-bottom:0}
+}

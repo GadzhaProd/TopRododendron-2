@@ -1875,3 +1875,8 @@ Owner: "Да, начинай со страницы оформления зака
   where it melted into the page: the pill is a paper fill a step lighter than the page (rgba(252,251,248,.94)), with a
   firmer hairline (.2) and a clearer shadow. The phone pill still slides away on the way down and back on the way up;
   the phone menu still opens as the full-width bar. tools/header2.css, tools/header2.js, tools/header_pill.py.
+- Owner (16 Dec, phone): in "Van ons veld naar uw tuin, in vier stappen" the fade at the bottom of the photo "looks
+  foreign", and the brackets beside the steps. He took option 1, and on the computer without lines: the field photo is
+  crisp edge to edge (no fade, no multiply); computer and tablet show the four verbs without the line after each; on the
+  phone the stem-and-branch is gone and a hairline separates the steps. Shown and not taken: a rounded photo on the text
+  column (2) and sage step numbers (3). tools/hoe-werkt-main.css.
