@@ -1889,3 +1889,9 @@ Owner: "Да, начинай со страницы оформления зака
   of sand, as the pink in the background of Gert's portrait, much lighter. Phone: sage top-left, pink at the bottom;
   tablet and computer: sage on the left, pink on the right. (A version with pink left and green right, copied from the
   portrait, was shown and not taken.) tools/hoe-werkt-main.css.
+- Owner (16 Dec): how the pink dissolves. Four variants (current, pink higher, smooth linear, diagonal) went to a blind
+  reviewer without the owner's comments; order E > diagonal > smooth > pink higher > current. Its own E is taken: one
+  diagonal, sage from the top left corner and pink from the bottom right one, each fading in four soft steps so no edge
+  shows; on the phone the pink covers the whole bottom. It also fixes the current card's two faults: the green patch
+  behind "Bestellen/Afspreken" had a visible edge, and the grey text on its darkest sage was at 3.9:1 (now 4.57:1).
+  tools/hoe-werkt-main.css.
