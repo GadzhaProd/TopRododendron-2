@@ -1885,3 +1885,7 @@ Owner: "Да, начинай со страницы оформления зака
   moss-and-sand field (as the cancellation form) with hairlines between the steps; from the tablet up the card is wide,
   so the same colours run across (sage from the left, sand toward the right) instead of stretching into bands.
   tools/hoe-werkt-main.css.
+- Owner (16 Dec): the steps card keeps its order (sage first, a smooth pale middle) but ends in a very soft pink instead
+  of sand, as the pink in the background of Gert's portrait, much lighter. Phone: sage top-left, pink at the bottom;
+  tablet and computer: sage on the left, pink on the right. (A version with pink left and green right, copied from the
+  portrait, was shown and not taken.) tools/hoe-werkt-main.css.
