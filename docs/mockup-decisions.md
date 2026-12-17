@@ -1895,3 +1895,6 @@ Owner: "Да, начинай со страницы оформления зака
   shows; on the phone the pink covers the whole bottom. It also fixes the current card's two faults: the green patch
   behind "Bestellen/Afspreken" had a visible edge, and the grey text on its darkest sage was at 3.9:1 (now 4.57:1).
   tools/hoe-werkt-main.css.
+- Owner (17 Dec): the Groothandel page's "Van aanvraag tot levering, in vier stappen." follows the homepage's steps: the
+  same house card (radius 22, grain), the same sage-to-soft-pink diagonal E, no line after each verb, on the phone a
+  hairline between the steps, the grey text at #4f5a45 for 4.5:1. tools/groothandel_d.css.

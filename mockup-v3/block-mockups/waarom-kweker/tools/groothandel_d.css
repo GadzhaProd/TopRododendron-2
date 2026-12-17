@@ -148,3 +148,18 @@ header a[aria-current="page"],.mm a[aria-current="page"]{color:#141413!important
 /* Owner (15 Dec): the chosen option takes the site's sage-to-sand gradient, as the same question in the order steps and
    the chosen sizes on the variety pages ("наш фирменный градиент"). Flat, no shadow, moss ring, no tick. */
 .ghd-formcard .gh-pick input:checked + span{background:radial-gradient(ellipse 62% 150% at 0% 50%,#c4d3ac 0%,transparent 72%),radial-gradient(ellipse 60% 160% at 100% 50%,#ecdfb2 0%,transparent 72%),#dbe3c8;box-shadow:inset 0 0 0 1.5px #3f4a37}
+
+/* ===== (owner, 17 Dec) the four steps here as on the homepage: in the house card, radius 22, the facts card's grain, the
+   same sage-to-soft-pink diagonal (variant E of the blind review); no line after each verb; on the phone one under another
+   with a hairline between them. The grey text darkens a step so it keeps 4.5:1 on the darkest sage. ===== */
+.ghd-steps{position:relative;isolation:isolate;--gr:.3;--gb:overlay;border-radius:22px;
+  padding:clamp(24px,2.8vw,40px) clamp(22px,2.8vw,40px);background:radial-gradient(ellipse 58% 210% at 0% 0%,#c6d1b1 0%,rgba(198,209,177,.55) 38%,rgba(198,209,177,.18) 68%,rgba(198,209,177,0) 100%),radial-gradient(ellipse 52% 220% at 100% 100%,#ecd6df 0%,rgba(236,214,223,.6) 36%,rgba(236,214,223,.2) 66%,rgba(236,214,223,0) 100%),linear-gradient(100deg,#dfe5d3 0%,#eceee6 48%,#efe7ea 100%)}
+.ghd-steps::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px 220px;opacity:var(--gr);mix-blend-mode:var(--gb)}
+.ghd-steps h3::after{display:none}
+.ghd-steps p{color:#4f5a45}
+@media (max-width:560px){
+  .ghd-steps{padding:22px 20px;row-gap:0;background:radial-gradient(120% 62% at 0% 0%,#c5d0b1 0%,rgba(197,208,177,.55) 38%,rgba(197,208,177,.18) 68%,rgba(197,208,177,0) 100%),radial-gradient(125% 58% at 100% 100%,#ebd5de 0%,rgba(235,213,222,.6) 36%,rgba(235,213,222,.2) 66%,rgba(235,213,222,0) 100%),linear-gradient(160deg,#e3e8d9 0%,#eeeee8 46%,#efe8ea 100%)}
+  .ghd-steps li{padding:18px 0;border-top:1px solid rgba(63,74,55,.18)}
+  .ghd-steps li:first-child{border-top:0;padding-top:0}
+  .ghd-steps li:last-child{padding-bottom:0}
+}
