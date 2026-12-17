@@ -201,3 +201,9 @@
   .an .an-how .tl{flex:1 0 auto;display:flex;flex-direction:column}
   .an .an-how .tl li:not(:last-child){flex:1 0 auto}
 }
+
+/* (owner, 17 Dec) the chosen tile as everywhere else (the Groothandel form, the order steps, the sizes on the variety
+   pages): the site's sage-to-sand gradient, flat, a moss ring, no tick. The white tile with the tick was the last trace of
+   a dropped experiment. */
+.an-tiles input:checked + span{background:radial-gradient(ellipse 62% 150% at 0% 50%,#c4d3ac 0%,transparent 72%),radial-gradient(ellipse 60% 160% at 100% 50%,#ecdfb2 0%,transparent 72%),#dbe3c8;box-shadow:inset 0 0 0 1.5px #3f4a37}
+.an-tiles input:checked + span::after{display:none}

@@ -1898,3 +1898,6 @@ Owner: "Да, начинай со страницы оформления зака
 - Owner (17 Dec): the Groothandel page's "Van aanvraag tot levering, in vier stappen." follows the homepage's steps: the
   same house card (radius 22, grain), the same sage-to-soft-pink diagonal E, no line after each verb, on the phone a
   hairline between the steps, the grey text at #4f5a45 for 4.5:1. tools/groothandel_d.css.
+- Owner (17 Dec): the chosen tile on "Koop ongedaan maken" ("Wat wilt u annuleren?") as everywhere else: the site's
+  sage-to-sand gradient, flat, a moss ring, no tick (it was the last white tile with a tick). The tiles keep their
+  rounded-rectangle shape, as the fields above them. tools/annuleren.css.
