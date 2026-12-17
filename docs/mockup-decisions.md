@@ -1901,3 +1901,8 @@ Owner: "Да, начинай со страницы оформления зака
 - Owner (17 Dec): the chosen tile on "Koop ongedaan maken" ("Wat wilt u annuleren?") as everywhere else: the site's
   sage-to-sand gradient, flat, a moss ring, no tick (it was the last white tile with a tick). The tiles keep their
   rounded-rectangle shape, as the fields above them. tools/annuleren.css.
+- Owner (17 Dec): "incl. btw" by the totals (audit item 9). The checkout and the price list already said "inclusief btw";
+  now the small line under "Totaal" says it too on the variety pages and the homepage calculator ("incl. btw, excl.
+  bezorging"), the substrate page ("Incl. btw, afhalen in Wekerom") and the cart ("incl. btw"). The homepage cards
+  ("vanaf €") stay as they are, without another line. tools/calc3.py, tools/build_substraat.py, tools/fase1c.py,
+  tools/fase1c.css.

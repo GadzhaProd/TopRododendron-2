@@ -27,9 +27,8 @@ Evidence labels from the review: strong (Baymard, NN/g, meta-analyses), medium, 
 > **Статус 07.12.2026** (сверка с макетом): пункты 5, 6, 8, 10, 11, 15, 17 и 19 закрыты этапом 1 плана исправлений (`docs/plan-verbeteringen.md`, статус 18.11), хотя ниже ещё значатся как open; 12 и 14 ждут фото и подтверждения фактов от владельца.
 
 **Status 11 Dec 2026 (full check against the owner's messages and docs/mockup-decisions.md):** this backlog is from November
-and is superseded by docs/mockup-decisions.md. Done or decided by the owner since: 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 13, 15, 16, 17
-(the item texts below keep their old status lines for history). Still open: 9 (an "incl. btw" line by the prices: optional,
-the owner confirms that prices include btw), 12 and 14 (the owner's photos and facts, in docs/anketa-vladelca.md),
+and is superseded by docs/mockup-decisions.md. Done or decided by the owner since: 1, 2, 3, 4, 5, 6, 7, 8, 9 (17 Dec), 10, 11, 13, 15, 16, 17
+(the item texts below keep their old status lines for history). Still open: 12 and 14 (the owner's photos and facts, in docs/anketa-vladelca.md),
 18 (code transfer).
 
 ## High priority
@@ -93,7 +92,8 @@ the owner confirms that prices include btw), 12 and 14 (the owner's photos and f
 8. Remove repeated facts (the range lead repeats the facts card; transport and "vers gerooid" belong in Hoe het werkt;
    "met kluit" as one shared line only if the owner changes his rule). Status: open.
 9. A value line by the prices: "Alle prijzen incl. btw · met kluit · vers gerooid · met aangroeigarantie"
-   (owner confirms that prices include btw). Status: open.
+   (owner confirms that prices include btw). Status: done 17 Dec — "incl. btw" under every "Totaal" (variety pages,
+   calculator, substrate, cart; the checkout and the price list had it already).
 10. Less weight on "Groothandel" for consumers: equal menu weight; the second hero button for consumers or a text link.
     Status: open.
 11. Cart in the header on desktop and phone, a phone icon on phone. Status: open.

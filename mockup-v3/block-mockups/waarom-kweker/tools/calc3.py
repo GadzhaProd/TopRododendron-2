@@ -20,7 +20,7 @@ BAG = 16.5      # Tuinturf-substraat, per bag of 40 L (Rhododendronwal's price, 
 # 25 Nov: "the buy button must be about buying"). The calculator's sheet and the variety pages show the same rows.
 BEZORGEN = ('Bezorgen', '€&nbsp;75 per bestelling, meestal binnen een&nbsp;week')
 AFHALEN = ('Afhalen', 'Gratis, in Wekerom')
-EXCL = 'excl. bezorging'      # the small word beside the total
+EXCL = 'incl. btw, excl. bezorging'      # the small words beside the total (btw: owner, 17 Dec)
 
 
 def euro(x):

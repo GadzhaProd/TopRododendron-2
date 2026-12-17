@@ -197,3 +197,6 @@ html.cd-open{overflow:hidden}
 .cd-rm svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 @media (hover:hover){ .cd-rm:hover{color:#141413;background:rgba(20,20,19,.06)} }
 .cd-rm:focus-visible{outline:2px solid #5e1d31;outline-offset:2px}
+
+/* (owner, 17 Dec) "incl. btw" under "Totaal" in the cart, as under the totals on the variety pages and in the checkout */
+.cd-tot small{display:block;font-size:var(--t-small,14px);line-height:1.4;font-weight:400;color:#5f5e58}

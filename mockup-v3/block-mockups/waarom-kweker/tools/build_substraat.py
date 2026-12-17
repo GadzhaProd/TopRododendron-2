@@ -49,7 +49,7 @@ QTY = ('<div class="so-qty"><label class="so-lab" for="so-qty">Aantal zakken</la
        '<span class="so-val"><input id="so-qty" data-c="qty" type="text" inputmode="numeric" autocomplete="off" value="1" role="spinbutton" aria-valuemin="1" aria-valuemax="999" aria-valuenow="1"></span>'
        f'<button type="button" data-step="1" aria-label="Eén zak meer">{soort.PLUS}</button></div></div>')
 BUY = ('<div class="so-buy" role="group" aria-label="Bestellen">' + QTY
-       + f'<div class="so-tot"><p class="so-totl">Totaal<small>Afhalen in Wekerom</small></p><p class="so-totv" data-o="total">{NB(BAG)}</p></div>'
+       + f'<div class="so-tot"><p class="so-totl">Totaal<small>Incl. btw, afhalen in Wekerom</small></p><p class="so-totv" data-o="total">{NB(BAG)}</p></div>'
        '<button type="button" class="so-add" data-add>In winkelwagen</button><p class="so-vh" data-o="status" role="status"></p></div>')
 # what a buyer needs besides the price, as under a variety's button: pick-up first (on its own the only way)
 CONTACT = f'<a {soort.WA}>WhatsApp</a> of bel {soort.TEL}'
