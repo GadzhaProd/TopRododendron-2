@@ -89,6 +89,9 @@ export const mainNav: NavItem[] = [
  *  scrolled away. On every other page the header shows it at once. */
 export const heroCtaRoutes: string[] = ['/'];
 
+/** The checkout: no "Bestellen" in the header or the phone menu there (it leads to the catalogue; mockup). */
+export const noOrderRoutes: string[] = [routes.bestellen, routes.bedankt];
+
 export const header = {
   homeLabel: 'Top Rhododendrons, naar de homepage',
   navLabel: 'Hoofdnavigatie',

@@ -1,0 +1,190 @@
+/* Mockup: .w3, .w4 (tools/bestellen_a.css). One option card (16 px, moss edge); the chosen day wears the one chosen state
+   with its moss edge (DESIGN.md, Choices and fields; Resolved 16). */
+
+.calendar {
+  padding: 10px 10px 14px;
+  border-radius: var(--r-choice);
+  background: var(--white-a62);
+  box-shadow: inset 0 0 0 1px var(--moss-a50);
+}
+.nav {
+  display: grid;
+  grid-template-columns: var(--tap) minmax(0, 1fr) var(--tap);
+  align-items: center;
+  margin-bottom: 4px;
+}
+.arrow {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--moss);
+}
+.arrow:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+.back {
+  transform: scaleX(-1);
+}
+.caption {
+  font-family: var(--font-serif);
+  font-size: var(--t-sub);
+  font-weight: var(--w-serif);
+  line-height: var(--lh-title);
+  letter-spacing: var(--tr-figure);
+  text-align: center;
+}
+.heads,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  column-gap: 2px;
+}
+.heads span {
+  padding: 4px 0 6px;
+  font-size: var(--t-small);
+  line-height: var(--lh-micro);
+  text-align: center;
+  color: var(--ink-2);
+}
+/* the weekend's heads are quieter; Saturday comes forward when the order is picked up */
+.heads span:nth-child(n + 6) {
+  color: var(--ink-muted);
+}
+.heads.saturdays span:nth-child(6) {
+  color: var(--ink-2);
+}
+.grid {
+  row-gap: 2px;
+}
+.day b {
+  font-family: var(--font-serif);
+  font-size: var(--t-lead);
+  font-weight: var(--w-serif);
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+}
+.day {
+  position: relative;
+  display: block;
+}
+.day input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.day input:disabled {
+  cursor: default;
+}
+.day span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--tap);
+  border-radius: var(--r-field);
+}
+.day span::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+.day b {
+  position: relative;
+}
+.day input:checked + span::before {
+  background: var(--chosen);
+  box-shadow: inset 0 0 0 1.5px var(--moss);
+}
+.day input:disabled + span b {
+  color: var(--ink-a25);
+}
+/* the closed days, as in the mockup: working days at 35 % ink, weekends and holidays at 25 %; they are inactive options,
+   so they keep the mockup's quiet tone (WCAG 1.4.3 asks no contrast of an inactive control) */
+.closed input:disabled + span b {
+  color: var(--ink-a36);
+}
+.closed.off input:disabled + span b {
+  color: var(--ink-a25);
+}
+.day input:focus-visible + span {
+  outline: var(--focus-w) solid var(--moss);
+  outline-offset: var(--focus-offset);
+}
+@media (hover: hover) {
+  .arrow:not(:disabled):hover {
+    background: var(--sage-mist);
+  }
+  .day input:not(:checked):not(:disabled):hover + span::before {
+    background: var(--ink-a06);
+  }
+}
+.chosen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 12px;
+  margin: 10px 6px 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-moss);
+}
+.chosen p {
+  font-weight: var(--w-strong);
+}
+.clear {
+  flex: none;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  margin: -6px 0 -10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--t-small);
+  font-weight: var(--w-strong);
+  text-decoration: underline 1px var(--ink-a35);
+  text-underline-offset: 3px;
+}
+.hint,
+.saturday {
+  margin-top: 10px;
+  font-size: var(--t-small);
+  line-height: var(--lh-small);
+  color: var(--ink-muted);
+}
+.saturday {
+  font-weight: var(--w-strong);
+  color: var(--ink);
+}
+
+@media (max-width: 360px) {
+  .day span::before {
+    width: 36px;
+    height: 36px;
+  }
+}
+@media (min-width: 600px) {
+  .calendar {
+    max-width: 420px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arrow,
+  .day span::before {
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+  }
+}

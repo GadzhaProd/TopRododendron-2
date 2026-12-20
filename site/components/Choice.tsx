@@ -5,7 +5,8 @@ import type { InputHTMLAttributes, ReactNode } from 'react';
 import { CheckIcon } from './icons';
 import s from './Choice.module.css';
 
-type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'children' | 'className'>;
+// no HTML `title`: OptionCard's `title` is its heading and may be more than a string
+type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'children' | 'className' | 'title'>;
 
 /** A tile: Paper, 14 px radius, at least 44 px high; a label and an optional second line (a price). */
 export function ChoiceTile({

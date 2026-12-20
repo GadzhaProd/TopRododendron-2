@@ -1,0 +1,264 @@
+// Pure checkout logic, no browser: `node --test lib/checkout/checkout.test.mjs` (Node 22.18+; types are stripped on load).
+import { registerHooks } from 'node:module';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+
+// the sources import each other without extensions (the bundler's way)
+registerHooks({
+  resolve(specifier, context, next) {
+    if (specifier.startsWith('.') && !/\.\w+$/.test(specifier)) specifier += '.ts';
+    return next(specifier, context);
+  },
+});
+
+const { easter, isHoliday, isOpenDay, isSaturday, calendarWindow, calendarMonths, isoDay, parseDay } = await import('./dates.ts');
+const { isPostcode, formatPostcode, isIslandPostcode, splitHouseNumber } = await import('./postcode.ts');
+const form = await import('./form.ts');
+const order = await import('./order.ts');
+
+const day = (y, m, d) => new Date(y, m - 1, d, 12);
+const iso = (y, m, d) => isoDay(day(y, m, d));
+
+test('Easter and the days around it', () => {
+  assert.equal(isoDay(easter(2027)), '2027-03-28');
+  assert.equal(isoDay(easter(2026)), '2026-04-05');
+  assert.equal(isoDay(easter(2025)), '2025-04-20');
+  assert.ok(isHoliday(day(2027, 3, 26)), 'Good Friday 2027');
+  assert.ok(isHoliday(day(2027, 3, 29)), 'Easter Monday 2027');
+  assert.ok(isHoliday(day(2027, 5, 6)), 'Ascension 2027');
+  assert.ok(isHoliday(day(2027, 5, 17)), 'Whit Monday 2027');
+  assert.ok(!isHoliday(day(2027, 3, 30)));
+});
+
+test('fixed holidays; King\'s Day moves to 26 April when the 27th is a Sunday', () => {
+  assert.ok(isHoliday(day(2027, 4, 27)), "King's Day 2027 (a Tuesday)");
+  assert.ok(isHoliday(day(2027, 5, 5)), 'Liberation Day');
+  assert.ok(isHoliday(day(2028, 1, 1)) && isHoliday(day(2027, 12, 25)) && isHoliday(day(2027, 12, 26)));
+  assert.equal(day(2025, 4, 27).getDay(), 0);
+  assert.ok(isHoliday(day(2025, 4, 26)) && !isHoliday(day(2025, 4, 27)));
+  assert.ok(!isHoliday(day(2027, 4, 26)));
+});
+
+test('the calendar window: from next Monday, eight weeks', () => {
+  const sunday = day(2026, 12, 20);
+  assert.equal(isoDay(calendarWindow(sunday).start), '2026-12-21');
+  assert.equal(isoDay(calendarWindow(sunday).end), '2027-02-14');
+  const monday = day(2026, 12, 21);
+  assert.equal(isoDay(calendarWindow(monday).start), '2026-12-28', 'on a Monday: a week later');
+  assert.equal(isoDay(calendarWindow(day(2026, 12, 23)).start), '2026-12-28');
+  assert.equal(isoDay(calendarWindow(day(2026, 12, 26)).start), '2026-12-28');
+});
+
+test('what can be asked for', () => {
+  const today = day(2027, 3, 20); // window 22 March – 16 May
+  assert.ok(!isOpenDay('2027-04-27', today), "King's Day");
+  assert.ok(!isOpenDay('2027-05-05', today), 'Liberation Day');
+  assert.ok(!isOpenDay('2027-03-26', today), 'Good Friday');
+  assert.ok(!isOpenDay('2027-03-29', today), 'Easter Monday');
+  assert.ok(!isOpenDay('2027-03-28', today), 'a Sunday');
+  assert.ok(!isOpenDay('2027-03-21', today), 'before the window');
+  assert.ok(!isOpenDay('2027-05-17', today), 'after the window');
+  assert.ok(!isOpenDay('2027-13-40', today) && !isOpenDay('', today) && !isOpenDay('soon', today));
+  assert.ok(isOpenDay('2027-03-30', today));
+  assert.ok(isOpenDay('2027-04-03', today) && isSaturday('2027-04-03'), 'a Saturday is open (pick-up only, see fitDay)');
+  assert.ok(!isSaturday('2027-04-02'));
+});
+
+test('calendarMonths marks the same days', () => {
+  const today = day(2027, 3, 20);
+  const days = calendarMonths(today).flatMap(m => m.days);
+  const open = days.filter(d => d.open).map(d => d.iso);
+  assert.ok(open.includes('2027-03-30') && !open.includes('2027-04-27') && !open.includes('2027-05-05'));
+  assert.ok(days.every(d => d.open === isOpenDay(d.iso, today)));
+});
+
+test('postcodes', () => {
+  assert.ok(isPostcode('6731 DB') && isPostcode('6731DB') && isPostcode('6731db'));
+  assert.ok(isPostcode('6731  DB'), 'two spaces');
+  assert.ok(!isPostcode('0731 DB') && !isPostcode('673 DB') && !isPostcode('6731 D') && !isPostcode(''));
+  assert.equal(formatPostcode('6731  db'), '6731 DB');
+  assert.equal(formatPostcode('nonsense'), 'nonsense');
+});
+
+test('the Wadden islands', () => {
+  for (const p of ['8881 AB', '1791 AA', '1797 ZZ', '8897 XX', '8899 AA', '9161 AA', '9164 AA', '9166 AA', '8881AB']) assert.ok(isIslandPostcode(p), p);
+  for (const p of ['6731 DB', '8880 AA', '8898 AA', '9165 AA', '9167 AA', '1790 AA', '1798 AA', '8881', '']) assert.ok(!isIslandPostcode(p), p);
+});
+
+test('house number with its addition', () => {
+  assert.deepEqual(splitHouseNumber('12a', ''), { huisnr: '12', toev: 'A' });
+  assert.deepEqual(splitHouseNumber('12-b', ''), { huisnr: '12', toev: 'B' });
+  assert.deepEqual(splitHouseNumber('12 2', ''), { huisnr: '12', toev: '2' });
+  assert.deepEqual(splitHouseNumber('12a', 'X'), { huisnr: '12a', toev: 'X' }, 'a typed addition wins');
+  assert.deepEqual(splitHouseNumber('12', ''), { huisnr: '12', toev: '' });
+});
+
+const filled = (extra = {}) => ({
+  ...form.EMPTY_FORM,
+  way: 'bezorgen',
+  postcode: '6731 DB', huisnr: '2', straat: 'Esserbroekweg', plaats: 'Otterlo',
+  naam: 'Jan de Vries', email: 'jan@voorbeeld.nl', tel: '06 12345678',
+  ...extra,
+});
+
+test('field rules', () => {
+  assert.equal(form.checkField('naam', ' '), 'empty');
+  assert.equal(form.checkField('email', 'jan@voorbeeld'), 'invalid');
+  assert.equal(form.checkField('email', 'jan@voorbeeld.nl'), null);
+  assert.equal(form.checkField('tel', '06 12345678'), null);
+  assert.equal(form.checkField('tel', '+31 6 1234 5678'), null);
+  assert.equal(form.checkField('tel', '123'), 'invalid');
+  assert.equal(form.checkField('tel', 'abc defg hij'), 'invalid');
+  assert.equal(form.checkField('postcode', '6731  DB'), null);
+  assert.equal(form.checkField('huisnr', '2a'), 'invalid');
+  assert.equal(form.checkField('kvk', ''), null);
+  assert.equal(form.checkField('kvk', '1234567'), 'invalid');
+  assert.equal(form.checkField('kvk', '12345678'), null);
+  assert.equal(form.checkField('btw', 'NL123456789B01'), null);
+  assert.equal(form.checkField('btw', 'NL 1234.56.789 B01'), null);
+  assert.equal(form.checkField('btw', 'BE123'), 'invalid');
+});
+
+test('an empty form: the way first, then the details', () => {
+  const keys = form.orderProblems(form.EMPTY_FORM).map(p => p.key);
+  assert.deepEqual(keys, ['way', 'naam', 'email', 'tel']);
+  assert.equal(form.orderProblems(filled()).length, 0);
+});
+
+test('delivery asks for the address, pick-up does not', () => {
+  assert.deepEqual(form.stepProblems(filled({ way: 'bezorgen', postcode: '', plaats: '' }), 1).map(p => p.key), ['postcode', 'plaats']);
+  assert.equal(form.stepProblems(filled({ way: 'afhalen', postcode: '', plaats: '' }), 1).length, 0);
+});
+
+test('an island: said once, only when the address is complete, and only for delivery', () => {
+  assert.deepEqual(form.stepProblems(filled({ postcode: '8881 AB' }), 1), [{ key: 'postcode', code: 'island' }]);
+  assert.deepEqual(form.stepProblems(filled({ postcode: '8881 AB', plaats: '' }), 1), [{ key: 'plaats', code: 'empty' }]);
+  assert.equal(form.stepProblems(filled({ postcode: '8881 AB', way: 'afhalen' }), 1).length, 0);
+});
+
+test('a business order', () => {
+  const f = filled({ zakelijk: true });
+  assert.deepEqual(form.stepProblems(f, 3).map(p => p.key), ['bedrijf']);
+  assert.equal(form.stepProblems({ ...f, bedrijf: 'Tuin BV' }, 3).length, 0);
+  assert.ok(!form.asksInvoiceAddress(filled()));
+  assert.ok(!form.asksInvoiceAddress(f), 'delivery without own invoice address');
+  assert.ok(form.asksInvoiceAddress({ ...f, factuuradres: true }));
+  assert.ok(form.asksInvoiceAddress({ ...f, way: 'afhalen' }), 'pick-up: the invoice address is asked');
+  const pickup = { ...f, bedrijf: 'Tuin BV', way: 'afhalen' };
+  assert.deepEqual(form.stepProblems(pickup, 3).map(p => p.key), ['f-postcode', 'f-huisnr', 'f-straat', 'f-plaats']);
+  // hidden fields are never wrong
+  assert.equal(form.applies('kvk', filled()), false);
+  assert.equal(form.stepProblems(filled({ kvk: 'garbage', btw: 'garbage' }), 3).length, 0);
+});
+
+test('the steps: never past a step that is wrong', () => {
+  assert.equal(form.reachableStep(5, form.EMPTY_FORM), 1);
+  assert.equal(form.reachableStep(1, form.EMPTY_FORM), 1);
+  assert.equal(form.reachableStep(5, filled({ naam: '' })), 3);
+  assert.equal(form.reachableStep(2, filled()), 2);
+  assert.equal(form.reachableStep(5, filled()), 5);
+  assert.equal(form.reachableStep(99, filled()), 5);
+  assert.equal(form.reachableStep(0, filled()), 1);
+  assert.equal(form.reachableStep(NaN, filled()), 1);
+  assert.equal(form.stepOfKey('way'), 1);
+  assert.equal(form.stepOfKey('plaats'), 1);
+  assert.equal(form.stepOfKey('naam'), 3);
+  assert.equal(form.stepOfKey('f-plaats'), 3);
+});
+
+test('the preferred day follows the way', () => {
+  const today = day(2027, 3, 20);
+  const sat = '2027-04-03';
+  assert.equal(form.fitDay(filled({ way: 'afhalen', day: sat }), today).form.day, sat);
+  const dropped = form.fitDay(filled({ way: 'bezorgen', day: sat }), today);
+  assert.equal(dropped.form.day, '');
+  assert.ok(dropped.saturdayDropped);
+  assert.equal(form.fitDay(filled({ day: '2027-04-27' }), today).form.day, '');
+  assert.equal(form.fitDay(filled({ day: '2027-04-27' }), today).saturdayDropped, false);
+  assert.equal(form.fitDay(filled({ day: '2027-03-30' }), today).form.day, '2027-03-30');
+  assert.equal(form.fitDay(filled({ day: '2025-01-01' }), today).form.day, '');
+  assert.equal(form.fitDay(filled({ day: '' }), today).form.day, '');
+});
+
+test('tidying: postcode with spaces, house number with a letter', () => {
+  const t = form.tidyForm(filled({ postcode: '6731  db', huisnr: '12a', 'f-postcode': '1234ab', 'f-huisnr': '5' }));
+  assert.equal(t.postcode, '6731 DB');
+  assert.equal(t.huisnr, '12');
+  assert.equal(t.toev, 'A');
+  assert.equal(t['f-postcode'], '1234 AB');
+});
+
+test('parseForm survives rubbish', () => {
+  for (const raw of [null, undefined, 5, 'x', [], { way: 7, naam: {}, pay: 'bitcoin', day: 3 }]) {
+    const f = form.parseForm(raw);
+    assert.equal(typeof f.naam, 'string');
+    assert.ok(['', 'bezorgen', 'afhalen'].includes(f.way));
+    assert.ok(['ideal', 'transfer', 'onReceipt'].includes(f.pay));
+    assert.equal(typeof f.day, 'string');
+  }
+  assert.equal(form.parseForm({ naam: 'Jan', way: 'afhalen' }).naam, 'Jan');
+  assert.equal(form.parseForm({ naam: 'Jan', way: 'afhalen' }).way, 'afhalen');
+});
+
+const cart = { lines: [
+  { name: 'Nova Zembla', sizeLabel: '60–80 cm', qty: 18, amount: 567 },
+  { name: 'Catawbiense Boursault', sizeLabel: '40–50 cm', qty: 1, amount: 19.5 },
+], bags: 2, bagsAmount: 21.9 };
+const bag = { name: 'Rododendron-aarde', size: '50 l' };
+
+test('order lines and totals (cents, no drift)', () => {
+  const lines = order.orderLines(cart, bag);
+  assert.equal(lines.length, 3);
+  assert.ok(lines[2].bag);
+  assert.equal(order.orderLines({ ...cart, bags: 0 }, bag).length, 2);
+  assert.deepEqual(order.totals(lines, 'bezorgen', 75), { goods: 608.4, delivery: 75, total: 683.4 });
+  assert.deepEqual(order.totals(lines, 'afhalen', 75), { goods: 608.4, delivery: 0, total: 608.4 });
+  assert.deepEqual(order.totals(lines, '', 75).delivery, 0);
+  assert.equal(order.totals([{ qty: 3, name: 'x', size: '', amount: 0.1 }, { qty: 3, name: 'y', size: '', amount: 0.2 }], 'afhalen', 0).total, 0.3);
+});
+
+test('the phone receipt folds more than four lines', () => {
+  const mk = n => Array.from({ length: n }, (_, i) => ({ qty: 1, name: `Soort ${i}`, size: '', amount: 10 }));
+  assert.equal(order.foldLines(mk(4)).rest, null);
+  assert.equal(order.foldLines(mk(4)).shown.length, 4);
+  const f = order.foldLines([...mk(5), { qty: 2, name: 'aarde', size: '', amount: 21.9, bag: true }]);
+  assert.equal(f.shown.length, 3);
+  assert.deepEqual(f.rest, { sorts: 2, substrate: true, amount: 41.9 });
+  assert.equal(order.foldLines(mk(5)).rest.substrate, false);
+});
+
+test('order number and snapshot', () => {
+  assert.match(order.orderNumber(), /^TR-\d{5}$/);
+  assert.equal(order.orderNumber(() => 0), 'TR-10000');
+  assert.equal(order.orderNumber(() => 0.999999), 'TR-99999');
+  const lines = order.orderLines(cart, bag);
+  const o = order.buildOrder(filled({ zakelijk: true, bedrijf: ' Tuin BV ', btw: 'nl123456789b01', pay: 'transfer', opmerking: ' hek ', factuuradres: true, 'f-postcode': '1234 AB', 'f-huisnr': '1', 'f-straat': 'Laan', 'f-plaats': 'Ede' }), lines, 75, 'TR-12345');
+  assert.equal(o.way, 'bezorgen');
+  assert.equal(o.plants, 19);
+  assert.equal(o.bags, 2);
+  assert.equal(o.total, 683.4);
+  assert.equal(o.note, 'hek');
+  assert.deepEqual(o.to, { street: 'Esserbroekweg 2', city: '6731 DB Otterlo' });
+  assert.equal(o.business.company, 'Tuin BV');
+  assert.equal(o.business.btw, 'NL123456789B01');
+  assert.deepEqual(o.business.invoice, { street: 'Laan 1', city: '1234 AB Ede' });
+  const pick = order.buildOrder(filled({ way: 'afhalen' }), lines, 75, 'TR-1');
+  assert.equal(pick.to, null);
+  assert.equal(pick.delivery, 0);
+  assert.equal(pick.business, null);
+  assert.deepEqual(order.parseOrder(JSON.stringify(o)), o);
+});
+
+test('parseOrder refuses what is not an order', () => {
+  const lines = order.orderLines(cart, bag);
+  const o = order.buildOrder(filled(), lines, 75, 'TR-1');
+  for (const raw of [null, '', 'null', '{', '[]', '{}', JSON.stringify({ ...o, lines: [] }), JSON.stringify({ ...o, total: '5' }), JSON.stringify({ ...o, to: null }), JSON.stringify({ ...o, nr: 5 })])
+    assert.equal(order.parseOrder(raw), null, String(raw));
+});
+
+test('parseDay', () => {
+  assert.equal(parseDay('2027-02-30'), null);
+  assert.equal(parseDay('x'), null);
+  assert.equal(isoDay(parseDay('2027-04-27')), '2027-04-27');
+  assert.equal(iso(2027, 4, 27), '2027-04-27');
+});

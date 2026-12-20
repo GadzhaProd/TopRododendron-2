@@ -1,0 +1,157 @@
+/* Mockup: .bsm[data-state=done] — the words and the receipt (idea of 21st.dev 30337). On the phone the words, the
+   receipt, then the grower; from 1024 px the words on the left and the receipt on the right. */
+
+.flow {
+  margin-top: 0;
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: clamp(30px, 6vw, 44px);
+}
+.columns > * {
+  min-width: 0;
+}
+.done,
+.more {
+  max-width: 36em;
+  color: var(--ink-2);
+}
+.done p {
+  margin-top: clamp(12px, 1.2vw, 18px);
+}
+.done p + p {
+  margin-top: 8px;
+}
+.done b {
+  overflow-wrap: anywhere;
+}
+.receipt {
+  max-width: 600px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line-moss);
+}
+.cards > div {
+  padding: 14px 16px;
+  border-radius: var(--r-field);
+  background: var(--white-a62);
+}
+.cards h3 {
+  margin-bottom: 4px;
+  font-family: var(--font-sans);
+  font-size: var(--t-small);
+  font-weight: var(--w-strong);
+  line-height: var(--lh-micro);
+  color: var(--moss);
+}
+.cards p {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.cards p + p {
+  color: var(--ink-2);
+}
+.cards p:empty {
+  display: none;
+}
+.cards .strong {
+  font-weight: var(--w-strong);
+  color: var(--ink);
+}
+.cards .day {
+  margin-top: 4px;
+}
+.cards .noteText {
+  white-space: pre-line;
+}
+
+.question {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.question img {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  background: var(--photo-ground);
+}
+.more a:not(.home) {
+  display: inline-block;
+  margin-block: -10px;
+  padding-block: 10px;
+}
+.nowrap {
+  white-space: nowrap;
+}
+/* his signature under the question line: whole, modest, never over his face */
+.signature {
+  width: 150px;
+  height: auto;
+  margin: 14px 0 0 64px;
+}
+.guide {
+  margin-top: clamp(12px, 1.2vw, 18px);
+}
+.home {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap);
+  margin-top: 26px;
+  font-weight: var(--w-strong);
+  color: var(--ink);
+  text-decoration: none;
+}
+.home span {
+  text-decoration: underline 1px var(--ink-a35);
+  text-underline-offset: 3px;
+}
+.home:hover span {
+  text-decoration-color: currentColor;
+}
+.mock {
+  margin-top: clamp(12px, 1.2vw, 18px);
+  color: var(--ink-muted);
+}
+
+@media (min-width: 600px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .columns {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(48px, 6vw, 112px);
+    row-gap: clamp(24px, 2.6vw, 36px);
+    align-items: start;
+  }
+  .done,
+  .more {
+    grid-column: 1;
+  }
+  .receipt {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    max-width: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home svg {
+    transition: transform 0.3s ease;
+  }
+  .home:hover svg {
+    transform: translateX(4px);
+  }
+}

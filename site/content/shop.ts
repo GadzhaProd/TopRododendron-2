@@ -27,6 +27,12 @@ export const guarantee = {
   pdf: { href: routes.garantiePdf, label: 'Alle voorwaarden als pdf' },
 } as const;
 
+/**
+ * The account for a transfer. SAMPLE, awaiting the owner (PRODUCT.md, "Open, awaiting the owner"; docs/anketa-vladelca.md):
+ * replace the number and the payee name before the shop goes live.
+ */
+export const bankAccount = { iban: 'NL91 ABNA 0417 1643 00', name: 'Top Rhododendrons' } as const;
+
 export const payment = {
   methods: [
     { id: 'ideal', label: 'iDEAL | Wero, direct bij het bestellen', icon: { src: '/img/pay/ideal.svg', width: 38, height: 24 } },

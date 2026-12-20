@@ -11,7 +11,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { cartCopy } from '@/content/shop';
-import { header as copy, heroCtaRoutes, logo, mainNav, phone } from '@/content/site';
+import { header as copy, heroCtaRoutes, logo, mainNav, noOrderRoutes, phone } from '@/content/site';
 import { cartDrawer, useCart } from '@/lib/cart';
 import { Button } from './Button';
 import { CartIcon, PhoneIcon, WhatsAppIcon } from './icons';
@@ -37,6 +37,8 @@ export function Header() {
   const menuOpen = menu === 'open';
   const hasHeroCta = heroCtaRoutes.includes(pathname);
   const orderOn = !hasHeroCta || ctaGone;
+  // the checkout leads nowhere else
+  const noOrder = noOrderRoutes.includes(pathname);
 
   // a new page: the menu closed, the header back, the hero button not yet passed
   if (pathname !== prevPath) {
@@ -192,19 +194,22 @@ export function Header() {
             <PhoneIcon size={17} />
             <span className={s.telText}>{phone.call.display}</span>
           </a>
-          <div className={[s.orderSlot, orderOn ? s.orderOn : ''].join(' ')}>
-            <div className={s.orderIn}>
-              <Button href={copy.order.href} variant="compact" tabIndex={orderOn ? undefined : -1} aria-hidden={orderOn ? undefined : true}>
-                {copy.order.label}
-              </Button>
+          {noOrder ? null : (
+            <div className={[s.orderSlot, orderOn ? s.orderOn : ''].join(' ')}>
+              <div className={s.orderIn}>
+                <Button href={copy.order.href} variant="compact" tabIndex={orderOn ? undefined : -1} aria-hidden={orderOn ? undefined : true}>
+                  {copy.order.label}
+                </Button>
+              </div>
             </div>
-          </div>
+          )}
+          {/* the visible number is part of the name (WCAG 2.5.3): with plants and bags the badge shows their sum, above 99 it says 99+ */}
           <button
             type="button"
             className={s.cart}
             aria-haspopup="dialog"
             aria-controls="winkelwagen"
-            aria-label={`${copy.cart.label}, ${count ? words : copy.cart.empty}`}
+            aria-label={`${copy.cart.label}, ${!count ? copy.cart.empty : (plants && bags) || count > 99 ? `${badge}: ${words}` : words}`}
             onClick={e => cartDrawer.open(e.currentTarget)}
           >
             <CartIcon />
@@ -254,9 +259,11 @@ export function Header() {
           </button>
         </nav>
         <div className={s.menuActs}>
-          <Button href={copy.order.href} variant="primary" className={s.menuCta} onClick={() => closeMenu()}>
-            {copy.order.label}
-          </Button>
+          {noOrder ? null : (
+            <Button href={copy.order.href} variant="primary" className={s.menuCta} onClick={() => closeMenu()}>
+              {copy.order.label}
+            </Button>
+          )}
           <Button href={phone.call.href} variant="outline" icon={<PhoneIcon />}>
             {phone.call.label}
           </Button>
