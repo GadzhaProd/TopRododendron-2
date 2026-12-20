@@ -57,6 +57,11 @@
   flex: none;
   color: var(--moss);
 }
+.corner {
+  position: absolute;
+  right: 10px;
+  bottom: 9px;
+}
 @media (hover: hover) {
   .tile:hover .tileFace {
     background: var(--white);

@@ -1,0 +1,112 @@
+/* Mockup: tools/hoe-werkt-main.css. */
+
+.head {
+  padding-top: calc(2 * var(--section) - clamp(56px, 6vw, 96px));
+}
+.head span {
+  display: block;
+}
+.band {
+  position: relative;
+  height: clamp(240px, min(68vw, 52svh), 380px);
+  margin-top: 16px;
+}
+.band img {
+  object-fit: cover;
+  object-position: 42% 82%;
+}
+.route {
+  padding-bottom: var(--section);
+}
+.list {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 24px 0 0;
+  padding: 22px 20px;
+  list-style: none;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--r-card);
+  background: var(--wash-route-phone);
+}
+.list::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--grain);
+  background-size: 220px 220px;
+  opacity: 0.3;
+  mix-blend-mode: overlay;
+}
+.list li {
+  padding-block: 18px;
+  border-top: 1px solid var(--line-moss);
+}
+.list li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.list li:last-child {
+  padding-bottom: 0;
+}
+.list h3 {
+  margin-bottom: 8px;
+  white-space: nowrap;
+}
+.list p {
+  color: var(--ink-2);
+}
+.list .pickup {
+  margin-top: 10px;
+}
+.pickup a {
+  display: inline-block;
+  margin-block: -4px; /* a taller target without moving the line */
+  padding-block: 4px;
+  color: var(--ink);
+}
+
+@media (min-width: 600px) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(28px, 5vw, 48px);
+    row-gap: 34px;
+    padding: clamp(24px, 2.8vw, 40px) clamp(22px, 2.8vw, 40px);
+    background: var(--wash-route);
+  }
+  .list li {
+    padding-block: 0;
+    border-top: 0;
+  }
+  .list h3 {
+    margin-bottom: 12px;
+  }
+  .list p {
+    max-width: 36ch;
+  }
+}
+@media (min-width: 861px) {
+  .band {
+    height: clamp(300px, min(42vw, 58svh), 640px);
+    margin-top: clamp(20px, 2.2vw, 36px);
+  }
+  .band img {
+    object-position: 50% max(78%, -23.75vw);
+  }
+  .list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 0;
+    margin-top: clamp(24px, 2.8vw, 44px);
+  }
+  .list li {
+    padding-right: clamp(20px, 2.4vw, 36px);
+  }
+  .list li:last-child {
+    padding-right: 0;
+  }
+  .list p {
+    max-width: 30ch;
+  }
+}

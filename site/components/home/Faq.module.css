@@ -1,0 +1,58 @@
+/* Mockup: tools/home-faq.css. */
+
+.in {
+  padding-bottom: var(--section);
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: clamp(20px, 2.2vw, 30px);
+}
+.column details {
+  border-top: 1px solid var(--line-moss);
+}
+.column:last-child details:last-child {
+  border-bottom: 1px solid var(--line-moss);
+}
+.column summary {
+  position: relative;
+  padding: 18px 40px 18px 0;
+  font-weight: var(--w-strong);
+  line-height: 1.45;
+  list-style: none;
+  cursor: pointer;
+}
+.column summary::-webkit-details-marker {
+  display: none;
+}
+.column summary::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 8px);
+  right: 8px;
+  width: 10px;
+  height: 10px;
+  border-right: 1.6px solid var(--moss);
+  border-bottom: 1.6px solid var(--moss);
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+.column details[open] summary::after {
+  top: calc(50% - 3px);
+  transform: rotate(-135deg);
+}
+.column p {
+  padding: 0 40px 20px 0;
+  color: var(--ink-2);
+}
+
+@media (min-width: 861px) {
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    column-gap: clamp(32px, 4vw, 64px);
+  }
+  .column details:last-child {
+    border-bottom: 1px solid var(--line-moss);
+  }
+}

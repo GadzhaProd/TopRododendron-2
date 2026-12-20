@@ -15,7 +15,14 @@ export function ChoiceTile({
   tick = true,
   className,
   ...input
-}: InputProps & { type?: 'radio' | 'checkbox'; label: ReactNode; sub?: ReactNode; tick?: boolean; className?: string }) {
+}: InputProps & {
+  type?: 'radio' | 'checkbox';
+  label: ReactNode;
+  sub?: ReactNode;
+  /** 'corner': the tick sits bottom right, beside the second line, so it never meets a long label */
+  tick?: boolean | 'corner';
+  className?: string;
+}) {
   return (
     <label className={[s.tile, className ?? ''].join(' ')}>
       <input type={type} className={s.input} {...input} />
@@ -25,7 +32,7 @@ export function ChoiceTile({
           {sub ? <em>{sub}</em> : null}
         </span>
         {tick ? (
-          <span className={s.tick} aria-hidden="true">
+          <span className={[s.tick, tick === 'corner' ? s.corner : ''].join(' ')} aria-hidden="true">
             <CheckIcon size={16} />
           </span>
         ) : null}

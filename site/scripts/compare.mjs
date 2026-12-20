@@ -6,8 +6,9 @@
 //                            [--out .review/<name>] [--full] [--scale 0.5] [--state pill]
 //   --mock   a mockup page name (index, assortiment, soort-nova-zembla, …) or a file:// / http URL
 //   --site   the site URL (e.g. http://localhost:3000/assortiment)
-//   --sel    comma-separated selectors present in BOTH pages; default: header, footer and every element with an id that
-//            is a direct child of <main> (or of main > div) in both
+//   --sel    comma-separated selectors present in BOTH pages, or pairs "mockup selector => site selector" when the
+//            block is named differently (e.g. ".pa-head => #kop"); default: header, footer and every element with an
+//            id that is a direct child of <main> (or of main > div) in both
 //   --full   also compare the whole page (scaled)
 //   --state  menu | cart | cartfull: open the phone menu or the cart (with two lines) first; use --sel viewport
 // Output: <out>/<width>/<name>-pair.png (mockup left, site right) and a summary table on stdout.
@@ -104,7 +105,7 @@ async function shot(page, sel) {
   await page.evaluate(hide => {
     let st = document.getElementById('__cmp');
     if (!st) { st = document.createElement('style'); st.id = '__cmp'; document.head.appendChild(st); }
-    st.textContent = hide ? 'header,.skip,.skip-link,[data-sticky]{visibility:hidden!important}' : '';
+    st.textContent = hide ? 'header,header *,.skip,.skip-link,[data-sticky],[data-sticky] *{visibility:hidden!important}' : '';
   }, !isHeader);
   await loc.scrollIntoViewIfNeeded().catch(() => {});
   await loc.evaluate(async el => {
@@ -195,9 +196,12 @@ for (const width of widths) {
     const onlyMock = a.filter(x => !b.includes(x));
     if (onlyMock.length) console.log(`[${width}] ids only in the mockup: ${onlyMock.join(' ')}`);
   }
-  for (const sel of sels) {
-    const a = await shot(pm, sel);
-    const b = await shot(ps, sel);
+  for (const pair of sels) {
+    // "mockup selector => site selector" when the two pages name the block differently
+    const [ma, sb] = pair.includes('=>') ? pair.split('=>').map(x => x.trim()) : [pair, pair];
+    const sel = pair.includes('=>') ? ma : pair;
+    const a = await shot(pm, ma);
+    const b = await shot(ps, sb);
     const name = sel.replace(/[^\w-]+/g, '_').replace(/^_+/, '') || 'block';
     const diff = await pairAndDiff(canvas, a, b, path.join(dir, `${name}-pair.png`));
     rows.push({ width, sel, mock: a ? `${a.w}x${a.h}` : '—', site: b ? `${b.w}x${b.h}` : '—', diff: diff == null ? '—' : diff.toFixed(1) + '%' });

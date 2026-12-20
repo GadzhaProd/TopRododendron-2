@@ -189,6 +189,13 @@ export const varieties: Variety[] = [
   },
 ];
 
+/** The small words of a variety card (homepage). */
+export const cardCopy = {
+  bloom: (months: string) => `Bloeit ${months.charAt(0).toLowerCase()}${months.slice(1)}`,
+  from: 'vanaf',
+  sizeNote: (size: string) => `voor ${size}, met kluit`,
+} as const;
+
 /** When to plant, the owner's own words (faq of the old site, shortened). */
 export const plantingTime = 'Het hele jaar, behalve bij vorst; het best maart–april of september–oktober';
 

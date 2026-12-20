@@ -1,0 +1,90 @@
+/* Mockup: tools/assortiment.css (the "Sad" cards), sizes from DESIGN.md. */
+
+.card {
+  min-width: 0;
+}
+.link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-bottom: 28px;
+  border-radius: var(--r-card);
+  text-decoration: none;
+}
+.link:focus-visible {
+  outline: var(--focus-w) solid var(--moss);
+  outline-offset: var(--focus-offset);
+}
+.photo {
+  position: relative;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--r-photo);
+  background: var(--photo-ground);
+}
+.photo img {
+  object-fit: cover;
+  transition: transform 0.5s var(--ease-out);
+}
+.name {
+  margin-top: 12px;
+  font-family: var(--font-sans);
+  font-size: var(--t-body);
+  font-weight: var(--w-strong);
+  line-height: var(--lh-title);
+  letter-spacing: -0.005em;
+}
+.line {
+  display: none;
+  margin-top: 6px;
+  font-size: var(--t-small);
+  font-weight: var(--w-small);
+  line-height: var(--lh-small);
+  color: var(--ink-2);
+}
+.price {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: start;
+  align-items: baseline;
+  column-gap: 6px;
+  font-size: var(--t-small);
+  font-weight: var(--w-small);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.price b {
+  font-size: var(--t-sub);
+  font-weight: var(--w-strong);
+  line-height: 1.1;
+  letter-spacing: var(--tr-figure);
+  color: var(--moss);
+}
+.price .note {
+  grid-column: 1 / -1;
+  margin-top: 3px;
+  font-size: var(--t-micro);
+  line-height: var(--lh-micro);
+}
+@media (hover: hover) {
+  .link:hover .photo img {
+    transform: scale(1.03);
+  }
+  .link:hover .name {
+    color: var(--moss);
+  }
+}
+
+@media (min-width: 600px) {
+  .link {
+    padding-bottom: clamp(40px, 3.6vw, 56px);
+  }
+  .name {
+    margin-top: 16px;
+  }
+  .line {
+    display: block;
+  }
+}

@@ -1,9 +1,27 @@
-// The homepage is ported in step 2 (see MIGRATION.md). Until then a plain placeholder keeps the build green.
-export default function Home() {
+// Homepage. Mockup: mockup-v3/block-mockups/waarom-kweker/index.html. Texts: content/pages/home.ts.
+// The title and description come from the root layout.
+import { AnchorScroll } from '@/components/home/AnchorScroll';
+import { Assortment } from '@/components/home/Assortment';
+import { Calculator } from '@/components/home/Calculator';
+import { Faq } from '@/components/home/Faq';
+import { Founder } from '@/components/home/Founder';
+import { Hero } from '@/components/home/Hero';
+import { Planting } from '@/components/home/Planting';
+import { Steps } from '@/components/home/Steps';
+import { Why } from '@/components/home/Why';
+
+export default function HomePage() {
   return (
-    <div className="frame page-top section">
-      <h1 className="t-display">Top Rhododendrons</h1>
-      <p className="t-lead ink-2">De homepage wordt overgezet.</p>
-    </div>
+    <>
+      <Hero />
+      <Why />
+      <Assortment />
+      <Planting />
+      <Calculator />
+      <Founder />
+      <Steps />
+      <Faq />
+      <AnchorScroll />
+    </>
   );
 }

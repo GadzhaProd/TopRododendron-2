@@ -1,0 +1,149 @@
+/* Mockup: tools/planttijd.css (the plant guide's calendar in small). No frame: it stands on the page. */
+
+.in {
+  padding-top: clamp(28px, 3.4vw, 52px);
+  padding-bottom: clamp(16px, 3vw, 44px);
+}
+.grid {
+  display: grid;
+  row-gap: 24px;
+}
+.line {
+  max-width: 30em;
+  margin-top: 14px;
+  color: var(--ink-2);
+}
+.line b {
+  font-weight: var(--w-strong);
+  color: var(--moss);
+}
+.right {
+  min-width: 0;
+}
+.cal {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cal li {
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 10px;
+  padding-block: 13px;
+  border-top: 1px solid var(--line-moss);
+}
+.cal li.head {
+  padding: 0 0 8px;
+  border-top: 0;
+}
+.label {
+  font-size: var(--t-small);
+  font-weight: var(--w-strong);
+  line-height: 1.3;
+}
+.track {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+  column-gap: 3px;
+}
+.track i {
+  grid-row: 1;
+  height: 10px;
+  border-radius: var(--r-pill);
+}
+.track .plant {
+  background: var(--sage);
+}
+.track .plant.light {
+  background: color-mix(in srgb, var(--sage) 38%, transparent);
+}
+.track .bloom {
+  background: var(--bloom);
+}
+.track .bloom.light {
+  background: color-mix(in srgb, var(--bloom) 45%, transparent);
+}
+.head .track b {
+  grid-row: 1;
+  padding: 7px 0 3px;
+  font-size: var(--t-micro);
+  font-weight: var(--w-strong);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: var(--ink-muted);
+}
+.head .track b.current {
+  color: var(--moss);
+}
+.short {
+  display: none;
+}
+/* the month we are in: a pale column through the three rows */
+.track .now {
+  grid-row: 1;
+  align-self: stretch;
+  z-index: -1;
+  margin: -18px -1px;
+  background: color-mix(in srgb, var(--butter) 60%, transparent);
+  text-decoration: none;
+}
+.head .track .now {
+  margin-top: 0;
+  margin-bottom: -8px;
+  border-radius: 7px 7px 0 0;
+}
+.cal li:last-child .now {
+  margin-bottom: -13px;
+  border-radius: 0 0 7px 7px;
+}
+.caption {
+  margin-top: 12px;
+  font-size: var(--t-small);
+  font-weight: var(--w-small);
+  line-height: var(--lh-lead);
+  color: var(--ink-muted);
+}
+.caption span {
+  display: block;
+}
+.more a {
+  display: inline-block;
+  padding-block: 2px;
+}
+
+@media (min-width: 861px) {
+  .grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: auto auto;
+    column-gap: clamp(48px, 7vw, 120px);
+    row-gap: 0;
+  }
+  .line {
+    margin-top: clamp(14px, 1.4vw, 20px);
+  }
+  .right {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: end;
+  }
+  .more {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 14px;
+  }
+  .cal li {
+    grid-template-columns: 92px minmax(0, 1fr);
+    column-gap: 16px;
+  }
+  .letter {
+    display: none;
+  }
+  .short {
+    display: inline;
+  }
+}

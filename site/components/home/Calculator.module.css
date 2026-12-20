@@ -1,0 +1,386 @@
+/* Mockup: tools/calc3.css; the choices are the shared ChoiceTile (one chosen state, DESIGN.md Resolved 16). */
+
+.calc {
+  overflow-x: clip;
+}
+/* above: the air after the assortment's field; below: none, the next block opens with one section step of its own */
+.in {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  row-gap: 32px;
+  padding-top: calc(var(--section) - 21px);
+}
+.ask {
+  min-width: 0;
+}
+.block {
+  display: block;
+}
+.intro {
+  max-width: 34em;
+  margin-top: clamp(12px, 1.2vw, 18px);
+  margin-bottom: clamp(26px, 3vw, 44px);
+  color: var(--ink-2);
+}
+.ask > * + .set,
+.group {
+  margin-top: clamp(20px, 2.2vw, 28px);
+}
+.set {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+/* the legend as an ordinary block above its choices (a field's label is a block of its own, not floated: a float of
+   full width would widen the field's column) */
+.set legend:not(:global(.sr-only)),
+.label {
+  display: block;
+  margin-bottom: 10px;
+  padding: 0;
+  font-size: var(--t-small);
+  font-weight: var(--w-strong);
+  line-height: var(--lh-micro);
+}
+.set legend:not(:global(.sr-only)) {
+  float: left;
+  width: 100%;
+}
+.set legend + * {
+  clear: both;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.hint {
+  margin-top: 10px;
+  font-size: var(--t-small);
+  font-weight: var(--w-small);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.shape {
+  margin-bottom: 16px;
+}
+
+/* phone: the varieties in two even columns, a long name on two lines */
+.varieties {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+}
+.varieties label b {
+  white-space: normal;
+}
+
+/* sizes: four or five (by variety); the tiles fill one even row where the column holds it, otherwise two by two, or
+   for five the two small sizes above and three below (by the width of the block itself) */
+.sizes {
+  container-type: inline-size;
+}
+.sizeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.sizeGrid label > span {
+  min-height: 52px;
+  justify-content: flex-start;
+}
+@container (width >= 316px) and (width < 600px) {
+  .sizeGrid[data-n='5'] {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .sizeGrid[data-n='5'] > * {
+    grid-column: span 2;
+  }
+  .sizeGrid[data-n='5'] > :nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+  .sizeGrid[data-n='5'] label > span {
+    padding-inline: 10px;
+  }
+}
+@container (width >= 480px) {
+  .sizeGrid[data-n='4'] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@container (width >= 600px) {
+  .sizeGrid[data-n='5'] {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* a measure: minus, the figure with its unit, plus, on one tile; the figure is as wide as its text */
+.measure {
+  flex: none;
+}
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--r-field);
+  background: var(--paper);
+}
+/* a 44 px target in a tile that looks 38 px wide a side (owner, 29 Nov) */
+.stepper button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  height: var(--tap);
+  margin-inline: -3px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-field);
+  background: none;
+  color: var(--ink-2);
+}
+/* the field is at least 44 px wide, with the unit inside its right edge: figure and unit stand centred together */
+.value {
+  --box: max(var(--tap), var(--n) * 1ch + 14px);
+  position: relative;
+  display: flex;
+  font-weight: var(--w-medium);
+}
+.value input {
+  width: var(--box);
+  height: var(--tap);
+  padding: 0 14px 0 0;
+  border: 0;
+  border-radius: var(--r-field);
+  background: none;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--w-medium);
+  text-align: center;
+}
+.value i {
+  position: absolute;
+  top: 50%;
+  left: calc((var(--box) - 14px) / 2 + var(--n) * 0.5ch + 3px);
+  transform: translateY(-50%);
+  font-style: normal;
+  color: var(--ink-2);
+  pointer-events: none;
+}
+.measures {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+.times {
+  display: flex;
+  align-items: center;
+  height: var(--tap);
+  color: var(--ink-2);
+}
+.area {
+  margin-top: 8px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.area b {
+  font-family: var(--font-serif);
+  font-size: var(--t-sub);
+  font-weight: var(--w-serif);
+  font-variant-numeric: lining-nums;
+  color: var(--ink);
+}
+.area + .hint {
+  margin-top: 6px;
+}
+
+/* ---- the sheet with the answer ---- */
+.sheet {
+  width: 100%;
+  max-width: 520px;
+  justify-self: center;
+  padding: clamp(22px, 2.6vw, 36px);
+  border-radius: var(--r-photo);
+  background: var(--wash-result);
+  box-shadow: var(--hairline);
+  scroll-margin-top: 90px;
+}
+.sheetTitle {
+  text-wrap: pretty;
+}
+.chosen {
+  margin-top: 4px;
+  font-size: var(--t-small);
+  font-weight: var(--w-small);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.norm {
+  margin: 14px 0 16px;
+  font-size: var(--t-small);
+  font-weight: var(--w-small);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.lines {
+  margin: 0;
+}
+.lines > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 13px;
+  border-top: 1px solid var(--line-neutral);
+}
+.lines dt {
+  line-height: var(--lh-micro);
+}
+.lines small {
+  display: block;
+  margin-top: 1px;
+  font-size: var(--t-small);
+  font-weight: var(--w-regular);
+  line-height: var(--lh-small);
+  color: var(--ink-2);
+}
+.lines dd {
+  flex: none;
+  font-weight: var(--w-strong);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.lines > .total {
+  align-items: center;
+  padding: 18px 0 0;
+  border-top-color: var(--ink);
+}
+.total dt {
+  font-weight: var(--w-strong);
+}
+.lines .total dd {
+  font-weight: var(--w-serif);
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+}
+.sheet .add {
+  margin-top: 24px;
+}
+.status {
+  margin-top: 10px;
+  font-size: var(--t-small);
+  font-weight: var(--w-strong);
+  line-height: 1.5;
+  color: var(--moss);
+}
+.status:empty {
+  margin: 0;
+}
+.info {
+  margin: clamp(32px, 3vw, 40px) 0 0;
+}
+.info > div {
+  display: grid;
+  grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
+  column-gap: 14px;
+  padding-block: 10px;
+  border-top: 1px solid var(--line-neutral);
+  font-size: var(--t-small);
+  font-weight: var(--w-small);
+  line-height: 1.5;
+}
+.info dt {
+  color: var(--ink-2);
+}
+.info a {
+  padding-block: 4px; /* a 24 px target on a line of text */
+}
+
+/* ---- the total bar while the questions fill the screen (one column only) ---- */
+.mini {
+  position: fixed;
+  right: 10px;
+  bottom: 10px;
+  left: 10px;
+  z-index: calc(var(--z-header) - 10);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 20px;
+  border-radius: var(--r-pill);
+  background: var(--wash-mini);
+  box-shadow: var(--hairline);
+  text-decoration: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s;
+}
+.mini.on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.mini b {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: var(--t-sub);
+  font-weight: var(--w-serif);
+  font-variant-numeric: lining-nums;
+  line-height: 1.1;
+}
+.mini i {
+  display: block;
+  font-size: var(--t-small);
+  font-style: normal;
+  font-weight: var(--w-small);
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+.mini em {
+  font-size: var(--t-small);
+  font-style: normal;
+  font-weight: var(--w-strong);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+/* controls that take the focus stay clear of the bar */
+.ask input,
+.ask button {
+  scroll-margin-bottom: 88px;
+}
+
+@media (min-width: 600px) {
+  .in {
+    padding-top: calc(var(--section) - clamp(48px, 5vw, 80px) + clamp(84px, 9vw, 150px) * 0.3);
+  }
+  .varieties {
+    display: flex;
+  }
+}
+@media (min-width: 861px) {
+  .in {
+    grid-template-columns: minmax(0, 1fr) clamp(300px, 36%, 400px);
+    column-gap: clamp(40px, 5.5vw, 96px);
+  }
+  .sheet {
+    position: sticky;
+    top: calc(var(--header-clear) + 24px);
+    max-width: none;
+  }
+  .mini {
+    display: none;
+  }
+}
+@media (min-width: 1100px) {
+  .in {
+    grid-template-columns: minmax(0, 1fr) clamp(320px, 33%, 452px);
+  }
+}

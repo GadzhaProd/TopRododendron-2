@@ -1,0 +1,5 @@
+/* A section that received the focus from an anchor: the reader is there, no ring round the whole block. */
+.target:focus,
+.target:focus-visible {
+  outline: none;
+}

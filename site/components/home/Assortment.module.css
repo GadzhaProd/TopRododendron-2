@@ -1,0 +1,181 @@
+/* Mockup: tools/assortiment.css and substraat-home.css. */
+
+.sd {
+  overflow-x: clip; /* only sideways: the field's feathered top fades into the air above */
+}
+.sd > .in {
+  position: relative;
+  isolation: isolate;
+  padding-top: clamp(16px, 2.2vw, 40px);
+  padding-bottom: clamp(48px, 5vw, 80px);
+}
+.head {
+  padding-bottom: 26px;
+}
+.lead {
+  margin-top: 12px;
+  color: var(--ink-2);
+}
+
+.grid {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 12px;
+}
+
+/* ---- the field behind the cards: no box to be seen; every edge fades with the same eased ramp ---- */
+.field {
+  --sx: 76px;
+  --t: 44px;
+  --b: 120px;
+  position: absolute;
+  top: -20px;
+  right: calc(var(--gutter) * -1);
+  bottom: 0;
+  left: calc(var(--gutter) * -1);
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0, rgba(0, 0, 0, 0.03) calc(var(--sx) * 0.12), rgba(0, 0, 0, 0.12) calc(var(--sx) * 0.28),
+      rgba(0, 0, 0, 0.35) calc(var(--sx) * 0.46), rgba(0, 0, 0, 0.65) calc(var(--sx) * 0.64), rgba(0, 0, 0, 0.88) calc(var(--sx) * 0.82),
+      black var(--sx), black calc(100% - var(--sx)), rgba(0, 0, 0, 0.88) calc(100% - var(--sx) * 0.82),
+      rgba(0, 0, 0, 0.65) calc(100% - var(--sx) * 0.64), rgba(0, 0, 0, 0.35) calc(100% - var(--sx) * 0.46),
+      rgba(0, 0, 0, 0.12) calc(100% - var(--sx) * 0.28), rgba(0, 0, 0, 0.03) calc(100% - var(--sx) * 0.12), transparent 100%),
+    linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, 0.05) calc(var(--t) * 0.2), rgba(0, 0, 0, 0.2) calc(var(--t) * 0.4),
+      rgba(0, 0, 0, 0.48) calc(var(--t) * 0.6), rgba(0, 0, 0, 0.8) calc(var(--t) * 0.8), black var(--t),
+      black calc(100% - var(--b)), rgba(0, 0, 0, 0.88) calc(100% - var(--b) * 0.82), rgba(0, 0, 0, 0.65) calc(100% - var(--b) * 0.64),
+      rgba(0, 0, 0, 0.35) calc(100% - var(--b) * 0.46), rgba(0, 0, 0, 0.12) calc(100% - var(--b) * 0.28),
+      rgba(0, 0, 0, 0.03) calc(100% - var(--b) * 0.12), transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0, rgba(0, 0, 0, 0.03) calc(var(--sx) * 0.12), rgba(0, 0, 0, 0.12) calc(var(--sx) * 0.28),
+      rgba(0, 0, 0, 0.35) calc(var(--sx) * 0.46), rgba(0, 0, 0, 0.65) calc(var(--sx) * 0.64), rgba(0, 0, 0, 0.88) calc(var(--sx) * 0.82),
+      black var(--sx), black calc(100% - var(--sx)), rgba(0, 0, 0, 0.88) calc(100% - var(--sx) * 0.82),
+      rgba(0, 0, 0, 0.65) calc(100% - var(--sx) * 0.64), rgba(0, 0, 0, 0.35) calc(100% - var(--sx) * 0.46),
+      rgba(0, 0, 0, 0.12) calc(100% - var(--sx) * 0.28), rgba(0, 0, 0, 0.03) calc(100% - var(--sx) * 0.12), transparent 100%),
+    linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, 0.05) calc(var(--t) * 0.2), rgba(0, 0, 0, 0.2) calc(var(--t) * 0.4),
+      rgba(0, 0, 0, 0.48) calc(var(--t) * 0.6), rgba(0, 0, 0, 0.8) calc(var(--t) * 0.8), black var(--t),
+      black calc(100% - var(--b)), rgba(0, 0, 0, 0.88) calc(100% - var(--b) * 0.82), rgba(0, 0, 0, 0.65) calc(100% - var(--b) * 0.64),
+      rgba(0, 0, 0, 0.35) calc(100% - var(--b) * 0.46), rgba(0, 0, 0, 0.12) calc(100% - var(--b) * 0.28),
+      rgba(0, 0, 0, 0.03) calc(100% - var(--b) * 0.12), transparent 100%);
+  mask-composite: intersect;
+}
+.wash,
+.grain {
+  position: absolute;
+  inset: 0;
+}
+.wash {
+  background: var(--wash-garden-phone);
+}
+.grain {
+  background: var(--grain);
+  background-size: 220px 220px;
+  opacity: 0.26;
+  mix-blend-mode: overlay;
+}
+
+/* ---- the foot: the substrate line (from 1100) and the way on to all sizes and prices ---- */
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px clamp(24px, 3vw, 48px);
+  margin-top: 4px;
+}
+.foot .more {
+  width: 100%;
+}
+.subline {
+  display: none;
+}
+
+@media (min-width: 600px) {
+  .head {
+    padding-bottom: clamp(32px, 3.4vw, 52px);
+  }
+  .lead {
+    margin-top: clamp(12px, 1.2vw, 18px);
+  }
+  .lead span {
+    white-space: nowrap;
+  }
+  .grid {
+    column-gap: 16px;
+  }
+  .field {
+    --sx: calc(var(--gutter) + 56px);
+    --t: clamp(56px, 5vw, 72px);
+    --b: clamp(110px, 9vw, 150px);
+    top: clamp(-28px, -2.2vw, -24px);
+  }
+  .wash {
+    background: var(--wash-garden);
+  }
+  .foot {
+    margin-top: 0;
+  }
+  .foot .more {
+    width: auto;
+  }
+}
+@media (min-width: 861px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: clamp(16px, 1.8vw, 28px);
+  }
+}
+@media (min-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    column-gap: clamp(14px, 1.2vw, 22px);
+  }
+  .grid .substrate {
+    display: none;
+  }
+  .field {
+    --sx: calc(var(--gutter) + 120px);
+  }
+  .wash {
+    background: var(--wash-garden-wide);
+  }
+  .foot {
+    justify-content: space-between;
+  }
+  .subline {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 48px;
+    border-radius: var(--r-chip);
+    color: var(--ink-2);
+    line-height: var(--lh-micro);
+    text-decoration: none;
+  }
+  .subline img {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 70%;
+  }
+  .subline u {
+    color: var(--ink);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  }
+  .subline:hover u {
+    text-decoration-color: currentColor;
+  }
+}
+@media (min-width: 1600px) {
+  .field {
+    --sx: calc(var(--gutter) + 200px);
+    right: calc(var(--gutter) * -1 - 80px);
+    left: calc(var(--gutter) * -1 - 80px);
+  }
+}

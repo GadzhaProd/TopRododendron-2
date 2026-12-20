@@ -44,6 +44,8 @@
   --night-line: rgba(233, 232, 226, 0.2);
   --error: #9b3b2f;
   --white: #ffffff;
+  --bloom: #dfb1c2; /* the flowering months of the planting calendar */
+  --scrim: #0c0e0b; /* the shadow behind the hero text on wide screens */
 
   /* translucent tints of the tokens above, for overlays, hovers and quiet edges */
   --ink-a04: rgba(20, 20, 19, 0.04);
@@ -163,6 +165,56 @@
   --paper-pill: linear-gradient(180deg, #fbf9f6 0%, #f3eee8 100%);
   --paper-pill-hover: linear-gradient(180deg, #fbf5f4 0%, #f2e6e6 100%);
   --paper-pill-press: linear-gradient(180deg, #f1e7e6 0%, #f5ecea 100%);
+  /* the paper grain laid over the washes (opacity and blend mode are set where it is used) */
+  --grain: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* the calculator's result sheet: the facts card's surface, sage from the top left, butter from the bottom right */
+  --wash-result: radial-gradient(ellipse 78% 46% at 0% 0%, #cdd8ba 0%, transparent 70%),
+    radial-gradient(ellipse 60% 34% at 100% 8%, #f1f0e8 0%, transparent 70%),
+    radial-gradient(ellipse 90% 40% at 100% 100%, #e6dcb4 0%, transparent 72%),
+    radial-gradient(ellipse 60% 30% at 0% 100%, #d3dcc0 0%, transparent 70%),
+    linear-gradient(to bottom, #e4e9d8 0%, #ebece3 46%, #ede8d4 100%);
+  /* the calculator's total bar on the phone */
+  --wash-mini: linear-gradient(to right, #dfe6d2, #ebe9d8 55%, #ede6cd);
+  /* the garden field behind the seven variety cards: phone, from 600 px, from 1100 px */
+  --wash-garden-phone: radial-gradient(440px 440px at 14% 8%, #c3d5ae 0%, transparent 72%),
+    radial-gradient(380px 440px at 100% 34%, #f2f4e6 0%, transparent 70%),
+    radial-gradient(420px 460px at 14% 62%, #cddfba 0%, transparent 72%),
+    radial-gradient(480px 440px at 86% 98%, #ece2b9 0%, transparent 72%),
+    linear-gradient(to bottom, #e2e9d6 0%, #e6ebd9 55%, #ede7cf 100%);
+  --wash-garden: radial-gradient(ellipse 60% 80% at 15% 32%, #c3d5ae 0%, transparent 72%),
+    radial-gradient(ellipse 64% 70% at 88% 84%, #ece2b9 0%, transparent 72%),
+    radial-gradient(ellipse 46% 50% at 62% 20%, #f2f4e6 0%, transparent 70%),
+    radial-gradient(ellipse 44% 46% at 32% 98%, #cddfba 0%, transparent 70%),
+    linear-gradient(105deg, #e2e9d6 0%, #e6ebd9 50%, #ede7cf 100%);
+  --wash-garden-wide: radial-gradient(ellipse 56% 80% at 27% 34%, #c3d5ae 0%, transparent 72%),
+    radial-gradient(ellipse 64% 70% at 88% 84%, #ece2b9 0%, transparent 72%),
+    radial-gradient(ellipse 46% 50% at 62% 20%, #f2f4e6 0%, transparent 70%),
+    radial-gradient(ellipse 44% 46% at 36% 98%, #cddfba 0%, transparent 70%),
+    linear-gradient(105deg, #e2e9d6 0%, #e6ebd9 50%, #ede7cf 100%);
+  /* the founder card: colours sampled from the portrait's backdrop (desktop), the light phone card below 861 px */
+  --wash-founder: radial-gradient(40% 50% at 44% 96%, rgba(224, 198, 209, 0.42), transparent 70%),
+    linear-gradient(to bottom, #e0e1e3 0%, #d4d8cc 42%, #c5cab2 70%, #aab696 100%);
+  --wash-founder-phone: radial-gradient(ellipse 80% 190px at -10% 40px, rgba(183, 198, 160, 0.7) 0%, transparent 72%),
+    radial-gradient(ellipse 60% 150px at 106% 150px, rgba(236, 214, 210, 0.65) 0%, transparent 72%), #e6e8e5;
+  /* the warm paper of the text panel over the founder card; the narrow one from 861 to 1099 px */
+  --wash-founder-panel-narrow: linear-gradient(to right, rgba(249, 246, 237, 0) 0%, rgba(249, 246, 237, 0) 34%,
+    rgba(249, 246, 237, 0.5) 56%, rgba(251, 248, 240, 0.86) 100%);
+  --wash-founder-panel: linear-gradient(to right, rgba(249, 246, 237, 0) 0%, rgba(249, 246, 237, 0) 20%,
+    rgba(249, 246, 237, 0.5) 40%, rgba(251, 248, 240, 0.86) 100%);
+  /* the strip above the portrait carries the photo backdrop's own top-row colours */
+  --wash-founder-backdrop: linear-gradient(to right, #e7eae8 0%, #e6e9e7 16.6%, #e4e8e8 24.9%, #e0e3e4 33.2%,
+    #dce1e2 41.5%, #dce1e2 50%, rgba(222, 224, 226, 0.7) 58%, rgba(222, 224, 226, 0) 68%);
+  /* the four steps: sage from the top left, soft pink from the bottom right; below 600 px and from 600 px */
+  --wash-route-phone: radial-gradient(120% 62% at 0% 0%, #c5d0b1 0%, rgba(197, 208, 177, 0.55) 38%,
+      rgba(197, 208, 177, 0.18) 68%, rgba(197, 208, 177, 0) 100%),
+    radial-gradient(125% 58% at 100% 100%, #ebd5de 0%, rgba(235, 213, 222, 0.6) 36%, rgba(235, 213, 222, 0.2) 66%,
+      rgba(235, 213, 222, 0) 100%),
+    linear-gradient(160deg, #e3e8d9 0%, #eeeee8 46%, #efe8ea 100%);
+  --wash-route: radial-gradient(ellipse 58% 210% at 0% 0%, #c6d1b1 0%, rgba(198, 209, 177, 0.55) 38%,
+      rgba(198, 209, 177, 0.18) 68%, rgba(198, 209, 177, 0) 100%),
+    radial-gradient(ellipse 52% 220% at 100% 100%, #ecd6df 0%, rgba(236, 214, 223, 0.6) 36%,
+      rgba(236, 214, 223, 0.2) 66%, rgba(236, 214, 223, 0) 100%),
+    linear-gradient(100deg, #dfe5d3 0%, #eceee6 48%, #efe7ea 100%);
 
   /* ---- focus ---- */
   --focus-w: 2px;

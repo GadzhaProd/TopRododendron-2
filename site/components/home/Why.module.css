@@ -1,0 +1,132 @@
+/* Mockup: index.html #waarom (tools/k-tekst.css, card-veld.css, surfaces.css). */
+
+.why {
+  padding-block: var(--section);
+  /* with the assortment's own top padding this makes the air between the two blocks twice the section step */
+  margin-bottom: calc(var(--section) - max(16px, 2.2vw + 4px));
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.title {
+  text-wrap: pretty;
+}
+.second {
+  display: block;
+}
+.list {
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line-neutral);
+}
+.list li {
+  padding-block: clamp(22px, 2.2vw, 30px);
+  border-top: 1px solid var(--line-neutral);
+}
+.list h3 {
+  line-height: 1.15;
+}
+.list p {
+  max-width: 31.2em;
+  margin-top: 8px;
+  color: var(--ink-muted);
+}
+.grid > .card {
+  margin-top: 32px;
+  padding: 8px 20px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.grain {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--grain);
+  background-size: 220px 220px;
+  opacity: 0.3;
+  mix-blend-mode: overlay;
+}
+.facts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.facts li {
+  display: grid;
+  grid-template-columns: calc(var(--t-sub) * 5.9) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 16px;
+  padding-block: 12px;
+}
+.facts li + li {
+  border-top: 1px solid var(--line-neutral);
+}
+.facts b {
+  font-family: var(--font-serif);
+  font-size: var(--t-sub);
+  font-weight: var(--w-serif);
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+  letter-spacing: var(--tr-h2);
+  color: var(--moss);
+}
+.facts span {
+  font-size: var(--t-small);
+  font-weight: var(--w-small);
+  line-height: var(--lh-micro);
+  color: var(--ink-2);
+}
+
+@media (min-width: 861px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) clamp(300px, 36%, 400px);
+    grid-template-areas:
+      'title card'
+      'list card';
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(40px, 5.5vw, 96px);
+  }
+  .title {
+    grid-area: title;
+    text-wrap: balance;
+  }
+  .second {
+    white-space: nowrap;
+  }
+  .list {
+    grid-area: list;
+    align-self: start;
+    margin-top: clamp(40px, 4.5vw, 64px);
+  }
+  .grid > .card {
+    grid-area: card;
+    display: flex;
+    flex-direction: column;
+    margin-top: 0;
+    padding: clamp(28px, 2.8vw, 40px) clamp(30px, 3vw, 44px);
+  }
+  /* the card follows the list and ends on its last line: the four facts share its height */
+  .facts {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+  .facts li {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 8px;
+  }
+  .facts b {
+    font-size: var(--t-h2);
+  }
+}
+@media (min-width: 1100px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) clamp(320px, 33%, 452px);
+  }
+}
