@@ -7,8 +7,10 @@ export const site = {
     'Rhododendrons van de kweker: zeven soorten van 40 tot 225 cm, vers gerooid met kluit, met 3 maanden aangroeigarantie. Familiekwekerij in Otterlo sinds 2001; bezorgd in heel Nederland of af te halen in Wekerom.',
 } as const;
 
-/** The 404 page has no mockup; its two lines are new copy, to be approved by the owner (MIGRATION.md). */
+/** The 404 page has no mockup; its text was written on 20.12.2026 on the owner's instruction. */
 export const notFound = {
   title: 'Deze pagina bestaat niet.',
-  cta: { label: 'Bekijk de planten', href: '/assortiment' },
+  lead: 'Misschien is de link verouderd, of staat er een tikfout in het adres. Alle soorten, maten en prijzen vindt u in het assortiment.',
+  primary: { label: 'Naar het assortiment', href: '/assortiment' },
+  secondary: { label: 'Naar de homepage', href: '/' },
 } as const;

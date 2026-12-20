@@ -1,0 +1,26 @@
+/* The page that is not there: the title, one line of help, and two ways on. The pair of buttons as on the cancel form:
+   one under the other on the phone, side by side from 600 px. */
+
+.title {
+  text-wrap: balance;
+}
+.lead {
+  max-width: 34em;
+  margin-top: clamp(14px, 2vw, 20px);
+}
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  margin-top: clamp(24px, 3vw, 32px);
+}
+
+@media (min-width: 600px) {
+  .actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 20px;
+  }
+}
