@@ -17,6 +17,8 @@ const TOP = sizeSlots[sizeSlots.length - 1].max;
 const LARGE = sizeSlots.length;
 
 const column = (k: number) => ({ '--k': k }) as CSSProperties;
+/** the soft colour a price tile takes under the pointer (from 1100 px): the flower's own */
+const glow = (color: string) => ({ '--g': color }) as CSSProperties;
 
 function RowPhoto({ href, photo, focus, eager }: { href: string; photo: Photo; focus: string; eager?: boolean }) {
   return (
@@ -89,7 +91,7 @@ function Empty({ k }: { k: number }) {
 function VarietyRow({ variety: v, eager }: { variety: Variety; eager: boolean }) {
   const href = routes.variety(v.slug);
   return (
-    <li className={s.item}>
+    <li className={s.item} style={glow(v.glow)}>
       <RowPhoto href={href} photo={v.photos.bush} focus={v.focus} eager={eager} />
       <div className={s.id}>
         <h2 className={['t-title', s.name].join(' ')}>
@@ -118,7 +120,7 @@ function VarietyRow({ variety: v, eager }: { variety: Variety; eager: boolean })
 /** the substrate closes the list: one price cell for the bag, across the size columns (it is no size) */
 function SubstrateRow() {
   return (
-    <li className={s.item}>
+    <li className={s.item} style={glow(substrate.glow)}>
       <RowPhoto href={routes.substraat} photo={substrate.photo} focus="50% 70%" />
       <div className={s.id}>
         <p className={s.kicker}>{substrateRow.kicker}</p>
@@ -141,7 +143,12 @@ function SubstrateRow() {
 export function PriceList() {
   return (
     <section id="prijslijst" className={s.list} aria-label={copy.label}>
-      <div className="frame">
+      <div className={['frame', s.in].join(' ')}>
+        {/* the garden field of the homepage's varieties lies behind the whole list */}
+        <div className={s.field} aria-hidden="true">
+          <span className={s.wash} />
+          <span className={s.grain} />
+        </div>
         {/* the head of the ledger (from 1100 px); each link already says its own size */}
         <div className={s.cols} aria-hidden="true">
           <span className={s.colsLead}>{copy.sizeHead}</span>

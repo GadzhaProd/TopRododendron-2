@@ -190,6 +190,13 @@
     radial-gradient(420px 460px at 14% 62%, #cddfba 0%, transparent 72%),
     radial-gradient(480px 440px at 86% 98%, #ece2b9 0%, transparent 72%),
     linear-gradient(to bottom, #e2e9d6 0%, #e6ebd9 55%, #ede7cf 100%);
+  /* the same field behind the price list of the catalogue: the blobs reach the screen edges (it runs the full width on the
+     phone and does not fade at the sides), as the catalogue was approved before the homepage field moved inward */
+  --wash-garden-edge: radial-gradient(440px 440px at 0% 8%, #c3d5ae 0%, transparent 72%),
+    radial-gradient(380px 440px at 100% 34%, #f2f4e6 0%, transparent 70%),
+    radial-gradient(420px 460px at 0% 62%, #cddfba 0%, transparent 72%),
+    radial-gradient(480px 440px at 100% 98%, #ece2b9 0%, transparent 72%),
+    linear-gradient(to bottom, #e2e9d6 0%, #e6ebd9 55%, #ede7cf 100%);
   --wash-garden: radial-gradient(ellipse 60% 80% at 15% 32%, #c3d5ae 0%, transparent 72%),
     radial-gradient(ellipse 64% 70% at 88% 84%, #ece2b9 0%, transparent 72%),
     radial-gradient(ellipse 46% 50% at 62% 20%, #f2f4e6 0%, transparent 70%),
