@@ -1,0 +1,43 @@
+/* Mockup: tools/substraat.css, on top of the variety page's layout (../soort/Variety.module.css, Order.module.css).
+   One photo instead of two; under the name a line and the price per bag in the total's serif. */
+
+.photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r-photo);
+  background: var(--photo-ground);
+}
+.photo img {
+  object-fit: cover;
+}
+.lead {
+  max-width: 30em;
+  margin-top: 10px;
+  color: var(--ink-2);
+}
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-top: clamp(16px, 1.8vw, 22px);
+}
+.price b {
+  line-height: 1;
+  white-space: nowrap;
+}
+.price span {
+  line-height: var(--lh-micro);
+  color: var(--ink-2);
+}
+/* "div." outweighs the variety order's own top margin, whichever stylesheet loads last */
+div.buy {
+  margin-top: clamp(22px, 2.4vw, 30px);
+}
+
+@media (min-width: 861px) {
+  .photo {
+    aspect-ratio: 1 / 1;
+  }
+}

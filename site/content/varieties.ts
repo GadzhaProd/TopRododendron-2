@@ -221,5 +221,5 @@ export const substrate = {
   bag: '40 L',
   bagLong: 'zak van 40 L',
   price: 16.5,
-  photo: { src: '/img/tuinturf-sm.webp', width: 900, height: 900, alt: 'Tuinturf-substraat, zak van 40 liter' },
+  photo: { src: '/img/tuinturf-sm.webp', width: 900, height: 900, alt: 'Tuinturf-substraat van dichtbij' },
 } as const;

@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { payment } from '@/content/shop';
 import { addresses, email, footer as copy, instagram, logo, nursery, openingHours, phone } from '@/content/site';
+import { CurrentLink } from './CurrentLink';
 import { InstagramIcon, PhoneIcon, WhatsAppIcon } from './icons';
 import { nbsp } from '@/lib/format';
 import s from './Footer.module.css';
@@ -19,9 +20,9 @@ function SmartLink({ href, children, className }: { href: string; children: Reac
     );
   }
   return (
-    <Link href={href} className={className}>
+    <CurrentLink href={href} className={className}>
       {children}
-    </Link>
+    </CurrentLink>
   );
 }
 
