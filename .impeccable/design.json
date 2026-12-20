@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T16:23:12+00:00",
+  "generatedAt": "2026-12-20T17:00:05+00:00",
   "title": "Design System: Top Rhododendrons",
   "extensions": {
     "colorMeta": {
@@ -545,6 +545,26 @@
       {
         "name": "frame",
         "value": "1440px"
+      },
+      {
+        "name": "exception-checkout",
+        "value": "1024px",
+        "purpose": "Two-column checkout (bestellen); breaks at 861 and at 1100."
+      },
+      {
+        "name": "exception-plantgids",
+        "value": "560px, 720px",
+        "purpose": "Plantgids contents and calendar labels; legal pages at 720."
+      },
+      {
+        "name": "exception-wide",
+        "value": "1600px",
+        "purpose": "Hero text block and assortment beyond the 1440 frame."
+      },
+      {
+        "name": "exception-narrow",
+        "value": "max-width 340, 350, 360, 375, 380, 420px",
+        "purpose": "Fixes for the narrowest phones."
       }
     ]
   },
@@ -577,7 +597,7 @@
       "name": "Header Pill",
       "kind": "nav",
       "refersTo": "header-pill",
-      "description": "The fixed frosted header, a centred pill over the page.",
+      "description": "The fixed frosted header from 1100 px; below 1100 the logo, phone number or phone button and the menu button.",
       "html": "<nav class=\"ds-hdr\"><b class=\"ds-hdr-logo\">Top Rhododendrons</b><span class=\"ds-hdr-nav\"><a href=\"#\">Planten</a><a href=\"#\">Hoe het werkt</a><a href=\"#\">Garantie</a><a href=\"#\">Groothandel</a><a href=\"#\">Contact</a></span><a class=\"ds-hdr-cta\" href=\"#\">Bestellen</a></nav>",
       "css": ".ds-hdr{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1024px;height:56px;padding:0 10px 0 20px;border:1px solid rgba(63,74,55,.2);border-radius:999px;background-color:rgba(252,251,248,.94);-webkit-backdrop-filter:blur(22px) saturate(1.15);backdrop-filter:blur(22px) saturate(1.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(63,74,55,.12),0 4px 10px -4px rgba(63,74,55,.14),0 16px 30px -14px rgba(63,74,55,.4);font-family:'Nunito Sans', system-ui, sans-serif;color:#141413} .ds-hdr-logo{font:650 16px/1 'Avenir Next','Nunito Sans', system-ui, sans-serif} .ds-hdr-nav{display:flex;gap:20px} .ds-hdr-nav a{display:inline-flex;align-items:center;height:40px;color:#141413;text-decoration:none;font-size:14px;font-weight:430;letter-spacing:.01em;transition:color .2s ease} .ds-hdr-nav a:hover{color:#3f4a37} .ds-hdr-nav a:focus-visible{outline:2px solid #3f4a37;outline-offset:3px;border-radius:6px} .ds-hdr-cta{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;background:#7b2843;color:#fdf3ee;text-decoration:none;font-size:14px;font-weight:650} .ds-hdr-cta:focus-visible{outline:2px solid #5e1d31;outline-offset:3px}"
     },
@@ -617,9 +637,9 @@
       "name": "Footer",
       "kind": "custom",
       "refersTo": "footer",
-      "description": "The dark large-name footer on every page.",
+      "description": "The dark footer on every page; the large name at the foot is the logo SVG wordmark (top-rhododendrons-naam-wit.svg, #dfa8b7), shown here as a text stand-in.",
       "html": "<footer class=\"ds-ft\"><div class=\"ds-ft-cols\"><div><h4>Contact</h4><a href=\"#\">06 20 10 43 12</a><p>Esserbroekweg 2, Otterlo</p></div><div><h4>Openingstijden</h4><p>ma–vr 08:00–17:00<br>za 09:00–13:00</p></div></div><b class=\"ds-ft-name\">Top Rhododendrons</b></footer>",
-      "css": ".ds-ft{padding:48px 40px 24px;border-radius:28px 28px 0 0;background:#1e231b;color:#e9e8e2;font:400 16px/1.6 'Nunito Sans', system-ui, sans-serif} .ds-ft-cols{display:flex;gap:48px;padding-bottom:32px;border-bottom:1px solid rgba(233,232,226,.2)} .ds-ft h4{margin:0 0 8px;font-size:14px;font-weight:650;color:#b9c4ab} .ds-ft a{display:inline-flex;min-height:32px;align-items:center;color:#fff;font-size:24px;font-weight:650;text-decoration:none} .ds-ft a:hover{text-decoration:underline;text-underline-offset:4px} .ds-ft a:focus-visible{outline:2px solid #fff;outline-offset:3px} .ds-ft p{margin:0} .ds-ft-name{display:block;margin-top:24px;font:500 clamp(48px,9vw,128px)/1 Newsreader, Georgia, 'Times New Roman', serif;letter-spacing:-.02em;color:#e9e8e2}"
+      "css": ".ds-ft{padding:48px 40px 24px;border-radius:28px 28px 0 0;background:#1e231b;color:#e9e8e2;font:400 16px/1.6 'Nunito Sans', system-ui, sans-serif} .ds-ft-cols{display:flex;gap:48px;padding-bottom:32px;border-bottom:1px solid rgba(233,232,226,.2)} .ds-ft h4{margin:0 0 8px;font-size:14px;font-weight:650;color:#b9c4ab} .ds-ft a{display:inline-flex;min-height:32px;align-items:center;color:#fff;font-size:24px;font-weight:650;text-decoration:none} .ds-ft a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)} .ds-ft a:hover{text-decoration-color:currentColor} .ds-ft a:focus-visible{outline:2px solid #fff;outline-offset:3px} .ds-ft p{margin:0} .ds-ft-name{display:block;margin-top:24px;font:400 clamp(28px,5vw,64px)/1 'Avenir Next','Nunito Sans',system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#dfa8b7}"
     },
     {
       "name": "Option Card",

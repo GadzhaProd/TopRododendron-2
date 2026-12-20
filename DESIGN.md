@@ -105,6 +105,7 @@ rounded:
   card: "28px"
   card-phone: "22px"
   photo: "20px"
+  choice: "16px"
   field: "14px"
   chip: "12px"
   sheet: "10px"
@@ -163,6 +164,12 @@ components:
     rounded: "{rounded.field}"
     padding: "0 16px"
     height: "44px"
+  option-card:
+    backgroundColor: "rgba(255, 255, 255, 0.62)"
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.choice}"
+    padding: "13px 16px"
   choice-checked:
     backgroundColor: "{colors.sage-mist}"
     textColor: "{colors.ink}"
@@ -289,9 +296,10 @@ The scale (desktop / phone): display 66 / 34, page title 54 / 34, heading 48 / 3
   pages and the Plantgids, step titles. An H2 at this step ("Uw bestelling." on annuleren) keeps the H2 line-height 1.05.
   The legal contents heading "Inhoud" is 22 px.
 - **Figure** (Nunito Sans 650, 24 / 22 px): prices ("€ 19,50"), phone numbers, the Waarom wij reasons.
-- **Lead** (Nunito Sans 400, 18 / 17 px, line-height 1.55): the hero line, section leads, the guarantee paragraph.
-- **Body** (Nunito Sans 400, 16 px, line-height 1.6): running text everywhere; card names, buttons and the labels of tiles
-  at 650 or 400 as the component says, always 16 px.
+- **Lead** (Nunito Sans 400, 18 / 17 px, line-height 1.55): the hero line, section leads, the guarantee paragraph. The
+  footer's phone numbers use Figure on desktop and the lead size (17 px, at 650) on the phone.
+- **Body** (Nunito Sans 400, 16 px, line-height 1.6): running text everywhere; card names, buttons, the labels of tiles
+  and the rows of the price list on assortiment, at 650 or 400 as the component says, always 16 px.
 - **Small** (Nunito Sans 430, 14 px): "vanaf", bloom time, facts labels, form legends (at 650), footer headings.
 - **Nav** (Nunito Sans 430, 14 px, tracking 0.01em): header menu items, 40 px tall targets.
 - **Micro** (Nunito Sans 430, 13 px): the size line on variety cards, footer small labels, and the month letters and
@@ -307,8 +315,9 @@ capitals labels, no italics for emphasis.
 
 ## Layout
 
-- **Breakpoints:** one mobile-first system with three `min-width` breakpoints: 600, 861 and 1100 px. Below 861 is the phone
-  layout, from 861 the desktop layout, for every block including the footer.
+- **Breakpoints:** one mobile-first system with three `min-width` breakpoints: 600, 861 and 1100 px. 861 is where page
+  blocks change from their phone to their desktop layout (the footer included); the header and the wider page layouts
+  change at 1100. Which block uses which breakpoint, and the few exceptions, are listed under Technical decisions.
 - **Frame:** content runs across the full width up to a 1440 px frame, with one page gutter everywhere: clamp(20px, 4vw,
   80px) (20 px at 390, 41 px at 1024, 58 px at 1440). The hero text column is measured from the same gutter.
 - **Section rhythm:** clamp(64px, 7vw, 100px) between blocks (about 100 px on desktop, 64 px on phone).
@@ -345,7 +354,7 @@ things: the action buttons (a soft cushion), the floating header pill, and the p
 - **Cards** have a 28 px radius on desktop and 22 px on the phone, every card on every page (the Waarom wij facts card,
   the guarantee card, the checkout cards, the quote form card, the cancellation card).
 - **Photos and figures** have a 20 px radius: variety photos, Plantgids figures, the contents box and the calculator result.
-- **Tiles and fields** have 14 px; the active item of the legal contents has 12 px; the legal sheet has 10 px.
+- **Option cards** in the checkout have 16 px; **tiles and fields** have 14 px; the active item of the legal contents has 12 px; the legal sheet has 10 px.
 - **Footer** has a 28 px radius at the top only, so it reads as a card set into the page.
 
 ## Components
@@ -366,11 +375,12 @@ Soft wine cushions: calm, unmistakable, always text only (no arrows, owner 14 De
 - **Contact pills** (Bellen, WhatsApp) keep their icons because the icon says what they do.
 
 ### Header
-A frosted paper pill floating over the page. Fixed, centred, 56 px high, 12 px from the top, at most 1024 px wide. Fill
-rgba(252,251,248,.94), 1 px Line Moss edge, Header float shadow. Inside: the logo left, the five menu items in the true
-centre (gap 20 px, Nav type, 40 px tall), the Compact "Bestellen" and the cart (44 px circle, count in Ink) right. On the
-phone: a round phone button and the menu button; the menu drops down under the bar, which returns to full width while it
-is open, and the header slides out of view on the way down. Shape changes ease over .45s cubic-bezier(.22,.61,.36,1).
+A frosted paper pill floating over the page. Fixed, centred, 56 px high, 12 px from the top, at most 1024 px wide (100 % −
+32 px from 1100 px, 100 % − 22 px below). Fill rgba(252,251,248,.94), 1 px Line Moss edge, Header float shadow. From 1100
+px: the logo left, the five menu items in the true centre (gap 20 px, Nav type, 40 px tall), the Compact "Bestellen" and
+the cart (44 px circle, count in Ink) right. Below 1100 px: the logo, the phone number with its icon where it fits, a round
+phone button where it does not, and the menu button; the menu drops down under the bar, which returns to full width while
+it is open, and on the phone the header slides out of view on the way down. Shape changes ease over .45s cubic-bezier(.22,.61,.36,1).
 
 ### Cards
 - **Field card** (Waarom wij facts, guarantee): card radius, a radial wash of the field palette (top #dee4d1, sides
@@ -389,22 +399,24 @@ is open, and the header slides out of view on the way down. Shape changes ease o
   moss edge on the calendar day. No colour taken from the variety.
 - **Tile** (variety page, calculator): Paper, 14 px radius, at least 44 px high, 16 px side padding, 16 px label. Hover:
   white. Checked: the chosen state with the tick at the right.
-- **Option card** (checkout delivery and payment): white at 62 %, moss inset edge at 50 %. Checked: the chosen state with
-  a 1.5 px moss edge.
+- **Option card** (checkout delivery options, the payment list, the calendar box): white at 62 %, 16 px radius, moss
+  inset edge at 50 %. Checked: the chosen state with a 1.5 px moss edge.
 - **Text field**: 52 px high, 13px 16px padding, white at 62 %, 1 px moss edge at 50 %, 14 px radius, 16 px text,
   everywhere (quote form, checkout, cancellation form). Focus: 2 px moss ring, offset 3 px. Error: Error colour text under
   the field.
 
 ### Links
-Text links on light ground: Ink, a 1 px underline 3 px below the text in rgba(20, 20, 19, 0.35), darker on hover. Focus:
-2 px ring, offset 3 px, moss on light ground, white on dark ground.
+Text links carry a 1 px underline 3 px below the text in the link's own colour at reduced strength: 35 % on light ground
+(Ink at 35 % = rgba(20, 20, 19, 0.35)), 40 % on dark ground (the footer, the founder card on the phone). Hover: the
+underline takes the full text colour. Focus: 2 px ring, offset 3 px, moss on light ground, white on dark ground.
 
 ### Footer
 The dark "large name" footer (design 4 of `tools/footer.py`), the same on every page: Night ground, 28 px top radius, the
 logo centred at the top, then columns for contact (two phone lines as large targets, both addresses, field opening hours),
-menu and service; the ways of paying (iDEAL with its mark, transfer, on receipt) as a short list; the name "Top
-Rhododendrons" set large at the foot (two lines on the phone). Text Night Text, labels Night Label, dividers Night Text at
-20 %. It switches between phone and desktop at 861 px, like every other block.
+menu and service; the ways of paying (iDEAL with its mark, transfer, on receipt) as a short list; the logo's name
+wordmark across the full column at the foot (`img/logo/top-rhododendrons-naam-wit.svg`, in the logo's light rose
+#dfa8b7). Text Night Text, labels Night Label, dividers Night Text at 20 %. Phone layout below 861 px, two columns from
+861, the wide arrangement from 1100.
 
 ## Do's and Don'ts
 
@@ -453,8 +465,8 @@ Next.js port; the mockup is not changed. Each line says what the port uses and w
    the other tints and the 1.5 px thickness.
 10. **Focus ring.** Offset 3 px everywhere (replaces 2 and 4 px). The colour still follows the ground: moss on light,
     white on dark, Logo Wine on wine buttons.
-11. **Breakpoints.** One mobile-first system: `min-width` 600, 861 and 1100 px. The footer switches at 861 with every other
-    block (replaces its 860). Replaces the mixed max-width / min-width edges (599 / 599.98 / 600, 859.98 / 860 / 861,
+11. **Breakpoints.** One mobile-first system: `min-width` 600, 861 and 1100 px. The footer switches at 861 with the other
+    page blocks (replaces its 860). Replaces the mixed max-width / min-width edges (599 / 599.98 / 600, 859.98 / 860 / 861,
     1099.98 / 1100 and the others).
 12. **Page gutter.** clamp(20px,4vw,80px) everywhere; the hero text column is measured from it (replaces
     clamp(20px,4vw,64px)).
@@ -470,16 +482,37 @@ Next.js port; the mockup is not changed. Each line says what the port uses and w
 Not carried into the port: the Tailwind theme tokens `--color-flower` (#a33a52), `--color-flower-2` (#e0a3b6),
 `--radius-panel`, `--radius-img`, `--radius-field` and `--color-accent`.
 
-### Still open
+### Technical decisions
 
-Points the decisions above do not settle yet; each needs an answer before the port reaches that part.
+Made by the design lead under the owner's rule of 20 Dec 2026 (technical values follow Impeccable, this file and WCAG
+AA; only visible changes to approved blocks, copy, prices, terms and photos go to the owner). Newest last.
 
-1. **Layout switches at other widths.** With only 600, 861 and 1100, each of these needs one of the three: the desktop
-   header and the pill's side margins (now 1024), the variety page's photo-and-panel split (now 900), the side contents on
-   the legal pages and the Plantgids (now 1024), the hero logo and type (now 768), the founder card and assortment
-   fine-tuning (now 1200 and 1280), and the narrow-phone fixes (now below 360 and 350).
-2. **17 px text.** The price list on assortiment is 17 px on desktop and the phone numbers are 17 px on the phone; neither
-   is on the desktop scale.
-3. **Links on dark ground.** The footer and the founder card on the phone have light text; the link colour there and the
-   exact hover colour on light ground are not set.
-4. **Option card radius.** Delivery options in the checkout have 16 px, the payment list and the calendar 18 px.
+1. **Breakpoint mapping (20 Dec).** Every media query of the mockup was moved, in the browser, to the nearest of 600 / 861
+   / 1100 and checked on 11 pages at 30 widths from 320 to 1440 px against the original (horizontal scroll, elements past
+   the edge, clipped text, text running into text, including inside the header); screenshots checked at the widths that
+   move most. The mapping below gives no new problem anywhere.
+   - **600:** the old 480, 520, 560, 640 (Tailwind `sm`), 700 and 720 edges.
+   - **861:** the old 768 (Tailwind `md`), 860 and 900 edges, and the old 1024 edge of the hero and Waarom wij (`fase1b`,
+     `hero-bottom-left.css`), the contact parts (`contact.css`) and the homepage's own CSS.
+   - **1100:** the old 1000, 1200, 1280 (Tailwind `xl`) and 1400 edges, and the old 1024 edge of the header (`header2.css`, `fase1c`,
+     Tailwind `lg`), the footer, the legal pages, the Plantgids, the cancellation page and Groothandel. The header moves
+     as one piece: at 861 its wordmark and first menu item would sit 14 px apart, at 1100 the phone header (number and
+     menu button) holds cleanly.
+2. **Breakpoint exceptions (20 Dec).** Kept where they are, each with its reason:
+   - **Checkout 1024** (`bestellen_a.css`): at 861 the summary heading "Overzicht." is clipped and runs into the terms
+     line; at 1100 the H1 runs into "Uw bestelling." The two-column checkout needs exactly this width.
+   - **Plantgids 560 and 720, legal pages 720** (`plantgids.css`, `legal.css`): moving either edge makes the contents
+     links and the Plantgids calendar labels run into each other.
+   - **Wide screens 1600** (hero text block, assortment): applies only beyond the 1440 frame; moving it down would change
+     the approved 1440 desktop view.
+   - **Narrow phones 320–420** (the max-width fixes at 340, 350, 360, 375, 380 and 420): small fixes below the first
+     breakpoint so names, numbers and buttons fit on the narrowest phones.
+3. **17 px text (20 Dec).** The price list on assortiment goes to 16 px at every width (it is 16 on the phone already),
+   the body step. The footer's phone numbers stay 17 px on the phone: that is the lead step's phone size, and the Figure
+   step (22) does not fit beside the labels at 320 px.
+4. **Links on dark ground and hover (20 Dec).** One rule for every ground: underline in the link's own colour at 35 %
+   (light ground) or 40 % (dark ground), full text colour on hover. On light ground this is exactly rgba(20,20,19,.35).
+5. **Option card radius (20 Dec).** 16 px for every option card (the payment list and the calendar box 18 → 16), between
+   the 14 px fields inside and the 22–28 px cards around them.
+6. **Footer wordmark (20 Dec).** The large name at the foot of the footer is the logo's SVG wordmark, not set text; it is
+   carried over as the asset.
