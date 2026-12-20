@@ -196,6 +196,12 @@ export const cardCopy = {
   sizeNote: (size: string) => `voor ${size}, met kluit`,
 } as const;
 
+/** The fact phrases shared by the price list and the variety page. */
+export const factCopy = {
+  height: (metres: string) => `Tot ${metres}\u00a0m hoog`,
+  hardy: (degrees: number) => `Winterhard tot −${degrees}\u00a0°C`,
+} as const;
+
 /** When to plant, the owner's own words (faq of the old site, shortened). */
 export const plantingTime = 'Het hele jaar, behalve bij vorst; het best maart–april of september–oktober';
 

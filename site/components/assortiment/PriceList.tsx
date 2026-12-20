@@ -6,7 +6,7 @@ import Link from 'next/link';
 import type { CSSProperties, ReactNode } from 'react';
 import { list as copy, substrateRow } from '@/content/pages/assortiment';
 import { routes } from '@/content/site';
-import { cardCopy, sizeSlots, substrate, varieties, type Photo, type Variety } from '@/content/varieties';
+import { cardCopy, factCopy, sizeSlots, substrate, varieties, type Photo, type Variety } from '@/content/varieties';
 import { euro, sizeText } from '@/lib/format';
 import { BloomIcon, ChevronRightIcon, HardyIcon, HeightIcon } from '../icons';
 import s from './PriceList.module.css';
@@ -102,11 +102,11 @@ function VarietyRow({ variety: v, eager }: { variety: Variety; eager: boolean })
           </li>
           <li>
             <HeightIcon />
-            <span>{copy.height(v.height)}</span>
+            <span>{factCopy.height(v.height)}</span>
           </li>
           <li>
             <HardyIcon />
-            <span>{copy.hardy(v.hardy)}</span>
+            <span>{factCopy.hardy(v.hardy)}</span>
           </li>
         </ul>
       </div>

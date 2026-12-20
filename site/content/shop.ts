@@ -59,3 +59,11 @@ export const cartCopy = {
   bags: (n: number) => `${n} ${n === 1 ? 'zak substraat' : 'zakken substraat'}`,
   perPlant: 'per plant',
 } as const;
+
+/** The "In winkelwagen" button of a page: its answer and what a screen reader hears. */
+export const addCopy = {
+  add: 'In winkelwagen',
+  added: 'Toegevoegd ✓',
+  status: (plants: number, bags: number) =>
+    `${[plants ? cartCopy.plants(plants) : '', bags ? cartCopy.bags(bags) : ''].filter(Boolean).join(' en ')} toegevoegd aan uw winkelwagen.`,
+} as const;

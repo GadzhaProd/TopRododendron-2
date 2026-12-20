@@ -1,0 +1,43 @@
+// A calm list on hairlines: a term and its value (the delivery facts and the plant's facts). Mockup: .so-ken.
+import Link from 'next/link';
+import { Fragment } from 'react';
+import type { Row, ValuePart } from '@/content/pages/soort';
+import s from './Rows.module.css';
+
+function Part({ part }: { part: ValuePart }) {
+  if (typeof part === 'string') return part;
+  if ('keep' in part)
+    return (
+      <span className="nowrap">
+        {part.keep.map((p, i) => (
+          <Part key={i} part={p} />
+        ))}
+      </span>
+    );
+  if (part.external || part.href.startsWith('tel:'))
+    return (
+      <a href={part.href} {...(part.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+        {part.text}
+      </a>
+    );
+  return <Link href={part.href}>{part.text}</Link>;
+}
+
+export function Rows({ rows, className }: { rows: Row[]; className?: string }) {
+  return (
+    <dl className={[s.rows, className ?? ''].join(' ')}>
+      {rows.map(row => (
+        <div key={row.term}>
+          <dt>{row.term}</dt>
+          <dd>
+            {row.value.map((part, i) => (
+              <Fragment key={i}>
+                <Part part={part} />
+              </Fragment>
+            ))}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}

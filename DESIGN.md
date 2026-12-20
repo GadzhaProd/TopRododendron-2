@@ -505,6 +505,10 @@ AA; only visible changes to approved blocks, copy, prices, terms and photos go t
      links and the Plantgids calendar labels run into each other.
    - **Wide screens 1600** (hero text block, assortment): applies only beyond the 1440 frame; moving it down would change
      the approved 1440 desktop view.
+   - **Variety page and substraat 1280** (`soort.css`, the "Over" layout; added 20 Dec during the port): from 861 to
+     1279 px the two photos share the height of the order column and "Over" lies under both columns; from 1280 "Over"
+     stands under the order, beside the photos. Moved to 1100, the order column is too narrow there and leaves up to
+     600 px of empty page under the photos.
    - **Narrow phones 320–420** (the max-width fixes at 340, 350, 360, 375, 380 and 420): small fixes below the first
      breakpoint so names, numbers and buttons fit on the narrowest phones.
 3. **17 px text (20 Dec).** The price list on assortiment goes to 16 px at every width (it is 16 on the phone already),

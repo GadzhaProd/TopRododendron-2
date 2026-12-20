@@ -28,6 +28,19 @@
     background: var(--white);
   }
 }
+.stepper input {
+  box-sizing: content-box;
+  min-width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-field);
+  background: none;
+  font-weight: var(--w-medium);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--ink);
+}
 .stepper span {
   min-width: 32px;
   font-weight: var(--w-medium);

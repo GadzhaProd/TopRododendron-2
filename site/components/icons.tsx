@@ -105,6 +105,33 @@ export const HardyIcon = (p: IconProps) => (
   </Icon>
 );
 
+/* the position as light: rays all round, rays on one side, the sun half hidden behind a tree */
+const RAY = 'M12 3.2v2.3';
+const HalfDisc = () => (
+  <>
+    <circle cx="12" cy="12" r="3.7" />
+    <path d="M12 8.3a3.7 3.7 0 0 1 0 7.4z" fill="currentColor" stroke="none" />
+  </>
+);
+export const PositionIcon = ({ position, ...p }: IconProps & { position: 'zon' | 'half' | 'schaduw' }) => (
+  <Icon size={17} strokeWidth={1.5} {...p}>
+    {position === 'schaduw' ? (
+      <>
+        <circle cx="14" cy="12.2" r="6" />
+        <path d="M14 14.6V22M10.6 22h6.8M14 17.6l2.3-2.3" />
+        <path d="M10.6 7.25A3.4 3.4 0 1 0 8.26 10.43M7.2 1.3v1.2M1.3 7.2h1.2M3 3l.85.85" />
+      </>
+    ) : (
+      <>
+        <HalfDisc />
+        {(position === 'zon' ? [0, 45, 90, 135, 180, 225, 270, 315] : [180, 225, 270, 315, 0]).map(a => (
+          <path key={a} d={RAY} transform={`rotate(${a} 12 12)`} />
+        ))}
+      </>
+    )}
+  </Icon>
+);
+
 /** the small chevron at the end of a row that is a link (16-unit grid of the mockup) */
 export const ChevronRightIcon = ({ size = 14, ...p }: IconProps) => (
   <svg viewBox="0 0 16 16" width={size} height={size} fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" {...p}>

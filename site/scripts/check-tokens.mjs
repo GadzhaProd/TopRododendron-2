@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dirs = ['app', 'components', 'lib'];
-const MIN = new Set(['600', '861', '1100', '1024', '560', '720', '1600']);
+const MIN = new Set(['600', '861', '1100', '1024', '560', '720', '1280', '1600']);
 const MAX = new Set(['339.98', '340', '349.98', '350', '359.98', '360', '374.98', '375', '379.98', '380', '419.98', '420']);
 const files = [];
 const walk = d => {

@@ -1,0 +1,22 @@
+/* Mockup: .so-ken (tools/soort.css). */
+
+.rows > div {
+  display: grid;
+  grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
+  column-gap: 16px;
+  padding: 13px 0;
+  border-top: 1px solid var(--line-neutral);
+}
+.rows > div:last-child {
+  border-bottom: 1px solid var(--line-neutral);
+}
+.rows dt {
+  color: var(--ink-2);
+}
+.rows dd {
+  font-weight: var(--w-medium);
+}
+/* a taller target round a link without moving the line */
+.rows a {
+  padding-block: 13px;
+}

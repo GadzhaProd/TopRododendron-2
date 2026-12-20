@@ -33,8 +33,6 @@ export const list = {
     upTo: (cm: number) => `tot ${cm}\u00a0cm`,
     onRequest: 'op aanvraag',
   },
-  height: (metres: string) => `Tot ${metres}\u00a0m hoog`,
-  hardy: (degrees: number) => `Winterhard tot −${degrees}\u00a0°C`,
 } as const;
 
 /** the substrate's row at the end of the list */

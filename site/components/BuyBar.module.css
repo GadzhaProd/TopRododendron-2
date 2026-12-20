@@ -1,0 +1,79 @@
+/* Mockup: .so-bar (tools/soort.css). A 60 px pill, 10 px from the screen's edges. */
+
+.bar {
+  position: fixed;
+  z-index: calc(var(--z-header) - 10);
+  right: 10px;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  left: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 60px;
+  padding: 8px 10px 8px 20px;
+  border-radius: var(--r-pill);
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line-moss);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s;
+}
+.on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.sum {
+  min-width: 0;
+}
+.sum b {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: var(--t-sub);
+  font-weight: var(--w-serif);
+  font-variant-numeric: lining-nums;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.sum i {
+  display: block;
+  overflow: hidden;
+  font-size: var(--t-small);
+  font-style: normal;
+  font-weight: var(--w-small);
+  line-height: 1.3;
+  color: var(--ink-2);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* the compact pill (40 px) with a 48 px target */
+.add {
+  position: relative;
+  flex: none;
+}
+.add::after {
+  content: '';
+  position: absolute;
+  inset: -5px 0;
+}
+
+/* the narrowest phones: the bar keeps the whole sum, also a long one */
+@media (max-width: 380px) {
+  .bar {
+    padding-left: 16px;
+  }
+  .sum b {
+    font-size: var(--t-body);
+  }
+  .add {
+    padding: 0 12px;
+  }
+}
+@media (min-width: 861px) {
+  .bar {
+    display: none;
+  }
+}

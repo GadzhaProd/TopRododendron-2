@@ -1,0 +1,149 @@
+/* Mockup: .so-buy (tools/soort.css). */
+
+.buy {
+  margin-top: clamp(26px, 2.8vw, 38px);
+}
+
+/* ---- the questions ---- */
+.set {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.set legend,
+.label {
+  display: block;
+  float: left;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 0;
+  font-size: var(--t-small);
+  font-weight: var(--w-strong);
+  line-height: var(--lh-small);
+  text-wrap: pretty;
+}
+.set legend span {
+  font-weight: var(--w-small);
+  color: var(--ink-2);
+}
+.set legend + *,
+.label + * {
+  clear: both;
+}
+
+/* sizes: four or five (by variety); one even row where the column holds it, otherwise two by two, or for five the two
+   small sizes above and three below (by the width of the block itself) */
+.sizes {
+  container-type: inline-size;
+}
+.sizeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.sizeGrid label > span {
+  min-height: 52px;
+  justify-content: flex-start;
+}
+@container (width >= 316px) and (width < 560px) {
+  .sizeGrid[data-n='5'] {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .sizeGrid[data-n='5'] > * {
+    grid-column: span 2;
+  }
+  .sizeGrid[data-n='5'] > :nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+  .sizeGrid[data-n='5'] label > span {
+    padding-inline: 10px;
+  }
+}
+@container (width >= 480px) {
+  .sizeGrid[data-n='4'] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@container (width >= 560px) {
+  .sizeGrid[data-n='5'] {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .sizeGrid[data-n='5'] label > span {
+    padding-inline: 10px;
+  }
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 22px clamp(28px, 3vw, 44px);
+  margin-top: 24px;
+}
+.stepper {
+  box-shadow: none;
+}
+.stepper button {
+  color: var(--ink-2);
+}
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+/* the guarantee's condition: it takes the field's width and never widens it */
+.note {
+  clear: both;
+  width: 0;
+  min-width: 100%;
+  margin-top: 10px;
+  font-size: var(--t-small);
+  font-weight: var(--w-small);
+  line-height: var(--lh-small);
+  color: var(--ink-2);
+}
+
+/* ---- the sum: a dark hairline, the total, then the button alone ---- */
+.total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--ink);
+}
+.totalLabel {
+  font-weight: var(--w-strong);
+  line-height: var(--lh-label);
+}
+.totalLabel small {
+  display: block;
+  font-size: var(--t-small);
+  font-weight: var(--w-small);
+  line-height: var(--lh-small);
+  color: var(--ink-2);
+}
+.sum {
+  flex: none;
+  white-space: nowrap;
+}
+.add {
+  margin-top: 22px;
+}
+
+@media (max-width: 380px) {
+  .tiles label > span {
+    padding-inline: 12px;
+  }
+}
+/* controls that take the focus stay clear of the phone bar */
+.buy :is(input, button, a) {
+  scroll-margin-bottom: 88px;
+}
+@media (min-width: 861px) {
+  .buy :is(input, button, a) {
+    scroll-margin-bottom: 0;
+  }
+}

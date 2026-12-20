@@ -1,0 +1,35 @@
+/* Mockup: .so-oth (tools/soort.css): the assortment cards, smaller. */
+
+.title {
+  margin-bottom: clamp(24px, 3vw, 44px);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 12px;
+}
+.card > a {
+  padding-bottom: 0;
+  border-radius: var(--r-card);
+}
+.card > a h3 {
+  margin-top: 12px;
+}
+.card > a p {
+  margin-top: 8px;
+}
+
+@media (min-width: 600px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(28px, 3vw, 40px) clamp(14px, 1.4vw, 24px);
+  }
+  .card > a h3 {
+    margin-top: 14px;
+  }
+}
+@media (min-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}

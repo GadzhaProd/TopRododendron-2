@@ -1,0 +1,29 @@
+/* Mockup: .so-facts. Two by two; one row where the column is wide enough. */
+
+.wrap {
+  container-type: inline-size;
+  margin-top: 16px;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  gap: 8px clamp(16px, 6cqw, 28px);
+}
+.facts li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.facts svg {
+  flex: none;
+  color: var(--moss);
+}
+@container (width >= 640px) {
+  .facts {
+    display: flex;
+    gap: 8px 24px;
+  }
+  .facts li {
+    white-space: nowrap;
+  }
+}

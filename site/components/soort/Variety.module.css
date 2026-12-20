@@ -1,0 +1,91 @@
+/* Mockup: .so, .so-n .so-grid (tools/soort.css). One column on the phone; from 861 px the photos on the left and one calm
+   column on the right. */
+
+.in {
+  padding-top: calc(var(--header-clear) + 14px);
+}
+.crumb {
+  margin-bottom: clamp(18px, 2vw, 28px);
+}
+.pics {
+  margin-bottom: 22px;
+}
+.info {
+  min-width: 0;
+}
+.delivery {
+  margin-top: clamp(48px, 5vw, 64px);
+}
+.over {
+  margin-top: clamp(40px, 4.4vw, 60px);
+}
+.about {
+  max-width: 36em;
+  color: var(--ink-2);
+}
+.kenmerken {
+  margin-top: 22px;
+}
+.links {
+  margin-top: 22px;
+  font-size: var(--t-small);
+  font-weight: var(--w-small);
+  line-height: var(--lh-small);
+  color: var(--ink-2);
+}
+.links span {
+  display: block;
+}
+.links span + span {
+  margin-top: 8px;
+}
+.links a {
+  padding-block: 13px;
+}
+
+/* 861–1279 px: the photos take the column's height and "Over" lies under both, its text and its facts side by side */
+@media (min-width: 861px) {
+  .in {
+    padding-top: calc(var(--header-clear) + var(--header-inset) + clamp(20px, 2.4vw, 36px));
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+    grid-template-areas: 'pics info' 'over over';
+    column-gap: clamp(40px, 5.5vw, 96px);
+    align-items: start;
+  }
+  .pics {
+    grid-area: pics;
+    margin-bottom: 0;
+  }
+  .info {
+    grid-area: info;
+  }
+  .over {
+    grid-area: over;
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+    column-gap: clamp(40px, 5.5vw, 96px);
+    align-items: start;
+    margin-top: clamp(48px, 6vw, 72px);
+  }
+  .over .kenmerken {
+    margin-top: 0;
+  }
+}
+/* from 1280 px "Over" stands under the order, beside the photos (DESIGN.md, breakpoint exceptions: below 1280 the
+   order column is too narrow and would leave an empty band under the photos) */
+@media (min-width: 1280px) {
+  .grid {
+    grid-template-rows: auto 1fr;
+    grid-template-areas: 'pics info' 'pics over';
+  }
+  .over {
+    display: block;
+    margin-top: clamp(40px, 4.4vw, 60px);
+  }
+  .over .kenmerken {
+    margin-top: 22px;
+  }
+}

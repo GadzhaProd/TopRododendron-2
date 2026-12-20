@@ -1,0 +1,43 @@
+/* Mockup: .so-pics (tools/soort.css). */
+
+.pics {
+  display: grid;
+  gap: clamp(12px, 1.2vw, 18px);
+  min-width: 0;
+}
+.pics figure {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--r-photo);
+  background: var(--photo-ground);
+}
+.pics img {
+  object-fit: cover;
+}
+
+/* the column beside the photos is shorter than two full photos: from 861 to 1279 px the two share its height equally
+   (they do not size the row) */
+@media (min-width: 861px) {
+  .pics {
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    align-self: stretch;
+    contain: size;
+  }
+  .pics figure {
+    aspect-ratio: auto;
+  }
+}
+@media (min-width: 1280px) {
+  .pics {
+    grid-template-rows: none;
+    align-self: start;
+    contain: none;
+  }
+  .pics .bush {
+    aspect-ratio: 4 / 5;
+  }
+  .pics .flower {
+    aspect-ratio: 4 / 3;
+  }
+}

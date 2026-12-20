@@ -1,7 +1,7 @@
 // The homepage: every text, verbatim from the approved mockup (index.html), and the norms of its hedge calculator.
 // Prices and sizes come from content/varieties.ts, delivery and btw from content/shop.ts, contacts from content/site.ts.
 
-import { delivery, guarantee } from '../shop';
+import { addCopy, delivery, guarantee } from '../shop';
 import { addresses, nursery, phone, routes } from '../site';
 
 /** A paragraph with links inside it. */
@@ -186,10 +186,9 @@ export const calculator = {
   substrateLine: 'substraat',
   eachBag: (price: string, bag: string) => `${price} per zak van ${bag}`,
   total: 'Totaal',
-  add: 'In winkelwagen',
-  added: 'Toegevoegd ✓',
-  addedStatus: (plants: number, bags: number) =>
-    `${plants} ${plants === 1 ? 'plant' : 'planten'}${bags ? ` en ${bags} ${bags === 1 ? 'zak' : 'zakken'} substraat` : ''} toegevoegd aan uw winkelwagen.`,
+  add: addCopy.add,
+  added: addCopy.added,
+  addedStatus: addCopy.status,
   info: {
     delivery: { label: delivery.label, text: delivery.short.replace('€ ', '€\u00a0').replace('een week', 'een\u00a0week') },
     pickup: { label: delivery.pickupLabel, text: delivery.pickupShort },
