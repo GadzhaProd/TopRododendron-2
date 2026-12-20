@@ -1,0 +1,15 @@
+/* Mockup: .lg-head (tools/legal.css). */
+
+.in {
+  padding-top: calc(var(--header-clear) + var(--header-inset) + clamp(20px, 2.4vw, 36px));
+}
+.crumb {
+  margin-bottom: 22px;
+}
+.lead {
+  max-width: 36em;
+  margin-top: clamp(12px, 1.2vw, 18px);
+}
+.version {
+  margin-top: 10px;
+}

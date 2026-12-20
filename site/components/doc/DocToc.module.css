@@ -1,0 +1,125 @@
+/* Mockup: .lg-toc (tools/legal.css): the site's own card. */
+
+.toc {
+  min-width: 0;
+}
+.folded,
+.beside {
+  border-radius: var(--r-photo);
+  background: var(--wash-contents);
+  box-shadow: var(--hairline);
+}
+/* folded it is a plain quiet band; the full surface only when open */
+.folded:not([open]) {
+  background: var(--wash-contents-folded);
+}
+.title {
+  font-family: var(--font-serif);
+  font-weight: var(--w-serif);
+  font-size: var(--t-contents);
+  line-height: var(--lh-title);
+  letter-spacing: var(--tr-h2);
+  color: var(--ink);
+}
+.folded summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 0 20px;
+  border-radius: var(--r-photo);
+  list-style: none;
+  cursor: pointer;
+}
+.folded summary::-webkit-details-marker {
+  display: none;
+}
+.folded summary::after {
+  content: '';
+  width: 9px;
+  height: 9px;
+  margin-top: -4px;
+  border-right: 1.6px solid var(--moss);
+  border-bottom: 1.6px solid var(--moss);
+  transform: rotate(45deg);
+  transition: transform 0.25s;
+}
+.folded[open] summary::after {
+  margin-top: 4px;
+  transform: rotate(-135deg);
+}
+
+.list {
+  margin: 0;
+  padding: 0 10px 12px;
+  list-style: none;
+  counter-reset: toc;
+}
+.list li {
+  counter-increment: toc;
+}
+.link {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-height: var(--tap);
+  padding: 10px;
+  border-radius: var(--r-chip);
+  line-height: 1.35;
+  text-decoration: none;
+  text-wrap: balance;
+  color: var(--ink-2);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.link::before {
+  content: counter(toc);
+  flex: none;
+  min-width: 1.6em;
+  font-size: var(--t-small);
+  font-weight: var(--w-strong);
+  font-variant-numeric: tabular-nums;
+  color: var(--moss);
+}
+
+.beside {
+  display: none;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    background: color-mix(in srgb, var(--paper) 50%, transparent);
+  }
+}
+
+@media (min-width: 1100px) {
+  .toc {
+    position: sticky;
+    top: calc(var(--header-clear) + 36px);
+  }
+  .folded {
+    display: none;
+  }
+  .beside {
+    display: block;
+    padding: 20px 12px 12px;
+  }
+  .beside .title {
+    padding: 0 10px 12px;
+  }
+  .beside .list {
+    padding: 0;
+  }
+  .beside .link {
+    min-height: 0;
+    padding: 7px 10px;
+    font-size: var(--t-small);
+    font-weight: var(--w-small);
+  }
+  /* the section being read: a paper pill in the full ink, never bolder (Fable, 6 Dec). The folded list is a menu and
+     marks nothing. */
+  .beside .link[aria-current] {
+    background: var(--paper);
+    box-shadow: var(--hairline);
+    color: var(--ink);
+  }
+}

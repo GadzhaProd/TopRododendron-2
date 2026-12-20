@@ -79,6 +79,7 @@
   --t-body: 16px;
   --t-small: 14px;
   --t-micro: 13px;
+  --t-contents: 22px; /* "Inhoud" of the legal pages and the Plantgids */
 
   --lh-h1: 1.02;
   --lh-h2: 1.05;
@@ -173,6 +174,14 @@
     radial-gradient(ellipse 90% 40% at 100% 100%, #e6dcb4 0%, transparent 72%),
     radial-gradient(ellipse 60% 30% at 0% 100%, #d3dcc0 0%, transparent 70%),
     linear-gradient(to bottom, #e4e9d8 0%, #ebece3 46%, #ede8d4 100%);
+  /* the contents card of the documents (legal pages, Plantgids): half a tone lighter than the calculator's sheet; the
+     folded band on the phone and tablet is plain and quiet, so it does not read as a button */
+  --wash-contents: radial-gradient(ellipse 78% 46% at 0% 0%, #d6dfc6 0%, transparent 70%),
+    radial-gradient(ellipse 60% 34% at 100% 8%, #f1f0e8 0%, transparent 70%),
+    radial-gradient(ellipse 90% 40% at 100% 100%, #ebe3c4 0%, transparent 72%),
+    radial-gradient(ellipse 60% 30% at 0% 100%, #dae2ca 0%, transparent 70%),
+    linear-gradient(to bottom, #e7ebdd 0%, #ebece3 46%, #eeead9 100%);
+  --wash-contents-folded: linear-gradient(100deg, #e2e8d6 0%, #ebece3 55%, #ede8d6 100%);
   /* the calculator's total bar on the phone */
   --wash-mini: linear-gradient(to right, #dfe6d2, #ebe9d8 55%, #ede6cd);
   /* the garden field behind the seven variety cards: phone, from 600 px, from 1100 px */

@@ -1,0 +1,32 @@
+// The Plantgids, behind "Advies". Mockup: mockup-v3/block-mockups/waarom-kweker/plantgids.html. Texts:
+// content/pages/plantgids.ts. The calm sheet with its contents list is shared with the legal pages (components/doc).
+import type { Metadata } from 'next';
+import { DocHead } from '@/components/doc/DocHead';
+import { DocArticle, DocSheet, docStyles } from '@/components/doc/DocSheet';
+import { RichText } from '@/components/doc/RichText';
+import { Blocks } from '@/components/plantgids/Blocks';
+import { articles, bodyLabel, contentsTitle, end, head, meta } from '@/content/pages/plantgids';
+
+export const metadata: Metadata = { title: meta.title, description: meta.description };
+
+const contents = articles.map(({ id, title }) => ({ id, title }));
+
+export default function PlantgidsPage() {
+  return (
+    <>
+      <DocHead crumb={head.crumb} title={head.title} lead={head.lead} />
+      <DocSheet label={bodyLabel} contentsTitle={contentsTitle} items={contents}>
+        {articles.map(article => (
+          <DocArticle key={article.id} id={article.id} label={article.when} title={article.title}>
+            <Blocks blocks={article.blocks} />
+          </DocArticle>
+        ))}
+        <div className={docStyles.end}>
+          <p>
+            <RichText text={end} />
+          </p>
+        </div>
+      </DocSheet>
+    </>
+  );
+}

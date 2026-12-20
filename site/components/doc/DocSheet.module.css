@@ -1,0 +1,106 @@
+/* Mockup: .lg-body, .lg-doc, .lg-art (tools/legal.css). Spacing inside an article is set with :where(), so a page's own
+   block (a note, a list of steps) can set its margin with one class and its element. */
+
+.body {
+  margin-top: clamp(26px, 3vw, 44px);
+  padding-bottom: var(--section);
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 24px;
+}
+.sheet {
+  padding: clamp(20px, 3.6vw, 56px);
+}
+
+.art {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: clamp(16px, 2vw, 32px);
+  padding-block: clamp(18px, 2vw, 26px);
+  border-bottom: 1px solid var(--line-neutral);
+}
+.art:first-child {
+  padding-top: 0;
+}
+.heading {
+  display: block;
+}
+.label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: var(--t-small);
+  line-height: 1.72;
+  font-weight: var(--w-medium);
+  font-variant-numeric: normal;
+  letter-spacing: var(--tr-h2);
+  color: var(--moss);
+}
+.title {
+  display: block;
+  margin-top: 2px;
+}
+.text {
+  max-width: 68ch;
+  min-width: 0;
+  margin-top: 8px;
+  color: var(--ink-2);
+}
+.text :where(p + p, ul + p, p + ul) {
+  margin-top: 10px;
+}
+.list {
+  list-style: none;
+  padding: 0;
+}
+.list li {
+  position: relative;
+  padding-left: 20px;
+}
+.list li + li {
+  margin-top: 4px;
+}
+.list li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.72em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--moss);
+  opacity: 0.55;
+}
+
+.end {
+  padding-top: clamp(18px, 2vw, 26px);
+  color: var(--ink-2);
+}
+
+/* the label in the margin (DESIGN.md, breakpoint exceptions: the legal pages 720) */
+@media (min-width: 720px) {
+  .art {
+    grid-template-columns: clamp(84px, 8vw, 112px) minmax(0, 1fr);
+  }
+  .heading {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-content: start;
+  }
+  .title {
+    margin-top: 0;
+  }
+  .text {
+    grid-column: 2;
+  }
+}
+
+@media (min-width: 1100px) {
+  .grid {
+    grid-template-columns: clamp(220px, 19vw, 280px) minmax(0, 1fr);
+    column-gap: clamp(36px, 5vw, 88px);
+    align-items: start;
+  }
+}

@@ -1,0 +1,207 @@
+/* Mockup: the blocks of tools/plantgids.css. */
+
+.blocks {
+  container-type: inline-size;
+}
+.blocks::after {
+  content: '';
+  display: block;
+  clear: both;
+}
+
+h3.sub {
+  margin-top: 18px;
+  font-family: var(--font-sans);
+  font-size: var(--t-body);
+  font-weight: var(--w-strong);
+  line-height: var(--lh-body);
+}
+h3.sub:first-child {
+  margin-top: 4px;
+}
+h3.sub + p {
+  margin-top: 10px;
+}
+
+/* steps: numbered, because the order matters */
+.steps {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.steps li {
+  position: relative;
+  padding-left: 34px;
+  counter-increment: step;
+}
+.steps li + li {
+  margin-top: 8px;
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.1em;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--sage-mist);
+  color: var(--moss);
+  font-size: var(--t-micro);
+  font-weight: var(--w-strong);
+  line-height: 22px;
+  text-align: center;
+}
+
+/* a short note in the text: what is ours (the substrate, the guarantee) */
+p.note {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: var(--r-chip);
+  background: var(--page);
+  box-shadow: var(--hairline);
+}
+
+/* ---------- tables: hedge distances, problems, the seven varieties ---------- */
+.tableWrap {
+  margin-top: 12px;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-small);
+  font-weight: var(--w-small);
+  line-height: var(--lh-label);
+}
+.table th {
+  padding: 0 12px 8px 0;
+  text-align: left;
+  vertical-align: bottom;
+  font-weight: var(--w-strong);
+  color: var(--ink-muted);
+}
+.table td {
+  padding: 10px 12px 10px 0;
+  vertical-align: top;
+  border-top: 1px solid var(--line-neutral);
+}
+.table td:first-child {
+  font-weight: var(--w-strong);
+  color: var(--ink);
+}
+/* a taller target round a link without moving the line */
+.table a {
+  padding-block: 10px;
+  font-weight: var(--w-strong);
+}
+
+/* ---------- the photo, in the house card ---------- */
+.figure {
+  position: relative;
+  isolation: isolate;
+  max-width: 360px;
+  margin: 14px 0 0;
+  padding: 16px 14px 14px;
+  border-radius: var(--r-photo);
+  background: var(--wash-field-wide);
+}
+.figure img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--r-chip);
+  background: var(--photo-ground);
+}
+.figure figcaption {
+  padding-top: 12px;
+  font-size: var(--t-small);
+  font-weight: var(--w-small);
+  line-height: var(--lh-small);
+  /* not the muted grey of the mockup: on the darker end of the wash it is 4.2:1, below AA */
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.figure figcaption b {
+  display: block;
+  font-weight: var(--w-medium);
+}
+.grain {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--grain);
+  background-size: 220px 220px;
+  opacity: 0.3;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+.figure + p {
+  margin-top: 14px;
+}
+
+/* where the reading column is 560 px or wider the photo stands beside the text */
+@container (min-width: 560px) {
+  .figure {
+    float: right;
+    width: 40%;
+    max-width: 256px;
+    margin: 6px 0 14px 28px;
+  }
+  .figure + p {
+    margin-top: 10px;
+  }
+}
+
+/* the phone: each row of a stacked table is a small list (DESIGN.md, breakpoint exceptions 720) */
+.stacked thead {
+  display: none;
+}
+.stacked,
+.stacked tbody,
+.stacked tr,
+.stacked td {
+  display: block;
+}
+.stacked tr {
+  padding: 10px 0;
+  border-top: 1px solid var(--line-neutral);
+}
+.stacked td {
+  padding: 2px 0;
+  border: 0;
+}
+.stacked td:first-child {
+  padding-bottom: 4px;
+}
+.stacked td[data-l]::before {
+  content: attr(data-l) ': ';
+  font-weight: var(--w-strong);
+  color: var(--ink-muted);
+}
+@media (min-width: 720px) {
+  .stacked {
+    display: table;
+  }
+  .stacked thead {
+    display: table-header-group;
+  }
+  .stacked tbody {
+    display: table-row-group;
+  }
+  .stacked tr {
+    display: table-row;
+    padding: 0;
+    border-top: 0;
+  }
+  .stacked td {
+    display: table-cell;
+    padding: 10px 12px 10px 0;
+    border-top: 1px solid var(--line-neutral);
+  }
+  .stacked td[data-l]::before {
+    content: none;
+  }
+}

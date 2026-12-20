@@ -1,0 +1,117 @@
+/* Mockup: .pg-cal (tools/plantgids.css). Below 560 px the name of a job stands above its bar (DESIGN.md, breakpoint
+   exceptions: the Plantgids 560). */
+
+.cal {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cal li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 14px;
+  padding-block: 7px;
+  border-top: 1px solid var(--line-neutral);
+}
+.cal li.months {
+  padding-bottom: 2px;
+  border-top: 0;
+}
+.job {
+  font-size: var(--t-small);
+  font-weight: var(--w-strong);
+  line-height: var(--lh-small);
+  color: var(--ink);
+}
+.months .job {
+  display: none;
+}
+.track {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 3px;
+  align-items: center;
+  align-self: stretch;
+  min-height: 22px;
+}
+.track i {
+  grid-row: 1;
+  height: 10px;
+  border-radius: var(--r-pill);
+  background: var(--sage);
+}
+.track i.also {
+  background: color-mix(in srgb, var(--sage) 38%, transparent);
+}
+.months b {
+  grid-row: 1;
+  font-size: var(--t-micro);
+  font-weight: var(--w-strong);
+  line-height: 1;
+  text-align: center;
+  color: var(--ink-muted);
+}
+.months b.current {
+  color: var(--moss);
+}
+
+/* the month we are in: a pale cell behind the bars of every row, unbroken from the months to the last row */
+.track .now {
+  grid-row: 1;
+  align-self: stretch;
+  z-index: -1;
+  /* up behind the name above it too; each cell ends where the next row's line begins, so the tint never doubles */
+  margin: -34px -1px -7px;
+  background: color-mix(in srgb, var(--butter) 55%, transparent);
+  text-decoration: none;
+}
+.months .now {
+  margin: -4px -1px -2px;
+  border-radius: 6px 6px 0 0;
+}
+.cal li:last-child .now {
+  border-radius: 0 0 6px 6px;
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 12px;
+  font-size: var(--t-small);
+  font-weight: var(--w-small);
+  color: var(--ink-muted);
+}
+.key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.key span::before {
+  content: '';
+  width: 22px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: var(--sage);
+}
+.key span.also::before {
+  background: color-mix(in srgb, var(--sage) 38%, transparent);
+}
+
+@media (min-width: 560px) {
+  .cal li {
+    grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr);
+  }
+  .months .job {
+    display: block;
+  }
+  .track .now {
+    margin-block: -8px -7px;
+  }
+  .months .now {
+    margin-block: -4px -2px;
+  }
+}
