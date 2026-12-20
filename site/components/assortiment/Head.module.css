@@ -1,0 +1,11 @@
+/* Mockup: .pa-head (tools/assortiment_a.css). */
+
+.in {
+  padding-top: calc(var(--header-clear) + var(--header-inset) + clamp(20px, 2.4vw, 36px));
+}
+.crumb {
+  margin-bottom: clamp(18px, 2vw, 28px);
+}
+.lead {
+  margin-top: clamp(12px, 1.2vw, 18px);
+}

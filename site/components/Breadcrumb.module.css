@@ -1,0 +1,27 @@
+/* Mockup: .pa-crumb (tools/assortiment_a.css); the other pages' crumbs are the same line. */
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--t-small);
+  line-height: var(--lh-small);
+  font-weight: var(--w-small);
+  color: var(--ink-2);
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* a 44 px target without moving the line */
+.link {
+  display: inline-block;
+  min-width: var(--tap);
+  margin-block: -13px;
+  padding-block: 13px;
+}
+.current {
+  color: var(--ink);
+}

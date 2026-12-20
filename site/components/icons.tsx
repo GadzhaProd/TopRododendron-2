@@ -82,6 +82,36 @@ export const CheckIcon = ({ size = 16, ...p }: IconProps) => (
   </svg>
 );
 
+/* The facts of a variety (owner, 25 Nov): one family, a 24 box, one round stroke, no fills but the small heart of the
+   bloom. Mockup: tools/soort.py. */
+export const BloomIcon = (p: IconProps) => (
+  <Icon size={17} strokeWidth={1.5} {...p}>
+    {[0, 72, 144, 216, 288].map(a => (
+      <path key={a} d="M12 11.3c-2.2-1.6-2.7-4.9 0-7.6 2.7 2.7 2.2 6 0 7.6z" transform={`rotate(${a} 12 12)`} />
+    ))}
+    <circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none" />
+  </Icon>
+);
+export const HeightIcon = (p: IconProps) => (
+  <Icon size={17} strokeWidth={1.5} {...p}>
+    <path d="M6.5 3.5h11M6.5 20.5h11M12 7v10M8.8 10.2 12 7l3.2 3.2M8.8 13.8 12 17l3.2-3.2" />
+  </Icon>
+);
+export const HardyIcon = (p: IconProps) => (
+  <Icon size={17} strokeWidth={1.5} {...p}>
+    {[0, 60, 120, 180, 240, 300].map(a => (
+      <path key={a} d="M12 12V3.6M10.3 5.2 12 6.9l1.7-1.7" transform={`rotate(${a} 12 12)`} />
+    ))}
+  </Icon>
+);
+
+/** the small chevron at the end of a row that is a link (16-unit grid of the mockup) */
+export const ChevronRightIcon = ({ size = 14, ...p }: IconProps) => (
+  <svg viewBox="0 0 16 16" width={size} height={size} fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" {...p}>
+    <path d="M6 3.5 10.5 8 6 12.5" />
+  </svg>
+);
+
 /** a small arrow for text links (never on action buttons: owner, 14 Dec) */
 export const ArrowRightIcon = ({ size = 16, ...p }: IconProps) => (
   <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" {...p}>

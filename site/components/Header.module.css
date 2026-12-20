@@ -122,8 +122,10 @@
   transition: color 0.2s ease;
 }
 .navLink:hover,
+/* the page you are on (mockup: assortiment.html, groothandel.html) */
 .navLink[aria-current='page'] {
   color: var(--ink);
+  font-weight: var(--w-strong);
 }
 
 /* ---- actions ---- */

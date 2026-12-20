@@ -1,0 +1,296 @@
+/* Mockup: .pa-list (tools/assortiment_a.css). Phone: photo, name and facts, then the sizes as hairline rows. From 600:
+   the sizes stand on the right. From 1100: one ledger, one grid for the head and every row. */
+
+.list {
+  margin-top: clamp(28px, 3.4vw, 52px);
+}
+.cols {
+  display: none;
+}
+
+/* ---- a variety: the photo, the name, the three facts ---- */
+.item {
+  display: grid;
+  grid-template-columns: clamp(88px, 26vw, 104px) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 16px;
+  padding: clamp(22px, 6vw, 28px) 0 clamp(6px, 2vw, 10px);
+}
+.item + .item {
+  margin-top: clamp(10px, 3vw, 16px);
+}
+.photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--r-photo);
+  background: var(--photo-ground);
+}
+.photo img {
+  object-fit: cover;
+  transition: transform 0.5s var(--ease-out);
+}
+.id {
+  min-width: 0;
+}
+.name {
+  text-wrap: balance;
+}
+.name a {
+  display: inline-block;
+  margin-block: -10px;
+  padding-block: 10px;
+  text-decoration: none;
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 9px;
+  font-size: var(--t-small);
+  font-weight: var(--w-small);
+  line-height: var(--lh-small);
+  color: var(--ink-2);
+}
+.facts li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.facts svg {
+  flex: none;
+  color: var(--moss);
+}
+.kicker,
+.subline {
+  font-size: var(--t-small);
+  font-weight: var(--w-small);
+  line-height: var(--lh-small);
+  color: var(--ink-2);
+}
+.kicker {
+  margin-bottom: 4px;
+}
+.subline {
+  margin-top: 8px;
+}
+
+/* ---- its sizes: the size on the left, the price on the right; the whole row is the link ---- */
+.sizes {
+  grid-column: 1 / -1;
+  margin-top: 16px;
+  border-bottom: 1px solid var(--line-neutral);
+}
+.size {
+  border-top: 1px solid var(--line-neutral);
+}
+.empty {
+  display: none;
+}
+.price {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  text-decoration: none;
+}
+.price:active {
+  background: var(--white-a40);
+}
+.range {
+  flex: 1 1 auto;
+  white-space: nowrap;
+}
+.price b {
+  font-weight: var(--w-strong);
+  white-space: nowrap;
+}
+.price em {
+  font-style: normal;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.upTo {
+  display: none;
+}
+.chevron {
+  flex: none;
+  color: var(--moss);
+  opacity: 0.7;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+@media (hover: hover) {
+  .item:has(.photo:hover, .name a:hover) .photo img {
+    transform: scale(1.03);
+  }
+  .name a:hover {
+    color: var(--moss);
+  }
+  .price:hover .chevron {
+    opacity: 1;
+    transform: translateX(3px);
+  }
+}
+
+@media (min-width: 600px) {
+  .rows {
+    border-bottom: 1px solid var(--line-neutral);
+  }
+  .item {
+    grid-template-columns: clamp(104px, 13vw, 132px) minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: start;
+    column-gap: clamp(20px, 2.6vw, 32px);
+    padding: clamp(24px, 3vw, 32px) 0;
+    border-top: 1px solid var(--line-neutral);
+  }
+  .item + .item {
+    margin-top: 0;
+  }
+  .photo,
+  .id {
+    align-self: center;
+  }
+  .facts {
+    flex-direction: column;
+    gap: 5px;
+  }
+  .sizes {
+    grid-column: 3;
+    margin-top: 0;
+    border-bottom: 0;
+  }
+  .size {
+    border-top: 0;
+  }
+  .divided {
+    border-top: 1px solid var(--line-neutral);
+  }
+  .price {
+    min-height: 46px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .list {
+    --cw: clamp(92px, 7.6vw, 118px);
+    --cb: clamp(112px, 9.4vw, 140px);
+    --ph: clamp(84px, 7vw, 104px);
+    --grid: var(--ph) minmax(0, 1fr) repeat(5, var(--cw)) var(--cb);
+  }
+  .cols,
+  .item {
+    display: grid;
+    grid-template-columns: var(--grid);
+    align-items: center;
+    column-gap: 8px;
+  }
+  .cols {
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--ink);
+    font-size: var(--t-small);
+    font-weight: var(--w-small);
+    line-height: var(--lh-small);
+    color: var(--ink-2);
+  }
+  .cols span {
+    grid-column: calc(var(--k) + 3);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .cols .colsLead {
+    grid-column: 1 / span 2;
+    text-align: left;
+    font-weight: var(--w-strong);
+    color: var(--ink);
+  }
+  .item {
+    padding: 18px 0;
+  }
+  .item:first-child {
+    border-top: 0;
+  }
+  .id {
+    padding-inline: clamp(12px, 1.4vw, 20px) 12px;
+  }
+  .facts {
+    flex-direction: row;
+    gap: 4px 14px;
+  }
+  .sizes {
+    display: contents;
+  }
+  .size,
+  .empty {
+    display: block;
+    grid-row: 1;
+    grid-column: calc(var(--k) + 3);
+    border-top: 0;
+  }
+  /* a size: a soft tile with its price */
+  .price {
+    justify-content: center;
+    min-height: 52px;
+    border-radius: var(--r-field);
+    background: color-mix(in srgb, var(--paper) 62%, transparent);
+    transition: background-color 0.2s ease;
+  }
+  .price:active {
+    background: var(--white);
+  }
+  .range {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .chevron {
+    display: none;
+  }
+  .large .price {
+    font-size: var(--t-small);
+  }
+  .large em {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: var(--lh-micro);
+  }
+  .upTo {
+    display: block;
+    font-weight: var(--w-medium);
+    color: var(--ink);
+  }
+  .empty i {
+    display: block;
+    width: 10px;
+    height: 1px;
+    margin: 0 auto;
+    background: var(--ink-a25);
+  }
+  .bag {
+    grid-column: 3 / -1;
+  }
+  .bag .price {
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 20px 0 24px;
+  }
+  .bag .range {
+    position: static;
+    flex: 1 1 auto;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    color: var(--ink-2);
+  }
+}
+@media (min-width: 1100px) and (hover: hover) {
+  .price:hover {
+    background: var(--white);
+  }
+}

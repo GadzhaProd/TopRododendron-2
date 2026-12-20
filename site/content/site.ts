@@ -71,6 +71,9 @@ export const routes = {
   calculator: '/#haag',
 } as const;
 
+/** The words of the breadcrumb on the inner pages. */
+export const breadcrumb = { label: 'Kruimelpad', home: 'Home' } as const;
+
 export type NavItem = { label: string; href: string };
 
 /** The five items of the header menu (desktop) and the phone menu (without "Contact" there). */

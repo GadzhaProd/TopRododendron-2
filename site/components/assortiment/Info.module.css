@@ -1,0 +1,77 @@
+/* Mockup: .pa-info (tools/assortiment_a.css). One list on the phone, two columns from 600, three from 1100 with the
+   label above the value. */
+
+.info {
+  margin-top: var(--section);
+}
+.lead {
+  margin-top: 12px;
+}
+.facts {
+  margin-top: clamp(22px, 2.6vw, 32px);
+}
+.facts > div {
+  display: grid;
+  grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
+  column-gap: 16px;
+  padding: 13px 0;
+  border-top: 1px solid var(--line-neutral);
+}
+.facts > div:last-child {
+  border-bottom: 1px solid var(--line-neutral);
+}
+.facts dt {
+  color: var(--ink-2);
+}
+.facts dd {
+  font-weight: var(--w-medium);
+  text-wrap: pretty;
+}
+/* a taller target for the inline links */
+.facts a {
+  padding-block: 13px;
+}
+@media (max-width: 359.98px) {
+  .facts > div {
+    grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 600px) {
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(28px, 3.4vw, 56px);
+  }
+  .facts > div {
+    display: block;
+    padding: 16px 0 18px;
+  }
+  .facts > div:last-child {
+    border-bottom: 0;
+  }
+  .facts > div:nth-last-child(-n + 2) {
+    border-bottom: 1px solid var(--line-neutral);
+  }
+  .facts dt {
+    font-size: var(--t-small);
+    font-weight: var(--w-small);
+    line-height: var(--lh-small);
+  }
+  .facts dd {
+    margin-top: 4px;
+    text-wrap: balance;
+  }
+}
+
+@media (min-width: 1100px) {
+  .facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .facts > div:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+  .facts > div:nth-last-child(-n + 3) {
+    border-bottom: 1px solid var(--line-neutral);
+  }
+}
