@@ -18,10 +18,10 @@ http://localhost:3000. Подробности и инструменты пров
 | 5 | Substraat | `/substraat` | готово |
 | 6 | Plantgids | `/plantgids` | готово |
 | 7 | Groothandel | `/groothandel` | готово |
-| 8 | Bestellen + bedankt | `/bestellen`, `/bestellen/bedankt` | готово (ревью логики — в работе) |
+| 8 | Bestellen + bedankt | `/bestellen`, `/bestellen/bedankt` | готово |
 | 9 | Garantie (+ PDF), voorwaarden, privacy, annuleren | `/garantie`, `/voorwaarden`, `/privacy`, `/annuleren` | ожидает |
 
-**Следующий шаг:** garantie (+ PDF), voorwaarden, privacy, annuleren (шаг 9); независимое ревью `lib/checkout`.
+**Следующий шаг:** garantie (+ PDF), voorwaarden, privacy, annuleren (шаг 9).
 
 ## Устройство проекта
 
@@ -191,6 +191,10 @@ Bestellen + bedankt (шаг 8):
     «Winkelwagen, 6: 3 planten, 3 zakken substraat» (WCAG 2.5.3; в макете числа в имени не было).
 58. **Отправка и оплата не подключены.** Форма проверяет поля и ведёт на bedankt; подсказка адреса — заглушка, как в
     макете (по 6731 DB подставляет Esserbroekweg, Otterlo) — для сайта нужен поиск по BAG.
+
+Независимое ревью логики заказа (GPT-6 Luna, только чтение): одно замечание — снимок заказа для bedankt проверялся
+не полностью. Исправлено: `parseOrder` отвергает неизвестные способ получения и оплату, суммы не из чисел ≥ 0,
+дробные количества, битые строки, адреса и данные фирмы; тесты добавлены.
 
 Логика заказа — чистые функции в `lib/checkout/` (`dates.ts`: окно, праздники — Пасха, День короля со сдвигом, 5 мая,
 Вознесение, Троица; `postcode.ts`: индекс, острова Ваддензе; `form.ts`: правила полей и шаги; `order.ts`: итоги,
