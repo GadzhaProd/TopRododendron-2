@@ -3,3 +3,4 @@ mockup-v3/block-mockups/kweker-21st/node_modules
 mockup-v3/block-mockups/kweker-21st-motion/node_modules
 mockup-v3/block-mockups/waarom-wij/node_modules
 __pycache__/
+.claude/settings.local.json
