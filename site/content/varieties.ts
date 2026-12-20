@@ -39,6 +39,8 @@ export type Variety = {
   /** hardy to minus this many °C (RHS rating, docs/winterhardheid.md) */
   hardy: number;
   about: string;
+  /** the flower's own soft colour: the tile of a price takes it under the pointer on the catalogue (from 1100 px) */
+  glow: string;
   /** object-position of the bush photo on a card */
   focus: string;
   photos: { flower: Photo; bush: Photo };
@@ -68,6 +70,7 @@ export const varieties: Variety[] = [
     about:
       'Een van de bekendste rode rhododendrons: helderrode bloemtrossen boven donkergroen, groenblijvend blad. Als solitair, in een groep of als haag' +
       SUN,
+    glow: '#f2adb4',
     focus: '50% 70%',
     photos: {
       flower: photo('nova-zembla', 'flower', 'Nova Zembla', 1024, 1024),
@@ -88,6 +91,7 @@ export const varieties: Variety[] = [
     about:
       'Een van de grootste soorten die wij kweken, met lila-roze bloemtrossen en groenblijvend blad. Geschikt voor een hoge haag, een afscherming of een grote groep' +
       SUN,
+    glow: '#e1cff2',
     focus: '50% 50%',
     photos: {
       flower: photo('catawbiense-grandiflorum', 'flower', 'Catawbiense Grandiflorum', 1344, 1800),
@@ -107,6 +111,7 @@ export const varieties: Variety[] = [
     hardy: 20,
     about:
       'De vroegste bloeier van ons assortiment: witte bloemen met een lichtroze tint. Een volle, compacte, groenblijvende struik; als solitair, in een groep of als haag.',
+    glow: '#f8f3e8',
     focus: '50% 40%',
     photos: {
       flower: photo('cunninghams-white', 'flower', 'Cunningham’s White', 1344, 1800),
@@ -126,6 +131,7 @@ export const varieties: Variety[] = [
     hardy: 15,
     about:
       'Paars-lavendelkleurige bloemtrossen op een compacte, goed vertakte, groenblijvende struik. Als solitair, in een groep of als haag' + SUN,
+    glow: '#dfb9df',
     focus: '50% 50%',
     photos: {
       flower: photo('catawbiense-boursault', 'flower', 'Catawbiense Boursault', 1344, 1800),
@@ -145,6 +151,7 @@ export const varieties: Variety[] = [
     hardy: 20,
     about:
       'Warmroze tot lavendelroze bloemtrossen op een brede, krachtige, groenblijvende struik. Als solitair of als haag in een ruimere tuin' + SUN,
+    glow: '#efc1dc',
     focus: '50% 60%',
     photos: {
       flower: photo('roseum-elegans', 'flower', 'Roseum Elegans', 1024, 1024),
@@ -163,6 +170,7 @@ export const varieties: Variety[] = [
     growth: 'Snel',
     hardy: 20,
     about: 'Violetpaarse bloemen op een snelgroeiende, groenblijvende struik. Geschikt voor een grote tuin of een hoge afscherming.',
+    glow: '#cec8ed',
     focus: '50% 50%',
     photos: {
       flower: photo('ponticum', 'flower', 'Ponticum', 1024, 1536),
@@ -181,6 +189,7 @@ export const varieties: Variety[] = [
     growth: 'Snel',
     hardy: 20,
     about: 'Roze tot lichtpaarse bloemen op een snelgroeiende, groenblijvende struik. Geschikt voor een hoge haag of een afscherming.',
+    glow: '#f8ccd6',
     focus: '50% 50%',
     photos: {
       flower: photo('ponticum-roseum', 'flower', 'Ponticum Roseum', 1344, 1800),
@@ -221,5 +230,7 @@ export const substrate = {
   bag: '40 L',
   bagLong: 'zak van 40 L',
   price: 16.5,
+  /** the soft colour of its price tile under the pointer on the catalogue */
+  glow: '#ece4cf',
   photo: { src: '/img/tuinturf-sm.webp', width: 900, height: 900, alt: 'Tuinturf-substraat van dichtbij' },
 } as const;

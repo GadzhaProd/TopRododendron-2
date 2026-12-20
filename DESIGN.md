@@ -386,7 +386,11 @@ it is open, and on the phone the header slides out of view on the way down. Shap
 - **Field card** (Waarom wij facts, guarantee): card radius, a radial wash of the field palette (top #dee4d1, sides
   #e4e9d8 and #adbb98, bottom #eae1bf / #e0d7ad / #ede8d4, a touch of blush #ecd6d2), Hairline edge, no shadow.
 - **Founder card** (Gert): gradient #e0e1e3 → #d4d8cc → #c5cab2 → #aab696 with a blush glow rgba(224,198,209,.42) at the
-  bottom; on the phone a navy card sampled from his jacket (#2c3653 → #232c45 → #1a2135) with light text.
+  bottom. On the phone and tablet (below 861 px) the light card of the approved mockup, which the owner kept on 20 Dec:
+  one column (words first, the bust last), at most 520 px wide and centred, 22 px radius, base #e6e8e5 with a sage glow
+  rgba(183,198,160,.7) at the top left (ellipse 80 % × 190 px at -10 % 40 px) and a blush glow rgba(236,214,210,.65) at
+  the right (ellipse 60 % × 150 px at 106 % 150 px), the paper grain over it at .26 (soft light); 28 px / 22 px
+  padding, text Ink and Ink Two, labels Ink Two. No navy.
 - **Variety card**: photo on Photo Ground, 20 px radius; name in Body 650; "vanaf" in Small; price in Figure; size line in
   Micro. Seven cards, every variety once.
 - **Legal sheet**: Paper, 10 px radius, Sheet shadow.
@@ -396,9 +400,11 @@ it is open, and on the phone the header slides out of view on the way down. Shap
   the checkout, the calendar day, the choices in the Groothandel form and the cancellation form): the sage → butter wash
   `radial-gradient(ellipse 70% 130% at 4% 40%, #c3cfae 0%, transparent 70%), radial-gradient(ellipse 60% 130% at 100% 70%,
   #eae1bf 0%, transparent 72%), #e4e9d8`, plus moss: a moss tick on tiles, a 1.5 px moss inset edge on option cards, the
-  moss edge on the calendar day. No colour taken from the variety.
+  moss edge on the calendar day. No colour taken from the variety (the one exception is the price tile on the
+  assortment ledger under the pointer, Resolved 18).
 - **Tile** (variety page, calculator): Paper, 14 px radius, at least 44 px high, 16 px side padding, 16 px label. Hover:
-  white. Checked: the chosen state with the tick at the right.
+  white (the price tiles of the assortment ledger take the flower's colour instead, Resolved 18). Checked: the chosen
+  state with the tick at the right.
 - **Option card** (checkout delivery options, the payment list, the calendar box): white at 62 %, 16 px radius, moss
   inset edge at 50 %. Checked: the chosen state with a 1.5 px moss edge.
 - **Text field**: 52 px high, 13px 16px padding, white at 62 %, 1 px moss edge at 50 %, 14 px radius, 16 px text,
@@ -407,7 +413,7 @@ it is open, and on the phone the header slides out of view on the way down. Shap
 
 ### Links
 Text links carry a 1 px underline 3 px below the text in the link's own colour at reduced strength: 35 % on light ground
-(Ink at 35 % = rgba(20, 20, 19, 0.35)), 40 % on dark ground (the footer, the founder card on the phone). Hover: the
+(Ink at 35 % = rgba(20, 20, 19, 0.35)), 40 % on dark ground (the footer). Hover: the
 underline takes the full text colour. Focus: 2 px ring, offset 3 px, moss on light ground, white on dark ground.
 
 ### Footer
@@ -479,6 +485,23 @@ Next.js port; the mockup is not changed. Each line says what the port uses and w
     options and the calendar day (replaces #dde5cf and the sage pill gradient on the calendar day). The calculator's
     gradient from the variety's colour is removed. Tile side padding 16 px.
 
+17. **The field behind the price list (owner, 20 Dec).** On assortiment the price list lies on the homepage's garden
+    field, as the page was approved in November: the sage → butter wash of the seven variety cards (`--wash-garden`,
+    plus `--wash-garden-edge` on the phone), the paper grain over it at .26. It is no box: on the phone it runs the
+    full screen width and fades only at the top (120 px) and the bottom (76 px); from 600 px it reaches a little past
+    the frame (gutter − 0.62 f on each side, f = clamp(84px, 9vw, 150px)) and fades on every edge with the same eased
+    ramp (sides and bottom over f, the top over 1.5 f). One wash from 600 px, without the homepage field's wide variant at 1100 (the
+    6 Dec edit). Replaces the mockup's collapsed layer
+    (zero height since the 6 Dec edit of the homepage field).
+18. **Flower colour on the price tile (owner, 20 Dec).** On assortiment, from 1100 px and only where the pointer
+    hovers, a price tile takes the flower's own soft colour: `radial-gradient(ellipse 90% 140% at 0% 40%, <colour> 0%,
+    transparent 78%)` over Paper (no transition, none under `prefers-reduced-motion`). The colours are the calculator's
+    old glows, now `glow` in `content/varieties.ts`: Nova Zembla #f2adb4, Catawbiense Grandiflorum #e1cff2,
+    Cunningham's White #f8f3e8, Catawbiense Boursault #dfb9df, Roseum Elegans #efc1dc, Ponticum #cec8ed, Ponticum
+    Roseum #f8ccd6, the substrate #ece4cf. Exception to Tile ("Hover: white") and to Resolved 16 ("no colour taken
+    from the variety"), for this ledger only. Text on the fill, at full colour (the worst case): Ink 10.0 to 16.7:1,
+    Ink Two 5.3 to 8.8:1 (lowest on Nova Zembla); AA holds for all eight.
+
 Not carried into the port: the Tailwind theme tokens `--color-flower` (#a33a52), `--color-flower-2` (#e0a3b6),
 `--radius-panel`, `--radius-img`, `--radius-field` and `--color-accent`.
 
@@ -520,3 +543,15 @@ AA; only visible changes to approved blocks, copy, prices, terms and photos go t
    the 14 px fields inside and the 22–28 px cards around them.
 6. **Footer wordmark (20 Dec).** The large name at the foot of the footer is the logo's SVG wordmark, not set text; it is
    carried over as the asset.
+7. **Plantgids calendar, 3:1 (20 Dec).** The bars of "Het jaar rond" carry meaning, so they meet WCAG 1.4.11 (3:1 to
+   what lies behind them) and the two kinds differ by form, not by tone alone. "Het beste moment": a solid Moss
+   (#3f4a37) bar, 8.96:1 to Paper (#fbfaf8) and 7.72:1 to the current month's pale column (#efead0); it was Sage,
+   1.80:1 and 1.55:1. "Kan ook": a light bar (Sage at 38 %) with a 1.5 px Moss outline, the outline 8.96:1 and 7.72:1;
+   it was the fill alone, 1.23:1. The legend uses the same two swatches, 22 × 10 px like the bars' height. Measured at
+   390 and 1440 px on the real page. Bar height 10 px, month column and everything else unchanged.
+8. **Groothandel H1 on the phone (20 Dec).** Below 600 px the two sentences of the H1 run on as one text ("Groothandel
+   in rhododendrons. Rechtstreeks van de kweker."), balanced; from 600 px each stands on its own line, as before. Display
+   stays 34 px. Lines at 320 to 430 px (320, 360, 375, 390, 430): 4, as before; at 431–483: 3 (was 4); at 484–599: 2; at 600, 768,
+   1024 and 1440: 2.
+   Below 484 px the first sentence (445 px wide at 34 px) cannot stand on one line, and up to 430 px the second
+   (390 px) does not fit the 390 px column either, so four lines on common phones is the cost of the size; two lines on a 390 px phone would need about 26 px, three about 29 px.

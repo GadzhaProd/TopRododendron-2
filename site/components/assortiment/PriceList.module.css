@@ -3,6 +3,51 @@
 
 .list {
   margin-top: clamp(28px, 3.4vw, 52px);
+  overflow-x: clip; /* the field reaches past the screen edge on wide screens; only sideways, its top fades above */
+}
+.in {
+  position: relative;
+  isolation: isolate;
+}
+
+/* ---- the field behind the list: the homepage's garden field. Phone: the full width, fading only at the top and the
+   bottom. From 600 px: it reaches a little past the frame and fades on every edge with the same eased ramp, the sides and
+   the bottom over --f, the top over the longer --t. (Catalogue as approved, Nov 2026; Resolved, 20 Dec 2026.) ---- */
+.field {
+  --f: 76px;
+  --t: 120px;
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: calc(var(--f) * -0.42);
+  bottom: calc(var(--f) * -0.35);
+  left: 0;
+  right: 0;
+  --e: transparent 0, rgba(0, 0, 0, 0.04) calc(var(--f) * 0.14), rgba(0, 0, 0, 0.16) calc(var(--f) * 0.3),
+    rgba(0, 0, 0, 0.5) calc(var(--f) * 0.5), rgba(0, 0, 0, 0.84) calc(var(--f) * 0.7), rgba(0, 0, 0, 0.96) calc(var(--f) * 0.86),
+    black var(--f), black calc(100% - var(--f)), rgba(0, 0, 0, 0.96) calc(100% - var(--f) * 0.86),
+    rgba(0, 0, 0, 0.84) calc(100% - var(--f) * 0.7), rgba(0, 0, 0, 0.5) calc(100% - var(--f) * 0.5),
+    rgba(0, 0, 0, 0.16) calc(100% - var(--f) * 0.3), rgba(0, 0, 0, 0.04) calc(100% - var(--f) * 0.14), transparent 100%;
+  --v: transparent 0, rgba(0, 0, 0, 0.05) calc(var(--t) * 0.2), rgba(0, 0, 0, 0.2) calc(var(--t) * 0.4),
+    rgba(0, 0, 0, 0.48) calc(var(--t) * 0.6), rgba(0, 0, 0, 0.8) calc(var(--t) * 0.8), black var(--t),
+    black calc(100% - var(--f)), rgba(0, 0, 0, 0.84) calc(100% - var(--f) * 0.7), rgba(0, 0, 0, 0.5) calc(100% - var(--f) * 0.5),
+    rgba(0, 0, 0, 0.16) calc(100% - var(--f) * 0.3), rgba(0, 0, 0, 0.04) calc(100% - var(--f) * 0.14), transparent 100%;
+  -webkit-mask-image: linear-gradient(to bottom, var(--v));
+  mask-image: linear-gradient(to bottom, var(--v));
+}
+.wash,
+.grain {
+  position: absolute;
+  inset: 0;
+}
+.wash {
+  background: var(--wash-garden-edge);
+}
+.grain {
+  background: var(--grain);
+  background-size: 220px 220px;
+  opacity: 0.26;
+  mix-blend-mode: overlay;
 }
 .cols {
   display: none;
@@ -136,6 +181,20 @@
 }
 
 @media (min-width: 600px) {
+  .field {
+    --f: clamp(84px, 9vw, 150px);
+    --t: calc(var(--f) * 1.5);
+    left: calc(var(--gutter) - var(--f) * 0.62);
+    right: calc(var(--gutter) - var(--f) * 0.62);
+    bottom: calc(var(--f) * -0.3);
+    -webkit-mask-image: linear-gradient(to right, var(--e)), linear-gradient(to bottom, var(--v));
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, var(--e)), linear-gradient(to bottom, var(--v));
+    mask-composite: intersect;
+  }
+  .wash {
+    background: var(--wash-garden);
+  }
   .rows {
     border-bottom: 1px solid var(--line-neutral);
   }
@@ -289,8 +348,14 @@
     color: var(--ink-2);
   }
 }
+/* under the pointer a tile takes the flower's own soft colour (the glow of the calculator, as in the mockup) */
 @media (min-width: 1100px) and (hover: hover) {
   .price:hover {
-    background: var(--white);
+    background: radial-gradient(ellipse 90% 140% at 0% 40%, var(--g) 0%, transparent 78%), var(--paper);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .price {
+    transition: none;
   }
 }

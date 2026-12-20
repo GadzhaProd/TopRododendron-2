@@ -7,8 +7,9 @@
 .crumb {
   margin-bottom: clamp(12px, 2vw, 24px);
 }
-.title span {
-  display: block;
+/* the phone: the two sentences run on as one text (two to three lines); from 600 px each stands on its own line
+   (Technical decisions 8) */
+.title {
   text-wrap: balance;
 }
 .photo {
@@ -37,6 +38,9 @@
 }
 
 @media (min-width: 600px) {
+  .title span {
+    display: block;
+  }
   .cta .button {
     width: auto;
   }
