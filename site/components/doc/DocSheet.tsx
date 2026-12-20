@@ -2,13 +2,14 @@
 // screens (Plantgids; voorwaarden and privacy share it). Mockup: section.lg-body (tools/legal.css).
 //   DocSheet    the grid: DocToc and the sheet
 //   DocArticle  one article: the label in the margin, the title and the text in one reading column
-//   docStyles   the classes of the prose inside an article (bulleted list) and of the closing line under the articles
+//   docStyles   the classes of the prose inside an article (bulleted list, a form to fill in) and of the closing line
+//               and the small line at the foot of the sheet
 import type { ReactNode } from 'react';
 import { Card } from '../Card';
 import { DocToc, type TocItem } from './DocToc';
 import s from './DocSheet.module.css';
 
-export const docStyles = { list: s.list, end: s.end } as const;
+export const docStyles = { list: s.list, end: s.end, foot: s.foot, form: s.form, formNote: s.formNote } as const;
 
 type Props = { id?: string; label: string; contentsTitle: string; items: TocItem[]; children: ReactNode };
 

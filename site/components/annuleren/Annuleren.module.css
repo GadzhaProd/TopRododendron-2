@@ -1,0 +1,52 @@
+/* Mockup: .lg-head > .an-grid (tools/legal.css, tools/annuleren.css). One grid for the page: the title and the form on the
+   left, the rules beside both from the title down on the right; on the phone title, form, rules. Its 1024 px edge is 1100. */
+
+.page {
+  padding-bottom: var(--section);
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-top: calc(var(--header-clear) + var(--header-inset) + clamp(20px, 2.4vw, 36px));
+}
+.crumb {
+  margin-bottom: 22px;
+}
+.lead {
+  max-width: 36em;
+  margin-top: clamp(12px, 1.2vw, 18px);
+}
+.flow {
+  margin-top: clamp(26px, 3vw, 44px);
+}
+.how {
+  margin-top: clamp(36px, 4vw, 48px);
+}
+
+@media (min-width: 1100px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+    grid-template-rows: auto auto;
+    column-gap: clamp(28px, 3vw, 44px);
+    align-items: start;
+  }
+  .intro {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .flow {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .how {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 0;
+  }
+  /* once the acknowledgement stands the card is long: the rules move down beside it, level with "Ontvangen." */
+  .grid:has([data-done]) .how {
+    grid-row: 2;
+    margin-top: clamp(26px, 3vw, 44px);
+    padding-top: clamp(22px, 3vw, 38px);
+  }
+}

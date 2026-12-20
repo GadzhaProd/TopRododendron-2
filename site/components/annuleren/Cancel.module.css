@@ -1,0 +1,199 @@
+/* Mockup: .an-flow and the steps (tools/annuleren.css). The card is the field card's wash without its blush spot; the
+   fields are the shared text fields (52 px, Resolved 15), the choice the shared option card (Resolved 16), the card
+   radius 28 / 22 (Resolved 13). Its 1024 px edge is 1100, its 480 px edge 600 (Technical decisions 1). */
+
+.flow {
+  padding: clamp(22px, 3vw, 38px);
+}
+.flow.flow {
+  background: var(--wash-cancel);
+}
+.no {
+  margin-bottom: 6px;
+  font-weight: var(--w-strong);
+  color: var(--ink-2);
+}
+.heading {
+  margin-bottom: 21px;
+}
+.heading:focus-visible {
+  outline: none;
+}
+
+/* The card's wash is darkest at its left edge (sage), where the Error colour falls under 4.5:1: a touch of ink in it keeps
+   the message at AA. Ink Two, not muted, for the same reason (DESIGN.md, Colors). */
+.flow [id$='-error'] {
+  color: color-mix(in srgb, var(--error) 70%, var(--ink));
+}
+
+/* the order and the e-mail */
+.fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 18px;
+}
+.fields :is(input) {
+  scroll-margin-top: 110px;
+}
+
+/* what to cancel: two choices, the shared option card */
+.what {
+  min-width: 0;
+  margin: 22px 0 0;
+  padding: 0;
+  border: 0;
+}
+.what legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: var(--t-small);
+  font-weight: var(--w-strong);
+  line-height: var(--lh-small);
+}
+.tiles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.tile > span {
+  align-items: center;
+  height: 100%;
+  min-height: 52px;
+  padding-block: 12px;
+}
+.tile b {
+  font-weight: var(--w-medium);
+}
+.part {
+  margin-top: 16px;
+}
+.part textarea {
+  min-height: 92px;
+}
+
+/* the buttons: "Verder", or "Bevestig annulering" with "Wijzig" quiet beside it */
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  margin-top: 28px;
+}
+.back {
+  align-self: center;
+  min-height: var(--tap);
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--t-body);
+  font-weight: var(--w-strong);
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--ink-a35);
+}
+.back:hover {
+  text-decoration-color: currentColor;
+}
+
+/* "Klopt dit?": the order and what goes */
+.sum {
+  margin: 0;
+}
+.sum > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: 12px;
+  border-top: 1px solid var(--line-moss);
+}
+.sum > div:first-child {
+  border-top: 0;
+}
+.sum > div:last-child {
+  border-bottom: 1px solid var(--line-moss);
+}
+.sum dt {
+  color: var(--ink-2);
+}
+.sum dd {
+  font-weight: var(--w-strong);
+  line-height: var(--lh-label);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+/* "Ontvangen.": the date and time; the e-mail as a quiet sheet on the card */
+.done {
+  max-width: 36em;
+  color: var(--ink-2);
+}
+.done b {
+  font-weight: var(--w-strong);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.mail {
+  margin: clamp(20px, 2.2vw, 26px) 0 0;
+  border-top: 1px solid var(--line-moss);
+}
+.mail figcaption {
+  padding-top: 14px;
+  font-weight: var(--w-strong);
+  color: var(--ink-2);
+}
+.mh {
+  margin-top: 10px;
+}
+.mh p {
+  display: grid;
+  grid-template-columns: 6.5em minmax(0, 1fr);
+  column-gap: 10px;
+  font-size: var(--t-small);
+  line-height: 1.6;
+  color: var(--ink);
+}
+.ml {
+  color: var(--ink-2);
+}
+.mb {
+  padding-top: 14px;
+  border-top: 1px solid var(--line-neutral);
+  margin-top: 12px;
+}
+.mb p {
+  max-width: 36em;
+  font-size: var(--t-small);
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.mb p + p {
+  margin-top: 8px;
+}
+.mock {
+  margin-top: 14px;
+  color: var(--ink-2);
+}
+
+@media (min-width: 600px) {
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+  }
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 28px;
+  }
+  .go {
+    min-width: 300px;
+  }
+  .sum > div {
+    grid-template-columns: minmax(0, 9em) minmax(0, 1fr);
+    column-gap: 16px;
+  }
+}

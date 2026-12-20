@@ -1,0 +1,37 @@
+/* The blind stamp (mockup: .gt-seal): light and shade on the paper, so no multiply. */
+
+.seal {
+  display: block;
+  color: var(--moss);
+  width: min(100%, 192px);
+  height: auto;
+  margin: 10px auto 0;
+  transform: rotate(6deg);
+}
+.disc {
+  fill: var(--white);
+  opacity: 0.3;
+}
+.shade {
+  stroke: color-mix(in srgb, var(--moss) 55%, transparent);
+}
+.light {
+  stroke: var(--white);
+}
+.ink {
+  fill: var(--moss);
+}
+.sans {
+  font-family: var(--font-sans);
+  font-weight: var(--w-strong);
+}
+.serif {
+  font-family: var(--font-serif);
+  font-weight: var(--w-serif);
+}
+@media (min-width: 861px) and (max-height: 860px) {
+  .seal {
+    width: 146px;
+    margin-top: 6px;
+  }
+}

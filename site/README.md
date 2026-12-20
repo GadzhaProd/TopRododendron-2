@@ -7,6 +7,9 @@ Design values: `../DESIGN.md`. Product rules: `../PRODUCT.md`. Port log: `../MIG
 npm install
 npm run dev          # http://localhost:3000
 npm run build && npm start
+npm run lint && npm run typecheck && npm run check:tokens
+npm test             # checkout logic (lib/checkout), Node 22.18 or newer
+node scripts/build-garantie-pdf.mjs   # rebuild public/aangroeigarantie.pdf from /garantie of a running site
 ```
 
 ## Layout
@@ -15,9 +18,9 @@ npm run build && npm start
 |---|---|
 | `app/` | routes; `layout.tsx` holds the header, footer and cart drawer; `globals.css` the type steps and base |
 | `styles/tokens.css` | every design token (DESIGN.md) |
-| `components/` | shared components: Header, Footer, CartDrawer, Button, Card, Choice (ChoiceTile, OptionCard), Field, QtyStepper, icons |
+| `components/` | shared components: Header, Footer (CurrentLink), CartDrawer, Button, Card, Choice (ChoiceTile, OptionCard), Field, QtyStepper, Breadcrumb, VarietyCard, BuyBar, OtherVarieties, the document frame `doc/`, icons; page parts in `components/<page>/` |
 | `content/` | all copy, prices, terms, image paths; pages in `content/pages/` |
-| `lib/` | `cart.ts` (cart store and drawer), `format.ts` (euro, sizes) |
+| `lib/` | `cart.ts` (cart store and drawer), `format.ts` (euro, sizes), `checkout/` (dates, holidays, postcodes, form rules, totals; tested) |
 | `public/img/` | photos and logos from the mockup; `public/aangroeigarantie.pdf` |
 | `scripts/` | review tools (below) |
 

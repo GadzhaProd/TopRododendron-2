@@ -152,3 +152,9 @@ export const ChevronDownIcon = ({ size = 16, ...p }: IconProps) => (
     <path d="m4 6 4 4 4-4" />
   </svg>
 );
+
+export const DownloadIcon = ({ size = 16, ...p }: IconProps) => (
+  <Icon size={size} strokeWidth={1.8} {...p}>
+    <path d="M12 3v13.5M6 12l6 6 6-6M4.5 21h15" />
+  </Icon>
+);

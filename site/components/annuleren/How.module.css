@@ -1,0 +1,132 @@
+/* Mockup: .an-how, .tl (tools/annuleren.css, the timeline of 12 Dec). The dots and the line run from sage to sand, the
+   brand's field, in the site's tokens. Its 1024 px edge is 1100. */
+
+.how {
+  --dot: 11px;
+  --x: 24px;
+  padding-top: clamp(22px, 3vw, 38px);
+}
+.how h2 {
+  margin-bottom: clamp(18px, 1.6vw, 22px);
+}
+.tl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tl li {
+  position: relative;
+  padding: 0 0 22px var(--x);
+}
+.tl li:last-child {
+  padding-bottom: 0;
+}
+.tl li:nth-child(1) {
+  --c: color-mix(in srgb, var(--leaf) 50%, var(--sage));
+  --n: var(--sage);
+}
+.tl li:nth-child(2) {
+  --c: var(--sage);
+  --n: color-mix(in srgb, var(--sage) 55%, var(--butter));
+}
+.tl li:nth-child(3) {
+  --c: color-mix(in srgb, var(--sage) 55%, var(--butter));
+  --n: var(--butter);
+}
+.tl li:nth-child(4) {
+  --c: var(--butter);
+  --n: var(--butter);
+}
+/* the marker: a small pebble with a light top, centred on the first line of the moment */
+.tl li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.55) 0, rgba(255, 255, 255, 0) 55%), var(--c);
+  box-shadow: inset 0 0 0 1px var(--moss-a28);
+}
+/* the line: from each dot to the next, with a little air round the dots; none after the last */
+.tl li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: calc((var(--dot) - 2px) / 2);
+  top: 24px;
+  bottom: -2px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(var(--c), var(--n));
+  opacity: 0.75;
+}
+.tl h3 {
+  font-size: var(--t-lead);
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+.tl p {
+  margin-top: 3px;
+  max-width: 34em;
+  font-size: var(--t-small);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.tl b {
+  font-weight: var(--w-strong);
+  color: var(--ink);
+}
+
+/* the close: one hairline, then the link and the people */
+.end {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-neutral);
+}
+.end p {
+  font-size: var(--t-small);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.end .contact {
+  margin-top: 10px;
+  color: var(--ink-muted);
+  text-wrap: wrap;
+}
+.contact span {
+  display: block;
+}
+.end a {
+  padding-block: 8px;
+  font-weight: var(--w-strong);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.end p:first-child a {
+  white-space: normal;
+}
+
+@media (min-width: 1100px) {
+  /* the rules fill the height beside the card: the link and the contact go to the foot, level with the card's foot, the
+     room shared out between the moments */
+  .how {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    padding-top: 40px;
+  }
+  .tl {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    margin-bottom: 26px;
+  }
+  .tl li:not(:last-child) {
+    flex: 1 0 auto;
+  }
+  .end {
+    margin-top: auto;
+  }
+}

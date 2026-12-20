@@ -1,0 +1,79 @@
+/* Mockup: .gt, .gt-head, .gt-help (tools/garantie4.css). Its 900 px edge is 861 (DESIGN.md, Technical decisions 1). */
+
+/* the soft light behind the document reaches past the page edge: clipped, not scrolled */
+.wrap {
+  overflow-x: clip;
+}
+.gt {
+  padding-bottom: var(--section);
+}
+.head {
+  padding-top: calc(var(--header-clear) + 28px);
+}
+.crumb {
+  margin-bottom: clamp(22px, 2.4vw, 36px);
+}
+.line {
+  display: block;
+}
+.lead {
+  max-width: 52ch;
+  margin-top: clamp(18px, 2vw, 28px);
+}
+.lead b {
+  font-weight: var(--w-strong);
+  color: var(--ink);
+}
+
+/* the contacts under the label (phone) */
+.help {
+  max-width: 560px;
+  margin: clamp(52px, 10vw, 64px) auto 0;
+}
+.help p {
+  margin-top: 8px;
+  max-width: 60ch;
+  color: var(--ink-2);
+}
+.help dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px clamp(24px, 3.4vw, 52px);
+  margin-top: 18px;
+}
+.help dt {
+  color: var(--ink-2);
+}
+.help dd {
+  font-size: var(--t-lead);
+  line-height: 1.4;
+  font-weight: var(--w-strong);
+  font-variant-numeric: tabular-nums;
+}
+.help dd a {
+  display: inline-block;
+  padding-block: 6px;
+  margin-block: -6px;
+}
+
+@media (min-width: 600px) {
+  .help dl {
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+  }
+}
+@media (min-width: 861px) {
+  .gt {
+    display: grid;
+    grid-template-columns: clamp(256px, 21vw, 300px) minmax(0, 1fr);
+    column-gap: clamp(36px, 5vw, 96px);
+    align-items: start;
+  }
+  .head {
+    grid-column: 1 / -1;
+    padding-top: calc(var(--header-clear) + var(--header-inset) + clamp(36px, 4.6vw, 76px));
+  }
+  .help {
+    display: none;
+  }
+}

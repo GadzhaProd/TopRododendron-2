@@ -1,0 +1,134 @@
+/* Mockup: .gt-lab, .gt-tag, .gt-cord, .gt-short, .gt-lpdf (tools/garantie4.css). Its 900 px edge is 861, its 1200 px edge
+   is 1100 (DESIGN.md, Technical decisions 1). On the phone the label is the page. */
+
+.lab {
+  --cord: 128px;
+  position: relative;
+  max-width: min(340px, 100% - 12px);
+  margin: calc(clamp(46px, 9vw, 60px) - 40px) auto 0;
+  padding-top: var(--cord);
+  /* the label turns about its pin, so its foot swings to the right: it is moved back by half of that */
+  transform: translateX(-9px) rotate(-1.5deg);
+  transform-origin: 50% 40px;
+  /* a close, soft shadow: the wide one greyed the whole page round the label on the phone (owner, 21 Nov) */
+  filter: drop-shadow(0 1px 1px rgba(63, 74, 55, 0.16)) drop-shadow(0 10px 14px rgba(63, 74, 55, 0.12));
+}
+/* the cord, the pin and the eyelet (drawing 120 x 180: the label's top edge at 128, the eyelet at 160, the pin at 40) */
+.cord {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: calc(50% - 60px);
+  width: 120px;
+  height: 180px;
+  pointer-events: none;
+}
+/* painted before the label, so the paper covers it */
+.back {
+  z-index: auto;
+}
+
+.tag {
+  position: relative;
+  padding: 60px clamp(20px, 1.8vw, 28px) 36px;
+  border-radius: var(--r-chip);
+  background: var(--wash-label);
+  text-align: center;
+}
+.tag .brand {
+  font-weight: var(--w-strong);
+  color: var(--ink);
+}
+.name {
+  margin-top: 10px;
+  line-height: 1.15;
+}
+.short {
+  margin: 14px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--moss-a28);
+  list-style: none;
+  text-align: left;
+}
+.short li {
+  position: relative;
+  padding-left: 20px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  text-wrap: wrap;
+}
+.short li + li {
+  margin-top: 8px;
+}
+.short li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.72em;
+  width: 8px;
+  height: 1px;
+  background: var(--moss);
+}
+.short b {
+  font-weight: var(--w-strong);
+  color: var(--ink);
+}
+.pdf {
+  margin-top: 16px;
+}
+
+@media (min-width: 861px) {
+  .lab {
+    grid-column: 1;
+    grid-row: 2;
+    position: sticky;
+    top: calc(var(--header-clear) + var(--header-inset) + 28px - 40px);
+    max-width: none;
+    margin: calc(clamp(40px, 4.4vw, 64px) - 46px) 0 0;
+    /* a smaller tilt on narrow screens, so the foot of the label keeps its distance from the sheet */
+    transform: rotate(-1.8deg);
+    filter: drop-shadow(0 1px 1px rgba(63, 74, 55, 0.18)) drop-shadow(0 30px 34px rgba(63, 74, 55, 0.2));
+  }
+  .tag {
+    padding-bottom: 30px;
+  }
+  .short li {
+    font-size: var(--t-small);
+  }
+  .pdf {
+    margin-top: 8px;
+  }
+  /* the label is 256 px wide here: the pill keeps its label on one line */
+  .pdfButton {
+    padding-inline: 12px;
+    font-size: var(--t-small);
+  }
+}
+@media (min-width: 1100px) {
+  .lab {
+    transform: rotate(-2.5deg);
+  }
+  .pdfButton {
+    padding-inline: 20px;
+    font-size: var(--t-body);
+  }
+}
+/* short laptop screens: the label must fit the window */
+@media (min-width: 861px) and (max-height: 860px) {
+  .lab {
+    top: calc(var(--header-clear) + var(--header-inset) + 20px - 40px);
+  }
+  .tag {
+    padding: 56px 20px 28px;
+  }
+  .name {
+    margin-top: 6px;
+  }
+  .short {
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+  .short li + li {
+    margin-top: 5px;
+  }
+}

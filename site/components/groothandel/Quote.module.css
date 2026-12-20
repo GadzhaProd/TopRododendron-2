@@ -5,7 +5,8 @@
   padding-block: calc(var(--section) / 2) 60px;
 }
 .intro {
-  max-width: 52em;
+  /* a readable measure for the lead (about 75 characters; the mockup's 52em ran to ~110 at 18 px) */
+  max-width: 60ch;
   margin-top: clamp(12px, 1.4vw, 18px);
   color: var(--ink-2);
 }

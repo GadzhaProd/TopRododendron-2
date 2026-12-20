@@ -19,9 +19,10 @@ http://localhost:3000. Подробности и инструменты пров
 | 6 | Plantgids | `/plantgids` | готово |
 | 7 | Groothandel | `/groothandel` | готово |
 | 8 | Bestellen + bedankt | `/bestellen`, `/bestellen/bedankt` | готово |
-| 9 | Garantie (+ PDF), voorwaarden, privacy, annuleren | `/garantie`, `/voorwaarden`, `/privacy`, `/annuleren` | ожидает |
+| 9 | Garantie (+ PDF), voorwaarden, privacy, annuleren | `/garantie`, `/voorwaarden`, `/privacy`, `/annuleren` | готово |
 
-**Следующий шаг:** garantie (+ PDF), voorwaarden, privacy, annuleren (шаг 9).
+**Перенос завершён** (20 декабря 2026). Дальше — ответы хозяина на вопросы ниже, подключение отправки форм и оплаты,
+поиск адреса по BAG, проверка в Safari, Firefox, на телефонах и с экранным диктором.
 
 ## Устройство проекта
 
@@ -202,6 +203,32 @@ Bestellen + bedankt (шаг 8):
 (`noOrderRoutes`, имя кнопки корзины), `Choice` (`InputProps` без `title`), `content/site.ts` (`noOrderRoutes`),
 `content/shop.ts` (`bankAccount`), токен `--wash-step`.
 
+Garantie, voorwaarden, privacy, annuleren (шаг 9):
+
+59. **Garantie:** H1 Display (Resolved 1); «Alle voorwaarden als pdf» — контурная кнопка 54 px (DESIGN.md, Components →
+    Outline называет её прямо), в макете на десктопе — текстовая ссылка; бирка собрана отдельно (свой градиент и
+    радиус 14 — общий `Card` не подошёл); печать — цвета из токенов, ободок Nunito 650 вместо Manrope, цифра «3» чуть
+    темнее; крошки с «›» (в макете «/»).
+60. **Края:** 900 → 861, 1024 → 1100, 1200 → 1100, 480 → 600; на 1024 voorwaarden, privacy и annuleren выглядят как
+    планшет (содержание свёрнуто, правая колонка под формой); край 720 юридических страниц — исключение DESIGN.md.
+61. **Значения DESIGN.md:** межстрочный 1.6 (в макете 1.65; voorwaarden на телефоне ~130 px короче); вес 650 вместо
+    600; Ink Two вместо `#33322e`; радиус карточки формы 28/22.
+62. **Форма отказа (annuleren):** поля с рамкой 1 px (Resolved 15; в макете без рамки); выбор «hele / deel» — общий
+    `OptionCard`; «Verder» — винная кнопка (правило «каждая кнопка действия винная»), в макете — моховая пилюля.
+63. **AA на форме отказа:** текст ошибки темнее токена Error на 30 % чернил (на шалфейной части карточки было 3,7–4,2:1);
+    Ink Muted → Ink Two в «Klopt dit?», подписи письма и строке «Dit is een voorbeeld».
+64. **Таймлайн «Zo werkt het.»** — цвета точек из токенов (последняя чуть светлее).
+65. **PDF гарантии** собирается из страницы `/garantie` (`scripts/build-garantie-pdf.mjs`), шрифтами сайта; одна
+    страница A4; текст совпадает со старым PDF побайтно, вид — тот же (межбуквенные пробелы чуть шире); ссылка на
+    substraat в PDF — абсолютная.
+66. **Отправка формы отказа не подключена** — показывается «Ontvangen.» с датой и письмом, как в макете.
+67. **Вступление над формой groothandel** ограничено 60ch (~75 знаков в строке; в макете ~110) — замечание детектора
+    Impeccable `line-length`; абзац стал на строку длиннее.
+
+Общие компоненты, изменённые на шаге 9: каркас `doc/` — мелкая строка в конце листа, бланк формы (Plantgids не
+изменился); `RichText` — слово без переноса (`{ nb }`); `DownloadIcon`; токены `--wash-label`, `--wash-air`,
+`--wash-cancel`; шнур бирки `public/img/garantie/*.svg`.
+
 ## Вопросы хозяину
 
 1. **Фото поля в «Hoe het werkt»** (`img/gen/veld-L2.webp`) — производное от фото Wikimedia Commons под CC BY-SA 4.0
@@ -229,6 +256,10 @@ Bestellen + bedankt (шаг 8):
     когда способ получения ещё не выбран; «Rooien … uw planten» — и для заказа только субстрата; «op rekening» в строке
     про предложение (по PRODUCT.md оплаты по счёту нет, ср. вопрос 2); «Dit is een voorbeeld: er is niets verstuurd…»
     на bedankt — верно, пока отправка не подключена, но до запуска её надо убрать.
+11. **Тексты garantie, voorwaarden, privacy** перенесены дословно; в макете гарантия помечена «DRAFT, проверка юристом»,
+    условия и privacy — «Versie 7 december 2026 · concept». До запуска — проверка юристом.
+12. **Бирка на /garantie:** «Alle voorwaarden als pdf» теперь контурная кнопка (как велит DESIGN.md), а не текстовая
+    ссылка, как была в макете на десктопе. Подходит?
 
 ## Проверки
 
@@ -288,3 +319,18 @@ soorten», шапка и подвал — на 390 / 768 / 1440.
 горизонтального скролла и нарушений axe, фокус виден (предупреждение о размере — скрытый флажок «zakelijk» 1 × 1 px со
 своей видимой галочкой, нажимается подпись); `smoke-shell` — 17/17; низкий экран 1280 × 700 с 8 строками — список
 прокручивается и доступен с клавиатуры.
+
+Шаг 9 (garantie, voorwaarden, privacy, annuleren): `lint`, `typecheck`, `check:tokens`, `build` — чисто; аудит всех
+четырёх на 360 / 390 / 768 / 1024 / 1440 — без горизонтального скролла и нарушений axe, фокус виден; `smoke-shell` — 17/17
+на каждой; форма отказа (пустая отправка — ошибки и фокус на номере; неверный e-mail; «Een deel» без текста; «Klopt
+dit?»; «Wijzig» сохраняет значения; «Ontvangen.»; `?nr=`) — прошла; PDF — 1 страница A4, текст совпадает со старым
+побайтно, отдаётся с `/aangroeigarantie.pdf` (200); garantie и annuleren сверены на 390 / 1440.
+
+Итоговая проверка всего сайта (после шага 9): `lint`, `typecheck`, `check:tokens` (147 файлов), `npm test` (22/22),
+`build` (18 страниц и 404, все статические) — чисто; аудит всех 12 маршрутов (`/`, `/assortiment`, страница сорта,
+`/substraat`, `/plantgids`, `/groothandel`, `/bestellen`, `/bestellen/bedankt`, `/garantie`, `/voorwaarden`,
+`/privacy`, `/annuleren`) на 360 / 390 / 768 / 1024 / 1440 — без горизонтального скролла и нарушений axe, фокус виден;
+404 отдаётся со статусом 404. Детектор Impeccable по живому сайту: `cream-palette` на всех страницах (утверждённый цвет
+страницы, DESIGN.md), `line-length` на листах документов (колонка 68ch из макета — 86–92 знака) и `nested-cards`
+(бланк формы внутри листа voorwaarden, лист содержания Plantgids) — оставлены как утверждённый вид. Проверено только в
+Chromium.

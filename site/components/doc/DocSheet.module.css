@@ -77,6 +77,36 @@
   padding-top: clamp(18px, 2vw, 26px);
   color: var(--ink-2);
 }
+/* the small line at the foot of a legal sheet (mockup: .lg-foot) */
+.foot {
+  padding-top: clamp(18px, 2vw, 26px);
+  font-size: var(--t-micro);
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+/* a form to fill in, on paper: lines with a dashed rule (mockup: .lg-mf, the model form for withdrawal) */
+.form {
+  margin-top: 14px;
+  padding: 18px 20px;
+  border-radius: var(--r-chip);
+  background: var(--page);
+  box-shadow: var(--hairline);
+}
+.form p {
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--moss-a28);
+  font-size: var(--t-small);
+  line-height: 1.55;
+}
+.form p + p {
+  margin-top: 12px;
+}
+.form .formNote {
+  padding-bottom: 0;
+  border-bottom: 0;
+  color: var(--ink-muted);
+}
 
 /* the label in the margin (DESIGN.md, breakpoint exceptions: the legal pages 720) */
 @media (min-width: 720px) {
