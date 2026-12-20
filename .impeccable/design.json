@@ -1,0 +1,695 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-20T16:10:17+00:00",
+  "title": "Design System: Top Rhododendrons",
+  "extensions": {
+    "colorMeta": {
+      "page": {
+        "role": "neutral",
+        "displayName": "Page Cream",
+        "canonical": "#f1efea",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#262523",
+          "#43423f",
+          "#63615d",
+          "#84827e",
+          "#a6a5a1",
+          "#cac9c6",
+          "#efeeed"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#fbfaf8",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252524",
+          "#424241",
+          "#62615f",
+          "#838280",
+          "#a6a5a3",
+          "#c9c9c8",
+          "#efeeee"
+        ]
+      },
+      "paper-tile": {
+        "role": "neutral",
+        "displayName": "Tile Paper",
+        "canonical": "#f9f8f5",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252524",
+          "#424240",
+          "#62615f",
+          "#838280",
+          "#a6a5a3",
+          "#c9c9c7",
+          "#efeeee"
+        ]
+      },
+      "stone": {
+        "role": "neutral",
+        "displayName": "Stone",
+        "canonical": "#e6e3dc",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262522",
+          "#44423d",
+          "#63615b",
+          "#85827c",
+          "#a7a5a0",
+          "#cac9c5",
+          "#efeeed"
+        ]
+      },
+      "photo-ground": {
+        "role": "neutral",
+        "displayName": "Photo Ground",
+        "canonical": "#dcd9d0",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262522",
+          "#44423c",
+          "#64615a",
+          "#85827a",
+          "#a7a59e",
+          "#cac9c4",
+          "#efeeec"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#d6d3cb",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262522",
+          "#44423d",
+          "#64615a",
+          "#85827b",
+          "#a7a59f",
+          "#cac9c5",
+          "#efeeec"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#141413",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252524",
+          "#424241",
+          "#616160",
+          "#828281",
+          "#a5a5a4",
+          "#c9c9c8",
+          "#eeeeee"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink Two",
+        "canonical": "#45443f",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#262523",
+          "#43423e",
+          "#62615c",
+          "#83827d",
+          "#a6a5a0",
+          "#cac9c6",
+          "#efeeed"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#5f5e58",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#262522",
+          "#43423e",
+          "#62615c",
+          "#83827c",
+          "#a6a5a0",
+          "#cac9c6",
+          "#efeeed"
+        ]
+      },
+      "moss": {
+        "role": "secondary",
+        "displayName": "Moss",
+        "canonical": "#3f4a37",
+        "tonalRamp": [
+          "#0a0c08",
+          "#22271e",
+          "#3d4536",
+          "#5a6552",
+          "#7b8773",
+          "#9fa998",
+          "#c5ccc0",
+          "#ecf0ea"
+        ]
+      },
+      "leaf": {
+        "role": "secondary",
+        "displayName": "Leaf",
+        "canonical": "#8b9a7c",
+        "tonalRamp": [
+          "#0a0c07",
+          "#21271b",
+          "#3c4631",
+          "#59664b",
+          "#7a886c",
+          "#9eaa92",
+          "#c4ccbc",
+          "#ecf0e8"
+        ]
+      },
+      "sage": {
+        "role": "tertiary",
+        "displayName": "Sage",
+        "canonical": "#b3c39b",
+        "tonalRamp": [
+          "#0a0c06",
+          "#222818",
+          "#3c462c",
+          "#5a6744",
+          "#7a8964",
+          "#9eaa8c",
+          "#c4cdb8",
+          "#ecf0e6"
+        ]
+      },
+      "sage-pale": {
+        "role": "tertiary",
+        "displayName": "Sage Pale",
+        "canonical": "#d3ddc2",
+        "tonalRamp": [
+          "#0a0c08",
+          "#23271c",
+          "#3f4533",
+          "#5d654e",
+          "#7e866f",
+          "#a1a894",
+          "#c6cbbe",
+          "#edf0e9"
+        ]
+      },
+      "sage-mist": {
+        "role": "tertiary",
+        "displayName": "Sage Mist",
+        "canonical": "#e4e9d8",
+        "tonalRamp": [
+          "#0b0c09",
+          "#242620",
+          "#404439",
+          "#5f6355",
+          "#808576",
+          "#a3a79a",
+          "#c8cac2",
+          "#eeefeb"
+        ]
+      },
+      "sage-chosen": {
+        "role": "tertiary",
+        "displayName": "Sage Chosen",
+        "canonical": "#dde5cf",
+        "tonalRamp": [
+          "#0a0c08",
+          "#23261e",
+          "#3f4436",
+          "#5e6452",
+          "#7f8672",
+          "#a2a897",
+          "#c7cbc0",
+          "#edefea"
+        ]
+      },
+      "butter": {
+        "role": "tertiary",
+        "displayName": "Butter",
+        "canonical": "#e6dcb0",
+        "tonalRamp": [
+          "#0d0b05",
+          "#292514",
+          "#494225",
+          "#6a613b",
+          "#8c835b",
+          "#ada685",
+          "#cecab4",
+          "#f1efe4"
+        ]
+      },
+      "butter-pale": {
+        "role": "tertiary",
+        "displayName": "Butter Pale",
+        "canonical": "#eae1bf",
+        "tonalRamp": [
+          "#0d0b06",
+          "#292518",
+          "#48422c",
+          "#696144",
+          "#8a8264",
+          "#aca58c",
+          "#cec9b8",
+          "#f1efe6"
+        ]
+      },
+      "blush": {
+        "role": "tertiary",
+        "displayName": "Blush",
+        "canonical": "#ecd6d2",
+        "tonalRamp": [
+          "#0e0a0a",
+          "#2b2321",
+          "#4c3e3c",
+          "#6e5c59",
+          "#907d7a",
+          "#b1a19e",
+          "#d1c6c4",
+          "#f3edec"
+        ]
+      },
+      "wine": {
+        "role": "primary",
+        "displayName": "Wine",
+        "canonical": "#7b2843",
+        "tonalRamp": [
+          "#15060a",
+          "#3c1722",
+          "#692a3c",
+          "#94425a",
+          "#ba637b",
+          "#d68c9e",
+          "#edb9c5",
+          "#ffe7ec"
+        ]
+      },
+      "wine-logo": {
+        "role": "primary",
+        "displayName": "Logo Wine",
+        "canonical": "#5e1d31",
+        "tonalRamp": [
+          "#14070a",
+          "#391a22",
+          "#632f3d",
+          "#8c495a",
+          "#b16a7b",
+          "#cf919f",
+          "#e7bcc5",
+          "#fee8ec"
+        ]
+      },
+      "wine-text": {
+        "role": "primary",
+        "displayName": "Wine Text",
+        "canonical": "#6e2440",
+        "tonalRamp": [
+          "#14060b",
+          "#3a1824",
+          "#652c40",
+          "#90455e",
+          "#b5667f",
+          "#d28fa2",
+          "#e9bbc7",
+          "#ffe7ed"
+        ]
+      },
+      "wine-hero": {
+        "role": "primary",
+        "displayName": "Hero Wine",
+        "canonical": "#8a2d4b",
+        "tonalRamp": [
+          "#160509",
+          "#3e1521",
+          "#6c263c",
+          "#983e59",
+          "#be6079",
+          "#db8a9d",
+          "#f0b8c4",
+          "#ffe6ec"
+        ]
+      },
+      "wine-on": {
+        "role": "primary",
+        "displayName": "Wine Light",
+        "canonical": "#fdf3ee",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#282422",
+          "#47413d",
+          "#675f5b",
+          "#89807c",
+          "#aba3a0",
+          "#cdc8c5",
+          "#f0eeed"
+        ]
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Night",
+        "canonical": "#1e231b",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#232622",
+          "#3f443d",
+          "#5e635a",
+          "#7e857b",
+          "#a2a79f",
+          "#c7cac5",
+          "#edefec"
+        ]
+      },
+      "night-text": {
+        "role": "neutral",
+        "displayName": "Night Text",
+        "canonical": "#e9e8e2",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252523",
+          "#43423e",
+          "#62615c",
+          "#83827d",
+          "#a6a5a1",
+          "#cac9c6",
+          "#efeeed"
+        ]
+      },
+      "night-label": {
+        "role": "neutral",
+        "displayName": "Night Label",
+        "canonical": "#b9c4ab",
+        "tonalRamp": [
+          "#0a0c08",
+          "#23271d",
+          "#3e4535",
+          "#5c6550",
+          "#7d8770",
+          "#a0a996",
+          "#c6ccbf",
+          "#edf0e9"
+        ]
+      },
+      "error": {
+        "role": "neutral",
+        "displayName": "Error",
+        "canonical": "#9b3b2f",
+        "tonalRamp": [
+          "#170604",
+          "#401610",
+          "#6f281f",
+          "#9c4034",
+          "#c26254",
+          "#de8c7f",
+          "#f2b9b0",
+          "#ffe7e2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero and page H1."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section H2s and the big facts numbers."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Variety names in the price list, article and step titles."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Prices, phone numbers, the Waarom wij reasons."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Hero line, section leads, the guarantee paragraph."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons and card names."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "\"vanaf\", bloom time, facts labels, legends, footer headings."
+      },
+      "nav": {
+        "displayName": "Nav",
+        "purpose": "Header menu items."
+      },
+      "micro": {
+        "displayName": "Micro",
+        "purpose": "Size line on variety cards, footer small labels. 13 px is the minimum."
+      }
+    },
+    "shadows": [
+      {
+        "name": "cushion",
+        "value": "inset 0 3px 6px rgba(255,214,224,.30), inset 0 -4px 7px rgba(45,6,20,.42), 0 1px 2px rgba(60,14,30,.22), 0 14px 28px -14px rgba(94,29,49,.70)",
+        "purpose": "Every wine action button."
+      },
+      {
+        "name": "cushion-hover",
+        "value": "inset 0 3px 6px rgba(255,214,224,.36), inset 0 -4px 7px rgba(45,6,20,.42), 0 1px 2px rgba(60,14,30,.24), 0 18px 32px -14px rgba(94,29,49,.80)",
+        "purpose": "Wine button hover, with a 1 px lift."
+      },
+      {
+        "name": "cushion-active",
+        "value": "inset 0 2px 5px rgba(45,6,20,.45), inset 0 -1px 2px rgba(255,214,224,.18), 0 1px 2px rgba(60,14,30,.25)",
+        "purpose": "Wine button press, scale .99."
+      },
+      {
+        "name": "outline-volume",
+        "value": "inset 0 1px 0 rgba(255,255,255,.95), inset 0 -2px 4px rgba(123,40,67,.06), 0 1px 1.5px rgba(60,14,30,.10), 0 6px 12px -9px rgba(94,29,49,.34)",
+        "purpose": "Outlined secondary pills."
+      },
+      {
+        "name": "header-float",
+        "value": "inset 0 1px 0 rgba(255,255,255,.9), 0 1px 2px rgba(63,74,55,.12), 0 4px 10px -4px rgba(63,74,55,.14), 0 16px 30px -14px rgba(63,74,55,.4)",
+        "purpose": "The header pill, with backdrop-filter blur(22px) saturate(1.15)."
+      },
+      {
+        "name": "sheet",
+        "value": "0 0 0 1px rgba(63,74,55,.1), 0 2px 4px rgba(63,74,55,.06), 0 44px 60px -44px rgba(63,74,55,.4)",
+        "purpose": "The legal and guarantee document sheet."
+      },
+      {
+        "name": "hairline",
+        "value": "inset 0 0 0 1px rgba(63,74,55,.12)",
+        "purpose": "Edge of every field card."
+      }
+    ],
+    "motion": [
+      {
+        "name": "hover",
+        "value": ".2s ease",
+        "purpose": "Default colour and background changes on tiles, links and cards."
+      },
+      {
+        "name": "header",
+        "value": ".45s cubic-bezier(.22,.61,.36,1)",
+        "purpose": "Header bar to pill, and the phone header hiding on scroll (.4s)."
+      },
+      {
+        "name": "button-sheen",
+        "value": "background-position .8s cubic-bezier(.2,.7,.2,1)",
+        "purpose": "Wine button light shift on hover."
+      },
+      {
+        "name": "button-press",
+        "value": "transform .5s cubic-bezier(.2,.7,.2,1); box-shadow .4s ease; filter .3s ease",
+        "purpose": "Wine button lift and press."
+      },
+      {
+        "name": "reveal",
+        "value": "opacity .3s ease, transform .3s ease",
+        "purpose": "The sticky order bar on variety pages."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition: none",
+        "purpose": "prefers-reduced-motion: reduce switches transitions off (logo, header, buttons)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "360px"
+      },
+      {
+        "name": "sm",
+        "value": "600px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "home-desktop",
+        "value": "861px"
+      },
+      {
+        "name": "variety-split",
+        "value": "900px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1100px"
+      },
+      {
+        "name": "xxl",
+        "value": "1200px"
+      },
+      {
+        "name": "wide",
+        "value": "1280px"
+      },
+      {
+        "name": "frame",
+        "value": "1440px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action colour: every primary action on every page.",
+      "html": "<button class=\"ds-btn\">Bestellen en betalen</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 28px;border:0;border-radius:999px;background-color:#7b2843;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\"),linear-gradient(180deg,rgba(255,214,222,.10) 0%,rgba(255,214,222,0) 55%),linear-gradient(0deg,rgba(58,14,30,.16) 0%,rgba(58,14,30,0) 45%);color:#fdf3ee;font:650 16px/1.5 'Nunito Sans', system-ui, sans-serif;cursor:pointer;box-shadow:inset 0 3px 6px rgba(255,214,224,.30),inset 0 -4px 7px rgba(45,6,20,.42),0 1px 2px rgba(60,14,30,.22),0 14px 28px -14px rgba(94,29,49,.70);transition:box-shadow .4s ease,filter .3s ease,transform .5s cubic-bezier(.2,.7,.2,1)} .ds-btn:hover{filter:brightness(1.09) saturate(1.06);transform:translateY(-1px);box-shadow:inset 0 3px 6px rgba(255,214,224,.36),inset 0 -4px 7px rgba(45,6,20,.42),0 1px 2px rgba(60,14,30,.24),0 18px 32px -14px rgba(94,29,49,.80)} .ds-btn:active{filter:brightness(.93);transform:translateY(0) scale(.99);box-shadow:inset 0 2px 5px rgba(45,6,20,.45),inset 0 -1px 2px rgba(255,214,224,.18),0 1px 2px rgba(60,14,30,.25)} .ds-btn:focus-visible{outline:2px solid #5e1d31;outline-offset:3px}"
+    },
+    {
+      "name": "Hero Button",
+      "kind": "button",
+      "refersTo": "button-primary-hero",
+      "description": "The home hero button on the photo: lighter wine, white label.",
+      "html": "<div class=\"ds-hero-bg\"><a class=\"ds-btn-hero\" href=\"#\">Bekijk de planten</a></div>",
+      "css": ".ds-hero-bg{padding:32px;background:linear-gradient(135deg,#2a3022,#141413);border-radius:20px} .ds-btn-hero{display:inline-flex;align-items:center;height:56px;padding:0 32px;border-radius:999px;background-color:#8a2d4b;color:#fff;text-decoration:none;font:650 16px/1.5 'Nunito Sans', system-ui, sans-serif;box-shadow:inset 0 0 0 1px rgba(255,214,222,.34),inset 0 3px 6px rgba(255,214,224,.30),inset 0 -4px 7px rgba(30,4,14,.45),0 8px 22px -8px rgba(0,0,0,.6);transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .3s ease} .ds-btn-hero:hover{filter:brightness(1.07) saturate(1.03);transform:translateY(-1px)} .ds-btn-hero:active{transform:scale(.99)} .ds-btn-hero:focus-visible{outline:2px solid #fff;outline-offset:3px}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action beside a primary one.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#\">Alle maten en prijzen</a>",
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;height:52px;padding:0 28px;border:1px solid rgba(123,40,67,.5);border-radius:999px;background:linear-gradient(180deg,#fbf9f6 0%,#f3eee8 100%);color:#6e2440;text-decoration:none;font:650 16px/1.5 'Nunito Sans', system-ui, sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 4px rgba(123,40,67,.06),0 1px 1.5px rgba(60,14,30,.10),0 6px 12px -9px rgba(94,29,49,.34);transition:background .2s ease,border-color .2s ease} .ds-btn-outline:hover{background:linear-gradient(180deg,#fbf5f4 0%,#f2e6e6 100%);border-color:#7b2843} .ds-btn-outline:active{background:linear-gradient(180deg,#f1e7e6 0%,#f5ecea 100%);transform:translateY(1px)} .ds-btn-outline:focus-visible{outline:2px solid #5e1d31;outline-offset:3px}"
+    },
+    {
+      "name": "Header Pill",
+      "kind": "nav",
+      "refersTo": "header-pill",
+      "description": "The fixed frosted header, a centred pill over the page.",
+      "html": "<nav class=\"ds-hdr\"><b class=\"ds-hdr-logo\">Top Rhododendrons</b><span class=\"ds-hdr-nav\"><a href=\"#\">Planten</a><a href=\"#\">Hoe het werkt</a><a href=\"#\">Garantie</a><a href=\"#\">Groothandel</a><a href=\"#\">Contact</a></span><a class=\"ds-hdr-cta\" href=\"#\">Bestellen</a></nav>",
+      "css": ".ds-hdr{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1024px;height:56px;padding:0 10px 0 20px;border:1px solid rgba(63,74,55,.2);border-radius:999px;background-color:rgba(252,251,248,.94);-webkit-backdrop-filter:blur(22px) saturate(1.15);backdrop-filter:blur(22px) saturate(1.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(63,74,55,.12),0 4px 10px -4px rgba(63,74,55,.14),0 16px 30px -14px rgba(63,74,55,.4);font-family:'Nunito Sans', system-ui, sans-serif;color:#141413} .ds-hdr-logo{font:600 15px/1 'Avenir Next','Nunito Sans', system-ui, sans-serif} .ds-hdr-nav{display:flex;gap:20px} .ds-hdr-nav a{display:inline-flex;align-items:center;height:40px;color:#141413;text-decoration:none;font-size:14px;font-weight:430;letter-spacing:.01em;transition:color .2s ease} .ds-hdr-nav a:hover{color:#3f4a37} .ds-hdr-nav a:focus-visible{outline:2px solid #3f4a37;outline-offset:3px;border-radius:6px} .ds-hdr-cta{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;background:#7b2843;color:#fdf3ee;text-decoration:none;font-size:14px;font-weight:650} .ds-hdr-cta:focus-visible{outline:2px solid #5e1d31;outline-offset:3px}"
+    },
+    {
+      "name": "Field Card",
+      "kind": "card",
+      "refersTo": "card-field",
+      "description": "Waarom wij facts card and guarantee card: the field palette with a moss hairline.",
+      "html": "<div class=\"ds-card\"><h3 class=\"ds-card-h\">Wij kweken alleen rhododendrons.</h3><p class=\"ds-card-p\">Op ons eigen veld in Otterlo, sinds 2001.</p></div>",
+      "css": ".ds-card{position:relative;max-width:520px;padding:40px;border-radius:28px;background:radial-gradient(ellipse 75% 38% at 50% -4%,#e4e9d8 0%,transparent 70%),radial-gradient(ellipse 34% 20% at 88% 20%,#ecd6d2 0%,transparent 70%),radial-gradient(ellipse 78% 50% at -6% 46%,#adbb98 0%,transparent 68%),radial-gradient(ellipse 120% 55% at 50% 108%,#eae1bf 0%,transparent 70%),#ebece3;box-shadow:inset 0 0 0 1px rgba(63,74,55,.12);color:#141413} .ds-card-h{margin:0 0 12px;font:500 clamp(30px,3.35vw,48px)/1.04 Newsreader, Georgia, 'Times New Roman', serif;letter-spacing:-.014em} .ds-card-p{margin:0;font:400 16px/1.55 'Nunito Sans', system-ui, sans-serif;color:#45443f} @media (max-width:860px){.ds-card{border-radius:22px;padding:24px}}"
+    },
+    {
+      "name": "Choice Tile",
+      "kind": "chip",
+      "refersTo": "tile-choice",
+      "description": "Size and variety tiles on the variety page and in the calculator.",
+      "html": "<label class=\"ds-tile\"><input type=\"radio\" name=\"ds-sz\" checked><span>50–60 cm</span></label><label class=\"ds-tile\"><input type=\"radio\" name=\"ds-sz\"><span>60–80 cm</span></label>",
+      "css": ".ds-tile{display:inline-block;margin:0 8px 8px 0} .ds-tile input{position:absolute;opacity:0} .ds-tile span{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:14px;background:#f9f8f5;font:400 15px/1.2 'Nunito Sans', system-ui, sans-serif;color:#141413;cursor:pointer;transition:background-color .2s ease} .ds-tile:hover input:not(:checked)+span{background:#fff} .ds-tile input:checked+span{background:radial-gradient(ellipse 70% 130% at 4% 40%,#c3cfae 0%,transparent 70%),radial-gradient(ellipse 60% 130% at 100% 70%,#eae1bf 0%,transparent 72%),#e4e9d8} .ds-tile input:checked+span::after{content:'';width:14px;height:14px;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%233f4a37' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E\") center/contain no-repeat} .ds-tile input:focus-visible+span{outline:2px solid #3f4a37;outline-offset:3px}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Text fields in the quote form, checkout and cancellation form.",
+      "html": "<label class=\"ds-fld\"><span>Naam</span><input type=\"text\" placeholder=\"Voor- en achternaam\"></label>",
+      "css": ".ds-fld{display:grid;gap:6px;max-width:360px;font:650 14px/1.4 'Nunito Sans', system-ui, sans-serif;color:#141413} .ds-fld input{height:52px;padding:13px 16px;border:1px solid rgba(63,74,55,.5);border-radius:14px;background:rgba(255,255,255,.62);font:400 16px/1.5 'Nunito Sans', system-ui, sans-serif;color:#141413;transition:border-color .2s ease} .ds-fld input::placeholder{color:#5f5e58} .ds-fld input:hover{border-color:#3f4a37} .ds-fld input:focus-visible{outline:2px solid #3f4a37;outline-offset:3px} .ds-fld input[aria-invalid=true]{border-color:#9b3b2f}"
+    },
+    {
+      "name": "Variety Card",
+      "kind": "card",
+      "refersTo": "variety-photo",
+      "description": "One of the seven varieties in the assortment row.",
+      "html": "<a class=\"ds-var\" href=\"#\"><span class=\"ds-var-ph\"></span><b class=\"ds-var-n\">Nova Zembla</b><span class=\"ds-var-s\">Bloeit mei–juni</span><span class=\"ds-var-p\"><small>vanaf</small> € 19,50</span><span class=\"ds-var-m\">voor 50–60 cm, met kluit</span></a>",
+      "css": ".ds-var{display:grid;gap:4px;width:180px;color:#141413;text-decoration:none;font-family:'Nunito Sans', system-ui, sans-serif} .ds-var-ph{display:block;aspect-ratio:4/5;margin-bottom:10px;border-radius:20px;background:#dcd9d0} .ds-var-n{font-size:16px;font-weight:650;letter-spacing:-.005em} .ds-var-s,.ds-var-p small{font-size:14px;font-weight:430;color:#45443f} .ds-var-p{font-size:24px;font-weight:650;letter-spacing:-.02em} .ds-var-m{font-size:13px;font-weight:430;color:#5f5e58} .ds-var:hover .ds-var-n{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px} .ds-var:focus-visible{outline:2px solid #3f4a37;outline-offset:3px;border-radius:20px}"
+    },
+    {
+      "name": "Footer",
+      "kind": "custom",
+      "refersTo": "footer",
+      "description": "The dark large-name footer on every page.",
+      "html": "<footer class=\"ds-ft\"><div class=\"ds-ft-cols\"><div><h4>Contact</h4><a href=\"#\">06 20 10 43 12</a><p>Esserbroekweg 2, Otterlo</p></div><div><h4>Openingstijden</h4><p>ma–vr 08:00–17:00<br>za 09:00–13:00</p></div></div><b class=\"ds-ft-name\">Top Rhododendrons</b></footer>",
+      "css": ".ds-ft{padding:48px 40px 24px;border-radius:28px 28px 0 0;background:#1e231b;color:#e9e8e2;font:400 16px/1.55 'Nunito Sans', system-ui, sans-serif} .ds-ft-cols{display:flex;gap:48px;padding-bottom:32px;border-bottom:1px solid rgba(233,232,226,.2)} .ds-ft h4{margin:0 0 8px;font-size:14px;font-weight:650;color:#b9c4ab} .ds-ft a{display:inline-flex;min-height:32px;align-items:center;color:#fff;font-size:24px;font-weight:650;text-decoration:none} .ds-ft a:hover{text-decoration:underline;text-underline-offset:4px} .ds-ft a:focus-visible{outline:2px solid #fff;outline-offset:3px} .ds-ft p{margin:0} .ds-ft-name{display:block;margin-top:24px;font:500 clamp(48px,9vw,128px)/1 Newsreader, Georgia, 'Times New Roman', serif;letter-spacing:-.02em;color:#e9e8e2}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Het Veld",
+    "overview": "The site looks like the nursery's own field in Otterlo on a quiet morning: sage leaves, cream light, pale butter in the soil and a faint blush where the flowers are. The colours of the main cards were sampled from the real hero photo of the field (the \"Veld\" treatment, approved 9 Nov), and the soft washes between the cards are meant as garden air, not decoration. On that ground sit a few firm objects: a card with a clear edge, a calm serif heading, a price with its size, and one wine button.\n\nCalm is the rule. A page has one action colour, one serif for headings and one sans for everything else. Surfaces are built from tone and a hairline edge rather than heavy shadow. Only the action buttons carry volume, as small soft cushions in the wine of the logo, so the eye always finds the next step. The photography is real and stays real: the field, the seven varieties and Gert himself.\n\nThe owner rejected several things outright (`docs/mockup-decisions.md`, \"Rejected\" and every option marked rejected in that file). These are never offered again: 21st.dev colour themes, the store skill's Royal Blue, the photo dissolving into the next block, a dark charcoal trust bar, icons in circles with \"STAP 1\" capitals, payment chips and white cards in \"Hoe het werkt\", a \"Bekijk alle planten\" card in the assortment, Gert's face beside a number, and arrows on action buttons.",
+    "keyCharacteristics": [
+      "One cream page (#f1efea) under soft sage, butter and blush washes; cards with a 28 px radius and a 1 px moss hairline.",
+      "Newsreader 500 for H1, H2 and big figures; Nunito Sans for everything else, including buttons and prices.",
+      "One action colour on every page: wine (#7b2843) pills with a fine grain and a soft cushion shadow.",
+      "A floating header pill, 56 px high and 12 px from the top, frosted paper over the page.",
+      "A dark field-green footer (#1e231b) with a 28 px top radius and the name set large.",
+      "Real photos only; no reviews, ratings or invented proof."
+    ],
+    "rules": [
+      {
+        "name": "The One Wine Rule",
+        "body": "Every action button on every page is wine. Secondary actions are wine-outlined pills on paper. Nothing else on the page is wine.",
+        "section": "colors"
+      },
+      {
+        "name": "The Field Palette Rule",
+        "body": "Washes use only sage, butter, blush and cream from the field photo. Lilac, peach and other outside colours were rejected (Waarom wij palettes, 9 Nov).",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Faces Rule",
+        "body": "Newsreader for headings and big figures, Nunito Sans for everything else. No third face, no capitals labels, no italics for emphasis.",
+        "section": "typography"
+      },
+      {
+        "name": "The Cushion Rule",
+        "body": "Only action buttons have volume. Cards never lift; they hold their place with a hairline.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use Page Cream (#f1efea) as the ground of every page and Ink (#141413) for text.",
+      "**Do** make every action button Wine (#7b2843) with a Wine Light (#fdf3ee) label, Nunito Sans 650, pill-shaped.",
+      "**Do** set H1, H2 and big figures in Newsreader 500 with negative tracking (-0.018em / -0.014em) and everything else in Nunito Sans.",
+      "**Do** keep the seven type steps (66/34, 48/30, 24/22, 18/17, 16, 14, 13) and 13 px as the minimum.",
+      "**Do** give cards a 28 px radius (22 px on the phone) and a 1 px moss hairline at 12 % instead of a drop shadow.",
+      "**Do** build washes only from the field colours: sage, butter, blush, cream.",
+      "**Do** keep interactive targets at least 44 px and the focus ring visible (2 px, offset 3 px).",
+      "**Do** use real photos of the field, the varieties and Gert; leave a slot empty rather than fill it with stock."
+    ],
+    "donts": [
+      "**Don't** use 21st.dev colour themes, the Royal Blue store theme, or any palette from outside the field photo.",
+      "**Don't** dissolve the hero photo into the next block, add video or a Ken Burns move to it.",
+      "**Don't** put a dark charcoal band (the rejected trust bar) between light blocks.",
+      "**Don't** use icons in circles, \"STAP 1\" labels in capitals, payment chips or white cards in step blocks.",
+      "**Don't** put arrows, dots or rolling text on action buttons.",
+      "**Don't** add a \"Bekijk alle planten\" card to the assortment, or show any variety twice on a page.",
+      "**Don't** add a second action colour, a third typeface, or a struck-through price.",
+      "**Don't** show reviews, ratings or testimonials until real ones exist."
+    ]
+  }
+}
