@@ -7,9 +7,11 @@
 .crumb {
   margin-bottom: clamp(12px, 2vw, 24px);
 }
-/* the phone: the two sentences run on as one text (two to three lines); from 600 px each stands on its own line
-   (Technical decisions 8) */
+/* the phone: the two sentences run on as one text; from 600 px each stands on its own line. Below 430 px the Display
+   size shrinks with the column just enough for "Rechtstreeks van de kweker." (11.47 em wide) to fit one line, so the H1
+   takes three lines on every phone and never four (Technical decisions 8). From 430 px this is the Display size. */
 .title {
+  font-size: min(var(--t-display), calc((100vw - 2 * var(--gutter)) / 11.6));
   text-wrap: balance;
 }
 .photo {

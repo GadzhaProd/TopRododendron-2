@@ -4,7 +4,7 @@ import s from './not-found.module.css';
 
 export default function NotFound() {
   return (
-    <div className={['frame page-top section', s.page].join(' ')}>
+    <div className="frame page-top section">
       <h1 className={['t-page-title', s.title].join(' ')}>{copy.title}</h1>
       <p className={['t-lead', 'ink-2', s.lead].join(' ')}>{copy.lead}</p>
       <div className={s.actions}>
