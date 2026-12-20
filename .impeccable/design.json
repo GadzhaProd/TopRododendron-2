@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T16:10:17+00:00",
+  "generatedAt": "2026-12-20T16:23:12+00:00",
   "title": "Design System: Top Rhododendrons",
   "extensions": {
     "colorMeta": {
@@ -34,21 +34,6 @@
           "#efeeee"
         ]
       },
-      "paper-tile": {
-        "role": "neutral",
-        "displayName": "Tile Paper",
-        "canonical": "#f9f8f5",
-        "tonalRamp": [
-          "#0b0b0b",
-          "#252524",
-          "#424240",
-          "#62615f",
-          "#838280",
-          "#a6a5a3",
-          "#c9c9c7",
-          "#efeeee"
-        ]
-      },
       "stone": {
         "role": "neutral",
         "displayName": "Stone",
@@ -79,19 +64,34 @@
           "#efeeec"
         ]
       },
-      "line": {
+      "line-neutral": {
         "role": "neutral",
-        "displayName": "Line",
-        "canonical": "#d6d3cb",
+        "displayName": "Line Neutral",
+        "canonical": "rgba(20, 20, 19, 0.14)",
         "tonalRamp": [
-          "#0c0b0a",
-          "#262522",
-          "#44423d",
-          "#64615a",
-          "#85827b",
-          "#a7a59f",
-          "#cac9c5",
-          "#efeeec"
+          "#0b0b0b",
+          "#252524",
+          "#424241",
+          "#616160",
+          "#828281",
+          "#a5a5a4",
+          "#c9c9c8",
+          "#eeeeee"
+        ]
+      },
+      "line-moss": {
+        "role": "neutral",
+        "displayName": "Line Moss",
+        "canonical": "rgba(63, 74, 55, 0.2)",
+        "tonalRamp": [
+          "#0a0c08",
+          "#22271e",
+          "#3d4536",
+          "#5a6552",
+          "#7b8773",
+          "#9fa998",
+          "#c5ccc0",
+          "#ecf0ea"
         ]
       },
       "ink": {
@@ -184,6 +184,21 @@
           "#ecf0e6"
         ]
       },
+      "sage-soft": {
+        "role": "tertiary",
+        "displayName": "Sage Soft",
+        "canonical": "#c3cfae",
+        "tonalRamp": [
+          "#0a0c07",
+          "#23271a",
+          "#3e4530",
+          "#5c6649",
+          "#7d876a",
+          "#a0a990",
+          "#c6ccbb",
+          "#edf0e7"
+        ]
+      },
       "sage-pale": {
         "role": "tertiary",
         "displayName": "Sage Pale",
@@ -212,21 +227,6 @@
           "#a3a79a",
           "#c8cac2",
           "#eeefeb"
-        ]
-      },
-      "sage-chosen": {
-        "role": "tertiary",
-        "displayName": "Sage Chosen",
-        "canonical": "#dde5cf",
-        "tonalRamp": [
-          "#0a0c08",
-          "#23261e",
-          "#3f4436",
-          "#5e6452",
-          "#7f8672",
-          "#a2a897",
-          "#c7cbc0",
-          "#edefea"
         ]
       },
       "butter": {
@@ -413,11 +413,19 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Hero and page H1."
+        "purpose": "H1 of index, assortiment, soort-*, substraat, garantie, groothandel."
+      },
+      "page-title": {
+        "displayName": "Page title",
+        "purpose": "H1 of bestellen, bestellen-bedankt, voorwaarden, privacy, plantgids, annuleren."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Section H2s and the big facts numbers."
+        "purpose": "Every section H2, and the big facts numbers."
+      },
+      "subhead": {
+        "displayName": "Subhead",
+        "purpose": "Headings inside the flow of a page: assortiment, checkout steps."
       },
       "title": {
         "displayName": "Title",
@@ -433,7 +441,7 @@
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Running text."
+        "purpose": "Running text at 16 px, line-height 1.6."
       },
       "label": {
         "displayName": "Label",
@@ -449,7 +457,7 @@
       },
       "micro": {
         "displayName": "Micro",
-        "purpose": "Size line on variety cards, footer small labels. 13 px is the minimum."
+        "purpose": "Size line, footer small labels, planting calendar. 13 px is the minimum."
       }
     },
     "shadows": [
@@ -523,40 +531,16 @@
     ],
     "breakpoints": [
       {
-        "name": "narrow",
-        "value": "360px"
-      },
-      {
         "name": "sm",
         "value": "600px"
       },
       {
-        "name": "md",
-        "value": "768px"
-      },
-      {
-        "name": "home-desktop",
+        "name": "desktop",
         "value": "861px"
       },
       {
-        "name": "variety-split",
-        "value": "900px"
-      },
-      {
-        "name": "lg",
-        "value": "1024px"
-      },
-      {
-        "name": "xl",
-        "value": "1100px"
-      },
-      {
-        "name": "xxl",
-        "value": "1200px"
-      },
-      {
         "name": "wide",
-        "value": "1280px"
+        "value": "1100px"
       },
       {
         "name": "frame",
@@ -571,7 +555,7 @@
       "refersTo": "button-primary",
       "description": "The one action colour: every primary action on every page.",
       "html": "<button class=\"ds-btn\">Bestellen en betalen</button>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 28px;border:0;border-radius:999px;background-color:#7b2843;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\"),linear-gradient(180deg,rgba(255,214,222,.10) 0%,rgba(255,214,222,0) 55%),linear-gradient(0deg,rgba(58,14,30,.16) 0%,rgba(58,14,30,0) 45%);color:#fdf3ee;font:650 16px/1.5 'Nunito Sans', system-ui, sans-serif;cursor:pointer;box-shadow:inset 0 3px 6px rgba(255,214,224,.30),inset 0 -4px 7px rgba(45,6,20,.42),0 1px 2px rgba(60,14,30,.22),0 14px 28px -14px rgba(94,29,49,.70);transition:box-shadow .4s ease,filter .3s ease,transform .5s cubic-bezier(.2,.7,.2,1)} .ds-btn:hover{filter:brightness(1.09) saturate(1.06);transform:translateY(-1px);box-shadow:inset 0 3px 6px rgba(255,214,224,.36),inset 0 -4px 7px rgba(45,6,20,.42),0 1px 2px rgba(60,14,30,.24),0 18px 32px -14px rgba(94,29,49,.80)} .ds-btn:active{filter:brightness(.93);transform:translateY(0) scale(.99);box-shadow:inset 0 2px 5px rgba(45,6,20,.45),inset 0 -1px 2px rgba(255,214,224,.18),0 1px 2px rgba(60,14,30,.25)} .ds-btn:focus-visible{outline:2px solid #5e1d31;outline-offset:3px}"
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 32px;border:0;border-radius:999px;background-color:#7b2843;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\"),linear-gradient(180deg,rgba(255,214,222,.10) 0%,rgba(255,214,222,0) 55%),linear-gradient(0deg,rgba(58,14,30,.16) 0%,rgba(58,14,30,0) 45%);color:#fdf3ee;font:650 16px/1.5 'Nunito Sans', system-ui, sans-serif;cursor:pointer;box-shadow:inset 0 3px 6px rgba(255,214,224,.30),inset 0 -4px 7px rgba(45,6,20,.42),0 1px 2px rgba(60,14,30,.22),0 14px 28px -14px rgba(94,29,49,.70);transition:box-shadow .4s ease,filter .3s ease,transform .5s cubic-bezier(.2,.7,.2,1)} .ds-btn:hover{filter:brightness(1.09) saturate(1.06);transform:translateY(-1px);box-shadow:inset 0 3px 6px rgba(255,214,224,.36),inset 0 -4px 7px rgba(45,6,20,.42),0 1px 2px rgba(60,14,30,.24),0 18px 32px -14px rgba(94,29,49,.80)} .ds-btn:active{filter:brightness(.93);transform:translateY(0) scale(.99);box-shadow:inset 0 2px 5px rgba(45,6,20,.45),inset 0 -1px 2px rgba(255,214,224,.18),0 1px 2px rgba(60,14,30,.25)} .ds-btn:focus-visible{outline:2px solid #5e1d31;outline-offset:3px}"
     },
     {
       "name": "Hero Button",
@@ -587,7 +571,7 @@
       "refersTo": "button-outline",
       "description": "Secondary action beside a primary one.",
       "html": "<a class=\"ds-btn-outline\" href=\"#\">Alle maten en prijzen</a>",
-      "css": ".ds-btn-outline{display:inline-flex;align-items:center;height:52px;padding:0 28px;border:1px solid rgba(123,40,67,.5);border-radius:999px;background:linear-gradient(180deg,#fbf9f6 0%,#f3eee8 100%);color:#6e2440;text-decoration:none;font:650 16px/1.5 'Nunito Sans', system-ui, sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 4px rgba(123,40,67,.06),0 1px 1.5px rgba(60,14,30,.10),0 6px 12px -9px rgba(94,29,49,.34);transition:background .2s ease,border-color .2s ease} .ds-btn-outline:hover{background:linear-gradient(180deg,#fbf5f4 0%,#f2e6e6 100%);border-color:#7b2843} .ds-btn-outline:active{background:linear-gradient(180deg,#f1e7e6 0%,#f5ecea 100%);transform:translateY(1px)} .ds-btn-outline:focus-visible{outline:2px solid #5e1d31;outline-offset:3px}"
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;height:54px;padding:0 32px;border:1px solid rgba(123,40,67,.5);border-radius:999px;background:linear-gradient(180deg,#fbf9f6 0%,#f3eee8 100%);color:#6e2440;text-decoration:none;font:650 16px/1.5 'Nunito Sans', system-ui, sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 4px rgba(123,40,67,.06),0 1px 1.5px rgba(60,14,30,.10),0 6px 12px -9px rgba(94,29,49,.34);transition:background .2s ease,border-color .2s ease} .ds-btn-outline:hover{background:linear-gradient(180deg,#fbf5f4 0%,#f2e6e6 100%);border-color:#7b2843} .ds-btn-outline:active{background:linear-gradient(180deg,#f1e7e6 0%,#f5ecea 100%);transform:translateY(1px)} .ds-btn-outline:focus-visible{outline:2px solid #5e1d31;outline-offset:3px}"
     },
     {
       "name": "Header Pill",
@@ -595,7 +579,7 @@
       "refersTo": "header-pill",
       "description": "The fixed frosted header, a centred pill over the page.",
       "html": "<nav class=\"ds-hdr\"><b class=\"ds-hdr-logo\">Top Rhododendrons</b><span class=\"ds-hdr-nav\"><a href=\"#\">Planten</a><a href=\"#\">Hoe het werkt</a><a href=\"#\">Garantie</a><a href=\"#\">Groothandel</a><a href=\"#\">Contact</a></span><a class=\"ds-hdr-cta\" href=\"#\">Bestellen</a></nav>",
-      "css": ".ds-hdr{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1024px;height:56px;padding:0 10px 0 20px;border:1px solid rgba(63,74,55,.2);border-radius:999px;background-color:rgba(252,251,248,.94);-webkit-backdrop-filter:blur(22px) saturate(1.15);backdrop-filter:blur(22px) saturate(1.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(63,74,55,.12),0 4px 10px -4px rgba(63,74,55,.14),0 16px 30px -14px rgba(63,74,55,.4);font-family:'Nunito Sans', system-ui, sans-serif;color:#141413} .ds-hdr-logo{font:600 15px/1 'Avenir Next','Nunito Sans', system-ui, sans-serif} .ds-hdr-nav{display:flex;gap:20px} .ds-hdr-nav a{display:inline-flex;align-items:center;height:40px;color:#141413;text-decoration:none;font-size:14px;font-weight:430;letter-spacing:.01em;transition:color .2s ease} .ds-hdr-nav a:hover{color:#3f4a37} .ds-hdr-nav a:focus-visible{outline:2px solid #3f4a37;outline-offset:3px;border-radius:6px} .ds-hdr-cta{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;background:#7b2843;color:#fdf3ee;text-decoration:none;font-size:14px;font-weight:650} .ds-hdr-cta:focus-visible{outline:2px solid #5e1d31;outline-offset:3px}"
+      "css": ".ds-hdr{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1024px;height:56px;padding:0 10px 0 20px;border:1px solid rgba(63,74,55,.2);border-radius:999px;background-color:rgba(252,251,248,.94);-webkit-backdrop-filter:blur(22px) saturate(1.15);backdrop-filter:blur(22px) saturate(1.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(63,74,55,.12),0 4px 10px -4px rgba(63,74,55,.14),0 16px 30px -14px rgba(63,74,55,.4);font-family:'Nunito Sans', system-ui, sans-serif;color:#141413} .ds-hdr-logo{font:650 16px/1 'Avenir Next','Nunito Sans', system-ui, sans-serif} .ds-hdr-nav{display:flex;gap:20px} .ds-hdr-nav a{display:inline-flex;align-items:center;height:40px;color:#141413;text-decoration:none;font-size:14px;font-weight:430;letter-spacing:.01em;transition:color .2s ease} .ds-hdr-nav a:hover{color:#3f4a37} .ds-hdr-nav a:focus-visible{outline:2px solid #3f4a37;outline-offset:3px;border-radius:6px} .ds-hdr-cta{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;background:#7b2843;color:#fdf3ee;text-decoration:none;font-size:14px;font-weight:650} .ds-hdr-cta:focus-visible{outline:2px solid #5e1d31;outline-offset:3px}"
     },
     {
       "name": "Field Card",
@@ -603,15 +587,15 @@
       "refersTo": "card-field",
       "description": "Waarom wij facts card and guarantee card: the field palette with a moss hairline.",
       "html": "<div class=\"ds-card\"><h3 class=\"ds-card-h\">Wij kweken alleen rhododendrons.</h3><p class=\"ds-card-p\">Op ons eigen veld in Otterlo, sinds 2001.</p></div>",
-      "css": ".ds-card{position:relative;max-width:520px;padding:40px;border-radius:28px;background:radial-gradient(ellipse 75% 38% at 50% -4%,#e4e9d8 0%,transparent 70%),radial-gradient(ellipse 34% 20% at 88% 20%,#ecd6d2 0%,transparent 70%),radial-gradient(ellipse 78% 50% at -6% 46%,#adbb98 0%,transparent 68%),radial-gradient(ellipse 120% 55% at 50% 108%,#eae1bf 0%,transparent 70%),#ebece3;box-shadow:inset 0 0 0 1px rgba(63,74,55,.12);color:#141413} .ds-card-h{margin:0 0 12px;font:500 clamp(30px,3.35vw,48px)/1.04 Newsreader, Georgia, 'Times New Roman', serif;letter-spacing:-.014em} .ds-card-p{margin:0;font:400 16px/1.55 'Nunito Sans', system-ui, sans-serif;color:#45443f} @media (max-width:860px){.ds-card{border-radius:22px;padding:24px}}"
+      "css": ".ds-card{position:relative;max-width:520px;padding:24px;border-radius:22px;background:radial-gradient(ellipse 75% 38% at 50% -4%,#e4e9d8 0%,transparent 70%),radial-gradient(ellipse 34% 20% at 88% 20%,#ecd6d2 0%,transparent 70%),radial-gradient(ellipse 78% 50% at -6% 46%,#adbb98 0%,transparent 68%),radial-gradient(ellipse 120% 55% at 50% 108%,#eae1bf 0%,transparent 70%),#ebece3;box-shadow:inset 0 0 0 1px rgba(63,74,55,.12);color:#141413} .ds-card-h{margin:0 0 12px;font:500 clamp(30px,3.35vw,48px)/1.05 Newsreader, Georgia, 'Times New Roman', serif;letter-spacing:-.014em} .ds-card-p{margin:0;font:400 16px/1.6 'Nunito Sans', system-ui, sans-serif;color:#45443f} @media (min-width:861px){.ds-card{border-radius:28px;padding:40px}}"
     },
     {
       "name": "Choice Tile",
       "kind": "chip",
       "refersTo": "tile-choice",
-      "description": "Size and variety tiles on the variety page and in the calculator.",
+      "description": "Size and variety tiles; the chosen state is the same sage → butter wash used for every choice.",
       "html": "<label class=\"ds-tile\"><input type=\"radio\" name=\"ds-sz\" checked><span>50–60 cm</span></label><label class=\"ds-tile\"><input type=\"radio\" name=\"ds-sz\"><span>60–80 cm</span></label>",
-      "css": ".ds-tile{display:inline-block;margin:0 8px 8px 0} .ds-tile input{position:absolute;opacity:0} .ds-tile span{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:14px;background:#f9f8f5;font:400 15px/1.2 'Nunito Sans', system-ui, sans-serif;color:#141413;cursor:pointer;transition:background-color .2s ease} .ds-tile:hover input:not(:checked)+span{background:#fff} .ds-tile input:checked+span{background:radial-gradient(ellipse 70% 130% at 4% 40%,#c3cfae 0%,transparent 70%),radial-gradient(ellipse 60% 130% at 100% 70%,#eae1bf 0%,transparent 72%),#e4e9d8} .ds-tile input:checked+span::after{content:'';width:14px;height:14px;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%233f4a37' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E\") center/contain no-repeat} .ds-tile input:focus-visible+span{outline:2px solid #3f4a37;outline-offset:3px}"
+      "css": ".ds-tile{display:inline-block;margin:0 8px 8px 0} .ds-tile input{position:absolute;opacity:0} .ds-tile span{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:14px;background:#fbfaf8;font:400 16px/1.2 'Nunito Sans', system-ui, sans-serif;color:#141413;cursor:pointer;transition:background-color .2s ease} .ds-tile:hover input:not(:checked)+span{background:#fff} .ds-tile input:checked+span{background:radial-gradient(ellipse 70% 130% at 4% 40%,#c3cfae 0%,transparent 70%),radial-gradient(ellipse 60% 130% at 100% 70%,#eae1bf 0%,transparent 72%),#e4e9d8} .ds-tile input:checked+span::after{content:'';width:14px;height:14px;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%233f4a37' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E\") center/contain no-repeat} .ds-tile input:focus-visible+span{outline:2px solid #3f4a37;outline-offset:3px}"
     },
     {
       "name": "Text Field",
@@ -635,16 +619,24 @@
       "refersTo": "footer",
       "description": "The dark large-name footer on every page.",
       "html": "<footer class=\"ds-ft\"><div class=\"ds-ft-cols\"><div><h4>Contact</h4><a href=\"#\">06 20 10 43 12</a><p>Esserbroekweg 2, Otterlo</p></div><div><h4>Openingstijden</h4><p>ma–vr 08:00–17:00<br>za 09:00–13:00</p></div></div><b class=\"ds-ft-name\">Top Rhododendrons</b></footer>",
-      "css": ".ds-ft{padding:48px 40px 24px;border-radius:28px 28px 0 0;background:#1e231b;color:#e9e8e2;font:400 16px/1.55 'Nunito Sans', system-ui, sans-serif} .ds-ft-cols{display:flex;gap:48px;padding-bottom:32px;border-bottom:1px solid rgba(233,232,226,.2)} .ds-ft h4{margin:0 0 8px;font-size:14px;font-weight:650;color:#b9c4ab} .ds-ft a{display:inline-flex;min-height:32px;align-items:center;color:#fff;font-size:24px;font-weight:650;text-decoration:none} .ds-ft a:hover{text-decoration:underline;text-underline-offset:4px} .ds-ft a:focus-visible{outline:2px solid #fff;outline-offset:3px} .ds-ft p{margin:0} .ds-ft-name{display:block;margin-top:24px;font:500 clamp(48px,9vw,128px)/1 Newsreader, Georgia, 'Times New Roman', serif;letter-spacing:-.02em;color:#e9e8e2}"
+      "css": ".ds-ft{padding:48px 40px 24px;border-radius:28px 28px 0 0;background:#1e231b;color:#e9e8e2;font:400 16px/1.6 'Nunito Sans', system-ui, sans-serif} .ds-ft-cols{display:flex;gap:48px;padding-bottom:32px;border-bottom:1px solid rgba(233,232,226,.2)} .ds-ft h4{margin:0 0 8px;font-size:14px;font-weight:650;color:#b9c4ab} .ds-ft a{display:inline-flex;min-height:32px;align-items:center;color:#fff;font-size:24px;font-weight:650;text-decoration:none} .ds-ft a:hover{text-decoration:underline;text-underline-offset:4px} .ds-ft a:focus-visible{outline:2px solid #fff;outline-offset:3px} .ds-ft p{margin:0} .ds-ft-name{display:block;margin-top:24px;font:500 clamp(48px,9vw,128px)/1 Newsreader, Georgia, 'Times New Roman', serif;letter-spacing:-.02em;color:#e9e8e2}"
+    },
+    {
+      "name": "Option Card",
+      "kind": "card",
+      "refersTo": "choice-checked",
+      "description": "Delivery and payment options in the checkout; chosen = sage → butter wash with a 1.5 px moss edge.",
+      "html": "<label class=\"ds-opt\"><input type=\"radio\" name=\"ds-o\" checked><span><b>Bezorgen</b> € 75 per bestelling</span></label><label class=\"ds-opt\"><input type=\"radio\" name=\"ds-o\"><span><b>Afhalen</b> in Wekerom, gratis</span></label>",
+      "css": ".ds-opt{display:block;max-width:360px;margin-bottom:10px} .ds-opt input{position:absolute;opacity:0} .ds-opt span{display:block;padding:13px 16px;border-radius:16px;background:rgba(255,255,255,.62);box-shadow:inset 0 0 0 1px rgba(63,74,55,.5);font:400 16px/1.6 'Nunito Sans',system-ui,sans-serif;color:#141413;cursor:pointer;transition:background .2s ease,box-shadow .2s ease} .ds-opt b{display:block;font-weight:650} .ds-opt input:checked+span{background:radial-gradient(ellipse 70% 130% at 4% 40%,#c3cfae 0%,transparent 70%),radial-gradient(ellipse 60% 130% at 100% 70%,#eae1bf 0%,transparent 72%),#e4e9d8;box-shadow:inset 0 0 0 1.5px #3f4a37} .ds-opt input:focus-visible+span{outline:2px solid #3f4a37;outline-offset:3px}"
     }
   ],
   "narrative": {
     "northStar": "Het Veld",
     "overview": "The site looks like the nursery's own field in Otterlo on a quiet morning: sage leaves, cream light, pale butter in the soil and a faint blush where the flowers are. The colours of the main cards were sampled from the real hero photo of the field (the \"Veld\" treatment, approved 9 Nov), and the soft washes between the cards are meant as garden air, not decoration. On that ground sit a few firm objects: a card with a clear edge, a calm serif heading, a price with its size, and one wine button.\n\nCalm is the rule. A page has one action colour, one serif for headings and one sans for everything else. Surfaces are built from tone and a hairline edge rather than heavy shadow. Only the action buttons carry volume, as small soft cushions in the wine of the logo, so the eye always finds the next step. The photography is real and stays real: the field, the seven varieties and Gert himself.\n\nThe owner rejected several things outright (`docs/mockup-decisions.md`, \"Rejected\" and every option marked rejected in that file). These are never offered again: 21st.dev colour themes, the store skill's Royal Blue, the photo dissolving into the next block, a dark charcoal trust bar, icons in circles with \"STAP 1\" capitals, payment chips and white cards in \"Hoe het werkt\", a \"Bekijk alle planten\" card in the assortment, Gert's face beside a number, and arrows on action buttons.",
     "keyCharacteristics": [
-      "One cream page (#f1efea) under soft sage, butter and blush washes; cards with a 28 px radius and a 1 px moss hairline.",
-      "Newsreader 500 for H1, H2 and big figures; Nunito Sans for everything else, including buttons and prices.",
-      "One action colour on every page: wine (#7b2843) pills with a fine grain and a soft cushion shadow.",
+      "One cream page (#f1efea) under soft sage, butter and blush washes; cards with a 28 px radius (22 px on the phone) and a 1 px moss hairline.",
+      "Newsreader 500 for headings and big figures; Nunito Sans for everything else, including buttons and prices.",
+      "One action colour on every page: wine (#7b2843) pills with a fine grain and a soft cushion shadow, in three sizes.",
       "A floating header pill, 56 px high and 12 px from the top, frosted paper over the page.",
       "A dark field-green footer (#1e231b) with a 28 px top radius and the name set large.",
       "Real photos only; no reviews, ratings or invented proof."
@@ -672,12 +664,13 @@
       }
     ],
     "dos": [
-      "**Do** use Page Cream (#f1efea) as the ground of every page and Ink (#141413) for text.",
-      "**Do** make every action button Wine (#7b2843) with a Wine Light (#fdf3ee) label, Nunito Sans 650, pill-shaped.",
+      "**Do** use Page Cream (#f1efea) as the ground of every page and Ink (#141413) for text, Ink Two (#45443f) for secondary text.",
+      "**Do** make every action button Wine (#7b2843) with a Wine Light (#fdf3ee) label, Nunito Sans 650, pill-shaped, in one of three sizes: 54, 56 (hero only) or 40 px.",
       "**Do** set H1, H2 and big figures in Newsreader 500 with negative tracking (-0.018em / -0.014em) and everything else in Nunito Sans.",
-      "**Do** keep the seven type steps (66/34, 48/30, 24/22, 18/17, 16, 14, 13) and 13 px as the minimum.",
-      "**Do** give cards a 28 px radius (22 px on the phone) and a 1 px moss hairline at 12 % instead of a drop shadow.",
+      "**Do** keep the scale (66, 54, 48, 34, 24, 18, 16, 14, 13 on desktop) and 13 px as the minimum.",
+      "**Do** give every card a 28 px radius (22 px on the phone) and a 1 px moss hairline at 12 % instead of a drop shadow.",
       "**Do** build washes only from the field colours: sage, butter, blush, cream.",
+      "**Do** use one chosen state everywhere: the sage → butter wash with a moss tick or edge.",
       "**Do** keep interactive targets at least 44 px and the focus ring visible (2 px, offset 3 px).",
       "**Do** use real photos of the field, the varieties and Gert; leave a slot empty rather than fill it with stock."
     ],
