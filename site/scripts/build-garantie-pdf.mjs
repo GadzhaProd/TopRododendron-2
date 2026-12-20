@@ -5,7 +5,7 @@
 // the articles with "Artikel n" in the margin, the issuer at the foot. One A4 page (the script stops if the text no longer
 // fits). Links stay links in the file. Port of tools/build_garantie_pdf.cjs of the mockup.
 //
-// Usage (the site must be running, e.g. `npm run build && npx next start -p 3200`; Chromium does not start inside the
+// Usage (the site must be running, e.g. `npm run build && npm start`; Chromium does not start inside the
 // macOS sandbox of the agent shell):
 //   node scripts/build-garantie-pdf.mjs [--site http://localhost:3000] [--out public/aangroeigarantie.pdf]
 import fs from 'node:fs';
@@ -33,7 +33,7 @@ const logo = fs.readFileSync(path.join(root, 'public/img/logo/top-rhododendrons-
 /** 1. the document as the page has it */
 async function readDoc(browser) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-  await page.goto(`${siteUrl}/garantie`, { waitUntil: 'load' });
+  await page.goto(`${siteUrl}/garantie/`, { waitUntil: 'load' });
   const doc = await page.evaluate(() => {
     const root = document.querySelector('[data-pdf="doc"]');
     if (!root) throw new Error('no document ([data-pdf="doc"]) on /garantie');

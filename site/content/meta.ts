@@ -1,5 +1,7 @@
 // Site-level metadata, from the mockup's index.html <head>. The production URL is provisional until the domain is settled.
 export const site = {
+  /** Flip to true when the public site launches. */
+  indexable: false,
   name: 'Top Rhododendrons',
   url: 'https://www.toprhododendrons.nl',
   title: 'Top Rhododendrons | Kwekerij in Otterlo, sinds 2001',
