@@ -29,6 +29,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: site.title, template: `%s | ${site.name}` },
   description: site.description,
+  robots: { index: site.indexable, follow: site.indexable },
   icons: {
     icon: [
       { url: '/img/logo/favicon.svg', type: 'image/svg+xml' },

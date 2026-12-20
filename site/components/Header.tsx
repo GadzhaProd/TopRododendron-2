@@ -38,7 +38,8 @@ export function Header() {
   const hasHeroCta = heroCtaRoutes.includes(pathname);
   const orderOn = !hasHeroCta || ctaGone;
   // the checkout leads nowhere else
-  const noOrder = noOrderRoutes.includes(pathname);
+  const cleanPathname = pathname.length > 1 ? pathname.replace(/\/$/, '') : pathname;
+  const noOrder = noOrderRoutes.some(route => route.replace(/\/$/, '') === cleanPathname);
 
   // a new page: the menu closed, the header back, the hero button not yet passed
   if (pathname !== prevPath) {
@@ -170,7 +171,7 @@ export function Header() {
     };
   }, [hasHeroCta, pathname]);
 
-  const isCurrent = (href: string) => (href === '/' ? pathname === '/' : !href.includes('#') && pathname.startsWith(href));
+  const isCurrent = (href: string) => (href === '/' ? pathname === '/' : !href.includes('#') && cleanPathname.startsWith(href.replace(/\/$/, '')));
   const menuLabel = menuOpen ? copy.menu.close : copy.menu.open + (count ? `, ${count} in winkelwagen` : '');
   const badge = count > 99 ? '99+' : String(count);
 

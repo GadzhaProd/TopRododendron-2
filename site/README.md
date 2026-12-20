@@ -4,12 +4,12 @@ Next.js 16 (App Router, TypeScript), a port of the approved mockup (`../mockup-v
 Design values: `../DESIGN.md`. Product rules: `../PRODUCT.md`. Port log: `../MIGRATION.md`.
 
 ```sh
-npm install
+npm ci
 npm run dev          # http://localhost:3000
 npm run build && npm start
 npm run lint && npm run typecheck && npm run check:tokens
 npm test             # checkout logic (lib/checkout), Node 22.18 or newer
-node scripts/build-garantie-pdf.mjs   # rebuild public/aangroeigarantie.pdf from /garantie of a running site
+node scripts/build-garantie-pdf.mjs   # rebuild public/aangroeigarantie.pdf from /garantie/ of a running site
 ```
 
 ## Layout
@@ -22,7 +22,16 @@ node scripts/build-garantie-pdf.mjs   # rebuild public/aangroeigarantie.pdf from
 | `content/` | all copy, prices, terms, image paths; pages in `content/pages/` |
 | `lib/` | `cart.ts` (cart store and drawer), `format.ts` (euro, sizes), `checkout/` (dates, holidays, postcodes, form rules, totals; tested) |
 | `public/img/` | photos and logos from the mockup; `public/aangroeigarantie.pdf` |
+| `public/_img/` | generated responsive WebP variants; ignored by git and rebuilt automatically before dev/build |
 | `scripts/` | review tools (below) |
+
+The site uses Next.js static export (`output: 'export'`, `trailingSlash: true`); `npm run build` writes the deployable
+site to `out/`. `npm start` serves that directory on port 3000, including slash redirects and the exported 404 page.
+DigitalOcean App Platform should use source directory `site`, build command `npm run build`, and output directory `out`.
+The custom `next/image` loader serves original files when the requested width reaches the source width, and smaller WebP
+copies at all configured Next widths otherwise. `sharp` prepares these files in `predev` and `prebuild`; its source
+dimensions are kept in `content/image-sizes.json` so a clean checkout typechecks before building.
+Indexing is disabled by `site.indexable` in `content/meta.ts`; flip it to `true` when the public site launches.
 
 Rules: components use tokens only (no raw hex), the breakpoints 600 / 861 / 1100 and the listed exceptions, and never
 hard-code copy or prices. `npm run check:tokens` enforces the mechanical part.

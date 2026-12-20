@@ -7,7 +7,8 @@ import { usePathname } from 'next/navigation';
 
 export function CurrentLink({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) {
   const path = usePathname();
-  const current = !href.includes('#') && href === path;
+  const canonical = (value: string) => (value.length > 1 ? value.replace(/\/$/, '') : value);
+  const current = !href.includes('#') && canonical(href) === canonical(path);
   return (
     <Link href={href} className={className} aria-current={current ? 'page' : undefined}>
       {children}
