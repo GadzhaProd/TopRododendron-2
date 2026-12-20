@@ -1,0 +1,38 @@
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--r-field);
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--ink-a12);
+}
+.stepper button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-field);
+  background: none;
+  color: var(--ink);
+}
+.stepper button:disabled {
+  cursor: default;
+}
+.stepper button:disabled svg {
+  opacity: 0.3;
+}
+@media (hover: hover) {
+  .stepper button:not(:disabled):hover {
+    background: var(--white);
+  }
+}
+.stepper span {
+  min-width: 32px;
+  font-weight: var(--w-medium);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--ink);
+}

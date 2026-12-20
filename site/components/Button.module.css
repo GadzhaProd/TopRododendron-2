@@ -1,0 +1,152 @@
+/* DESIGN.md, Buttons and the Cushion rule. The grain and the light are the mockup's tools/buttons.css "E1" (14 Dec). */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 54px;
+  padding: 0 32px;
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  font-family: var(--font-sans);
+  font-size: var(--t-body);
+  font-weight: var(--w-strong);
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.block {
+  display: flex;
+  width: 100%;
+}
+.icon {
+  display: inline-flex;
+  flex: none;
+}
+.icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* ---- the wine cushion: primary (54), compact (40) ---- */
+.primary,
+.compact {
+  color: var(--wine-on);
+  background-color: var(--wine);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.290 0 0 0 0 0.082 0 0 0 0 0.149 0.070 0 0 0 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, rgba(255, 214, 222, 0.1) 0%, rgba(255, 214, 222, 0.0896) 15.5%, rgba(255, 214, 222, 0.0653) 25.83%, rgba(255, 214, 222, 0.05) 31%, rgba(255, 214, 222, 0.0275) 38.75%, rgba(255, 214, 222, 0.0104) 46.5%, rgba(255, 214, 222, 0.0016) 54.25%, rgba(255, 214, 222, 0) 62%),
+    linear-gradient(0deg, rgba(74, 21, 38, 0.2) 0%, rgba(74, 21, 38, 0.1871) 14.58%, rgba(74, 21, 38, 0.1580) 23.33%, rgba(74, 21, 38, 0.1) 35%, rgba(74, 21, 38, 0.0550) 43.75%, rgba(74, 21, 38, 0.0207) 52.5%, rgba(74, 21, 38, 0.0032) 61.25%, rgba(74, 21, 38, 0) 70%),
+    radial-gradient(ellipse 36% 210% at 6% 16%, rgba(178, 84, 112, 0.64) 0%, rgba(178, 84, 112, 0.5987) 20.83%, rgba(178, 84, 112, 0.5057) 33.33%, rgba(178, 84, 112, 0.32) 50%, rgba(178, 84, 112, 0.1343) 66.67%, rgba(178, 84, 112, 0.0413) 79.17%, rgba(178, 84, 112, 0.0033) 91.67%, rgba(178, 84, 112, 0) 100%),
+    radial-gradient(ellipse 46% 200% at 98% 50%, rgba(98, 30, 52, 0.85) 0%, rgba(98, 30, 52, 0.7952) 20.83%, rgba(98, 30, 52, 0.6716) 33.33%, rgba(98, 30, 52, 0.425) 50%, rgba(98, 30, 52, 0.1784) 66.67%, rgba(98, 30, 52, 0.0548) 79.17%, rgba(98, 30, 52, 0.0043) 91.67%, rgba(98, 30, 52, 0) 100%);
+  background-size: 160px 160px, 100% 100%, 100% 100%, 150% 100%, 150% 100%;
+  background-position: 0 0, 0 0, 0 0, 0% 0, 100% 0;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  text-shadow: 0 1px 1px rgba(82, 24, 43, 0.4);
+  box-shadow: var(--shadow-cushion);
+}
+.compact {
+  height: 40px;
+  padding: 0 16px;
+  font-size: var(--t-small);
+  /* the narrow pill keeps its light where the label is */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.290 0 0 0 0 0.082 0 0 0 0 0.149 0.070 0 0 0 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, rgba(255, 214, 222, 0.1) 0%, rgba(255, 214, 222, 0.0896) 15.5%, rgba(255, 214, 222, 0.0653) 25.83%, rgba(255, 214, 222, 0.05) 31%, rgba(255, 214, 222, 0.0275) 38.75%, rgba(255, 214, 222, 0.0104) 46.5%, rgba(255, 214, 222, 0.0016) 54.25%, rgba(255, 214, 222, 0) 62%),
+    linear-gradient(0deg, rgba(74, 21, 38, 0.2) 0%, rgba(74, 21, 38, 0.1871) 14.58%, rgba(74, 21, 38, 0.1580) 23.33%, rgba(74, 21, 38, 0.1) 35%, rgba(74, 21, 38, 0.0550) 43.75%, rgba(74, 21, 38, 0.0207) 52.5%, rgba(74, 21, 38, 0.0032) 61.25%, rgba(74, 21, 38, 0) 70%),
+    radial-gradient(ellipse 22% 210% at 6% 16%, rgba(178, 84, 112, 0.3968) 0%, rgba(178, 84, 112, 0.3712) 20.83%, rgba(178, 84, 112, 0.3135) 33.33%, rgba(178, 84, 112, 0.1984) 50%, rgba(178, 84, 112, 0.0833) 66.67%, rgba(178, 84, 112, 0.0256) 79.17%, rgba(178, 84, 112, 0.002) 91.67%, rgba(178, 84, 112, 0) 100%),
+    radial-gradient(ellipse 36% 200% at 98% 50%, rgba(98, 30, 52, 0.85) 0%, rgba(98, 30, 52, 0.7952) 20.83%, rgba(98, 30, 52, 0.6716) 33.33%, rgba(98, 30, 52, 0.425) 50%, rgba(98, 30, 52, 0.1784) 66.67%, rgba(98, 30, 52, 0.0548) 79.17%, rgba(98, 30, 52, 0.0043) 91.67%, rgba(98, 30, 52, 0) 100%);
+}
+.primary:hover,
+.compact:hover {
+  background-position: 0 0, 0 0, 0 0, 46% 0, 100% 0;
+  box-shadow: var(--shadow-cushion-hover);
+  filter: brightness(1.09) saturate(1.06);
+  transform: translateY(-1px);
+}
+.primary:active,
+.compact:active {
+  filter: brightness(0.93);
+  box-shadow: var(--shadow-cushion-press);
+  transform: translateY(0) scale(0.99);
+}
+.primary:focus-visible,
+.compact:focus-visible {
+  outline: var(--focus-w) solid var(--wine-logo);
+  outline-offset: var(--focus-offset);
+}
+
+/* ---- hero: lighter wine on the home photo, white label, 56 px ---- */
+.hero {
+  height: 56px;
+  color: var(--white);
+  background-color: var(--wine-hero);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.290 0 0 0 0 0.082 0 0 0 0 0.149 0.070 0 0 0 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, rgba(255, 222, 230, 0.08) 0%, rgba(255, 222, 230, 0.06) 20.7%, rgba(255, 222, 230, 0.04) 31%, rgba(255, 222, 230, 0.02) 41.3%, rgba(255, 222, 230, 0.005) 51.7%, rgba(255, 222, 230, 0) 62%),
+    linear-gradient(0deg, rgba(58, 14, 30, 0.16) 0%, rgba(58, 14, 30, 0.137) 14.5%, rgba(58, 14, 30, 0.101) 24.2%, rgba(58, 14, 30, 0.059) 33.8%, rgba(58, 14, 30, 0.023) 43.5%, rgba(58, 14, 30, 0.003) 53.2%, rgba(58, 14, 30, 0) 58%),
+    radial-gradient(ellipse 62% 230% at 8% 22%, rgba(180, 86, 116, 0.28) 0%, rgba(180, 86, 116, 0.239) 25%, rgba(180, 86, 116, 0.176) 41.7%, rgba(180, 86, 116, 0.104) 58.3%, rgba(180, 86, 116, 0.041) 75%, rgba(180, 86, 116, 0.005) 91.7%, rgba(180, 86, 116, 0) 100%),
+    radial-gradient(ellipse 66% 230% at 96% 62%, rgba(100, 30, 56, 0.3) 0%, rgba(100, 30, 56, 0.256) 25%, rgba(100, 30, 56, 0.189) 41.7%, rgba(100, 30, 56, 0.111) 58.3%, rgba(100, 30, 56, 0.044) 75%, rgba(100, 30, 56, 0.005) 91.7%, rgba(100, 30, 56, 0) 100%);
+  background-size: 160px 160px, 100% 100%, 100% 100%, 150% 100%, 150% 100%;
+  background-position: 0 0, 0 0, 0 0, 0% 0, 100% 0;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  text-shadow: 0 1px 1px rgba(82, 24, 43, 0.4);
+  box-shadow: var(--shadow-hero);
+}
+.hero:hover {
+  filter: brightness(1.07) saturate(1.03);
+  transform: translateY(-1px);
+}
+.hero:active {
+  filter: brightness(0.97);
+  transform: translateY(0) scale(0.99);
+}
+.hero:focus-visible {
+  outline: var(--focus-w) solid var(--white);
+  outline-offset: var(--focus-offset);
+}
+
+/* ---- outline: paper pill with a wine edge at 50 % ---- */
+.outline {
+  color: var(--wine-text);
+  background: var(--paper-pill);
+  border-color: var(--wine-a50);
+  box-shadow: var(--shadow-outline);
+}
+@media (hover: hover) {
+  .outline:hover {
+    background: var(--paper-pill-hover);
+    border-color: var(--wine);
+    box-shadow: var(--shadow-outline-hover);
+  }
+}
+.outline:active {
+  background: var(--paper-pill-press);
+  border-color: var(--wine);
+  box-shadow: var(--shadow-outline-press);
+  transform: translateY(1px);
+}
+.outline:focus-visible {
+  outline: var(--focus-w) solid var(--wine-logo);
+  outline-offset: var(--focus-offset);
+}
+
+/* disabled: saturation .6, opacity .55 */
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  filter: saturate(0.6);
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn {
+    transition: background-position 0.8s var(--ease-out), box-shadow 0.4s ease, filter 0.3s ease, opacity 0.3s ease,
+      transform 0.5s var(--ease-out), background 0.25s ease, border-color 0.25s ease;
+  }
+}

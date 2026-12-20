@@ -1,0 +1,187 @@
+/* Design tokens of Top Rhododendrons, from DESIGN.md (front matter, Resolved and Technical decisions).
+   Every colour, size, radius and shadow a component uses comes from here. Components never write a raw hex value;
+   `npm run check:tokens` enforces it.
+
+   Breakpoints cannot be custom properties inside @media, so they are written as numbers, mobile-first, and only these:
+     (min-width: 600px)   phone → large phone / small tablet
+     (min-width: 861px)   page blocks: phone layout → desktop layout (the footer too)
+     (min-width: 1100px)  the header and the wide page layouts
+   Exceptions kept on purpose (DESIGN.md, Technical decisions 2):
+     (min-width: 1024px)  the two-column checkout only
+     (min-width: 560px), (min-width: 720px)  the Plantgids; (min-width: 720px) the legal pages
+     (min-width: 1600px)  beyond the 1440 frame (hero text block, assortment)
+     (max-width: 340 | 350 | 360 | 375 | 380 | 420px)  narrow-phone fixes below the first breakpoint
+*/
+
+:root {
+  /* ---- colour ---- */
+  --page: #f1efea;
+  --paper: #fbfaf8;
+  --stone: #e6e3dc;
+  --photo-ground: #dcd9d0;
+  --line-neutral: rgba(20, 20, 19, 0.14);
+  --line-moss: rgba(63, 74, 55, 0.2);
+  --ink: #141413;
+  --ink-2: #45443f;
+  --ink-muted: #5f5e58;
+  --moss: #3f4a37;
+  --leaf: #8b9a7c;
+  --sage: #b3c39b;
+  --sage-soft: #c3cfae;
+  --sage-pale: #d3ddc2;
+  --sage-mist: #e4e9d8;
+  --butter: #e6dcb0;
+  --butter-pale: #eae1bf;
+  --blush: #ecd6d2;
+  --wine: #7b2843;
+  --wine-logo: #5e1d31;
+  --wine-text: #6e2440;
+  --wine-hero: #8a2d4b;
+  --wine-on: #fdf3ee;
+  --night: #1e231b;
+  --night-text: #e9e8e2;
+  --night-label: #b9c4ab;
+  --night-line: rgba(233, 232, 226, 0.2);
+  --error: #9b3b2f;
+  --white: #ffffff;
+
+  /* translucent tints of the tokens above, for overlays, hovers and quiet edges */
+  --ink-a04: rgba(20, 20, 19, 0.04);
+  --ink-a06: rgba(20, 20, 19, 0.06);
+  --ink-a10: rgba(20, 20, 19, 0.1);
+  --ink-a12: rgba(20, 20, 19, 0.12);
+  --ink-a25: rgba(20, 20, 19, 0.25);
+  --ink-a35: rgba(20, 20, 19, 0.35);
+  --ink-a36: rgba(20, 20, 19, 0.36);
+  --ink-a40: rgba(20, 20, 19, 0.4);
+  --moss-a12: rgba(63, 74, 55, 0.12);
+  --moss-a28: rgba(63, 74, 55, 0.28);
+  --moss-a40: rgba(63, 74, 55, 0.4);
+  --moss-a50: rgba(63, 74, 55, 0.5);
+  --wine-a05: rgba(123, 40, 67, 0.05);
+  --wine-a50: rgba(123, 40, 67, 0.5);
+  --white-a40: rgba(255, 255, 255, 0.4);
+  --white-a62: rgba(255, 255, 255, 0.62);
+  --header-fill: rgba(252, 251, 248, 0.94);
+
+  /* ---- type ---- */
+  --font-serif: var(--font-newsreader), Georgia, 'Times New Roman', serif;
+  --font-sans: var(--font-nunito-sans), system-ui, sans-serif;
+
+  --t-display: clamp(34px, 4.6vw, 66px);
+  --t-page-title: clamp(34px, 3.6vw, 54px);
+  --t-h2: clamp(30px, 3.35vw, 48px);
+  --t-subhead: clamp(26px, 2.4vw, 34px);
+  --t-sub: clamp(22px, 1.7vw, 24px);
+  --t-lead: clamp(17px, 1.25vw, 18px);
+  --t-body: 16px;
+  --t-small: 14px;
+  --t-micro: 13px;
+
+  --lh-h1: 1.02;
+  --lh-h2: 1.05;
+  --lh-title: 1.2;
+  --lh-lead: 1.55;
+  --lh-body: 1.6;
+  --lh-label: 1.5;
+  --lh-small: 1.45;
+  --lh-micro: 1.4;
+
+  --tr-h1: -0.018em;
+  --tr-h2: -0.014em;
+  --tr-figure: -0.01em;
+  --tr-nav: 0.01em;
+
+  /* Nunito Sans weights: four only */
+  --w-regular: 400;
+  --w-small: 430;
+  --w-medium: 500;
+  --w-strong: 650;
+  /* Newsreader */
+  --w-serif: 500;
+
+  /* ---- space ---- */
+  --frame: 1440px;
+  --gutter: clamp(20px, 4vw, 80px);
+  --section: clamp(64px, 7vw, 100px);
+  --header-inset: 12px;
+  --header-h: 56px;
+  --header-clear: calc(var(--header-inset) + var(--header-h));
+  --tap: 44px;
+
+  /* ---- radius ---- */
+  --r-pill: 999px;
+  --r-card: 22px; /* 28px from 861, see below */
+  --r-photo: 20px;
+  --r-choice: 16px;
+  --r-field: 14px;
+  --r-chip: 12px;
+  --r-sheet: 10px;
+
+  /* ---- elevation ---- */
+  --shadow-cushion: inset 0 3px 6px rgba(255, 214, 224, 0.3), inset 0 -4px 7px rgba(45, 6, 20, 0.42),
+    0 1px 2px rgba(60, 14, 30, 0.22), 0 14px 28px -14px rgba(94, 29, 49, 0.7);
+  --shadow-cushion-hover: inset 0 3px 6px rgba(255, 214, 224, 0.36), inset 0 -4px 7px rgba(45, 6, 20, 0.42),
+    0 1px 2px rgba(60, 14, 30, 0.24), 0 18px 32px -14px rgba(94, 29, 49, 0.8);
+  --shadow-cushion-press: inset 0 2px 5px rgba(45, 6, 20, 0.45), inset 0 -1px 2px rgba(255, 214, 224, 0.18),
+    0 1px 2px rgba(60, 14, 30, 0.25);
+  --shadow-hero: inset 0 0 0 1px rgba(255, 214, 222, 0.34), inset 0 3px 6px rgba(255, 214, 224, 0.3),
+    inset 0 -4px 7px rgba(30, 4, 14, 0.45), 0 8px 22px -8px rgba(0, 0, 0, 0.6);
+  --shadow-outline: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -2px 4px rgba(123, 40, 67, 0.06),
+    0 1px 1.5px rgba(60, 14, 30, 0.1), 0 6px 12px -9px rgba(94, 29, 49, 0.34);
+  --shadow-outline-hover: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -2px 4px rgba(123, 40, 67, 0.08),
+    0 1px 1.5px rgba(60, 14, 30, 0.12), 0 9px 16px -10px rgba(94, 29, 49, 0.42);
+  --shadow-outline-press: inset 0 2px 4px rgba(94, 29, 49, 0.16);
+  --shadow-header: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(63, 74, 55, 0.12),
+    0 4px 10px -4px rgba(63, 74, 55, 0.14), 0 16px 30px -14px rgba(63, 74, 55, 0.4);
+  --shadow-sheet: 0 0 0 1px rgba(63, 74, 55, 0.1), 0 2px 4px rgba(63, 74, 55, 0.06), 0 44px 60px -44px rgba(63, 74, 55, 0.4);
+  --shadow-drawer: -24px 0 64px -24px rgba(20, 20, 19, 0.4);
+  --shadow-menu: 0 24px 48px -24px rgba(20, 20, 19, 0.35);
+  --hairline: inset 0 0 0 1px var(--moss-a12);
+
+  /* ---- surfaces ---- */
+  /* the one chosen state for every kind of choice (DESIGN.md, Choices and fields) */
+  --chosen: radial-gradient(ellipse 70% 130% at 4% 40%, var(--sage-soft) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 130% at 100% 70%, var(--butter-pale) 0%, transparent 72%), var(--sage-mist);
+  /* the field card ("Veld", approved 9 Nov; surfaces 16 Nov): the hero photo's leaves, light, soil and a touch of blush.
+     Desktop wash from 861 px; the phone wash below it. */
+  --wash-field-phone: radial-gradient(ellipse 90% 60% at 50% -10%, var(--sage-mist) 0%, transparent 70%),
+    radial-gradient(ellipse 30% 50% at 92% 20%, var(--blush) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 90% at -4% 50%, #adbb98 0%, transparent 68%),
+    radial-gradient(ellipse 120% 55% at 50% 108%, var(--butter-pale) 0%, transparent 72%),
+    radial-gradient(ellipse 45% 70% at 104% 104%, #e0d7ad 0%, transparent 70%),
+    linear-gradient(to bottom, #dee4d1 0%, #ebece3 46%, #ede8d4 100%);
+  --wash-field-wide: radial-gradient(ellipse 75% 38% at 50% -4%, var(--sage-mist) 0%, transparent 70%),
+    radial-gradient(ellipse 34% 20% at 88% 20%, var(--blush) 0%, transparent 70%),
+    radial-gradient(ellipse 78% 50% at -6% 46%, #adbb98 0%, transparent 68%),
+    radial-gradient(ellipse 46% 32% at 30% 100%, #c2cca9 0%, transparent 68%),
+    radial-gradient(ellipse 120% 34% at 50% 104%, var(--butter-pale) 0%, transparent 72%),
+    radial-gradient(ellipse 52% 34% at 102% 102%, #e0d7ad 0%, transparent 70%),
+    linear-gradient(to bottom, #dee4d1 0%, #ebece3 46%, #ede8d4 100%);
+  --wash-field: var(--wash-field-phone);
+  /* the outline pill's paper */
+  --paper-pill: linear-gradient(180deg, #fbf9f6 0%, #f3eee8 100%);
+  --paper-pill-hover: linear-gradient(180deg, #fbf5f4 0%, #f2e6e6 100%);
+  --paper-pill-press: linear-gradient(180deg, #f1e7e6 0%, #f5ecea 100%);
+
+  /* ---- focus ---- */
+  --focus-w: 2px;
+  --focus-offset: 3px;
+
+  /* ---- motion ---- */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-header: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --t-header: 0.45s;
+
+  /* ---- layers ---- */
+  --z-header: 50;
+  --z-drawer: 90;
+  --z-skip: 100;
+}
+
+@media (min-width: 861px) {
+  :root {
+    --r-card: 28px;
+    --wash-field: var(--wash-field-wide);
+  }
+}

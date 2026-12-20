@@ -1,0 +1,271 @@
+@import '../styles/tokens.css';
+
+/* ---------- reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-clear) + 24px);
+}
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd,
+ul,
+ol {
+  margin: 0;
+}
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+  padding: 0;
+}
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- page ---------- */
+body {
+  min-height: 100vh;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--t-body);
+  font-weight: var(--w-regular);
+  line-height: var(--lh-body);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+html.menu-locked,
+html.cart-locked {
+  overflow: hidden;
+}
+::selection {
+  background: var(--sage-pale);
+  color: var(--ink);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  font-weight: var(--w-serif);
+  font-variant-numeric: lining-nums;
+  text-wrap: balance;
+}
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+/* ---------- type steps (DESIGN.md, Typography) ---------- */
+.t-display {
+  font-family: var(--font-serif);
+  font-weight: var(--w-serif);
+  font-size: var(--t-display);
+  line-height: var(--lh-h1);
+  letter-spacing: var(--tr-h1);
+  font-variant-numeric: lining-nums;
+}
+.t-page-title {
+  font-family: var(--font-serif);
+  font-weight: var(--w-serif);
+  font-size: var(--t-page-title);
+  line-height: var(--lh-h1);
+  letter-spacing: var(--tr-h1);
+  font-variant-numeric: lining-nums;
+}
+.t-headline {
+  font-family: var(--font-serif);
+  font-weight: var(--w-serif);
+  font-size: var(--t-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--tr-h2);
+  font-variant-numeric: lining-nums;
+}
+.t-subhead {
+  font-family: var(--font-serif);
+  font-weight: var(--w-serif);
+  font-size: var(--t-subhead);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--tr-h2);
+  font-variant-numeric: lining-nums;
+}
+.t-title {
+  font-family: var(--font-serif);
+  font-weight: var(--w-serif);
+  font-size: var(--t-sub);
+  line-height: var(--lh-title);
+  letter-spacing: var(--tr-h2);
+  font-variant-numeric: lining-nums;
+}
+.t-figure {
+  font-family: var(--font-sans);
+  font-weight: var(--w-strong);
+  font-size: var(--t-sub);
+  line-height: var(--lh-title);
+  letter-spacing: var(--tr-figure);
+}
+.t-lead {
+  font-size: var(--t-lead);
+  line-height: var(--lh-lead);
+  font-weight: var(--w-regular);
+}
+.t-body {
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
+}
+.t-label {
+  font-size: var(--t-body);
+  line-height: var(--lh-label);
+  font-weight: var(--w-strong);
+}
+.t-small {
+  font-size: var(--t-small);
+  line-height: var(--lh-small);
+  font-weight: var(--w-small);
+}
+.t-nav {
+  font-size: var(--t-small);
+  line-height: var(--lh-label);
+  font-weight: var(--w-small);
+  letter-spacing: var(--tr-nav);
+}
+.t-micro {
+  font-size: var(--t-micro);
+  line-height: var(--lh-micro);
+  font-weight: var(--w-small);
+}
+.ink-2 {
+  color: var(--ink-2);
+}
+.ink-muted {
+  color: var(--ink-muted);
+}
+.nowrap {
+  white-space: nowrap;
+}
+
+/* ---------- links (DESIGN.md, Links; Technical decision 4) ---------- */
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  transition: text-decoration-color 0.2s ease, color 0.2s ease;
+}
+a:hover {
+  text-decoration-color: currentColor;
+}
+.on-dark a,
+a.on-dark {
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+.on-dark a:hover,
+a.on-dark:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ---------- focus (2 px ring, offset 3 px; moss on light, white on dark, logo wine on wine buttons) ---------- */
+:focus-visible {
+  outline: var(--focus-w) solid var(--moss);
+  outline-offset: var(--focus-offset);
+}
+.on-dark :focus-visible {
+  outline-color: var(--white);
+}
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ---------- frame ---------- */
+.frame {
+  width: 100%;
+  max-width: var(--frame);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.section {
+  padding-block: var(--section);
+}
+.page-top {
+  padding-top: calc(var(--header-clear) + clamp(28px, 4vw, 56px));
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- skip link ---------- */
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: 12px;
+  z-index: var(--z-skip);
+  padding: 12px 18px;
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  color: var(--white);
+  font: var(--w-strong) var(--t-small) / 1.2 var(--font-sans);
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+.skip-link:focus {
+  transform: none;
+  outline: var(--focus-w) solid var(--white);
+  outline-offset: -5px;
+}
+main:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

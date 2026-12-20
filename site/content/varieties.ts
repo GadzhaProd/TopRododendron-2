@@ -1,0 +1,212 @@
+// The seven varieties: names, prices per size, facts and photos.
+// Prices are provisional (docs/prijzen.md; owner 25 Nov: Rhododendronwal's selling prices as of 25 Nov) until the owner
+// confirms them. One price per size, no "old" prices. Source: mockup tools/calc3.py (SOORTEN, BAG) and tools/soort.py (V).
+
+export type SizeSlot = { id: string; min: number; max: number; label: string };
+
+/** The five size classes of the shop, in cm. Larger sizes on request. */
+export const sizeSlots: SizeSlot[] = [
+  { id: '40-50', min: 40, max: 50, label: '40–50 cm' },
+  { id: '50-60', min: 50, max: 60, label: '50–60 cm' },
+  { id: '60-80', min: 60, max: 80, label: '60–80 cm' },
+  { id: '80-100', min: 80, max: 100, label: '80–100 cm' },
+  { id: '100-120', min: 100, max: 120, label: '100–120 cm' },
+];
+
+export type Position = 'zon' | 'half' | 'schaduw';
+
+export const positionLabel: Record<Position, string> = {
+  zon: 'Halfschaduw of zon',
+  half: 'Halfschaduw',
+  schaduw: 'Halfschaduw of schaduw',
+};
+
+export type Photo = { src: string; width: number; height: number; alt: string };
+
+export type Variety = {
+  slug: string;
+  name: string;
+  /** price per plant for each of the five size slots, in euros; null = not sold in that size */
+  prices: [number | null, number | null, number | null, number | null, number | null];
+  /** the variety's own size range in cm, as on the assortment cards ("50 tot 180 cm"); above 120 cm on request */
+  range: { min: number; max: number };
+  bloom: string;
+  /** grown height and width in metres, Dutch decimal comma */
+  height: string;
+  width: string;
+  position: Position;
+  growth: string;
+  /** hardy to minus this many °C (RHS rating, docs/winterhardheid.md) */
+  hardy: number;
+  about: string;
+  /** object-position of the bush photo on a card */
+  focus: string;
+  photos: { flower: Photo; bush: Photo };
+};
+
+const SUN = '; verdraagt zon als de grond vochtig blijft.';
+
+const photo = (slug: string, kind: 'flower' | 'bush', name: string, width: number, height: number): Photo => ({
+  src: `/img/${slug}${kind === 'bush' ? '-2' : ''}-lg.webp`,
+  width,
+  height,
+  alt: kind === 'bush' ? `${name}, bloeiende struik` : `${name}, bloem van dichtbij`,
+});
+
+export const varieties: Variety[] = [
+  {
+    slug: 'nova-zembla',
+    name: 'Nova Zembla',
+    prices: [null, 19.5, 31.5, 55, 115],
+    range: { min: 50, max: 180 },
+    bloom: 'Mei–juni',
+    height: '3',
+    width: '2,5',
+    position: 'zon',
+    growth: 'Matig',
+    hardy: 15,
+    about:
+      'Een van de bekendste rode rhododendrons: helderrode bloemtrossen boven donkergroen, groenblijvend blad. Als solitair, in een groep of als haag' +
+      SUN,
+    focus: '50% 70%',
+    photos: {
+      flower: photo('nova-zembla', 'flower', 'Nova Zembla', 1024, 1024),
+      bush: photo('nova-zembla', 'bush', 'Nova Zembla', 896, 1200),
+    },
+  },
+  {
+    slug: 'catawbiense-grandiflorum',
+    name: 'Catawbiense Grandiflorum',
+    prices: [null, 19.5, 31.75, 49, 100],
+    range: { min: 50, max: 225 },
+    bloom: 'Mei–juni',
+    height: '3',
+    width: '3',
+    position: 'zon',
+    growth: 'Matig tot snel',
+    hardy: 20,
+    about:
+      'Een van de grootste soorten die wij kweken, met lila-roze bloemtrossen en groenblijvend blad. Geschikt voor een hoge haag, een afscherming of een grote groep' +
+      SUN,
+    focus: '50% 50%',
+    photos: {
+      flower: photo('catawbiense-grandiflorum', 'flower', 'Catawbiense Grandiflorum', 1344, 1800),
+      bush: photo('catawbiense-grandiflorum', 'bush', 'Catawbiense Grandiflorum', 1344, 1800),
+    },
+  },
+  {
+    slug: 'cunninghams-white',
+    name: 'Cunningham’s White',
+    prices: [null, 23.5, 38.5, 55, 157.5],
+    range: { min: 50, max: 225 },
+    bloom: 'April–mei',
+    height: '2,5',
+    width: '2,5',
+    position: 'half',
+    growth: 'Langzaam',
+    hardy: 20,
+    about:
+      'De vroegste bloeier van ons assortiment: witte bloemen met een lichtroze tint. Een volle, compacte, groenblijvende struik; als solitair, in een groep of als haag.',
+    focus: '50% 40%',
+    photos: {
+      flower: photo('cunninghams-white', 'flower', 'Cunningham’s White', 1344, 1800),
+      bush: photo('cunninghams-white', 'bush', 'Cunningham’s White', 1344, 1800),
+    },
+  },
+  {
+    slug: 'catawbiense-boursault',
+    name: 'Catawbiense Boursault',
+    prices: [19.5, 24.5, 29.5, 49, 135],
+    range: { min: 40, max: 180 },
+    bloom: 'Mei–juni',
+    height: '2,5',
+    width: '2,5',
+    position: 'zon',
+    growth: 'Matig',
+    hardy: 15,
+    about:
+      'Paars-lavendelkleurige bloemtrossen op een compacte, goed vertakte, groenblijvende struik. Als solitair, in een groep of als haag' + SUN,
+    focus: '50% 50%',
+    photos: {
+      flower: photo('catawbiense-boursault', 'flower', 'Catawbiense Boursault', 1344, 1800),
+      bush: photo('catawbiense-boursault', 'bush', 'Catawbiense Boursault', 1344, 1800),
+    },
+  },
+  {
+    slug: 'roseum-elegans',
+    name: 'Roseum Elegans',
+    prices: [null, 29.5, 31.75, 49, 100],
+    range: { min: 50, max: 225 },
+    bloom: 'Mei–juni',
+    height: '2,5',
+    width: '2,5',
+    position: 'zon',
+    growth: 'Matig tot snel',
+    hardy: 20,
+    about:
+      'Warmroze tot lavendelroze bloemtrossen op een brede, krachtige, groenblijvende struik. Als solitair of als haag in een ruimere tuin' + SUN,
+    focus: '50% 60%',
+    photos: {
+      flower: photo('roseum-elegans', 'flower', 'Roseum Elegans', 1024, 1024),
+      bush: photo('roseum-elegans', 'bush', 'Roseum Elegans', 1024, 1024),
+    },
+  },
+  {
+    slug: 'ponticum',
+    name: 'Ponticum',
+    prices: [null, 23, 31.75, 49, 125],
+    range: { min: 50, max: 120 },
+    bloom: 'Mei–juni',
+    height: '4',
+    width: '4',
+    position: 'schaduw',
+    growth: 'Snel',
+    hardy: 20,
+    about: 'Violetpaarse bloemen op een snelgroeiende, groenblijvende struik. Geschikt voor een grote tuin of een hoge afscherming.',
+    focus: '50% 50%',
+    photos: {
+      flower: photo('ponticum', 'flower', 'Ponticum', 1024, 1536),
+      bush: photo('ponticum', 'bush', 'Ponticum', 1344, 1800),
+    },
+  },
+  {
+    slug: 'ponticum-roseum',
+    name: 'Ponticum Roseum',
+    prices: [17.5, 19.5, 31.75, 49, 125],
+    range: { min: 40, max: 160 },
+    bloom: 'Mei–juni',
+    height: '4',
+    width: '3,5',
+    position: 'schaduw',
+    growth: 'Snel',
+    hardy: 20,
+    about: 'Roze tot lichtpaarse bloemen op een snelgroeiende, groenblijvende struik. Geschikt voor een hoge haag of een afscherming.',
+    focus: '50% 50%',
+    photos: {
+      flower: photo('ponticum-roseum', 'flower', 'Ponticum Roseum', 1344, 1800),
+      bush: photo('ponticum-roseum', 'bush', 'Ponticum Roseum', 1344, 1800),
+    },
+  },
+];
+
+/** When to plant, the owner's own words (faq of the old site, shortened). */
+export const plantingTime = 'Het hele jaar, behalve bij vorst; het best maart–april of september–oktober';
+
+export const varietyBySlug = (slug: string) => varieties.find(v => v.slug === slug);
+
+/** The sizes a variety is sold in, with their price. */
+export const sizesOf = (v: Variety) =>
+  sizeSlots.flatMap((slot, i) => (v.prices[i] == null ? [] : [{ ...slot, price: v.prices[i] as number }]));
+
+/** The lowest price of a variety, for "vanaf" on the cards. */
+export const fromPrice = (v: Variety) => Math.min(...v.prices.filter((p): p is number => p != null));
+
+/** The substrate, sold per bag of 40 L. Collected at the field only; it travels with plants when delivered. */
+export const substrate = {
+  slug: 'substraat',
+  name: 'Tuinturf-substraat',
+  bag: '40 L',
+  bagLong: 'zak van 40 L',
+  price: 16.5,
+  photo: { src: '/img/tuinturf-sm.webp', width: 900, height: 900, alt: 'Tuinturf-substraat, zak van 40 liter' },
+} as const;

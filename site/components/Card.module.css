@@ -1,0 +1,19 @@
+.card {
+  position: relative;
+  border-radius: var(--r-card);
+  box-shadow: var(--hairline);
+}
+.field {
+  background: var(--wash-field);
+}
+.mist {
+  background: var(--sage-mist);
+}
+.paper {
+  background: var(--paper);
+}
+.sheet {
+  border-radius: var(--r-sheet);
+  background: var(--paper);
+  box-shadow: var(--shadow-sheet);
+}

@@ -1,0 +1,43 @@
+# Top Rhododendrons — site
+
+Next.js 16 (App Router, TypeScript), a port of the approved mockup (`../mockup-v3/block-mockups/waarom-kweker`).
+Design values: `../DESIGN.md`. Product rules: `../PRODUCT.md`. Port log: `../MIGRATION.md`.
+
+```sh
+npm install
+npm run dev          # http://localhost:3000
+npm run build && npm start
+```
+
+## Layout
+
+| Path | What |
+|---|---|
+| `app/` | routes; `layout.tsx` holds the header, footer and cart drawer; `globals.css` the type steps and base |
+| `styles/tokens.css` | every design token (DESIGN.md) |
+| `components/` | shared components: Header, Footer, CartDrawer, Button, Card, Choice (ChoiceTile, OptionCard), Field, QtyStepper, icons |
+| `content/` | all copy, prices, terms, image paths; pages in `content/pages/` |
+| `lib/` | `cart.ts` (cart store and drawer), `format.ts` (euro, sizes) |
+| `public/img/` | photos and logos from the mockup; `public/aangroeigarantie.pdf` |
+| `scripts/` | review tools (below) |
+
+Rules: components use tokens only (no raw hex), the breakpoints 600 / 861 / 1100 and the listed exceptions, and never
+hard-code copy or prices. `npm run check:tokens` enforces the mechanical part.
+
+## Review tools
+
+Chromium cannot start inside the macOS sandbox of the agent shell; run these outside it.
+
+```sh
+# block-by-block comparison with the mockup (pairs in .review/<page>/<width>/)
+node scripts/compare.mjs --mock index --site http://localhost:3000/ [--widths 360,390,768,1024,1440] [--sel "#hero,footer"] [--full]
+node scripts/compare.mjs --mock index --site http://localhost:3000/ --state menu|cart|cartfull --sel viewport --widths 390
+# accessibility and layout audit: horizontal scroll, axe WCAG 2.2 AA incl. contrast, focus ring, target sizes
+node scripts/audit-page.mjs http://localhost:3000/ [360,390,768,1024,1440]
+# computed styles of a mockup block (or a site block, with a URL)
+node scripts/mock-styles.mjs index '#hero' 390 [depth] [--state=menu|cart|cartfull]
+# screenshots
+node scripts/shots.mjs <url> <dir> [widths]      # full pages
+node scripts/slices.mjs <url> <dir> <width>      # a long page in screen-sized slices
+node scripts/smoke-shell.mjs <url>               # header menu and cart drawer
+```

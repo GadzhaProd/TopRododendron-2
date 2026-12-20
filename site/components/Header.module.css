@@ -1,0 +1,435 @@
+/* DESIGN.md, Header. Mockup: tools/header2.css, header-pill, fase1c.css, contact.css, logo.css. */
+
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-header);
+  pointer-events: none;
+}
+.header > * {
+  pointer-events: auto;
+}
+
+/* ---- the pill ---- */
+.bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(100% - 22px);
+  max-width: 1024px;
+  height: var(--header-h);
+  margin: var(--header-inset) auto 0;
+  padding: 0 6px 0 14px;
+  border: 1px solid var(--line-moss);
+  border-radius: var(--r-pill);
+  background-color: var(--header-fill);
+  -webkit-backdrop-filter: blur(22px) saturate(1.15);
+  backdrop-filter: blur(22px) saturate(1.15);
+  box-shadow: var(--shadow-header);
+  transition: max-width var(--t-header) var(--ease-header), width var(--t-header) var(--ease-header),
+    height var(--t-header) var(--ease-header), margin-top var(--t-header) var(--ease-header),
+    padding var(--t-header) var(--ease-header), border-radius var(--t-header) var(--ease-header),
+    background-color var(--t-header) ease, box-shadow var(--t-header) ease, border-color var(--t-header) ease,
+    transform 0.4s var(--ease-header);
+}
+@media (min-width: 1100px) {
+  .bar {
+    width: calc(100% - 32px);
+    padding: 0 10px 0 20px;
+  }
+}
+
+/* the phone header slides away on the way down (not from 1100) */
+.away:not(.menuOpen) .bar {
+  transform: translateY(calc(-100% - 20px));
+}
+@media (min-width: 1100px) {
+  .away:not(.menuOpen) .bar {
+    transform: none;
+  }
+}
+
+/* menu open: the pill returns to a full-width bar */
+.menuOpen .bar {
+  width: 100%;
+  max-width: 100vw;
+  height: 64px;
+  margin-top: 0;
+  padding: 0 var(--gutter);
+  border-width: 0 0 1px;
+  border-color: var(--ink-a10);
+  border-radius: 0;
+  background-color: color-mix(in srgb, var(--page) 80%, transparent);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  box-shadow: none;
+}
+@media (min-width: 861px) {
+  .menuOpen .bar {
+    height: 80px;
+  }
+}
+
+/* ---- logo ---- */
+.home {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+.logo {
+  display: block;
+  width: auto;
+  height: 38px;
+  transition: height 0.3s ease;
+}
+@media (min-width: 861px) {
+  .logo {
+    height: 40px;
+  }
+}
+@media (max-width: 359.98px) {
+  .logo {
+    height: 32px;
+  }
+}
+
+/* ---- menu items (from 1100) ---- */
+.nav {
+  display: none;
+}
+@media (min-width: 1100px) {
+  .nav {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+  }
+}
+.navLink {
+  display: block;
+  padding-block: 10px;
+  font-size: var(--t-small);
+  font-weight: var(--w-small);
+  line-height: var(--lh-label);
+  letter-spacing: var(--tr-nav);
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.navLink:hover,
+.navLink[aria-current='page'] {
+  color: var(--ink);
+}
+
+/* ---- actions ---- */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+@media (max-width: 359.98px) {
+  .actions {
+    gap: 8px;
+  }
+}
+
+.tel {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  height: var(--tap);
+  border: 1px solid var(--ink-a25);
+  border-radius: var(--r-pill);
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.tel:hover {
+  color: var(--moss);
+}
+.telText {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (min-width: 1100px) {
+  .tel {
+    display: none;
+  }
+}
+
+/* "Bestellen" in the header: from 1100, revealed when the hero button has gone */
+.orderSlot {
+  display: none;
+}
+@media (min-width: 1100px) {
+  .orderSlot {
+    display: grid;
+    grid-template-columns: minmax(0, 0fr);
+    margin-left: -12px;
+    transition: grid-template-columns 0.5s var(--ease-out);
+  }
+  .orderOn {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .orderIn {
+    display: flex;
+    min-width: 0;
+    overflow: hidden;
+    /* room for the cushion's shadow inside the clip */
+    padding-block: 6px 20px;
+    margin-block: -6px -20px;
+    pointer-events: none;
+  }
+  .orderOn .orderIn {
+    padding-inline: 8px 12px;
+    margin-inline: -8px -12px;
+  }
+  .orderIn > a {
+    margin-left: 12px;
+    pointer-events: auto;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(16px);
+    transition: opacity 0.2s ease, transform 0.5s var(--ease-out), visibility 0s linear 0.5s;
+  }
+  .orderOn .orderIn > a {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.3s ease 0.12s, transform 0.5s var(--ease-out), visibility 0s;
+  }
+  .orderOn .orderIn > a:hover {
+    transform: translateY(-1px);
+  }
+}
+
+/* the cart (from 1100; below it the cart lives in the menu) */
+.cart {
+  position: relative;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  height: var(--tap);
+  flex: none;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  background: none;
+  color: inherit;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.cart:hover {
+  background: var(--ink-a06);
+  color: var(--moss);
+}
+@media (min-width: 1100px) {
+  .cart {
+    display: inline-flex;
+  }
+}
+.count {
+  position: absolute;
+  top: 1px;
+  right: 0;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  color: var(--page);
+  font: var(--w-strong) var(--t-micro) / 20px var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* the menu button (below 1100) */
+.menuBtn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: 1px solid var(--ink-a25);
+  border-radius: var(--r-pill);
+  background: none;
+  color: var(--ink);
+}
+.line {
+  position: absolute;
+  width: 20px;
+  height: 1px;
+  background: currentColor;
+  transition: translate 0.3s ease, rotate 0.3s ease;
+}
+.line:first-of-type {
+  translate: 0 -3px;
+}
+.line:last-of-type {
+  translate: 0 3px;
+}
+.menuBtn[aria-expanded='true'] .line:first-of-type {
+  translate: 0 0;
+  rotate: 45deg;
+}
+.menuBtn[aria-expanded='true'] .line:last-of-type {
+  translate: 0 0;
+  rotate: -45deg;
+}
+.menuCount {
+  top: -4px;
+  right: -6px;
+  box-shadow: 0 0 0 2px var(--page);
+}
+@media (min-width: 1100px) {
+  .menuBtn {
+    display: none;
+  }
+}
+
+/* ---- the phone menu ---- */
+.menuBg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--ink-a36);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.menuOpen .menuBg {
+  opacity: 1;
+}
+.menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  max-height: calc(100svh - 64px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px var(--gutter) 24px;
+  background: var(--page);
+  border-bottom: 1px solid var(--ink-a10);
+  box-shadow: var(--shadow-menu);
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.25s ease, transform 0.35s var(--ease-out);
+}
+.menuOpen .menu {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .menuOpen .menu {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  .menuOpen .menuBg {
+    opacity: 0;
+  }
+}
+@media (min-width: 861px) {
+  .menu {
+    max-height: calc(100svh - 80px);
+  }
+}
+@media (min-width: 1100px) {
+  .menu,
+  .menuBg {
+    display: none !important;
+  }
+}
+.menuNav {
+  display: flex;
+  flex-direction: column;
+}
+.menuNav a,
+.menuCart {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line-neutral);
+  background: none;
+  color: var(--ink);
+  text-decoration: none;
+  text-align: left;
+  font-family: var(--font-serif);
+  font-weight: var(--w-serif);
+  font-size: var(--t-sub);
+  line-height: 1.15;
+  letter-spacing: var(--tr-h2);
+}
+.menuNav a::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-top: 1.6px solid var(--ink-2);
+  border-right: 1.6px solid var(--ink-2);
+  rotate: 45deg;
+}
+.menuCart {
+  flex-wrap: wrap;
+  column-gap: 12px;
+  row-gap: 4px;
+  padding-block: 10px;
+  width: 100%;
+}
+.menuCart span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  font: var(--w-medium) var(--t-small) / 1 var(--font-sans);
+  letter-spacing: 0;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.menuCart i {
+  font-style: normal;
+}
+.menuActs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 10px;
+  margin-top: 20px;
+}
+.menuActs > * {
+  min-width: 0;
+  padding-inline: 16px;
+}
+.menuCta {
+  grid-column: 1 / -1;
+}
+.menu a:focus-visible,
+.menu button:focus-visible {
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar,
+  .logo,
+  .orderSlot,
+  .orderIn > a,
+  .menu,
+  .menuBg,
+  .line {
+    transition: none !important;
+  }
+}
