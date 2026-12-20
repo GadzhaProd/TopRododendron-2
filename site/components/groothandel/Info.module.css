@@ -1,0 +1,106 @@
+/* Mockup: .ghd-band, .ghd-get, .ghd-steps (tools/groothandel_d.css); the steps' card as the homepage's (Steps). */
+
+.band {
+  padding-block: calc(var(--section) / 2);
+}
+
+/* ---- six points: one column on the phone (label beside value), two from 600, three from 1100 ---- */
+.get {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: clamp(32px, 4vw, 72px);
+  margin-top: clamp(24px, 2.6vw, 36px);
+}
+.get > div {
+  display: grid;
+  grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 14px;
+  padding-block: 13px;
+  border-top: 1px solid var(--line-moss);
+}
+.get > div:last-child {
+  border-bottom: 1px solid var(--line-moss);
+}
+.get dt {
+  font-weight: var(--w-strong);
+  color: var(--moss);
+}
+.get dd {
+  font-weight: var(--w-medium);
+}
+
+/* ---- the four steps in the house card: sage from the top left, soft pink from the bottom right ---- */
+/* two classes: the list reset of globals.css must not take the card's padding */
+.band .steps {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: clamp(24px, 2.6vw, 36px) 0 0;
+  padding: 22px 20px;
+  overflow: hidden;
+  border-radius: var(--r-card);
+  background: var(--wash-route-phone);
+}
+.steps::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--grain);
+  background-size: 220px 220px;
+  opacity: 0.3;
+  mix-blend-mode: overlay;
+}
+.steps li {
+  padding-block: 18px;
+  border-top: 1px solid var(--line-moss);
+}
+.steps li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.steps li:last-child {
+  padding-bottom: 0;
+}
+.steps p {
+  margin-top: 10px;
+  color: var(--ink-2);
+}
+
+@media (min-width: 600px) {
+  .get {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .get > div {
+    display: block;
+    padding-block: 16px 18px;
+  }
+  .get > div:last-child {
+    border-bottom: 0;
+  }
+  .get dd {
+    margin-top: 6px;
+    font-size: var(--t-lead);
+    line-height: var(--lh-lead);
+  }
+  .band .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px clamp(24px, 2.4vw, 40px);
+    padding: clamp(24px, 2.8vw, 40px) clamp(22px, 2.8vw, 40px);
+    background: var(--wash-route);
+  }
+  .steps li {
+    padding-block: 0;
+    border-top: 0;
+  }
+}
+@media (min-width: 1100px) {
+  .get {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .band .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

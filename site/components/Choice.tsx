@@ -47,14 +47,23 @@ export function OptionCard({
   title,
   children,
   aside,
+  mark = true,
   className,
   ...input
-}: InputProps & { type?: 'radio' | 'checkbox'; title: ReactNode; children?: ReactNode; aside?: ReactNode; className?: string }) {
+}: InputProps & {
+  type?: 'radio' | 'checkbox';
+  title: ReactNode;
+  children?: ReactNode;
+  aside?: ReactNode;
+  /** false: no round mark, the wash and the moss edge alone say it is chosen */
+  mark?: boolean;
+  className?: string;
+}) {
   return (
     <label className={[s.option, className ?? ''].join(' ')}>
       <input type={type} className={s.input} {...input} />
       <span className={s.optionFace}>
-        <span className={s.mark} aria-hidden="true" />
+        {mark ? <span className={s.mark} aria-hidden="true" /> : null}
         <span className={s.optionText}>
           <b>{title}</b>
           {children ? <span>{children}</span> : null}

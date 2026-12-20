@@ -1,0 +1,77 @@
+/* Mockup: .ghd-head (tools/groothandel_d.css). Its 1024 px edge is 1100 here (DESIGN.md, Technical decisions 1). */
+
+.head {
+  padding-top: calc(var(--header-clear) + 14px);
+  padding-bottom: calc(var(--section) / 2);
+}
+.crumb {
+  margin-bottom: clamp(12px, 2vw, 24px);
+}
+.title span {
+  display: block;
+  text-wrap: balance;
+}
+.photo {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin-top: clamp(18px, 2.6vw, 36px);
+  overflow: hidden;
+  border-radius: var(--r-photo);
+  background: var(--photo-ground);
+}
+.photo img {
+  object-fit: cover;
+  object-position: 35% 55%;
+}
+.lead {
+  max-width: 46em;
+  margin-top: clamp(18px, 2.4vw, 32px);
+  color: var(--ink-2);
+}
+.cta {
+  display: flex;
+  margin-top: clamp(18px, 2.4vw, 28px);
+}
+.cta .button {
+  width: 100%;
+}
+
+@media (min-width: 600px) {
+  .cta .button {
+    width: auto;
+  }
+}
+@media (min-width: 861px) {
+  .head {
+    padding-top: calc(var(--header-clear) + 12px + clamp(36px, 4.6vw, 76px));
+  }
+  .photo {
+    aspect-ratio: 2 / 1;
+  }
+}
+@media (min-width: 1100px) {
+  .head {
+    padding-top: calc(var(--header-clear) + 12px + clamp(14px, 1.2vw, 22px));
+  }
+  .crumb {
+    margin-bottom: clamp(10px, 1vw, 16px);
+  }
+  /* the line and the button come into the first screen on common laptops: the photo is capped by the screen's height,
+     never lower than 37 % of its width, so the whole lorry stays in the frame */
+  .photo {
+    --photo-w: calc(min(100vw, var(--frame)) - 2 * var(--gutter));
+    aspect-ratio: auto;
+    height: clamp(calc(var(--photo-w) * 0.37), calc(100svh - 425px), calc(var(--photo-w) * 0.43));
+    margin-top: clamp(18px, 1.4vw, 20px);
+  }
+  .photo img {
+    object-position: 50% 50%;
+  }
+  .lead {
+    max-width: none;
+    margin-top: clamp(16px, 1.4vw, 20px);
+  }
+  .cta {
+    margin-top: clamp(16px, 1.4vw, 20px);
+  }
+}

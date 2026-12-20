@@ -16,8 +16,9 @@ type CardProps = {
   title: string;
   /** the line under the name; hidden on the phone */
   line?: string;
-  priceLead: string;
-  price: string;
+  /** without a price the card shows the note only */
+  priceLead?: string;
+  price?: string;
   note?: string;
   /** next/image sizes of the photo, as wide as the card is in its grid */
   imageSizes: string;
@@ -38,8 +39,12 @@ export function PlantCard({ href, photo, focus, title, line, priceLead, price, n
         </Heading>
         {line ? <p className={s.line}>{line}</p> : null}
         <p className={s.price}>
-          <span>{priceLead}</span>
-          <b>{price}</b>
+          {price ? (
+            <>
+              <span>{priceLead}</span>
+              <b>{price}</b>
+            </>
+          ) : null}
           {note ? <span className={s.note}>{note}</span> : null}
         </p>
       </Link>
@@ -53,6 +58,7 @@ export function VarietyCard({
   headingAs,
   className,
   short,
+  sizeRange,
 }: {
   variety: Variety;
   imageSizes: string;
@@ -60,6 +66,8 @@ export function VarietyCard({
   className?: string;
   /** photo, name and "vanaf" only */
   short?: boolean;
+  /** this line instead of the price (the wholesale page shows none) */
+  sizeRange?: string;
 }) {
   const from = fromPrice(variety);
   const size = sizesOf(variety).find(x => x.price === from)!.label;
@@ -70,9 +78,9 @@ export function VarietyCard({
       focus={variety.focus}
       title={variety.name}
       line={short ? undefined : cardCopy.bloom(variety.bloom)}
-      priceLead={cardCopy.from}
-      price={euro(from)}
-      note={short ? undefined : cardCopy.sizeNote(sizeText(size))}
+      priceLead={sizeRange ? undefined : cardCopy.from}
+      price={sizeRange ? undefined : euro(from)}
+      note={sizeRange ?? (short ? undefined : cardCopy.sizeNote(sizeText(size)))}
       imageSizes={imageSizes}
       headingAs={headingAs}
       className={className}

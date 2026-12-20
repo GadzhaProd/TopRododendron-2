@@ -1,0 +1,42 @@
+/* Mockup: .ghd-bar (tools/groothandel_d.css). */
+
+.bar {
+  position: fixed;
+  z-index: calc(var(--z-header) - 10);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom, 0px));
+  background: color-mix(in srgb, var(--page) 88%, transparent);
+  box-shadow: 0 -1px 0 var(--line-moss);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  visibility: hidden;
+  transform: translateY(105%);
+  transition: transform 0.3s ease-in, visibility 0s 0.3s;
+}
+.bar.on {
+  visibility: visible;
+  transform: none;
+  transition: transform 0.35s var(--ease-out), visibility 0s;
+}
+.bar .button {
+  flex: 1;
+  max-width: 420px;
+  padding: 0 16px;
+}
+/* a focused element never scrolls in under the bar */
+:global(html):has(.on) {
+  scroll-padding-bottom: 88px;
+}
+
+@media (min-width: 1100px) {
+  .bar {
+    display: none;
+  }
+  :global(html):has(.on) {
+    scroll-padding-bottom: 0;
+  }
+}
