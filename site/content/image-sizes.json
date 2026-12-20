@@ -57,23 +57,28 @@
   },
   "/img/gh-truck.webp": {
     "width": 1376,
-    "height": 768
+    "height": 768,
+    "full": true
   },
   "/img/hero-field.jpg": {
     "width": 2048,
-    "height": 1143
+    "height": 1143,
+    "full": true
   },
   "/img/logo/apple-touch-icon.png": {
     "width": 180,
-    "height": 180
+    "height": 180,
+    "full": true
   },
   "/img/logo/favicon-16.png": {
     "width": 16,
-    "height": 16
+    "height": 16,
+    "full": true
   },
   "/img/logo/favicon-32.png": {
     "width": 32,
-    "height": 32
+    "height": 32,
+    "full": true
   },
   "/img/nest-wekerom-lg.webp": {
     "width": 864,
@@ -101,11 +106,13 @@
   },
   "/img/owner-portrait-ext.webp": {
     "width": 1580,
-    "height": 1418
+    "height": 1418,
+    "full": true
   },
   "/img/owner-portrait-m.webp": {
     "width": 1200,
-    "height": 1628
+    "height": 1628,
+    "full": true
   },
   "/img/owner-portrait.webp": {
     "width": 1200,
