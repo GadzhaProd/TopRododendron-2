@@ -121,7 +121,9 @@ function Flow() {
   // on this page the drawer's "Verder naar bestellen" only closes the drawer
   useEffect(() => {
     const stay = (e: MouseEvent) => {
-      if ((e.target as Element).closest?.(`#winkelwagen a[href="${routes.bestellen}"]`)) e.preventDefault();
+      // the export writes links with a trailing slash ("/bestellen/")
+      const link = (e.target as Element).closest?.('#winkelwagen a[href]');
+      if (link instanceof HTMLAnchorElement && link.pathname.replace(/\/$/, '') === routes.bestellen) e.preventDefault();
     };
     document.addEventListener('click', stay, true);
     return () => document.removeEventListener('click', stay, true);
