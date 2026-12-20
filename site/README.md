@@ -28,9 +28,11 @@ node scripts/build-garantie-pdf.mjs   # rebuild public/aangroeigarantie.pdf from
 The site uses Next.js static export (`output: 'export'`, `trailingSlash: true`); `npm run build` writes the deployable
 site to `out/`. `npm start` serves that directory on port 3000, including slash redirects and the exported 404 page.
 DigitalOcean App Platform should use source directory `site`, build command `npm run build`, and output directory `out`.
-The custom `next/image` loader serves original files when the requested width reaches the source width, and smaller WebP
-copies at all configured Next widths otherwise. `sharp` prepares these files in `predev` and `prebuild`; its source
-dimensions are kept in `content/image-sizes.json` so a clean checkout typechecks before building.
+The custom `next/image` loader (`lib/image-loader.ts`) serves WebP copies (quality 80) at every width Next asks for below
+the source width (`lib/image-widths.json`, shared with `next.config.ts`); from the source width up it serves a full-size
+copy when that is at least 20 % lighter, otherwise the original. SVG files are served as they are.
+`scripts/build-images.mjs` prepares the copies with `sharp` in `predev` and `prebuild`; source dimensions are kept in
+`content/image-sizes.json` (in git) so a clean checkout typechecks before building.
 Indexing is disabled by `site.indexable` in `content/meta.ts`; flip it to `true` when the public site launches.
 
 Rules: components use tokens only (no raw hex), the breakpoints 600 / 861 / 1100 and the listed exceptions, and never

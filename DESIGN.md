@@ -549,9 +549,12 @@ AA; only visible changes to approved blocks, copy, prices, terms and photos go t
    1.80:1 and 1.55:1. "Kan ook": a light bar (Sage at 38 %) with a 1.5 px Moss outline, the outline 8.96:1 and 7.72:1;
    it was the fill alone, 1.23:1. The legend uses the same two swatches, 22 × 10 px like the bars' height. Measured at
    390 and 1440 px on the real page. Bar height 10 px, month column and everything else unchanged.
-8. **Groothandel H1 on the phone (20 Dec).** Below 600 px the two sentences of the H1 run on as one text ("Groothandel
-   in rhododendrons. Rechtstreeks van de kweker."), balanced; from 600 px each stands on its own line, as before. Display
-   stays 34 px. Lines at 320 to 430 px (320, 360, 375, 390, 430): 4, as before; at 431–483: 3 (was 4); at 484–599: 2; at 600, 768,
-   1024 and 1440: 2.
-   Below 484 px the first sentence (445 px wide at 34 px) cannot stand on one line, and up to 430 px the second
-   (390 px) does not fit the 390 px column either, so four lines on common phones is the cost of the size; two lines on a 390 px phone would need about 26 px, three about 29 px.
+8. **Groothandel H1 on the phone (20 Dec; size rule 21 Dec).** Goal (20 Dec): two to three lines on a phone, never
+   four. At Display 34 px that is impossible below 484 px: "Groothandel in rhododendrons." is 445 px wide and
+   "Rechtstreeks van de kweker." 390 px (11.47 em), so a 390 px phone showed four lines. Below 600 px the two sentences
+   run on as one balanced text, and below 434 px the size follows the column, `min(Display, (100vw − 2 × gutter) /
+   11.6)`, just small enough for the second sentence to fit one line. Result: three lines from 320 to about 483 px
+   (24 px at 320, 27.6 at 360, 30.2 at 390, 32.1 at 412, 34 from 434), two lines from 484 px; from 600 px each sentence
+   stands on its own line at Display, as before. The mockup's own rule (`(100vw − 2 × gutter) / 13.1`, two lines, 26.7 px
+   at 390) was not taken: it would set the H1 below the page's 30 px H2s on every phone; this rule keeps it level with them
+   from 390 px.
