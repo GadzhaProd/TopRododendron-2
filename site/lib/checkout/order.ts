@@ -93,15 +93,34 @@ export function buildOrder(f: CheckoutForm, lines: OrderLine[], deliveryPrice: n
   };
 }
 
-/** the snapshot kept for the tab, or null when there is none or it cannot be read */
+/** the snapshot kept for the tab, or null when there is none or it cannot be read. Everything the thank-you page shows
+    is checked: a stale snapshot from an older version of the page, or one edited by hand, is refused, not half-shown */
+const PAY: readonly PayMethod[] = ['ideal', 'transfer', 'onReceipt'];
+const isText = (v: unknown): v is string => typeof v === 'string';
+const isAmount = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v) && v >= 0;
+const isCount = (v: unknown): v is number => Number.isInteger(v) && (v as number) >= 0;
+const isAddress = (v: unknown): v is Address => !!v && typeof v === 'object' && isText((v as Address).street) && isText((v as Address).city);
+const isLine = (v: unknown): v is OrderLine => {
+  if (!v || typeof v !== 'object') return false;
+  const l = v as OrderLine;
+  return isCount(l.qty) && l.qty > 0 && isText(l.name) && isText(l.size) && isAmount(l.amount) && (l.bag === undefined || l.bag === true);
+};
+const isBusiness = (v: unknown): v is NonNullable<Order['business']> => {
+  if (!v || typeof v !== 'object') return false;
+  const b = v as NonNullable<Order['business']>;
+  return isText(b.company) && isText(b.kvk) && isText(b.btw) && (b.invoice === null || isAddress(b.invoice));
+};
+
 export function parseOrder(raw: string | null): Order | null {
   try {
     const o = JSON.parse(raw ?? 'null') as Partial<Order> | null;
-    if (!o || typeof o.nr !== 'string' || !Array.isArray(o.lines) || !o.lines.length) return null;
-    const numbers = [o.plants, o.bags, o.goods, o.delivery, o.total, ...o.lines.flatMap(l => [l.qty, l.amount])];
-    if (numbers.some(n => typeof n !== 'number')) return null;
-    const texts = [o.email, o.name, o.note, o.day, o.way, o.pay];
-    if (texts.some(t => typeof t !== 'string') || (o.way === 'bezorgen' && !o.to)) return null;
+    if (!o || typeof o !== 'object' || !isText(o.nr) || !Array.isArray(o.lines) || !o.lines.length || !o.lines.every(isLine)) return null;
+    if (o.way !== 'bezorgen' && o.way !== 'afhalen') return null;
+    if (!PAY.includes(o.pay as PayMethod)) return null;
+    if (![o.email, o.name, o.note, o.day].every(isText)) return null;
+    if (!isCount(o.plants) || !isCount(o.bags) || ![o.goods, o.delivery, o.total].every(isAmount)) return null;
+    if (o.way === 'bezorgen' ? !isAddress(o.to) : o.to !== null) return null;
+    if (o.business !== null && !isBusiness(o.business)) return null;
     return o as Order;
   } catch {
     return null;

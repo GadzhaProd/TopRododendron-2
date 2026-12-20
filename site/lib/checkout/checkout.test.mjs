@@ -254,6 +254,23 @@ test('parseOrder refuses what is not an order', () => {
   const o = order.buildOrder(filled(), lines, 75, 'TR-1');
   for (const raw of [null, '', 'null', '{', '[]', '{}', JSON.stringify({ ...o, lines: [] }), JSON.stringify({ ...o, total: '5' }), JSON.stringify({ ...o, to: null }), JSON.stringify({ ...o, nr: 5 })])
     assert.equal(order.parseOrder(raw), null, String(raw));
+  // a stale or hand-edited snapshot: unknown way or payment, numbers that are not amounts, broken lines and addresses
+  const bad = [
+    { ...o, way: 'post' },
+    { ...o, pay: 'unknown' },
+    { ...o, total: -1 },
+    { ...o, plants: 1.5 },
+    { ...o, lines: [{ ...o.lines[0], qty: 0 }] },
+    { ...o, lines: [{ ...o.lines[0], name: 5 }] },
+    { ...o, lines: [null] },
+    { ...o, to: { street: 'Laan 1' } },
+    { ...o, way: 'afhalen', to: { street: 'Laan 1', city: 'Ede' } },
+    { ...o, business: { company: 'Tuin BV' } },
+    { ...o, business: { company: 'Tuin BV', kvk: '1', btw: '', invoice: { street: 'Laan' } } },
+  ];
+  for (const b of bad) assert.equal(order.parseOrder(JSON.stringify(b)), null, JSON.stringify(b).slice(0, 120));
+  // JSON turns NaN into null: refused as well
+  assert.equal(order.parseOrder(JSON.stringify({ ...o, total: NaN })), null);
 });
 
 test('parseDay', () => {
