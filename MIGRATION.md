@@ -98,11 +98,11 @@ Assortiment (шаг 3):
     вместо 600; плитки `#fbfaf8`; кнопка 54 px; ссылки с общим подчёркиванием.
 17. **Две колонки «Een haag of een groep?» / «Hovenier…» с 600 px** (в макете с 700); на узкой половине кнопка шириной
     300 px, чтобы не вылезать.
-18. **Наведение на плитку цены (от 1100 px, только с мышью) — заливка цветом цветка сорта**, как в макете (ответ
-    владельца 20.12, DESIGN.md Resolved 18 — исключение из правила плитки «Hover: white»): радиальный градиент цвета
+18. **Наведение на плитку цены (от 1100 px, только с мышью) — заливка цветом цветка сорта**, как в утверждённом макете
+    (решение 20.12, DESIGN.md Resolved 18 — исключение из правила плитки «Hover: white»): радиальный градиент цвета
     цветка поверх Paper `#fbfaf8` (в макете `#f9f8f5`, Resolved 7); цвета — поле `glow` в `content/varieties.ts`. Без
     перехода при `prefers-reduced-motion`. Текст на заливке — не ниже 5,3:1 (Ink Two на Nova Zembla).
-19. **Зелёное поле за прайс-листом** возвращено (ответ владельца 20.12, DESIGN.md Resolved 17). В нынешнем макете у слоя
+19. **Зелёное поле за прайс-листом** возвращено (решение 20.12: так утверждено; DESIGN.md Resolved 17). В нынешнем макете у слоя
     высота 0: после правок поля главной 6 декабря у него пропала переменная `--f`, и `top` стал недействительным.
     Перенесён вид макета до этих правок (коммит `82c400a`): на телефоне поле во всю ширину с затуханием сверху и снизу,
     с 600 px — шире рамки с мягкими краями; совпадает с макетом из истории в пределах ±1 px на 390–1920. Отличия:
@@ -156,8 +156,8 @@ Plantgids (шаг 6):
     Line Neutral (чуть темнее и серее моховых); фон заметки — Page Cream, подложка фото — Photo Ground; ссылки с общим
     подчёркиванием.
 37. **Подпись «Wekerom, mei.»** темнее (Ink Two): прежний серый на градиенте давал 4,2:1, теперь 6,3:1 (AA).
-38. **Подписи календаря** с межстрочным 1.45 — двухстрочные ряды чуть выше. **Полосы — 3:1 (WCAG 1.4.11)** по ответу
-    владельца 20.12 (DESIGN.md, Technical decisions 7): «Het beste moment» — сплошной мох (8,96:1 к листу, 7,72:1 к
+38. **Подписи календаря** с межстрочным 1.45 — двухстрочные ряды чуть выше. **Полосы — 3:1 (WCAG 1.4.11)** по решению
+    20.12 (DESIGN.md, Technical decisions 7): «Het beste moment» — сплошной мох (8,96:1 к листу, 7,72:1 к
     столбцу текущего месяца; было 1,80:1), «Kan ook» — светлая заливка с моховой обводкой 1,5 px (была одна заливка,
     1,23:1); легенда — те же образцы. Календарь заметно контрастнее макета.
 39. **Якорь встаёт на 92 px** от верха (в макете 96) — общий `scroll-padding` под шапкой.
@@ -169,7 +169,7 @@ Plantgids (шаг 6):
 
 Groothandel (шаг 7):
 
-41. **H1 по DESIGN.md (Resolved 1):** Display — 66 px на десктопе. На телефоне (ответ 20.12: «2–3 строки»; DESIGN.md,
+41. **H1 по DESIGN.md (Resolved 1):** Display — 66 px на десктопе. На телефоне (решение 20.12: «2–3 строки»; DESIGN.md,
     Technical decisions 8): ниже 600 px оба предложения идут одним текстом, ниже 434 px кегль следует за шириной
     колонки, чтобы «Rechtstreeks van de kweker.» помещалось в строку — 3 строки на 320–483 px (24 px на 320, 27,6 на 360,
     30,2 на 390), 2 строки с 484 px; с 600 px — по предложению на строку. В макете — 2 строки при 26,7 px на 390; такой
@@ -246,64 +246,73 @@ Garantie, voorwaarden, privacy, annuleren (шаг 9):
 изменился); `RichText` — слово без переноса (`{ nb }`); `DownloadIcon`; токены `--wash-label`, `--wash-air`,
 `--wash-cancel`; шнур бирки `public/img/garantie/*.svg`.
 
-## Вопросы хозяину
+## Итог: решения и что осталось
 
-Ответы 20 декабря 2026. Вопросы 1, 2, 6, 9, 10 и 11 ушли владельцу простыми вопросами на нидерландском —
-`docs/vragen-gert.md` (русский перевод — `docs/vragen-gert-ru.md`); в скобках — номер там.
+Записано 21 декабря 2026. Вопросы владельцу — `docs/vragen-gert.md` (русский перевод — `docs/vragen-gert-ru.md`);
+номера «vraag N» — оттуда.
 
-1. **Фото поля в «Hoe het werkt»** (`img/gen/veld-L2.webp`) — производное от фото Wikimedia Commons под CC BY-SA 4.0
-   (JoachimKohler-HB); публично нужна подпись автора и та же лицензия. → Владельцу (1): своё фото сейчас или в мае, до
-   тех пор — с подписью автора.
-2. **«zakelijk op factuur»** в «Hoe het werkt» (и на groothandel), а оплаты по счёту в оформлении заказа нет. → Владельцу
-   (4): только через offerte / и в магазине / нигде.
-3. **Карточка Gert на телефоне** — **решено:** как в макете (светлая); DESIGN.md исправлен (Components → Cards, Links).
-4. **Страница 404** — **решено:** текст написан, см. п. 7.
-5. **Assortiment: поле за прайс-листом и цвет цветка при наведении** — **решено:** вернуть, как в макете (утверждено);
-   пп. 18, 19, DESIGN.md Resolved 17–18.
-6. **Substraat:** состав, pH, применение и фото 900 × 900. → Владельцу (3).
-7. **Календарь Plantgids** — **решено:** полосы 3:1, AA обязателен; п. 38, DESIGN.md Technical decisions 7.
-8. **H1 Groothandel на телефоне** — **решено** по правилу технических решений, цель 2–3 строки; п. 41, DESIGN.md
-   Technical decisions 8.
-9. **IBAN** — образец `NL91 ABNA 0417 1643 00`. → Владельцу (2).
-10. **Тексты оформления заказа и заглушки** — пока остаются; список — «Заглушки до запуска». → Владельцу (6–8):
-    «Wij rooien uw planten…» при заказе одного субстрата, «U haalt ze af…» до выбора способа, «of op rekening».
-11. **Проверка юристом** garantie, voorwaarden, privacy. → Владельцу (5).
-12. **«Alle voorwaarden als pdf»** контурной кнопкой — **решено:** подходит (п. 59).
+### Решили мы
 
-## Заглушки до запуска
+Решения приняты вместо владельца; он проверит их, читая сайт (vraag 8).
 
-Собрано 20 декабря 2026 по ответу на вопрос 10: пока на сайте остаются, до запуска их нужно заменить или убрать.
-Номера «вопрос N» — из `docs/vragen-gert.md`.
+1. **Карточка Gert на телефоне** — светлая, как в утверждённом макете; DESIGN.md исправлен (Components → Cards, Links).
+2. **Страница 404** — текст и две кнопки (п. 7).
+3. **Assortiment:** зелёное поле за прайс-листом и цвет цветка при наведении на цену — как в макете (пп. 18, 19;
+   DESIGN.md Resolved 17–18).
+4. **Календарь Plantgids** — полосы 3:1, AA обязателен (п. 38; Technical decisions 7).
+5. **H1 Groothandel на телефоне** — 2–3 строки (п. 41; Technical decisions 8).
+6. **«Alle voorwaarden als pdf»** — контурная кнопка (п. 59).
+7. **Фото поля в «Hoe het werkt»** — пока остаётся как есть, без подписи автора (до запуска — см. ниже).
+8. **Оплата по счёту** («zakelijk op factuur», «op rekening») — только на Groothandel: оптовики идут через заявку.
+   Убрано из «Hoe het werkt» на главной и из строки у «Ik bestel zakelijk» в оформлении заказа («Vanaf 25 planten? Vraag
+   een offerte aan.»); в корзине его не было. «Ik bestel zakelijk» (счёт-фактура на фирму) остаётся — это не оплата
+   потом. В voorwaarden остаётся строка, что для 25 растений и больше или оплаты по счёту делается offerte, — это и
+   есть путь через заявку. PRODUCT.md синхронизирован.
+9. **Субстрат** — тексты (pH 4,5–5,5, состав) и фото остаются; состав и pH подтверждает владелец (vraag 2).
+10. **IBAN** — образца на сайте больше нет. При оплате переводом: «De betaalgegevens ontvangt u per e-mail.» — на
+    bedankt (после суммы, срока и номера заказа) и в voorwaarden (текст — `transferDetails` в `content/shop.ts`).
+    Настоящий IBAN — на этапе магазина, в письме.
+11. **«Dit is een voorbeeld: er is niets verstuurd…»** на bedankt и annuleren — остаются до подключения магазина.
+12. **«Versie … · concept»** на voorwaarden и privacy — остаются, юрист проверит перед запуском.
+13. **Превью** — статический экспорт на DigitalOcean, noindex на всех страницах (раздел ниже).
 
-1. **«Dit is een voorbeeld: er is niets verstuurd en niets betaald.»** на bedankt (`content/pages/bestellen.ts`,
-   `thanks.mock`) и **«Dit is een voorbeeld: er is niets verstuurd.»** на annuleren (`content/pages/annuleren.ts`,
-   `mock`) — убрать, когда заработают оплата и письма.
-2. **IBAN-образец** `NL91 ABNA 0417 1643 00` (`content/shop.ts`, `bankAccount`) — вопрос 2.
-3. **Номер заказа** — случайный `TR-` + 5 цифр (`lib/checkout/order.ts`, `orderNumber`); номер должна давать система
-   магазина.
-4. **Подсказка адреса** — только индекс 6731 DB подставляет Esserbroekweg, Otterlo (`content/pages/bestellen.ts`,
-   `sampleAddress`; `components/bestellen/Checkout.tsx`); для сайта нужен поиск по BAG.
-5. **Формы groothandel и annuleren** ничего не отправляют, только показывают «ontvangen» (пп. 47, 66); оформление
-   заказа не платит и не шлёт писем (п. 58).
-6. **Фото поля** `img/gen/veld-L2.webp` в «Hoe het werkt» — из Wikimedia Commons, CC BY-SA 4.0 (`content/pages/home.ts`,
-   `photo`) — вопрос 1.
-7. **Субстрат:** состав, pH, «Geschikt voor» и применение (`content/pages/substraat.ts`, `about.rows`, `info`) и фото
-   900 × 900 — вопрос 3.
-8. **Garantie** — черновик (`content/pages/garantie.ts`, «DRAFT»); **voorwaarden** и **privacy** — на странице
-   «Versie … · concept» (`version`) — вопрос 5.
-9. **«zakelijk op factuur»** в «Hoe het werkt» на главной (`content/pages/home.ts`) и на groothandel, **«of op
-   rekening»** у «Ik bestel zakelijk» (`content/pages/bestellen.ts`, `quote`) — вопросы 4 и 8.
-10. **Тексты после заказа:** «Wij rooien uw planten…» при заказе одного субстрата и «U haalt ze af…», когда день выбран,
-    а способ получения ещё нет (`content/pages/bestellen.ts`, `after`) — вопросы 6 и 7.
-11. **Plantgids** — черновой текст, владелец подтверждает (`content/pages/plantgids.ts`, `docs/plantgids-bronnen.md`).
-12. **Нормы калькулятора изгороди** — предварительные, ждут владельца (`content/pages/home.ts`, `norms`;
-    `docs/normen-haag.md`).
-13. **Деловые условия groothandel** ждут владельца (`content/pages/groothandel.ts`, `docs/b2b-besluiten-2026-11-26.md`).
-14. **Адрес сайта** `site.url` (`content/meta.ts`) — предварительный, до решения о домене; от него строятся
-    `metadataBase` и Open Graph.
-15. **noindex на всех страницах** — снять при запуске (см. «Превью на DigitalOcean»).
-16. **`public/img/voorbeeld/hw-v3-veld.webp`** — на сайте не используется, но попадает в сборку; удалить вместе с
-    заменой фото поля.
+Ещё не решено нами (тексты оставлены как в макете): после заказа одного субстрата «Na uw bestelling» говорит «Wij
+rooien uw planten…» (предложение: «Wij zetten uw zakken substraat voor u klaar.»); когда день выбран, а способ
+получения ещё нет, — «U haalt ze af op de afgesproken dag…» (предложение: «Op de afgesproken dag: bezorgd, of afgehaald
+in Wekerom.»). Оба — `after` в `content/pages/bestellen.ts`.
+
+### Проверит или даст владелец
+
+1. **Домен и хостинг** (vraag 4–7): контакт в VDX и доступ к DNS, договор на старый хостинг, администратор Microsoft
+   365, счёт DigitalOcean на компанию.
+2. **IBAN и имя получателя** (vraag 1).
+3. **Состав и pH субстрата** (vraag 2).
+4. **Кто проверяет юридические тексты** (vraag 3): свой юрист или ищем мы.
+5. **Прочитать сайт и прислать правки по текстам и фото** (vraag 8). Заодно он увидит наши решения выше и тексты, которые
+   ждут его подтверждения: черновик Plantgids (`content/pages/plantgids.ts`, `docs/plantgids-bronnen.md`), нормы
+   калькулятора изгороди (`content/pages/home.ts`, `norms`; `docs/normen-haag.md`), деловые условия groothandel
+   (`content/pages/groothandel.ts`, `docs/b2b-besluiten-2026-11-26.md`), цены (`docs/prijzen.md`).
+
+### Обязательно до запуска
+
+1. **Фото поля** `img/gen/veld-L2.webp` в «Hoe het werkt» (`content/pages/home.ts`, `photo`) — производное от фото
+   Wikimedia Commons под CC BY-SA 4.0 (автор JoachimKohler-HB). До публичного запуска заменить своим фото или добавить
+   подпись автора и лицензию. Вместе с ним удалить неиспользуемый `public/img/voorbeeld/hw-v3-veld.webp`.
+2. **IBAN** — настоящий номер и имя получателя в письме с платёжными данными (сейчас его нет нигде).
+3. **Заглушки магазина:** убрать «Dit is een voorbeeld…» на bedankt (`content/pages/bestellen.ts`, `thanks.mock`) и
+   annuleren (`content/pages/annuleren.ts`, `mock`); подключить оплату (iDEAL | Wero через провайдера), письма
+   (подтверждение заказа, отказа, заявки groothandel), отправку форм groothandel и annuleren (пп. 47, 58, 66), номер
+   заказа от системы магазина вместо случайного `TR-` (`lib/checkout/order.ts`), поиск адреса по BAG вместо подсказки
+   только для 6731 DB (`sampleAddress`). Для этого нужна серверная часть — переход на Web Service (раздел ниже).
+4. **Юрист:** garantie (черновик, `content/pages/garantie.ts`), voorwaarden и privacy (на странице «Versie … ·
+   concept», `version`) — после проверки убрать «concept» и пересобрать PDF гарантии.
+5. **noindex** — `site.indexable: true` в `content/meta.ts`; там же проверить `site.url` (от него строятся
+   `metadataBase` и Open Graph).
+6. **Перенаправления со старого сайта:** собрать адреса старого сайта на ASP.NET (`.aspx`, например из карты сайта или
+   Google Search Console) и настроить 301 на новые страницы. Статический сайт DigitalOcean редиректов не умеет — на
+   Web Service через `redirects()` в `next.config.ts`.
+7. **DNS** — по разделу «Запуск: домен и DNS»: менять только записи A для `@` и `www` (или что потребует App Platform),
+   не трогать MX, SPF и `autodiscover`, не переносить DNS-серверы из-за DNSSEC.
 
 ## Статический экспорт и превью на DigitalOcean
 
@@ -483,3 +492,9 @@ Chromium.
 - H1 groothandel: 3 строки на 320–483 px, 2 — с 484 px, без переполнения.
 - Не проверено: сборка на Node 24 (локально Node 25; DigitalOcean возьмёт 24.x), сам деплой на DigitalOcean, Safari и
   Firefox. Проверено только в Chromium.
+
+Решения вместо владельца (21 декабря 2026): `lint`, `typecheck`, `check:tokens`, `npm test` (22/22), `npm run build` —
+чисто; в `out/` нет ни IBAN-образца, ни «zakelijk op factuur» вне groothandel, ни «of op rekening»; в voorwaarden и в
+коде bedankt — «De betaalgegevens ontvangt u per e-mail.»; noindex во всех HTML. Через `npm start`: сценарии заказа —
+61/61 (bedankt при переводе: сумма, 7 дней, номер заказа, строка про e-mail, без номера счёта), assortiment — все; аудит
+`/` и `/voorwaarden/` на 390 / 1440 — без нарушений axe.

@@ -234,7 +234,7 @@ export const steps = {
   photo: { src: '/img/gen/veld-L2.webp', width: 2400, height: 1600, alt: 'Bloeiende rhododendrons op het veld' },
   items: [
     { title: 'Kiezen', text: 'Soort, maat en aantal. Bij elke soort staan alle maten met hun prijs.' },
-    { title: 'Bestellen', text: 'Online of per telefoon. U\u00a0betaalt met iDEAL, per overschrijving of bij ontvangst; zakelijk op factuur.' },
+    { title: 'Bestellen', text: 'Online of per telefoon. U\u00a0betaalt met iDEAL, per overschrijving of bij ontvangst.' },
     { title: 'Afspreken', text: 'Samen kiezen we de dag van bezorgen of afhalen, wanneer het u\u00a0uitkomt.' },
     { title: 'Ontvangen', text: `Bezorgd of afgehaald. Bezorgen kost €\u00a0${delivery.price} per bestelling; afhalen is gratis.` },
   ],

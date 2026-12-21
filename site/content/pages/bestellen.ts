@@ -4,7 +4,7 @@
 
 import type { FieldKey, PayMethod, ProblemCode } from '@/lib/checkout/form';
 import { euro, nbsp } from '@/lib/format';
-import { bankAccount, cartCopy, delivery } from '../shop';
+import { cartCopy, delivery, transferDetails } from '../shop';
 import { addresses, nursery, phone, routes } from '../site';
 import { formId } from './groothandel';
 
@@ -140,7 +140,7 @@ export const details = {
   businessHint: 'U\u00a0krijgt een factuur op naam van uw bedrijf. De aangroeigarantie geldt alleen voor particulieren.',
   otherInvoice: 'Factuuradres wijkt af van het bezorgadres',
   invoiceTitle: 'Factuuradres',
-  quote: { before: 'Vanaf 25 planten, of op rekening? ', link: { text: 'Vraag een offerte aan', href: quoteHref }, end: '.' },
+  quote: { before: 'Vanaf 25 planten? ', link: { text: 'Vraag een offerte aan', href: quoteHref }, end: '.' },
   addNote: 'Opmerking toevoegen',
   noteHint: 'Bijvoorbeeld een smalle straat, of waar wij de planten kunnen neerzetten.',
 } as const;
@@ -264,7 +264,7 @@ export const thanks = {
       pay === 'ideal'
         ? 'Betaald met iDEAL.'
         : pay === 'transfer'
-          ? `Maak ${euro(total)} binnen 7 dagen over naar ${nbsp(bankAccount.iban)} t.n.v. ${bankAccount.name}, onder vermelding van ${nr}.`
+          ? `Maak ${euro(total)} binnen 7 dagen over, onder vermelding van ${nr}. ${transferDetails}`
           : `U betaalt${delivered ? ' bij bezorging' : ' bij het afhalen'}, contant of met een betaalverzoek.`,
   },
   question: {

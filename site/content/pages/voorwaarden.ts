@@ -5,7 +5,7 @@
 
 import type { LegalArticle as Article } from '@/components/legal/LegalPage';
 import { nbsp } from '@/lib/format';
-import { delivery } from '../shop';
+import { delivery, transferDetails } from '../shop';
 import { addresses, email, nursery, openingHours, phone, routes } from '../site';
 
 /** the version of both legal texts; the privacy statement closes with it too */
@@ -86,7 +86,7 @@ export const articles: Article[] = [
       {
         list: [
           'iDEAL | Wero: u betaalt direct bij het bestellen.',
-          'Per overschrijving: u betaalt binnen 7 dagen. Wij rooien uw planten zodra uw betaling binnen is.',
+          `Per overschrijving: u betaalt binnen 7 dagen. ${transferDetails} Wij rooien uw planten zodra uw betaling binnen is.`,
           'Bij ontvangst: u betaalt contant of met een betaalverzoek op uw telefoon, bij bezorging of bij het afhalen.',
         ],
       },

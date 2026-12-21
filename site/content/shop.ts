@@ -28,10 +28,10 @@ export const guarantee = {
 } as const;
 
 /**
- * The account for a transfer. SAMPLE, awaiting the owner (PRODUCT.md, "Open, awaiting the owner"; docs/anketa-vladelca.md):
- * replace the number and the payee name before the shop goes live.
+ * A transfer: the site shows no account number. The payment details go out by e-mail with the order (decided 21 Dec
+ * 2026); the real IBAN comes with the shop's e-mails (MIGRATION.md, "Обязательно до запуска").
  */
-export const bankAccount = { iban: 'NL91 ABNA 0417 1643 00', name: 'Top Rhododendrons' } as const;
+export const transferDetails = 'De betaalgegevens ontvangt u per e-mail.';
 
 export const payment = {
   methods: [

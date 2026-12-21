@@ -44,11 +44,13 @@ greenhouse pot. Price is not where it competes; the site explains what the price
 - Ordering flow: cart → checkout (`bestellen`) → confirmation (`bestellen-bedankt`). The nursery calls the buyer within one
   working day to agree the day; the buyer may give a preferred day up to eight weeks ahead (Mon–Fri for delivery, Saturday
   also for pick-up). Phone number required for delivery and pick-up.
-- Payment: iDEAL (default), bank transfer within 7 days (digging after payment), or on receipt (cash or a payment request;
-  no portable card terminal). One button: "Bestellen en betalen". Terms accepted by a line of links above the button, no
+- Payment: iDEAL (default), bank transfer within 7 days (digging after payment; the site shows no account number, "De
+  betaalgegevens ontvangt u per e-mail."), or on receipt (cash or a payment request; no portable card terminal). One button: "Bestellen en betalen". Terms accepted by a line of links above the button, no
   checkbox.
 - Business orders under 25 plants go through the normal checkout with "Ik bestel zakelijk" (company, KvK, btw, invoice
-  address); from 25 plants, a quote request. No "op factuur" in checkout.
+  address) and pay like everyone else; from 25 plants, a quote request. Paying afterwards on invoice ("zakelijk op
+  factuur", "op rekening") is only offered on the Groothandel page, through the quote request; the homepage, the cart and
+  the checkout do not mention it (decided 21 Dec 2026, the owner reviews it on the site).
 - Substrate (tuinturf, 40 L) is sold separately too, collected at the field only; it travels with plants when delivered.
 - Seasonal guidance lives in the Plantgids; the hedge calculator turns a length in metres into plant count, price and
   substrate.
@@ -74,7 +76,7 @@ greenhouse pot. Price is not where it competes; the site explains what the price
 - **Not offered:** planting service, other varieties, a downloadable catalogue, reviews or ratings (none exist yet).
 - **Legal pages** (voorwaarden, privacy, guarantee terms) are drafts marked "concept" until the owner, and optionally a
   lawyer, approve them.
-- **Open, awaiting the owner (Gert):** real IBAN and payee name (sample `NL91 ABNA 0417 1643 00` in the mockup); final
+- **Open, awaiting the owner (Gert):** real IBAN and payee name (needed for the shop's e-mails; the site shows none); final
   prices and bulk substrate price; whether "10.000 planten" is exact; flowering periods of Cunningham's White and
   Catawbiense Boursault; plantenpaspoort registration; whether Goede Vrijdag and 5 May are working days; Saturday
   delivery; who calls buyers in season. Full list: `docs/anketa-vladelca.md`.
