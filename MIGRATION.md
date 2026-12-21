@@ -292,6 +292,8 @@ Garantie, voorwaarden, privacy, annuleren (шаг 9):
    ждут его подтверждения: черновик Plantgids (`content/pages/plantgids.ts`, `docs/plantgids-bronnen.md`), нормы
    калькулятора изгороди (`content/pages/home.ts`, `norms`; `docs/normen-haag.md`), деловые условия groothandel
    (`content/pages/groothandel.ts`, `docs/b2b-besluiten-2026-11-26.md`), цены (`docs/prijzen.md`).
+6. **Предоплата 50 % от € 1.000 при оплате на месте** (vraag 9): в voorwaarden, artikel 5, она есть, в оформлении заказа —
+   нет. До ответа сайт не меняем (IMPECCABLE-PLAN.md, пункт 15).
 
 ### Обязательно до запуска
 

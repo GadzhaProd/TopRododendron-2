@@ -53,3 +53,14 @@ Uw e-mail loopt via Microsoft 365.
    alvast zelf gemaakt; ziet u iets wat niet klopt of wat u anders wilt, dan passen wij het aan. Zet bij elke opmerking
    de pagina erbij; een schermafbeelding is ook goed.
    *Waarom:* u kent uw planten en uw bedrijf het best; een fout in een prijs, een maat of een zin ziet u sneller dan wij.
+
+## Aanbetaling
+
+9. **Vraagt u een aanbetaling van 50% bij grote bestellingen die bij ontvangst betaald worden?** In de algemene
+   voorwaarden (artikel 5) staat nu: bij € 1.000 of meer vragen wij telefonisch een aanbetaling van 50%. Op de
+   bestelpagina staat dat nog niet.
+   *Waarom:* wie dit pas aan de telefoon hoort, kan schrikken van een betaalverzoek van honderden euro's. Klanten moeten
+   het vooraf weten, of het moet uit de voorwaarden.
+   - a. Ja, zet het ook bij "Bij ontvangst" op de bestelpagina.
+   - b. Nee, haal het uit de voorwaarden.
+   - c. Ja, maar met een ander bedrag of percentage (graag opgeven).
