@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T17:00:05+00:00",
+  "generatedAt": "2026-12-21T23:54:41+00:00",
   "title": "Design System: Top Rhododendrons",
   "extensions": {
     "colorMeta": {
@@ -555,6 +555,11 @@
         "name": "exception-plantgids",
         "value": "560px, 720px",
         "purpose": "Plantgids contents and calendar labels; legal pages at 720."
+      },
+      {
+        "name": "exception-over",
+        "value": "1280px",
+        "purpose": "Variety page and substraat: \"Over\" stands under the order from here; below it the photos share the height of the order column."
       },
       {
         "name": "exception-wide",

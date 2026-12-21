@@ -305,7 +305,7 @@ The scale (desktop / phone): display 66 / 34, page title 54 / 34, heading 48 / 3
 - **Micro** (Nunito Sans 430, 13 px): the size line on variety cards, footer small labels, and the month letters and
   labels of the planting calendar on the homepage.
 
-In the mockup, a script (`tools/font_nunito.py`) changes Nunito Sans weights in the browser: declared 600 renders as 650,
+In the mockup, a script (`mockup-v3/block-mockups/waarom-kweker/tools/font_nunito.py`) changes Nunito Sans weights in the browser: declared 600 renders as 650,
 14.5 px and smaller at 400 renders as 430, figures are proportional (tabular only in the cart's quantity). The port declares
 these final values directly and has no such script.
 
@@ -417,10 +417,10 @@ Text links carry a 1 px underline 3 px below the text in the link's own colour a
 underline takes the full text colour. Focus: 2 px ring, offset 3 px, moss on light ground, white on dark ground.
 
 ### Footer
-The dark "large name" footer (design 4 of `tools/footer.py`), the same on every page: Night ground, 28 px top radius, the
+The dark "large name" footer (design 4 of `mockup-v3/block-mockups/waarom-kweker/tools/footer.py`), the same on every page: Night ground, 28 px top radius, the
 logo centred at the top, then columns for contact (two phone lines as large targets, both addresses, field opening hours),
 menu and service; the ways of paying (iDEAL with its mark, transfer, on receipt) as a short list; the logo's name
-wordmark across the full column at the foot (`img/logo/top-rhododendrons-naam-wit.svg`, in the logo's light rose
+wordmark across the full column at the foot (`site/public/img/logo/top-rhododendrons-naam-wit.svg`, in the logo's light rose
 #dfa8b7). Text Night Text, labels Night Label, dividers Night Text at 20 %. Phone layout below 861 px, two columns from
 861, the wide arrangement from 1100.
 
@@ -496,7 +496,7 @@ Next.js port; the mockup is not changed. Each line says what the port uses and w
 18. **Flower colour on the price tile (owner, 20 Dec).** On assortiment, from 1100 px and only where the pointer
     hovers, a price tile takes the flower's own soft colour: `radial-gradient(ellipse 90% 140% at 0% 40%, <colour> 0%,
     transparent 78%)` over Paper (no transition, none under `prefers-reduced-motion`). The colours are the calculator's
-    old glows, now `glow` in `content/varieties.ts`: Nova Zembla #f2adb4, Catawbiense Grandiflorum #e1cff2,
+    old glows, now `glow` in `site/content/varieties.ts`: Nova Zembla #f2adb4, Catawbiense Grandiflorum #e1cff2,
     Cunningham's White #f8f3e8, Catawbiense Boursault #dfb9df, Roseum Elegans #efc1dc, Ponticum #cec8ed, Ponticum
     Roseum #f8ccd6, the substrate #ece4cf. Exception to Tile ("Hover: white") and to Resolved 16 ("no colour taken
     from the variety"), for this ledger only. Text on the fill, at full colour (the worst case): Ink 10.0 to 16.7:1,
