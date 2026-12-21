@@ -275,11 +275,10 @@ Garantie, voorwaarden, privacy, annuleren (шаг 9):
 11. **«Dit is een voorbeeld: er is niets verstuurd…»** на bedankt и annuleren — остаются до подключения магазина.
 12. **«Versie … · concept»** на voorwaarden и privacy — остаются, юрист проверит перед запуском.
 13. **Превью** — статический экспорт на DigitalOcean, noindex на всех страницах (раздел ниже).
-
-Ещё не решено нами (тексты оставлены как в макете): после заказа одного субстрата «Na uw bestelling» говорит «Wij
-rooien uw planten…» (предложение: «Wij zetten uw zakken substraat voor u klaar.»); когда день выбран, а способ
-получения ещё нет, — «U haalt ze af op de afgesproken dag…» (предложение: «Op de afgesproken dag: bezorgd, of afgehaald
-in Wekerom.»). Оба — `after` в `content/pages/bestellen.ts`.
+14. **Блок «Na uw bestelling» на странице оформления** (виден с 1024 px): когда в корзине только субстрат, вместо «Wij
+    rooien uw planten…» — «Wij zetten uw zakken substraat voor u klaar.»; когда день выбран, а способ получения ещё нет,
+    вместо «U haalt ze af…» — «Op de afgesproken dag: bezorgd, of afgehaald in Wekerom.» (`after` в
+    `content/pages/bestellen.ts`). Название шага «Rooien» при этом не менялось.
 
 ### Проверит или даст владелец
 
@@ -498,3 +497,7 @@ Chromium.
 коде bedankt — «De betaalgegevens ontvangt u per e-mail.»; noindex во всех HTML. Через `npm start`: сценарии заказа —
 61/61 (bedankt при переводе: сумма, 7 дней, номер заказа, строка про e-mail, без номера счёта), assortiment — все; аудит
 `/` и `/voorwaarden/` на 390 / 1440 — без нарушений axe.
+
+Тексты «Na uw bestelling» (21 декабря 2026): `lint`, `typecheck`, `check:tokens`, `npm test` (22/22), `npm run build` —
+чисто; сценарии заказа — 68/68, из них 7 новых: только субстрат, способ не выбран, доставка, самовывоз, растения с
+субстратом, с выбранным днём и без.

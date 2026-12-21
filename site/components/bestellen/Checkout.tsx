@@ -352,7 +352,7 @@ function Flow() {
               </form>
             </div>
           </section>
-          <NextSteps way={form.way} chosenDay={!!form.day} />
+          <NextSteps way={form.way} chosenDay={!!form.day} onlySubstrate={cart.onlySubstrate} />
         </>
       ) : null}
     </div>

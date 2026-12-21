@@ -4,8 +4,8 @@ import { after as copy } from '@/content/pages/bestellen';
 import type { Way } from '@/lib/checkout/form';
 import s from './Checkout.module.css';
 
-export function NextSteps({ way, chosenDay }: { way: Way; chosenDay: boolean }) {
-  const texts = [copy.call, copy.dig(way === 'afhalen'), copy.receive(way, chosenDay)];
+export function NextSteps({ way, chosenDay, onlySubstrate }: { way: Way; chosenDay: boolean; onlySubstrate: boolean }) {
+  const texts = [copy.call, copy.dig(way === 'afhalen', onlySubstrate), copy.receive(way, chosenDay)];
   return (
     <section id="bs-next" className={s.next} aria-labelledby="h-next">
       <div className="frame">

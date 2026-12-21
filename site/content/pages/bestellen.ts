@@ -237,9 +237,14 @@ export const after = {
   title: 'Na uw bestelling.',
   steps: ['Afspreken', 'Rooien', 'Ontvangen'],
   call: 'Wij bellen u binnen één werkdag om de dag af te spreken.',
-  dig: (pickup: boolean) => (pickup ? 'Wij rooien uw planten en zetten ze voor u klaar.' : 'Wij rooien uw planten vlak voor de levering, met kluit.'),
+  dig: (pickup: boolean, onlySubstrate: boolean) => {
+    if (onlySubstrate) return 'Wij zetten uw zakken substraat voor u klaar.';
+    return pickup ? 'Wij rooien uw planten en zetten ze voor u klaar.' : 'Wij rooien uw planten vlak voor de levering, met kluit.';
+  },
   receive: (way: '' | 'bezorgen' | 'afhalen', chosenDay: boolean) => {
-    if (chosenDay) return way === 'bezorgen' ? 'Wij bezorgen op de afgesproken dag.' : 'U haalt ze af op de afgesproken dag, op ons veld in Wekerom.';
+    if (chosenDay && way === 'bezorgen') return 'Wij bezorgen op de afgesproken dag.';
+    if (chosenDay && way === 'afhalen') return 'U haalt ze af op de afgesproken dag, op ons veld in Wekerom.';
+    if (chosenDay) return 'Op de afgesproken dag: bezorgd, of afgehaald in Wekerom.';
     if (way === 'bezorgen') return 'Meestal bezorgen wij binnen een week.';
     if (way === 'afhalen') return 'Meestal haalt u ze binnen een week af, op ons veld in Wekerom.';
     return 'Meestal binnen een week: bezorgd, of afgehaald in Wekerom.';
