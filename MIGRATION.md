@@ -278,7 +278,8 @@ Garantie, voorwaarden, privacy, annuleren (шаг 9):
 14. **Блок «Na uw bestelling» на странице оформления** (виден с 1024 px): когда в корзине только субстрат, вместо «Wij
     rooien uw planten…» — «Wij zetten uw zakken substraat voor u klaar.»; когда день выбран, а способ получения ещё нет,
     вместо «U haalt ze af…» — «Op de afgesproken dag: bezorgd, of afgehaald in Wekerom.» (`after` в
-    `content/pages/bestellen.ts`). Название шага «Rooien» при этом не менялось.
+    `content/pages/bestellen.ts`). Шаг «Rooien» для заказа только с субстратом называется «Klaarzetten»: мешки не
+    выкапывают.
 
 ### Проверит или даст владелец
 
@@ -514,7 +515,8 @@ Chromium.
 
 Тексты «Na uw bestelling» (21 декабря 2026): `lint`, `typecheck`, `check:tokens`, `npm test` (22/22), `npm run build` —
 чисто; сценарии заказа — 68/68, из них 7 новых: только субстрат, способ не выбран, доставка, самовывоз, растения с
-субстратом, с выбранным днём и без.
+субстратом, с выбранным днём и без. После замены заголовка «Rooien» на «Klaarzetten» для заказа только с субстратом все
+проверки повторены: чисто, сценарии заказа — 75/75 (добавлены заголовки шагов во всех 7 случаях).
 
 Превью на DigitalOcean (21 декабря 2026): первый деплой из `d87c847` прошёл, сборка на Node 24.24.0, 20/20 страниц. На
 живом адресе: `/`, `/assortiment`, `/assortiment/nova-zembla`, `/garantie` (со слэшем и без) и `/aangroeigarantie.pdf` —

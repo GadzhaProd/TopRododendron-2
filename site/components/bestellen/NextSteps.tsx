@@ -13,7 +13,7 @@ export function NextSteps({ way, chosenDay, onlySubstrate }: { way: Way; chosenD
           {copy.title}
         </h2>
         <ol className={s.path} role="list">
-          {copy.steps.map((title, i) => (
+          {copy.steps(onlySubstrate).map((title, i) => (
             <li key={title}>
               <h3 className="t-title">{title}</h3>
               <p>{texts[i]}</p>

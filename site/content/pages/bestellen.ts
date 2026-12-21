@@ -235,7 +235,7 @@ export const overview = {
 /** "Na uw bestelling.": three steps, worded for the choice */
 export const after = {
   title: 'Na uw bestelling.',
-  steps: ['Afspreken', 'Rooien', 'Ontvangen'],
+  steps: (onlySubstrate: boolean) => ['Afspreken', onlySubstrate ? 'Klaarzetten' : 'Rooien', 'Ontvangen'],
   call: 'Wij bellen u binnen één werkdag om de dag af te spreken.',
   dig: (pickup: boolean, onlySubstrate: boolean) => {
     if (onlySubstrate) return 'Wij zetten uw zakken substraat voor u klaar.';
