@@ -47,7 +47,7 @@ export function DetailsStep({
           {/* for pick-up there is no delivery address, so a business order asks for the invoice address */}
           {asksInvoiceAddress(form) ? (
             <div className={s.invoice} role="group" aria-label={copy.invoiceTitle}>
-              {delivered ? null : <p className={s.groupTitle}>{copy.invoiceTitle}</p>}
+              {delivered ? null : <h3 className={s.groupTitle}>{copy.invoiceTitle}</h3>}
               <AddressFields prefix="f-" field={field} />
             </div>
           ) : null}

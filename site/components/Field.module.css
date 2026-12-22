@@ -18,7 +18,7 @@
   width: 100%;
   height: 52px;
   padding: 13px 16px;
-  border: 1px solid var(--moss-a50);
+  border: 1px solid var(--edge);
   border-radius: var(--r-field);
   background: var(--white-a62);
   color: var(--ink);

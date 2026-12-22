@@ -17,4 +17,9 @@ export function nbsp(text: string): string {
   return text.replace(/ /g, '\u00a0');
 }
 
+/** "6731 DB Otterlo": the postcode stays on one line. */
+export function cityText(city: string): string {
+  return city.replace(/^(\d{4}) (?=[A-Za-z]{2}\b)/, '$1\u00a0');
+}
+
 export const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;

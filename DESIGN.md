@@ -242,7 +242,7 @@ A low-chroma garden palette on warm cream, with moss for structure and a single 
 
 ### Secondary
 - **Moss** (#3f4a37): structure. Focus rings on light ground, ticks, checked boxes, the edge of a chosen option, field
-  edges at 50 % and card hairlines at 12 %.
+  edges at 80 % (`--edge`) and card hairlines at 12 %.
 - **Leaf** (#8b9a7c): the muted green wash in icons and small accents.
 
 ### Tertiary
@@ -406,10 +406,14 @@ it is open, and on the phone the header slides out of view on the way down. Shap
   white (the price tiles of the assortment ledger take the flower's colour instead, Resolved 18). Checked: the chosen
   state with the tick at the right.
 - **Option card** (checkout delivery options, the payment list, the calendar box): white at 62 %, 16 px radius, moss
-  inset edge at 50 %. Checked: the chosen state with a 1.5 px moss edge.
-- **Text field**: 52 px high, 13px 16px padding, white at 62 %, 1 px moss edge at 50 %, 14 px radius, 16 px text,
+  inset edge at 80 % (`--edge`, also for its round mark, the tick box, the payment list and the calendar box). Checked:
+  the chosen state with a 1.5 px moss edge.
+- **Text field**: 52 px high, 13px 16px padding, white at 62 %, 1 px moss edge at 80 % (`--edge`), 14 px radius, 16 px text,
   everywhere (quote form, checkout, cancellation form). Focus: 2 px moss ring, offset 3 px. Error: Error colour text under
   the field.
+- **Checkout below 1024 px**: the summary bar and the step card share their edges, 6 px from the screen on the phone and
+  600 px wide in the middle from 600 px. Calendar and button fill the card's content width. The empty cart drawer has the
+  words of the empty checkout page on the left, no icon.
 
 ### Links
 Text links carry a 1 px underline 3 px below the text in the link's own colour at reduced strength: 35 % on light ground
@@ -482,7 +486,9 @@ Next.js port; the mockup is not changed. Each line says what the port uses and w
     cards on the phone 20 → 22). Photos and figures 20 px (the Plantgids figure 22 → 20).
 14. **Buttons.** Three sizes: regular 54 px with 32 px side padding, hero 56 px (only on the homepage photo), compact
     40 px with 16 px side padding (header). Every 52 px button becomes 54.
-15. **Text fields.** 52 px high, 13px 16px padding, white at .62, 1 px moss edge at .5, everywhere including annuleren.
+15. **Text fields.** 52 px high, 13px 16px padding, white at .62, 1 px moss edge at .8 (`--edge`), everywhere
+    including annuleren. The edge was .5 until 22 Dec (1.6–2.5:1); .8 gives at least 3:1 to the field and to the ground
+    behind it, sage cards included (WCAG 1.4.11). .75 is not enough on annuleren.
 16. **Chosen state.** One treatment: the sage → butter wash with a moss tick or edge, for tiles, payment and delivery
     options and the calendar day (replaces #dde5cf and the sage pill gradient on the calendar day). The calculator's
     gradient from the variety's colour is removed. Tile side padding 16 px.

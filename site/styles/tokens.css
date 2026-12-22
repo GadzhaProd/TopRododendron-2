@@ -59,7 +59,9 @@
   --moss-a12: rgba(63, 74, 55, 0.12);
   --moss-a28: rgba(63, 74, 55, 0.28);
   --moss-a40: rgba(63, 74, 55, 0.4);
-  --moss-a50: rgba(63, 74, 55, 0.5);
+  /* the edge of everything that is filled in or chosen (fields, option cards, the calendar, the boxes of a tick): 3:1 or
+     more to the field and to the ground behind it, the sage cards included (WCAG 1.4.11) */
+  --edge: rgba(63, 74, 55, 0.8);
   --wine-a05: rgba(123, 40, 67, 0.05);
   --wine-a50: rgba(123, 40, 67, 0.5);
   --white-a40: rgba(255, 255, 255, 0.4);

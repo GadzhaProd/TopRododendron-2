@@ -23,6 +23,7 @@ export type SummaryData = {
 
 export function Summary({ data, receipt = false, className, children }: { data: SummaryData; receipt?: boolean; className?: string; children?: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const noWay = !data.way;
   return (
     <aside className={className} aria-labelledby="h-sum">
       <div className={[s.card, receipt ? s.receipt : '', open ? s.open : ''].join(' ')}>
@@ -49,10 +50,14 @@ export function Summary({ data, receipt = false, className, children }: { data: 
                 className={s.toggle}
                 aria-expanded={open}
                 aria-controls="bs-body"
-                aria-label={copy.toggleLabel(open, euro(data.total))}
+                aria-label={copy.toggleLabel(open, euro(data.total), noWay)}
                 onClick={() => setOpen(o => !o)}
               >
-                <b className="t-subhead">{euro(data.total)}</b>
+                <span className={s.sum}>
+                  <b className="t-subhead">{euro(data.total)}</b>
+                  {/* the space keeps the visible words the same as the button's name */}
+                  {noWay ? <small> {copy.noDelivery}</small> : null}
+                </span>
                 <ChevronDownIcon size={18} />
               </button>
             </>

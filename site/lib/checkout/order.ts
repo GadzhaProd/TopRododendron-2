@@ -42,7 +42,8 @@ export function foldLines(lines: OrderLine[]) {
 export const orderNumber = (random: () => number = Math.random) => `TR-${10000 + Math.floor(random() * 90000)}`;
 
 type Address = { street: string; city: string };
-const address = (f: CheckoutForm, pre: '' | 'f-'): Address => ({
+type Business = { company: string; kvk: string; btw: string; invoice: Address | null };
+export const addressOf = (f: CheckoutForm, pre: '' | 'f-'): Address => ({
   street: [f[`${pre}straat`], f[`${pre}huisnr`], f[`${pre}toev`]].map(v => v.trim()).filter(Boolean).join(' '),
   city: [f[`${pre}postcode`], f[`${pre}plaats`]].map(v => v.trim()).filter(Boolean).join(' '),
 });
@@ -64,8 +65,19 @@ export type Order = {
   /** delivery only */
   to: Address | null;
   /** a business order: the company, its numbers and the invoice address (null = the delivery address) */
-  business: { company: string; kvk: string; btw: string; invoice: Address | null } | null;
+  business: Business | null;
 };
+
+/** the invoice of a business order, null for a private one */
+export const businessOf = (f: CheckoutForm): Business | null =>
+  f.zakelijk
+    ? {
+        company: f.bedrijf.trim(),
+        kvk: f.kvk.trim(),
+        btw: f.btw.trim().toUpperCase(),
+        invoice: asksInvoiceAddress(f) ? addressOf(f, 'f-') : null,
+      }
+    : null;
 
 export function buildOrder(f: CheckoutForm, lines: OrderLine[], deliveryPrice: number, nr: string): Order {
   const way = f.way === 'bezorgen' ? 'bezorgen' : 'afhalen';
@@ -81,15 +93,8 @@ export function buildOrder(f: CheckoutForm, lines: OrderLine[], deliveryPrice: n
     plants: lines.reduce((n, l) => n + (l.bag ? 0 : l.qty), 0),
     bags: lines.reduce((n, l) => n + (l.bag ? l.qty : 0), 0),
     ...totals(lines, way, deliveryPrice),
-    to: way === 'bezorgen' ? address(f, '') : null,
-    business: f.zakelijk
-      ? {
-          company: f.bedrijf.trim(),
-          kvk: f.kvk.trim(),
-          btw: f.btw.trim().toUpperCase(),
-          invoice: asksInvoiceAddress(f) ? address(f, 'f-') : null,
-        }
-      : null,
+    to: way === 'bezorgen' ? addressOf(f, '') : null,
+    business: businessOf(f),
   };
 }
 
@@ -105,9 +110,9 @@ const isLine = (v: unknown): v is OrderLine => {
   const l = v as OrderLine;
   return isCount(l.qty) && l.qty > 0 && isText(l.name) && isText(l.size) && isAmount(l.amount) && (l.bag === undefined || l.bag === true);
 };
-const isBusiness = (v: unknown): v is NonNullable<Order['business']> => {
+const isBusiness = (v: unknown): v is Business => {
   if (!v || typeof v !== 'object') return false;
-  const b = v as NonNullable<Order['business']>;
+  const b = v as Business;
   return isText(b.company) && isText(b.kvk) && isText(b.btw) && (b.invoice === null || isAddress(b.invoice));
 };
 

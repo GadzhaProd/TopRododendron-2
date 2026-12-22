@@ -23,7 +23,13 @@
 .done p + p {
   margin-top: 8px;
 }
-.done b {
+/* the order number: for a transfer, a question or a cancellation */
+.nr {
+  font-weight: var(--w-strong);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.email {
   overflow-wrap: anywhere;
 }
 .receipt {
@@ -66,6 +72,10 @@
 }
 .cards .day {
   margin-top: 4px;
+  color: var(--ink-2);
+}
+.cards .hours {
+  margin-top: 8px;
 }
 .cards .noteText {
   white-space: pre-line;
@@ -130,6 +140,13 @@
   }
 }
 @media (min-width: 1024px) {
+  /* the title runs over both columns: air under it, then the words and the receipt start on one line */
+  .flow {
+    margin-top: clamp(32px, 2.6vw, 38px);
+  }
+  .done p:first-child {
+    margin-top: 0;
+  }
   .columns {
     grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
     grid-template-rows: auto 1fr;

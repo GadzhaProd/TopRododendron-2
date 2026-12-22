@@ -10,7 +10,7 @@ import { substrate } from '@/content/varieties';
 import { BAGS, cart, cartDrawer, lineKey, MAX_QTY, useCart, useCartDrawer } from '@/lib/cart';
 import { euro, sizeText } from '@/lib/format';
 import { Button } from './Button';
-import { CartIcon, CloseIcon, TrashIcon } from './icons';
+import { CloseIcon, TrashIcon } from './icons';
 import { QtyStepper } from './QtyStepper';
 import s from './CartDrawer.module.css';
 
@@ -216,10 +216,7 @@ export function CartDrawer() {
         )}
         {c.empty ? (
           <div className={s.empty}>
-            <span className={s.emptyIcon}>
-              <CartIcon size={28} strokeWidth={1.5} />
-            </span>
-            <p className={s.emptyTitle}>{cartCopy.emptyTitle}</p>
+            <p className={s.emptyTitle}>{cartCopy.emptyTitle}.</p>
             <p>{cartCopy.emptyText}</p>
             <Button href={cartCopy.emptyCta.href} onClick={() => cartDrawer.close()}>
               {cartCopy.emptyCta.label}

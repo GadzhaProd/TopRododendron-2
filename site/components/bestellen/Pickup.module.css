@@ -1,0 +1,18 @@
+/* a 44 px target that takes little more than its line */
+.route {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap);
+  margin-block: -4px -8px;
+  font-weight: var(--w-strong);
+  color: var(--ink);
+  text-decoration: none;
+}
+.route span {
+  text-decoration: underline 1px var(--ink-a35);
+  text-underline-offset: 3px;
+}
+.route:hover span {
+  text-decoration-color: currentColor;
+}

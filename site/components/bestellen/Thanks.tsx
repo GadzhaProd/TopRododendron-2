@@ -5,10 +5,12 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
-import { after, head, thanks as copy } from '@/content/pages/bestellen';
+import { after, head, thanks as copy, way } from '@/content/pages/bestellen';
 import { parseOrder, type Order } from '@/lib/checkout/order';
+import { cityText, euro, nbsp } from '@/lib/format';
 import { ArrowRightIcon } from '../icons';
 import { Head } from './Head';
+import { Hours, RouteLink } from './Pickup';
 import { ORDER_KEY, readTab, useHydrated } from './storage';
 import { Summary } from './Summary';
 import s from './Thanks.module.css';
@@ -35,8 +37,9 @@ function Receipt({ order }: { order: Order }) {
   const delivered = order.way === 'bezorgen';
   const { cards, question, guide, home } = copy;
   const b = order.business;
-  const numbers = b ? [b.kvk ? cards.kvk(b.kvk) : '', b.btw ? cards.btw(b.btw) : ''].filter(Boolean).join(' · ') : '';
   const method = cards.method(order.pay);
+  // never broken over two lines; not a different hyphen, so it can be copied into a transfer
+  const nr = <b className={s.nr}>{order.nr}</b>;
   return (
     <div className={page.page}>
       <Head title={head.doneTitle} />
@@ -44,8 +47,10 @@ function Receipt({ order }: { order: Order }) {
         <div className={['frame', s.columns].join(' ')}>
           <div className={s.done} role="status">
             <p className="t-lead">
-              {copy.number(order.nr)}
-              <b>{order.email}</b>.
+              {copy.number.before}
+              {nr}
+              {copy.number.after}
+              <span className={s.email}>{order.email}</span>.
             </p>
             <p className="t-lead">{after.call}</p>
           </div>
@@ -61,23 +66,42 @@ function Receipt({ order }: { order: Order }) {
                 {order.to ? (
                   <>
                     <p>{order.to.street}</p>
-                    <p>{order.to.city}</p>
+                    <p>{cityText(order.to.city)}</p>
                   </>
-                ) : null}
-                <p className={s.day}>{cards.day(dayWords(order.day))}</p>
+                ) : (
+                  <RouteLink />
+                )}
+                <p className={s.day}>{cards.day(nbsp(dayWords(order.day)))}</p>
+                {order.to ? null : (
+                  <>
+                    <p className={s.hours}>{way.pickup.hoursLabel}</p>
+                    <p>
+                      <Hours />
+                    </p>
+                  </>
+                )}
               </div>
               <div>
                 <h3>{cards.paymentTitle}</h3>
                 {method ? <p className={s.strong}>{method}</p> : null}
-                <p>{cards.paid(order.pay, order.total, order.nr, delivered)}</p>
+                {order.pay === 'transfer' ? (
+                  <p>
+                    {cards.transfer.before(euro(order.total))}
+                    {nr}
+                    {cards.transfer.after}
+                  </p>
+                ) : (
+                  <p>{cards.paid(order.pay, delivered)}</p>
+                )}
               </div>
               {b ? (
                 <div>
                   <h3>{cards.invoiceTitle}</h3>
                   <p className={s.strong}>{b.company}</p>
-                  {numbers ? <p>{numbers}</p> : null}
+                  {b.kvk ? <p>{cards.kvk(b.kvk)}</p> : null}
+                  {b.btw ? <p>{cards.btw(b.btw)}</p> : null}
                   <p>{b.invoice ? b.invoice.street : cards.sameAddress}</p>
-                  {b.invoice ? <p>{b.invoice.city}</p> : null}
+                  {b.invoice ? <p>{cityText(b.invoice.city)}</p> : null}
                 </div>
               ) : null}
               {order.note ? (
@@ -112,7 +136,7 @@ function Receipt({ order }: { order: Order }) {
               unoptimized
             />
             <p className={['t-lead', s.guide].join(' ')}>
-              {guide.before}
+              {order.plants ? guide.before : guide.beforeSubstrate}
               <Link href={guide.link.href}>{guide.link.text}</Link>
               {guide.end}
             </p>

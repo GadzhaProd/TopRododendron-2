@@ -3,8 +3,8 @@
 // content/varieties.ts; phone, field address and routes: content/site.ts.
 
 import type { FieldKey, PayMethod, ProblemCode } from '@/lib/checkout/form';
-import { euro, nbsp } from '@/lib/format';
-import { cartCopy, delivery, transferDetails } from '../shop';
+import { nbsp } from '@/lib/format';
+import { btw, cartCopy, delivery, transferDetails } from '../shop';
 import { addresses, nursery, phone, routes } from '../site';
 import { formId } from './groothandel';
 
@@ -28,7 +28,7 @@ export const head = {
   crumb: 'Bestellen',
   title: 'Bestellen.',
   emptyTitle: cartCopy.emptyTitle + '.',
-  emptyText: 'Kies een soort en een maat. U\u00a0bestelt vanaf 1\u00a0plant.',
+  emptyText: cartCopy.emptyText,
   emptyCta: cartCopy.emptyCta,
   doneTitle: 'Dank u. Uw bestelling is ontvangen.',
   noOrderTitle: 'Er is geen bestelling gevonden.',
@@ -39,9 +39,12 @@ export const head = {
 export const summary = {
   title: 'Uw bestelling.',
   edit: 'Wijzig',
-  toggleLabel: (open: boolean, total: string) => `Uw bestelling ${open ? 'verbergen' : 'tonen'}, totaal ${total}`,
+  toggleLabel: (open: boolean, total: string, noWay: boolean) => `Uw bestelling ${open ? 'verbergen' : 'tonen'}, totaal ${total}${noWay ? ` ${btw.exclDelivery}` : ''}`,
   youOrder: 'U bestelt',
-  count: (plants: number, bags: number) => [plants ? cartCopy.plants(plants) : '', bags ? cartCopy.bags(bags) : ''].filter(Boolean).join(', '),
+  /** one line beside the total on the narrowest phone: with plants in the order "4 zakken" says enough */
+  count: (plants: number, bags: number) => (plants && bags ? `${cartCopy.plants(plants)}, ${cartCopy.bagsShort(bags)}` : plants ? cartCopy.plants(plants) : cartCopy.bags(bags)),
+  /** under the total of the phone's bar, until delivery or pick-up is chosen */
+  noDelivery: btw.exclDelivery,
   plants: 'Planten',
   plantsAndSubstrate: 'Planten en substraat',
   substrate: 'Substraat',
@@ -96,8 +99,9 @@ export const way = {
     whereLabel: 'Waar',
     where: addresses.field.display,
     route: { text: 'Route', href: addresses.field.href },
-    hoursLabel: 'Afhaaltijden',
-    hours: ['ma–vr 08:00–17:00, za 09:00–13:00', 'op de afgesproken dag'],
+    hoursLabel: 'Afhaaltijden op de afgesproken dag',
+    /** a line may only break between these */
+    hours: ['ma–vr 08:00–17:00', 'za 09:00–13:00'],
   },
 } as const;
 
@@ -192,16 +196,19 @@ export const payment = {
       label: 'Per overschrijving',
       sub: '',
       line: 'U\u00a0krijgt onze rekeninggegevens in de bevestiging. Wij rooien zodra uw betaling binnen is.',
+      /** bags are not dug */
+      lineSubstrate: 'U\u00a0krijgt onze rekeninggegevens in de bevestiging. Wij zetten uw zakken klaar zodra uw betaling binnen is.',
       icon: null,
     },
     {
       id: 'onReceipt',
       label: 'Bij ontvangst',
+      // the words beside the name and the sentence above the button say it
       sub: 'contant of betaalverzoek',
-      line: 'U\u00a0betaalt contant of met een betaalverzoek, bij bezorgen of afhalen.',
+      line: '',
       icon: null,
     },
-  ] satisfies { id: PayMethod; label: string; sub: string; line: string; icon: { src: string; width: number; height: number } | null }[],
+  ] as { id: PayMethod; label: string; sub: string; line: string; lineSubstrate?: string; icon: { src: string; width: number; height: number } | null }[],
   /** above the button: when and how the customer pays, once delivery or pick-up is chosen */
   sentence: (pay: PayMethod, total: string, delivered: boolean) =>
     pay === 'ideal'
@@ -213,12 +220,14 @@ export const payment = {
 
 export const overview = {
   title: 'Overzicht.',
-  rows: { delivery: delivery.label, pickup: delivery.pickupLabel, day: 'Voorkeur', details: 'Gegevens' },
+  rows: { delivery: delivery.label, pickup: delivery.pickupLabel, day: 'Voorkeur', details: 'Gegevens', invoice: 'Factuur', note: details.labels.opmerking },
   fieldAddress: 'Op ons veld in Wekerom',
   edit: 'Wijzig',
   editWay: 'Wijzig: bezorgen of afhalen',
   editDay: 'Wijzig: voorkeur',
   editDetails: 'Wijzig: uw gegevens',
+  editInvoice: 'Wijzig: factuur',
+  editNote: 'Wijzig: opmerking',
   editPayment: 'Wijzig: betalen',
   legal: {
     before: 'Met uw bestelling gaat u akkoord met onze ',
@@ -251,7 +260,8 @@ export const after = {
 } as const;
 
 export const thanks = {
-  number: (nr: string) => `Bestelnummer ${nr}. U\u00a0krijgt een bevestiging op `,
+  /** the number stands between them */
+  number: { before: 'Bestelnummer ', after: '. U\u00a0krijgt een bevestiging op ' },
   cards: {
     deliveryTitle: 'Bezorgadres',
     pickupTitle: delivery.pickupLabel,
@@ -264,12 +274,10 @@ export const thanks = {
     btw: (n: string) => `btw ${n}`,
     sameAddress: 'Factuuradres gelijk aan het bezorgadres',
     method: (pay: PayMethod) => (pay === 'transfer' ? 'Per overschrijving' : ''),
-    paid: (pay: PayMethod, total: number, nr: string, delivered: boolean) =>
-      pay === 'ideal'
-        ? 'Betaald met iDEAL.'
-        : pay === 'transfer'
-          ? `Maak ${euro(total)} binnen 7 dagen over, onder vermelding van ${nr}. ${transferDetails}`
-          : `U betaalt${delivered ? ' bij bezorging' : ' bij het afhalen'}, contant of met een betaalverzoek.`,
+    /** the order number stands between them */
+    transfer: { before: (total: string) => `Maak ${total} binnen 7\u00a0dagen over, onder vermelding van `, after: `. ${transferDetails}` },
+    paid: (pay: Exclude<PayMethod, 'transfer'>, delivered: boolean) =>
+      pay === 'ideal' ? 'Betaald met iDEAL.' : `U betaalt${delivered ? ' bij bezorging' : ' bij het afhalen'}, contant of met een betaalverzoek.`,
   },
   question: {
     before: 'Een vraag over uw bestelling? Bel ',
@@ -282,6 +290,8 @@ export const thanks = {
   },
   guide: {
     before: 'Zo plant en verzorgt u uw rhododendrons: ',
+    /** an order of substrate only; the steps under "Planten" say how */
+    beforeSubstrate: 'Zo gebruikt u uw substraat: ',
     link: { text: 'lees de plantgids', href: `${routes.plantgids}#planten` },
     end: '.',
   },

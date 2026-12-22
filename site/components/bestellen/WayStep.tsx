@@ -5,9 +5,9 @@ import { way as copy } from '@/content/pages/bestellen';
 import type { Way } from '@/lib/checkout/form';
 import { isIslandPostcode } from '@/lib/checkout/postcode';
 import { OptionCard } from '../Choice';
-import { ArrowRightIcon } from '../icons';
 import { AddressFields } from './AddressFields';
 import type { Field } from './fields';
+import { Hours, RouteLink } from './Pickup';
 import s from './Steps.module.css';
 
 export function WayStep({
@@ -75,30 +75,27 @@ export function WayStep({
       ) : null}
       {way === 'afhalen' ? (
         <div className={[s.wayBlock, s.pickup].join(' ')}>
-          <Image
-            src={pickup.photo.src}
-            alt={pickup.photo.alt}
-            width={pickup.photo.width}
-            height={pickup.photo.height}
-            sizes="(min-width: 1024px) 300px, (min-width: 600px) 45vw, 100vw"
-          />
+          <div className={s.photo}>
+            <Image
+              src={pickup.photo.src}
+              alt={pickup.photo.alt}
+              width={pickup.photo.width}
+              height={pickup.photo.height}
+              sizes="(min-width: 600px) 340px, 160px"
+            />
+          </div>
           <dl>
             <div>
               <dt>{pickup.whereLabel}</dt>
               <dd>
-                <span>{pickup.where}</span>
-                <a className={s.route} href={pickup.route.href} target="_blank" rel="noopener noreferrer">
-                  <span>{pickup.route.text}</span>
-                  <ArrowRightIcon />
-                </a>
+                <p>{pickup.where}</p>
+                <RouteLink />
               </dd>
             </div>
             <div>
               <dt>{pickup.hoursLabel}</dt>
               <dd>
-                {pickup.hours.map(line => (
-                  <span key={line}>{line}</span>
-                ))}
+                <Hours />
               </dd>
             </div>
           </dl>

@@ -29,11 +29,12 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+/* the air between the name and its size belongs to the name: a size on the next line starts under it */
 .lines b {
+  margin-right: 4px;
   font-weight: var(--w-strong);
 }
 .size {
-  margin-left: 4px;
   font-size: var(--t-small);
   color: var(--ink-2);
   white-space: nowrap;

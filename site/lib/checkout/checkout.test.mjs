@@ -17,6 +17,7 @@ const { easter, isHoliday, isOpenDay, isSaturday, calendarWindow, calendarMonths
 const { isPostcode, formatPostcode, isIslandPostcode, splitHouseNumber, splitStreet } = await import('./postcode.ts');
 const form = await import('./form.ts');
 const order = await import('./order.ts');
+const { cityText } = await import('../format.ts');
 
 const day = (y, m, d) => new Date(y, m - 1, d, 12);
 const iso = (y, m, d) => isoDay(day(y, m, d));
@@ -342,6 +343,24 @@ test('order number and snapshot', () => {
   assert.equal(pick.delivery, 0);
   assert.equal(pick.business, null);
   assert.deepEqual(order.parseOrder(JSON.stringify(o)), o);
+});
+
+test('the invoice of a business order, the same in the overview and in the snapshot', () => {
+  assert.equal(order.businessOf(filled()), null);
+  assert.equal(order.businessOf(filled({ bedrijf: 'Tuin BV', kvk: '12345678' })), null, 'the tick decides, not what is left in the fields');
+  const same = filled({ zakelijk: true, bedrijf: ' Tuin BV ', kvk: ' 12345678 ', btw: 'nl123456789b01' });
+  assert.deepEqual(order.businessOf(same), { company: 'Tuin BV', kvk: '12345678', btw: 'NL123456789B01', invoice: null });
+  const invoice = { 'f-postcode': '1234 AB', 'f-huisnr': '1', 'f-toev': 'b', 'f-straat': 'Laan', 'f-plaats': 'Ede' };
+  assert.equal(order.businessOf({ ...same, ...invoice }).invoice, null, 'delivery without the tick: the delivery address');
+  assert.deepEqual(order.businessOf({ ...same, ...invoice, factuuradres: true }).invoice, { street: 'Laan 1 b', city: '1234 AB Ede' });
+  assert.deepEqual(order.businessOf({ ...same, ...invoice, way: 'afhalen' }).invoice, { street: 'Laan 1 b', city: '1234 AB Ede' }, 'pick-up has no other address');
+});
+
+test('a postcode does not break', () => {
+  assert.equal(cityText('6731 DB Otterlo'), '6731\u00a0DB Otterlo');
+  assert.equal(cityText('3511 LX Den Haag'), '3511\u00a0LX Den Haag');
+  assert.equal(cityText('Otterlo'), 'Otterlo');
+  assert.equal(cityText(''), '');
 });
 
 test('parseOrder refuses what is not an order', () => {

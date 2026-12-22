@@ -85,35 +85,26 @@
   background: var(--ink-a06);
 }
 
-/* ---- empty ---- */
+/* ---- empty: the words of the empty /bestellen page, where the lines would begin ---- */
 .empty {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 32px clamp(24px, 4vw, 40px);
+  padding: 64px clamp(20px, 3vw, 32px) 32px;
 }
-.emptyIcon {
-  display: grid;
-  place-items: center;
-  width: 72px;
-  height: 72px;
-  margin-bottom: 20px;
-  border-radius: var(--r-pill);
-  background: var(--sage-mist);
-  color: var(--moss);
+/* under "Verwijderd. Zet terug" (57 px) the words stand where they stay when it goes */
+.filled + .empty {
+  padding-top: 7px;
 }
 .emptyTitle {
-  margin-bottom: 8px;
-  font-size: var(--t-lead);
-  font-weight: var(--w-strong);
-  line-height: 1.35;
+  margin-bottom: 10px;
+  font-family: var(--font-serif);
+  font-size: var(--t-subhead);
+  font-weight: var(--w-serif);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--tr-h2);
   color: var(--ink);
+  text-wrap: balance;
 }
 .empty p:not(.emptyTitle) {
-  margin-bottom: 24px;
+  margin-bottom: 26px;
   color: var(--ink-2);
 }
 

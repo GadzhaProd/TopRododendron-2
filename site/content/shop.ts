@@ -17,6 +17,7 @@ export const btw = {
   plantsRate: 0.09,
   /** the small words beside a total */
   inclExcl: 'incl. btw, excl. bezorging',
+  exclDelivery: 'excl. bezorging',
   incl: 'incl. btw',
 } as const;
 
@@ -31,7 +32,8 @@ export const guarantee = {
  * A transfer: the site shows no account number. The payment details go out by e-mail with the order (decided 21 Dec
  * 2026); the real IBAN comes with the shop's e-mails (MIGRATION.md, "Обязательно до запуска").
  */
-export const transferDetails = 'De betaalgegevens ontvangt u per e-mail.';
+// the word joiner keeps "e-mail" on one line
+export const transferDetails = 'De betaalgegevens ontvangt u per e-\u2060mail.';
 
 export const payment = {
   methods: [
@@ -45,7 +47,8 @@ export const cartCopy = {
   title: 'Winkelwagen',
   empty: 'leeg',
   emptyTitle: 'Uw winkelwagen is nog leeg',
-  emptyText: 'Kies een soort en een maat. U bestelt vanaf 1 plant.',
+  // the second sentence never breaks: "1 plant." does not stand alone on a line
+  emptyText: 'Kies een soort en een maat. U\u00a0bestelt\u00a0vanaf\u00a01\u00a0plant.',
   emptyCta: { label: 'Bekijk de planten', href: routes.assortiment },
   listLabel: 'In uw winkelwagen',
   total: 'Totaal',
@@ -70,6 +73,7 @@ export const cartCopy = {
   more: (unit: string) => `Eén ${unit} meer`,
   plants: (n: number) => `${n} ${n === 1 ? 'plant' : 'planten'}`,
   bags: (n: number) => `${n} ${n === 1 ? 'zak substraat' : 'zakken substraat'}`,
+  bagsShort: (n: number) => `${n} ${n === 1 ? 'zak' : 'zakken'}`,
   perPlant: 'per plant',
 } as const;
 

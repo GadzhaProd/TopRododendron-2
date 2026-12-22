@@ -3,10 +3,11 @@
 // terms and the one button. From 1024 px it reads as the end of the payment section (the card beside it is the receipt).
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { calendar, overview as copy, payment, summary } from '@/content/pages/bestellen';
+import { calendar, overview as copy, payment, summary, thanks } from '@/content/pages/bestellen';
 import { cartDrawer } from '@/lib/cart';
 import type { CheckoutForm } from '@/lib/checkout/form';
-import { euro } from '@/lib/format';
+import { addressOf, businessOf } from '@/lib/checkout/order';
+import { cityText, euro } from '@/lib/format';
 import { Button } from '../Button';
 import { Lines, Terms, Totals } from './Receipt';
 import type { SummaryData } from './Summary';
@@ -27,28 +28,44 @@ export function OverviewStep({
   busy: boolean;
 }) {
   const delivered = form.way === 'bezorgen';
-  const join = (parts: string[], sep = ' ') => parts.map(p => p.trim()).filter(Boolean).join(sep);
-  const address = `${join([form.straat, form.huisnr, form.toev])}, ${join([form.postcode, form.plaats])}`;
+  const address = (pre: '' | 'f-') => {
+    const { street, city } = addressOf(form, pre);
+    return [street, cityText(city)];
+  };
+  const b = businessOf(form);
+  const { kvk, btw } = thanks.cards;
   const edit = (step: number, label: string): ReactNode => (
     <button type="button" className={s.edit} aria-label={label} onClick={() => onEdit(step)}>
       {copy.edit}
     </button>
   );
-  const row = (term: string, value: string, step: number, label: string) => (
-    <div>
-      <dt>{term}</dt>
-      <dd>
-        <span>{value}</span>
-        {edit(step, label)}
-      </dd>
-    </div>
-  );
+  /** each part on its own line, so it can be checked at a glance; nothing for what was not filled in */
+  const row = (term: string, parts: string[], step: number, label: string) => {
+    const lines = parts.map(p => p.trim()).filter(Boolean);
+    return lines.length ? (
+      <div>
+        <dt>{term}</dt>
+        <dd>
+          <span>
+            {lines.map((line, i) => (
+              <span key={i} className={s.line}>
+                {line}
+              </span>
+            ))}
+          </span>
+          {edit(step, label)}
+        </dd>
+      </div>
+    ) : null;
+  };
   return (
     <div className={s.end}>
       <dl className={s.readback}>
-        {row(delivered ? copy.rows.delivery : copy.rows.pickup, delivered ? address : copy.fieldAddress, 1, copy.editWay)}
-        {row(copy.rows.day, form.day ? dayWords(form.day) : calendar.asSoon, 2, copy.editDay)}
-        {row(copy.rows.details, join([form.zakelijk ? form.bedrijf : '', form.naam, form.email, form.tel], ' · '), 3, copy.editDetails)}
+        {row(delivered ? copy.rows.delivery : copy.rows.pickup, delivered ? address('') : [copy.fieldAddress], 1, copy.editWay)}
+        {row(copy.rows.day, [form.day ? dayWords(form.day) : calendar.asSoon], 2, copy.editDay)}
+        {row(copy.rows.details, [form.naam, form.email, form.tel], 3, copy.editDetails)}
+        {b ? row(copy.rows.invoice, [b.company, b.kvk && kvk(b.kvk), b.btw && btw(b.btw), ...(b.invoice ? address('f-') : [])], 3, copy.editInvoice) : null}
+        {row(copy.rows.note, [form.opmerking], 3, copy.editNote)}
       </dl>
       <div className={s.receipt}>
         <div className={s.receiptHead}>
