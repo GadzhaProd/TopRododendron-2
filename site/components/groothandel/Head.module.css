@@ -47,26 +47,30 @@
     width: auto;
   }
 }
-/* from 861 the line and the button stand on the first screen, also on a low laptop: the photo takes 44 to 48 % of the
-   screen's height and the air around it gives way as the screen gets lower. The photo's width sets the bounds: never
-   higher than half of it (43 % from 1100), never lower than 26 %, where the crop would reach the name on the cab. */
+/* from 861 the line and the button stand on the first screen, also on a low laptop, and the lorry is always whole: cab,
+   trailer, wheels and the road under them (Technical decisions 9). In the picture (1376 × 768) it stands from 135 to 674, so
+   the flattest frame that holds it is 7 : 3 with the crop at 67 %: 15 px of sky above the horns, 35 px of road under the
+   front wheel. The height is what the screen leaves; where that is less than the full width asks for, the frame gets
+   narrower, never flatter. */
 @media (min-width: 861px) {
   .head {
     --air: clamp(14px, 3.2svh - 9px, 24px);
-    --photo-w: calc(min(100vw, var(--frame)) - 2 * var(--gutter));
-    --photo-max: 0.5;
+    --lead-h: 54px; /* two lines */
+    /* all that stands above and under the photo: breadcrumb 38, title, line, button 54, and 30 px to spare */
+    --rest: calc(var(--page-top) + 122px + 2.04 * var(--t-display) + var(--lead-h) + 3 * var(--air));
+    --room: calc(100svh - var(--rest));
+    --column: calc(min(100vw, var(--frame)) - 2 * var(--gutter));
+    --photo-w: clamp(var(--column) * 0.55, var(--room) * 7 / 3, var(--column));
+    --photo-max: 0.5; /* a high tablet: more trees and sky */
   }
   .photo {
     aspect-ratio: auto;
-    height: clamp(
-      var(--photo-w) * 0.26,
-      clamp(44svh, 100svh - 430px, 48svh),
-      var(--photo-w) * var(--photo-max)
-    );
+    width: var(--photo-w);
+    height: clamp(var(--photo-w) * 3 / 7, var(--room), var(--photo-w) * var(--photo-max));
     margin-top: var(--air);
   }
   .photo img {
-    object-position: 50% 50%;
+    object-position: 50% 67%;
   }
   .lead,
   .cta {
@@ -76,7 +80,8 @@
 @media (min-width: 1100px) {
   .head {
     --air: clamp(14px, 3.2svh - 9px, 20px);
-    --photo-max: 0.43;
+    --lead-h: 28px;
+    --photo-max: 3 / 7;
   }
   .lead {
     max-width: none;

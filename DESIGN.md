@@ -655,10 +655,16 @@ AA; only visible changes to approved blocks, copy, prices, terms and photos go t
    stands on its own line at Display, as before. The mockup's own rule (`(100vw − 2 × gutter) / 13.1`, two lines, 26.7 px
    at 390) was not taken: it would set the H1 below the page's 30 px H2s on every phone; this rule keeps it level with them
    from 390 px.
-9. **Groothandel first screen (22 Dec).** From 861 px the lorry photo takes 44–48 % of the screen height, at most half of its
-   own width (43 % from 1100 px) and at least 26 %; the air around it shrinks on low screens. "Vraag een offerte aan" is
-   on the first screen from 1280 × 720. Replaces the minimum of 37 % of the width (28 Nov); on low laptops the lamps on the
-   roof and the lower half of the front wheels fall outside the photo.
+9. **Groothandel first screen (22 Dec; the lorry whole, owner, 23 Dec).** Two rules: "Vraag een offerte aan" is on the first
+   screen, and the lorry is never cut. Cab, trailer, every wheel and a strip of road under them show at every width; only sky
+   and treetops may go. In the picture (`gh-truck.webp`, 1376 × 768) it stands from 135 to 674, so the flattest frame that
+   holds it is 7 : 3, with `object-position: 50% 67%`: 14 px of sky over the horns, 36 px of road under the front wheel.
+   From 861 px the photo is as high as the screen leaves after the title, the line, the button and 30 px to spare
+   (`100svh − --rest`). Where that is less than the full column needs, the frame gets narrower, never flatter, on the left
+   edge of the title and the text: 832 px of 942 at 1024 × 768, 817 of 1257 at 1366 × 768, 1055 of 1325 at 1440 × 900, the full
+   1286 at 1920 × 1080; never under 55 % of the column. A high tablet gets up to 2 : 1. Below 861 px it stays 16 : 9, the whole
+   picture. Replaces "44–48 % of the screen height at the full width" (22 Dec), which cut the wheels and the roof. A new
+   picture needs these numbers measured again; one of about 3.7 : 1 would fill the column on a low laptop too.
 10. **Cancellation steps (22 Dec).** "Zo werkt het." stands in two columns, read down, where its box is at least 540 px
     wide (600 to 1099 px); one column on the phone and from 1100 px, beside the form.
 11. **Tablet headings (22 Dec).** On a tablet the Display H1 was only 1.18 times the H2 (35 to 30 px at 768). Between 500 and
