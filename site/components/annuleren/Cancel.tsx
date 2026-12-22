@@ -10,6 +10,7 @@ import { Button } from '../Button';
 import { Card } from '../Card';
 import { OptionCard } from '../Choice';
 import { TextArea, TextField } from '../Field';
+import { nbsp } from '@/lib/format';
 import s from './Cancel.module.css';
 
 type Step = 1 | 2 | 3;
@@ -19,10 +20,12 @@ type Values = { nr: string; email: string; wat: string; when: string };
 
 const mailOk = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
 
-/** the moment of confirming: "zaterdag 20 december 2026 om 14:05" */
+/** the moment of confirming: "zaterdag 20 december 2026 om 14:05", the date and the time each on one line */
 function moment(d: Date) {
-  const day = d.toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-  return `${day} om ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  const weekday = d.toLocaleDateString('nl-NL', { weekday: 'long' });
+  const date = d.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
+  const time = `om ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  return `${weekday} ${nbsp(date)} ${nbsp(time)}`;
 }
 
 /** a text with {nr} {email} {wat} {when} in it; bold: the values stand out (the "Ontvangen." line) */
@@ -147,7 +150,6 @@ export function Cancel({ className }: { className?: string }) {
                 name="wat"
                 value={option.value}
                 title={option.label}
-                mark={false}
                 className={s.tile}
                 checked={what === option.value}
                 onChange={() => setWhat(option.value)}

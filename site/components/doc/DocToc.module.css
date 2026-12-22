@@ -58,6 +58,10 @@
 .list li {
   counter-increment: toc;
 }
+/* the appendix is not one of the numbered articles; its title stands in line with theirs */
+.list .extra {
+  counter-increment: none;
+}
 .link {
   display: flex;
   align-items: baseline;
@@ -79,6 +83,9 @@
   font-weight: var(--w-strong);
   font-variant-numeric: tabular-nums;
   color: var(--moss);
+}
+.extra .link::before {
+  content: '';
 }
 
 .beside {
@@ -121,5 +128,11 @@
     background: var(--paper);
     box-shadow: var(--hairline);
     color: var(--ink);
+  }
+}
+/* a low laptop window: the whole list still fits beside the text, the appendix too */
+@media (min-width: 1100px) and (max-height: 760px) {
+  .beside .link {
+    padding-block: 4px;
   }
 }

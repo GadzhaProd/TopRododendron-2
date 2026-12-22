@@ -73,10 +73,18 @@
   font-weight: var(--w-strong);
   color: var(--ink);
 }
+/* as much air above the button as below it, the foot of the last line of text counted in */
 .pdf {
-  margin-top: 16px;
+  margin-top: 32px;
 }
 
+/* between the phone and the desktop: at the left edge of the title, as on the desktop */
+@media (min-width: 600px) {
+  .lab {
+    margin-left: 0;
+    transform: translateX(-2px) rotate(-1.5deg);
+  }
+}
 @media (min-width: 861px) {
   .lab {
     grid-column: 1;
@@ -96,7 +104,7 @@
     font-size: var(--t-small);
   }
   .pdf {
-    margin-top: 8px;
+    margin-top: 26px;
   }
   /* the label is 256 px wide here: the pill keeps its label on one line */
   .pdfButton {
@@ -120,6 +128,9 @@
   }
   .tag {
     padding: 56px 20px 28px;
+  }
+  .pdf {
+    margin-top: 24px;
   }
   .name {
     margin-top: 6px;

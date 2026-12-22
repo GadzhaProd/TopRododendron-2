@@ -41,7 +41,7 @@ export const label = {
     { strong: '3 maanden', rest: ' na levering' },
     { strong: 'Zelfde soort en maat', rest: ' als vervanging' },
     { strong: 'Kosteloos', rest: ' bezorgd of klaargezet' },
-    { strong: 'Foto’s volstaan', rest: ', u hoeft niets aan te tonen' },
+    { strong: 'Foto’s volstaan', rest: ', u hoeft niets aan\u00a0te\u00a0tonen' },
   ],
   pdf: {
     label: 'Alle voorwaarden als pdf',
@@ -116,9 +116,7 @@ export const doc = {
         [
           'Gaat een plant achteruit, meld het dan zo snel mogelijk, zodat wij eerst kunnen kijken of hij te redden is. Stuur per WhatsApp (',
           whatsapp,
-          ') of ',
-          { nb: 'e-mail' },
-          ' (',
+          ') of e-mail (',
           mail,
           ') twee of drie foto’s van de plant en de plantplek, met uw bestelnummer. U hoeft de oorzaak niet aan te tonen.',
         ],

@@ -113,6 +113,7 @@
   --header-h: 56px;
   --header-clear: calc(var(--header-inset) + var(--header-h));
   --tap: 44px;
+  --measure: 57.5ch; /* running text: at most 80 characters a line (57.5 widths of the figure 0) */
 
   /* ---- radius ---- */
   --r-pill: 999px;

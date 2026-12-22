@@ -300,7 +300,9 @@ The scale (desktop / phone): display 66 / 34, page title 54 / 34, heading 48 / 3
 - **Lead** (Nunito Sans 400, 18 / 17 px, line-height 1.55): the hero line, section leads, the guarantee paragraph. The
   footer's phone numbers use Figure on desktop and the lead size (17 px, at 650) on the phone.
 - **Body** (Nunito Sans 400, 16 px, line-height 1.6): running text everywhere; card names, buttons, the labels of tiles
-  and the rows of the price list on assortiment, at 650 or 400 as the component says, always 16 px.
+  and the rows of the price list on assortiment, at 650 or 400 as the component says, always 16 px. Running text in the
+  documents and the notes keeps to `--measure` (57.5ch, at most 80 characters a line). Tables, the calendar and photos may
+  go to 68ch; the one-line company details at the foot of a document are not limited.
 - **Small** (Nunito Sans 430, 14 px): "vanaf", bloom time, facts labels, form legends (at 650), footer headings.
 - **Nav** (Nunito Sans 430, 14 px, tracking 0.01em): header menu items, 40 px tall targets.
 - **Micro** (Nunito Sans 430, 13 px): the size line on variety cards, footer small labels, and the month letters and
@@ -326,7 +328,9 @@ capitals labels, no italics for emphasis.
 - **Grids:** the assortment is seven cards in one row from 1100 px, four in a row from 720, three from 600, two on the
   phone; a short last row stands in the middle and the field behind it narrows with it (600–1099). Variety pages have
   the photos left and the order right from 600 px, on the phone the first photo, the order and then the second photo;
-  legal pages and the Plantgids are one calm sheet with a side contents list on desktop.
+  legal pages and the Plantgids are one calm sheet with a side contents list on desktop. On that sheet the text starts
+  8 px under its title and the margin note runs beside it. On garantie the title, the label and the help share one left
+  edge from 600 to 860 px.
 - **Sticky parts:** from 1100 px the price list's column head stays 16 px under the header on a page-coloured ground, so a
   price never stands without its size; from 861 px the substrate photo stays beside the order, never taller than the
   window.
@@ -414,8 +418,8 @@ changes ease over .45s cubic-bezier(.22,.61,.36,1).
   state with the tick at the right.
 - **Option card** (checkout delivery options, the payment list, the calendar box): white at 62 %, 16 px radius, moss
   inset edge at 80 % (`--edge`, also for its round mark, the tick box, the payment list and the calendar box). Checked:
-  the chosen state with a 1.5 px moss edge. In the quote form on Groothandel the two choices are 48 px pills with the same
-  round mark.
+  the chosen state with a 1.5 px moss edge. The round mark is always there, on the cancellation form too. In the quote
+  form on Groothandel the two choices are 48 px pills with the same round mark.
 - **Text field**: 52 px high, 13px 16px padding, white at 62 %, 1 px moss edge at 80 % (`--edge`), 14 px radius, 16 px text,
   everywhere (quote form, checkout, cancellation form). Focus: 2 px moss ring, offset 3 px. Error: Error colour text under
   the field.
@@ -433,7 +437,8 @@ Text links carry a 1 px underline 3 px below the text in the link's own colour a
 (Ink at 35 % = rgba(20, 20, 19, 0.35)), 40 % on dark ground (the footer). Hover: the
 underline takes the full text colour. Focus: 2 px ring, offset 3 px, moss on light ground, white on dark ground.
 A text button that undoes something ("Zet terug" in the cart drawer) looks like a link: Small, Ink Two, the same underline,
-44 px high.
+44 px high. "Terug naar Inhoud" at the end of a chapter (Plantgids) or a group of articles (voorwaarden) looks the same,
+stands only below 1100 px and not in print, and opens the folded contents.
 
 ### Footer
 The dark "large name" footer (design 4 of `mockup-v3/block-mockups/waarom-kweker/tools/footer.py`), the same on every page: Night ground, 28 px top radius, the
@@ -583,3 +588,5 @@ AA; only visible changes to approved blocks, copy, prices, terms and photos go t
    own width (43 % from 1100 px) and at least 26 %; the air around it shrinks on low screens. "Vraag een offerte aan" is
    on the first screen from 1280 × 720. Replaces the minimum of 37 % of the width (28 Nov); on low laptops the lamps on the
    roof and the lower half of the front wheels fall outside the photo.
+10. **Cancellation steps (22 Dec).** "Zo werkt het." stands in two columns, read down, where its box is at least 540 px
+    wide (600 to 1099 px); one column on the phone and from 1100 px, beside the form.

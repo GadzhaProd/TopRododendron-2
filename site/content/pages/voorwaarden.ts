@@ -28,6 +28,8 @@ export const head = {
 
 export const bodyLabel = 'Tekst';
 export const contentsTitle = 'Inhoud';
+/** the link back to the contents, after the articles with `back`; not the words of the skip link ("Naar de inhoud") */
+export const contentsBack = 'Terug naar Inhoud';
 /** "Artikel 1" … in the margin */
 export const articleLabel = 'Artikel';
 
@@ -64,6 +66,7 @@ export const articles: Article[] = [
   },
   {
     id: 'aanbod',
+    back: true,
     title: 'Prijzen en aanbod',
     blocks: [
       `Alle prijzen zijn in euro en inclusief btw. Bezorgen kost € ${delivery.price} per bestelling, overal op het vasteland van Nederland. Afhalen op de kwekerij is gratis. Bezorgen op de Waddeneilanden spreken wij persoonlijk met u af.`,
@@ -81,6 +84,7 @@ export const articles: Article[] = [
   },
   {
     id: 'betalen',
+    back: true,
     title: 'Betalen',
     blocks: [
       {
@@ -95,6 +99,7 @@ export const articles: Article[] = [
   },
   {
     id: 'bezorgen',
+    back: true,
     title: 'Bezorgen en afhalen',
     blocks: [
       'Wij bellen u binnen één werkdag na uw bestelling en spreken samen de dag af. Bij uw bestelling kunt u een dag kiezen die u goed uitkomt; dat is een voorkeur, de dag zelf spreken wij telefonisch af.',
@@ -107,6 +112,7 @@ export const articles: Article[] = [
   },
   {
     id: 'bedenktijd',
+    back: true,
     title: 'Annuleren en bedenktijd',
     blocks: [
       [
@@ -136,6 +142,7 @@ export const articles: Article[] = [
   },
   {
     id: 'klachten',
+    back: true,
     title: 'Klachten en uw wettelijke rechten',
     blocks: [
       'Bekijk de planten als u ze ontvangt. Klopt er iets niet, meld het ons dan zo snel mogelijk, met een paar foto’s. Meldt u het binnen twee maanden nadat u het ontdekte, dan is dat op tijd.',
@@ -173,6 +180,7 @@ export const articles: Article[] = [
   },
   {
     id: 'recht',
+    back: true,
     title: 'Geschillen',
     blocks: [
       ['Komen wij er samen niet uit, laat het ons dan eerst weten (', mail, '); wij zoeken altijd eerst een oplossing met u.'],
@@ -181,11 +189,12 @@ export const articles: Article[] = [
   },
 ];
 
-/** The appendix after the articles: the model form for withdrawal (not in the contents). */
+/** The appendix after the articles: the model form for withdrawal; the last line of the contents, without a number. */
 export const appendix = {
   id: 'modelformulier',
   label: 'Bijlage',
   title: 'Modelformulier voor herroeping',
+  back: true,
   intro: 'Dit formulier alleen invullen en terugsturen als u de overeenkomst wilt herroepen.',
   lines: [
     `Aan: ${nursery.name}, ${addresses.office.display}, ${email.display}`,

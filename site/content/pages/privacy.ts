@@ -89,7 +89,7 @@ export const articles: Article[] = [
     id: 'browser',
     title: 'Cookies en uw browser',
     blocks: [
-      'Deze website plaatst geen cookies die u volgen. Uw winkelwagen en wat u bij het bestellen invult, onthoudt uw browser alleen zolang dit tabblad open is; daarna is het weg.',
+      'Deze website plaatst geen cookies die u volgen. Uw winkelwagen blijft op dit apparaat bewaard tot u hem leegmaakt of bestelt. Wat u bij het bestellen invult, onthoudt uw browser alleen zolang dit tabblad open is; daarna is het weg.',
       'Gaan wij ooit bezoekersstatistieken of andere cookies gebruiken, dan vragen wij eerst uw toestemming.',
     ],
   },

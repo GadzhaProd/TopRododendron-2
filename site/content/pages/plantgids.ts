@@ -23,6 +23,8 @@ export const head = {
 
 export const bodyLabel = 'Tekst';
 export const contentsTitle = 'Inhoud';
+/** the link back at the end of a chapter; not the words of the skip link ("Naar de inhoud") */
+export const contentsBack = 'Terug naar Inhoud';
 
 /* ---------- "Het jaar rond" ---------- */
 

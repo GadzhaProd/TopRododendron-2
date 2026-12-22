@@ -4,10 +4,29 @@
 // Both forms are in the page and CSS shows one, so it is right before any script runs and nothing jumps.
 // The section being read is the last one whose top has passed 30 % of the screen; at the very end of the page, the last
 // one in view.
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import s from './DocToc.module.css';
 
-export type TocItem = { id: string; title: string };
+/** `extra`: a part after the numbered ones (an appendix), listed without a number */
+export type TocItem = { id: string; title: string; extra?: boolean };
+
+const CONTENTS = 'inhoud';
+
+/** The way back from an article: the folded contents open, at the top of the screen, with the focus on them. */
+export function ToContents({ className, children }: { className?: string; children: ReactNode }) {
+  const open = () => {
+    const contents = document.getElementById(CONTENTS);
+    if (!(contents instanceof HTMLDetailsElement)) return;
+    // open first: the browser then scrolls to the contents with the list already there
+    contents.open = true;
+    requestAnimationFrame(() => contents.querySelector('summary')?.focus({ preventScroll: true }));
+  };
+  return (
+    <a href={`#${CONTENTS}`} className={className} onClick={open}>
+      {children}
+    </a>
+  );
+}
 
 export function DocToc({ title, items }: { title: string; items: TocItem[] }) {
   const [active, setActive] = useState(0);
@@ -44,7 +63,7 @@ export function DocToc({ title, items }: { title: string; items: TocItem[] }) {
   const list = (onPick?: (link: HTMLAnchorElement) => void) => (
     <ol className={s.list}>
       {items.map((item, i) => (
-        <li key={item.id}>
+        <li key={item.id} className={item.extra ? s.extra : undefined}>
           <a
             href={`#${item.id}`}
             className={s.link}
@@ -60,7 +79,7 @@ export function DocToc({ title, items }: { title: string; items: TocItem[] }) {
 
   return (
     <div className={s.toc}>
-      <details className={s.folded}>
+      <details id={CONTENTS} className={s.folded}>
         <summary className={s.title}>{title}</summary>
         {/* close first: the browser then scrolls to the article with the list already gone */}
         <nav aria-label={title}>{list(link => link.closest('details')?.removeAttribute('open'))}</nav>

@@ -5,7 +5,7 @@ import { DocHead } from '@/components/doc/DocHead';
 import { DocArticle, DocSheet, docStyles } from '@/components/doc/DocSheet';
 import { RichText } from '@/components/doc/RichText';
 import { Blocks } from '@/components/plantgids/Blocks';
-import { articles, bodyLabel, contentsTitle, end, head, meta } from '@/content/pages/plantgids';
+import { articles, bodyLabel, contentsBack, contentsTitle, end, head, meta } from '@/content/pages/plantgids';
 
 export const metadata: Metadata = { title: meta.title, description: meta.description };
 
@@ -17,7 +17,7 @@ export default function PlantgidsPage() {
       <DocHead crumb={head.crumb} title={head.title} lead={head.lead} />
       <DocSheet label={bodyLabel} contentsTitle={contentsTitle} items={contents}>
         {articles.map(article => (
-          <DocArticle key={article.id} id={article.id} label={article.when} title={article.title}>
+          <DocArticle key={article.id} id={article.id} label={article.when} title={article.title} back={contentsBack}>
             <Blocks blocks={article.blocks} />
           </DocArticle>
         ))}

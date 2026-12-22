@@ -36,7 +36,9 @@ export function Doc() {
                 typeof block === 'object' && !Array.isArray(block) ? (
                   <ol key={k} className={s.letters}>
                     {block.letters.map(item => (
-                      <li key={item}>{item}</li>
+                      <li key={item}>
+                        <RichText text={item} />
+                      </li>
                     ))}
                   </ol>
                 ) : (
@@ -49,7 +51,9 @@ export function Doc() {
           </section>
         ))}
         <footer className={s.foot} data-pdf="foot">
-          <p>{doc.issuer}</p>
+          <p>
+            <RichText text={doc.issuer} />
+          </p>
         </footer>
       </Card>
     </div>

@@ -42,10 +42,14 @@
   margin-top: 2px;
 }
 .text {
+  /* the room for a table, a photo or the calendar; the prose in it keeps to the measure */
   max-width: 68ch;
   min-width: 0;
   margin-top: 8px;
   color: var(--ink-2);
+}
+.text :where(p, ul, ol) {
+  max-width: var(--measure);
 }
 .text :where(p + p, ul + p, p + ul) {
   margin-top: 10px;
@@ -73,7 +77,21 @@
   opacity: 0.55;
 }
 
+/* the way back to the contents, where they are folded above the sheet (below 1100 px): looks like the quiet links, 44 px
+   high, its own air counted in the space round it */
+.back {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  min-height: var(--tap);
+  margin: 2px 0 -12px;
+  font-size: var(--t-small);
+  font-weight: var(--w-small);
+  color: var(--ink-2);
+}
+
 .end {
+  max-width: var(--measure);
   padding-top: clamp(18px, 2vw, 26px);
   color: var(--ink-2);
 }
@@ -87,6 +105,7 @@
 
 /* a form to fill in, on paper: lines with a dashed rule (mockup: .lg-mf, the model form for withdrawal) */
 .form {
+  max-width: var(--measure);
   margin-top: 14px;
   padding: 18px 20px;
   border-radius: var(--r-chip);
@@ -108,21 +127,28 @@
   color: var(--ink-muted);
 }
 
-/* the label in the margin (DESIGN.md, breakpoint exceptions: the legal pages 720) */
+/* the label in the margin (DESIGN.md, breakpoint exceptions: the legal pages 720); it runs down beside the text, so the
+   text starts right under the title however many lines the label takes */
 @media (min-width: 720px) {
   .art {
     grid-template-columns: clamp(84px, 8vw, 112px) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
   }
   .heading {
-    grid-column: 1 / -1;
+    grid-area: 1 / 1 / span 2 / -1;
     display: grid;
-    grid-template-columns: subgrid;
-    align-content: start;
+    grid-template: subgrid / subgrid;
+  }
+  .label {
+    grid-area: 1 / 1 / span 2;
   }
   .title {
     margin-top: 0;
   }
   .text {
+    grid-area: 2 / 2;
+  }
+  .back {
     grid-column: 2;
   }
 }
@@ -132,5 +158,13 @@
     grid-template-columns: clamp(220px, 19vw, 280px) minmax(0, 1fr);
     column-gap: clamp(36px, 5vw, 88px);
     align-items: start;
+  }
+  .back {
+    display: none;
+  }
+}
+@media print {
+  .back {
+    display: none;
   }
 }

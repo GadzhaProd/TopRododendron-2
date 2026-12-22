@@ -64,6 +64,11 @@
   line-height: 1.5;
   color: var(--ink-2);
 }
+/* a note of two sentences keeps to the reading measure; a note of one line stays on its line */
+.long,
+.norm {
+  max-width: var(--measure);
+}
 .shape {
   margin-bottom: 16px;
 }

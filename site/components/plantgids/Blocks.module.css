@@ -8,6 +8,10 @@
   display: block;
   clear: both;
 }
+/* the first block starts where every article's text starts */
+.blocks > :first-child {
+  margin-top: 0;
+}
 
 h3.sub {
   margin-top: 18px;
@@ -15,9 +19,6 @@ h3.sub {
   font-size: var(--t-body);
   font-weight: var(--w-strong);
   line-height: var(--lh-body);
-}
-h3.sub:first-child {
-  margin-top: 4px;
 }
 h3.sub + p {
   margin-top: 10px;
@@ -66,6 +67,9 @@ p.note {
 /* ---------- tables: hedge distances, problems, the seven varieties ---------- */
 .tableWrap {
   margin-top: 12px;
+}
+.tableWrap + p {
+  margin-top: 16px;
 }
 .table {
   width: 100%;
@@ -180,6 +184,11 @@ p.note {
   content: attr(data-l) ': ';
   font-weight: var(--w-strong);
   color: var(--ink-muted);
+}
+/* right under the title of the article the first row needs no line of its own */
+.blocks > :first-child .stacked tr:first-child {
+  padding-top: 0;
+  border-top: 0;
 }
 @media (min-width: 720px) {
   .stacked {

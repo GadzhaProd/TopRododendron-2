@@ -63,7 +63,7 @@
 .ab {
   grid-column: 1;
   margin-top: 6px;
-  max-width: 68ch;
+  max-width: var(--measure);
   color: var(--ink-2);
 }
 .ab p + p,

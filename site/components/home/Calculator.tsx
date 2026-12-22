@@ -240,7 +240,7 @@ export function Calculator() {
               <p className={['t-lead', s.area].join(' ')}>
                 = <b>{num.format(area)}</b>&nbsp;{copy.areaUnit}
               </p>
-              <p className={s.hint} id={`${id}-bed`}>
+              <p className={[s.hint, s.long].join(' ')} id={`${id}-bed`}>
                 {copy.bedHint}
                 {round ? ` ${copy.ovalHint}` : ''}
               </p>
@@ -283,7 +283,7 @@ export function Calculator() {
               <ChoiceTile name={`${id}-substrate`} value="1" label={copy.substrateYes} checked={withSubstrate} onChange={() => setWithSubstrate(true)} />
               <ChoiceTile name={`${id}-substrate`} value="0" label={copy.substrateNo} checked={!withSubstrate} onChange={() => setWithSubstrate(false)} />
             </div>
-            <p className={s.hint}>
+            <p className={[s.hint, s.long].join(' ')}>
               {substrateHint.before}
               <Link href={copy.guaranteeHref}>{substrateHint.link}</Link>
               {substrateHint.after}

@@ -1,7 +1,8 @@
 /* Mockup: .pg-cal (tools/plantgids.css). Below 560 px the name of a job stands above its bar (DESIGN.md, breakpoint
    exceptions: the Plantgids 560). */
 
-.cal {
+ol.cal {
+  max-width: none;
   margin: 6px 0 0;
   padding: 0;
   list-style: none;

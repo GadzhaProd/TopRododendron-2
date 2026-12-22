@@ -1,4 +1,5 @@
 // "Zo werkt het.": the rules of cancelling as four moments on a line, with the link to the terms and the way to a person.
+// On a tablet the line stands in two columns, read down: the plants, then the substrate and the money.
 // Mockup: aside.an-how (the timeline of 12 Dec, designed by an independent review). Texts: content/pages/annuleren.ts.
 import { how } from '@/content/pages/annuleren';
 import { RichText } from '../doc/RichText';
@@ -17,7 +18,7 @@ export function How({ className }: { className?: string }) {
             <h3>{moment.title}</h3>
             <p>
               <b>{moment.strong}</b>
-              {moment.text}
+              <RichText text={moment.text} />
             </p>
           </li>
         ))}
