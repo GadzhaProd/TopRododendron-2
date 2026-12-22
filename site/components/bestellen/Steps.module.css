@@ -370,8 +370,9 @@
 .ask {
   display: none;
 }
+/* right above the button */
 .sendError {
-  margin-top: 10px;
+  margin: 0 0 10px;
 }
 
 @media (max-width: 340px) {

@@ -24,7 +24,7 @@ function Confirmation() {
   const [order] = useState(() => parseOrder(readTab(ORDER_KEY)));
   if (!order)
     return (
-      <div className={[page.page, page.empty].join(' ')}>
+      <div className={page.page}>
         <Head title={head.noOrderTitle} say={head.noOrderText} />
       </div>
     );

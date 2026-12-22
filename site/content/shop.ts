@@ -58,6 +58,13 @@ export const cartCopy = {
   close: 'Sluiten',
   remove: (title: string) => `${title} verwijderen`,
   removeTitle: 'Verwijder',
+  /** in the place of a line just taken out, for a few seconds */
+  removed: 'Verwijderd.',
+  undo: 'Zet terug',
+  undoLabel: (title: string) => `Zet terug: ${title}`,
+  /** for a screen reader */
+  removedSaid: (title: string) => `${title} verwijderd.`,
+  undoSaid: (title: string) => `${title} teruggezet.`,
   qtyGroup: (title: string) => `Aantal ${title}`,
   less: (unit: string) => `Eén ${unit} minder`,
   more: (unit: string) => `Eén ${unit} meer`,

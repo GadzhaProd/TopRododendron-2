@@ -2,12 +2,18 @@
 // The cart: plants by variety and size, and bags of substrate. Kept in localStorage so it survives a reload and a new
 // tab; read through useSyncExternalStore so the server render (empty cart) and the first client render agree.
 // Names and prices are read from content/ at render time, so a price change in content/ reaches carts already filled.
+// A line taken out with the bin leaves the cart (and the storage) at once, but keeps its place in memory for a moment, so
+// the drawer can offer "Zet terug" there.
 
 import { useSyncExternalStore } from 'react';
 import { substrate, varieties, sizeSlots } from '@/content/varieties';
 
-export type CartLine = { slug: string; sizeId: string; qty: number };
-export type CartState = { lines: CartLine[]; bags: number };
+export type CartLine = { slug: string; sizeId: string; qty: number; /** taken out; "Zet terug" is still offered */ removed?: true };
+export type CartState = { lines: CartLine[]; bags: number; /** bags taken out; "Zet terug" is still offered */ removedBags?: number };
+
+/** a line of the cart: the variety and its size, or the bags of substrate */
+export const BAGS = 'bags';
+export const lineKey = (l: { slug: string; sizeId: string }) => `${l.slug}-${l.sizeId}`;
 
 export const MAX_QTY = 999;
 const KEY = 'tr-cart-v1';
@@ -52,10 +58,13 @@ function load() {
   });
 }
 
+/** the cart without what was taken out */
+const settled = (s: CartState): CartState => ({ lines: s.lines.filter(l => !l.removed), bags: s.bags });
+
 function set(next: CartState) {
   state = next;
   try {
-    window.localStorage.setItem(KEY, JSON.stringify(next));
+    window.localStorage.setItem(KEY, JSON.stringify(settled(next)));
   } catch {
     /* private mode: the cart lives for this page only */
   }
@@ -73,29 +82,48 @@ const getSnapshot = () => {
   return state;
 };
 const getServerSnapshot = () => EMPTY;
+/** the cart as it is now, outside React (the tests) */
+export const readCart = getSnapshot;
+
+/** something was just taken out and can still be put back */
+const undoable = (s: CartState) => !!s.removedBags || s.lines.some(l => l.removed);
 
 export const cart = {
   /** add plants of one variety and size; the same variety and size adds up on one line */
   addPlants(slug: string, sizeId: string, qty: number) {
     if (qty <= 0) return;
-    const same = state.lines.find(l => l.slug === slug && l.sizeId === sizeId);
+    const now = settled(state);
+    const same = now.lines.find(l => l.slug === slug && l.sizeId === sizeId);
     const lines = same
-      ? state.lines.map(l => (l === same ? { ...l, qty: clamp(l.qty + qty) } : l))
-      : [...state.lines, { slug, sizeId, qty: clamp(qty) }];
-    set({ ...state, lines });
+      ? now.lines.map(l => (l === same ? { ...l, qty: clamp(l.qty + qty) } : l))
+      : [...now.lines, { slug, sizeId, qty: clamp(qty) }];
+    set({ ...now, lines });
   },
   addBags(n: number) {
     if (n <= 0) return;
-    set({ ...state, bags: clamp(state.bags + n) });
+    const now = settled(state);
+    set({ ...now, bags: clamp(now.bags + n) });
   },
-  setLineQty(index: number, qty: number) {
-    set({ ...state, lines: state.lines.map((l, i) => (i === index ? { ...l, qty: clamp(qty) } : l)) });
+  setQty(key: string, qty: number) {
+    if (key === BAGS) set({ ...state, bags: clamp(qty) });
+    else set({ ...state, lines: state.lines.map(l => (lineKey(l) === key ? { ...l, qty: clamp(qty) } : l)) });
   },
-  setBags(n: number) {
-    set({ ...state, bags: n <= 0 ? 0 : clamp(n) });
+  /** out of the cart; it can be put back until it is forgotten */
+  remove(key: string) {
+    if (key === BAGS) set({ ...state, bags: 0, removedBags: state.bags });
+    else set({ ...state, lines: state.lines.map(l => (lineKey(l) === key ? { ...l, removed: true } : l)) });
   },
-  removeLine(index: number) {
-    set({ ...state, lines: state.lines.filter((_, i) => i !== index) });
+  /** "Zet terug": the same quantity in the same place */
+  restore(key: string) {
+    if (key === BAGS) set({ lines: state.lines, bags: state.removedBags ?? state.bags });
+    else set({ ...state, lines: state.lines.map(l => (lineKey(l) === key ? { slug: l.slug, sizeId: l.sizeId, qty: l.qty } : l)) });
+  },
+  /** the offer to put it back is over; without a key: all of them */
+  forget(key?: string) {
+    if (!undoable(state)) return;
+    if (!key) set(settled(state));
+    else if (key === BAGS) set({ lines: state.lines, bags: state.bags });
+    else set({ ...state, lines: state.lines.filter(l => !(l.removed && lineKey(l) === key)) });
   },
   clear() {
     set(EMPTY);
@@ -104,20 +132,24 @@ export const cart = {
 
 export type PricedLine = CartLine & { name: string; sizeLabel: string; price: number; amount: number };
 
-/** The cart with names, prices and totals from content/. Lines whose variety or size no longer exists are left out. */
+/**
+ * The cart with names, prices and totals from content/. Lines whose variety or size no longer exists are left out.
+ * `rows` also holds the lines just taken out, in their places; nothing else counts them.
+ */
 export function priced(s: CartState) {
-  const lines: PricedLine[] = [];
+  const rows: PricedLine[] = [];
   for (const l of s.lines) {
     const v = varieties.find(x => x.slug === l.slug);
     const i = sizeSlots.findIndex(x => x.id === l.sizeId);
     const price = v && i >= 0 ? v.prices[i] : null;
     if (!v || price == null) continue;
-    lines.push({ ...l, name: v.name, sizeLabel: sizeSlots[i].label, price, amount: price * l.qty });
+    rows.push({ ...l, name: v.name, sizeLabel: sizeSlots[i].label, price, amount: price * l.qty });
   }
+  const lines = rows.filter(l => !l.removed);
   const plants = lines.reduce((n, l) => n + l.qty, 0);
   const bagsAmount = s.bags * substrate.price;
   const total = lines.reduce((n, l) => n + l.amount, 0) + bagsAmount;
-  return { lines, bags: s.bags, bagPrice: substrate.price, bagsAmount, plants, count: plants + s.bags, total, onlySubstrate: !lines.length && s.bags > 0, empty: !lines.length && !s.bags };
+  return { rows, lines, bags: s.bags, bagPrice: substrate.price, bagsAmount, plants, count: plants + s.bags, total, onlySubstrate: !lines.length && s.bags > 0, empty: !lines.length && !s.bags, undoable: undoable(s) };
 }
 
 export function useCart() {

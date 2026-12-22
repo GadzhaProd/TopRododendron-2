@@ -198,6 +198,29 @@
   }
 }
 
+/* "Verwijderd. Zet terug": where the line was */
+.removed {
+  display: flex;
+  align-items: center;
+  column-gap: 8px;
+  padding-block: 6px;
+  font-size: var(--t-small);
+  font-weight: var(--w-small);
+  line-height: var(--lh-small);
+  color: var(--ink-2);
+}
+.removed button {
+  min-height: var(--tap);
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline 1px var(--ink-a35);
+  text-underline-offset: 3px;
+}
+.removed button:hover {
+  text-decoration-color: currentColor;
+}
+
 /* ---- total ---- */
 .sum {
   flex: none;

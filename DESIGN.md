@@ -415,6 +415,8 @@ it is open, and on the phone the header slides out of view on the way down. Shap
 Text links carry a 1 px underline 3 px below the text in the link's own colour at reduced strength: 35 % on light ground
 (Ink at 35 % = rgba(20, 20, 19, 0.35)), 40 % on dark ground (the footer). Hover: the
 underline takes the full text colour. Focus: 2 px ring, offset 3 px, moss on light ground, white on dark ground.
+A text button that undoes something ("Zet terug" in the cart drawer) looks like a link: Small, Ink Two, the same underline,
+44 px high.
 
 ### Footer
 The dark "large name" footer (design 4 of `mockup-v3/block-mockups/waarom-kweker/tools/footer.py`), the same on every page: Night ground, 28 px top radius, the

@@ -2,7 +2,7 @@
 // functions; the words of each error are in content/pages/bestellen.ts.
 
 import { isOpenDay, isSaturday } from './dates';
-import { formatPostcode, isIslandPostcode, isPostcode, splitHouseNumber } from './postcode';
+import { formatPostcode, isIslandPostcode, isPostcode, splitHouseNumber, splitStreet } from './postcode';
 
 export type Way = '' | 'bezorgen' | 'afhalen';
 export type PayMethod = 'ideal' | 'transfer' | 'onReceipt';
@@ -77,6 +77,17 @@ const required = (v: string) => (v ? null : 'empty');
 const optional = (v: string, ok: boolean) => (!v || ok ? null : 'invalid');
 const shaped = (v: string, ok: boolean) => (!v ? 'empty' : ok ? null : 'invalid');
 
+/**
+ * A telephone number as people write it: spaces, dashes, dots and brackets are ignored. A Dutch number (one 0 in front)
+ * has exactly 10 digits, so a missing one is noticed; any other (+31, 0031, abroad) has 9 to 15.
+ */
+function isPhone(v: string): boolean {
+  if (!/^\(?\+?[\d\s().-]+$/.test(v)) return false;
+  const digits = v.replace(/\D/g, '');
+  if (!v.includes('+') && /^0(?!0)/.test(digits)) return digits.length === 10;
+  return digits.length >= 9 && digits.length <= 15;
+}
+
 const ADDRESS_RULES = {
   postcode: (v: string) => shaped(v, isPostcode(v)),
   huisnr: (v: string) => shaped(v, /^\d+$/.test(v)),
@@ -87,10 +98,7 @@ const ADDRESS_RULES = {
 const RULES: Record<FieldKey, (v: string) => ProblemCode | null> = {
   naam: required,
   email: v => shaped(v, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)),
-  tel: v => {
-    const digits = v.replace(/\D/g, '').length;
-    return shaped(v, /^\+?[\d\s().-]+$/.test(v) && digits >= 9 && digits <= 15);
-  },
+  tel: v => shaped(v, isPhone(v)),
   bedrijf: required,
   kvk: v => optional(v, /^\d{8}$/.test(v.replace(/\s/g, ''))),
   btw: v => optional(v, /^NL\d{9}B\d{2}$/i.test(v.replace(/[\s.]/g, ''))),
@@ -148,7 +156,7 @@ export function reachableStep(wanted: number, f: CheckoutForm): number {
   return n;
 }
 
-/** postcodes written the Dutch way, a letter moved out of the house number */
+/** postcodes written the Dutch way, a letter moved out of the house number, a house number out of the street */
 export function tidyForm(f: CheckoutForm): CheckoutForm {
   const out = { ...f };
   for (const pre of ['', 'f-'] as const) {
@@ -156,6 +164,12 @@ export function tidyForm(f: CheckoutForm): CheckoutForm {
     const split = splitHouseNumber(out[`${pre}huisnr`], out[`${pre}toev`]);
     out[`${pre}huisnr`] = split.huisnr;
     out[`${pre}toev`] = split.toev;
+    const street = splitStreet(out[`${pre}straat`], split.huisnr, split.toev);
+    if (street) {
+      out[`${pre}straat`] = street.straat;
+      out[`${pre}huisnr`] = street.huisnr;
+      out[`${pre}toev`] = street.toev;
+    }
   }
   return out;
 }

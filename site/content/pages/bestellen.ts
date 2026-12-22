@@ -161,8 +161,8 @@ const one = (text: string) => ({ empty: text, invalid: text });
 
 export const errors: Record<FieldKey, Partial<Record<ProblemCode, string>>> = {
   naam: one('Vul uw naam in.'),
-  email: one('Vul een geldig e-mailadres in.'),
-  tel: one('Vul een geldig telefoonnummer in.'),
+  email: { empty: 'Vul uw e-mailadres in.', invalid: 'Vul een geldig e-mailadres in.' },
+  tel: { empty: 'Vul uw telefoonnummer in.', invalid: 'Vul een geldig telefoonnummer in.' },
   bedrijf: one('Vul een bedrijfsnaam in.'),
   kvk: one('Een KvK-nummer heeft 8 cijfers.'),
   btw: one('Een btw-nummer ziet eruit als NL123456789B01.'),
@@ -176,12 +176,11 @@ export const errors: Record<FieldKey, Partial<Record<ProblemCode, string>>> = {
   'f-plaats': one('Vul een plaats in.'),
 };
 
-/** beside the button, after a press that could not place the order */
+/** above the button, after a press that could not place the order */
 export const sendMessage = {
   way: way.error,
   island: 'Bezorgen op de Waddeneilanden gaat niet via de site.',
-  one: 'Nog 1 veld om in te vullen.',
-  many: (n: number) => `Nog ${n} velden om in te vullen.`,
+  open: 'Er zijn nog velden om in te vullen.',
 };
 
 export const payment = {

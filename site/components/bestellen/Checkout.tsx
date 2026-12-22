@@ -10,8 +10,9 @@ import { calendar, details, errors as errorText, head, overview, payment, sample
 import { delivery } from '@/content/shop';
 import { routes } from '@/content/site';
 import { substrate } from '@/content/varieties';
-import { useCart } from '@/lib/cart';
+import { priced, useCart } from '@/lib/cart';
 import {
+  ADDRESS_KEYS,
   checkField,
   fitDay,
   isFieldKey,
@@ -31,7 +32,7 @@ import {
 } from '@/lib/checkout/form';
 import { isSaturday } from '@/lib/checkout/dates';
 import { buildOrder, orderLines, orderNumber, totals } from '@/lib/checkout/order';
-import { compactPostcode, formatPostcode, splitHouseNumber } from '@/lib/checkout/postcode';
+import { compactPostcode, formatPostcode, splitHouseNumber, splitStreet } from '@/lib/checkout/postcode';
 import { Button } from '../Button';
 import { ChevronRightIcon } from '../icons';
 import { DayPicker } from './DayPicker';
@@ -48,7 +49,7 @@ import { WayStep } from './WayStep';
 import s from './Checkout.module.css';
 
 export function Checkout() {
-  // the cart and the kept form live in the browser: before that only the head is drawn
+  // the cart and the kept form live in the browser: before that only the head is drawn, and .page keeps the footer down
   if (!useHydrated())
     return (
       <div className={s.page}>
@@ -57,6 +58,8 @@ export function Checkout() {
     );
   return <Flow />;
 }
+
+const ADDRESS_PARTS: readonly string[] = ADDRESS_KEYS;
 
 type Errors = Partial<Record<FieldKey | 'way', ProblemCode>>;
 
@@ -73,18 +76,51 @@ function focusProblem(p: Problem) {
   el?.focus();
 }
 
+/** a browser that filled in the field itself (a saved address) */
+function autofilled(el: Element) {
+  for (const name of [':autofill', ':-webkit-autofill'])
+    try {
+      return el.matches(name);
+    } catch {
+      /* the older name */
+    }
+  return false;
+}
+
 const message = (p: Problem) => (p.key === 'way' ? wayCopy.error : (errorText[p.key][p.code] ?? ''));
+
+/** above the button, after a press that could not place the order; no number, it changes with every answer */
+function sendText(problems: Problem[]) {
+  if (!problems.length) return '';
+  const [first] = problems;
+  if (problems.length > 1) return sendMessage.open;
+  return first.key === 'way' ? sendMessage.way : first.code === 'island' ? sendMessage.island : sendMessage.open;
+}
+
+/**
+ * The cart as the order shows it. While the drawer still offers "Zet terug" for the last line, or for the last plants
+ * beside substrate, the order stays as it was: otherwise one wrong tap on the bin would close the checkout or change
+ * delivery into pick-up.
+ */
+function useOrderCart() {
+  const live = useCart();
+  const waits = live.undoable && (live.empty || live.onlySubstrate);
+  const [kept, setKept] = useState(live.state);
+  if (!waits && kept !== live.state) setKept(live.state);
+  return { ...(waits ? priced(kept) : live), clear: live.clear };
+}
 
 function Flow() {
   const router = useRouter();
-  const cart = useCart();
+  const cart = useOrderCart();
   const [today] = useState(() => new Date());
   const [initial] = useState(() => fitDay(parseForm(readForm()), today));
   const [form, setForm] = useState(initial.form);
   const [dayDropped, setDayDropped] = useState(initial.saturdayDropped);
   const [errors, setErrors] = useState<Errors>({});
-  const [sendError, setSendError] = useState('');
-  /** an error that appears on leaving a field, for a screen reader */
+  /** the button was pressed and the order could not be placed; until everything is right */
+  const [refused, setRefused] = useState(false);
+  /** an error that appears on leaving a field or at the button, for a screen reader */
   const [said, setSaid] = useState('');
   /** the order as it was placed: the page stands still on it while the cart empties and the confirmation opens */
   const [sent, setSent] = useState<SummaryData | null>(null);
@@ -92,6 +128,8 @@ function Flow() {
   /** street and town that the sample postcode filled in: a new postcode or number takes them away again */
   const filled = useRef<Record<Prefix, boolean>>({ '': false, 'f-': false });
   const timer = useRef<number>(undefined);
+  /** the calendar has shown that the Saturday is gone */
+  const dropSeen = useRef(false);
 
   // substrate is not delivered (owner, 4 Dec): with substrate only, pick-up is chosen
   if (cart.onlySubstrate && form.way !== 'afhalen') {
@@ -110,7 +148,8 @@ function Flow() {
     business: form.zakelijk,
   };
   const ordering = data.lines.length > 0;
-  const steps = useSteps(form, ordering);
+  const open = refused ? orderProblems(tidyForm(form)) : [];
+  if (refused && !open.length) setRefused(false);
 
   useEffect(() => {
     formRef.current = form;
@@ -135,7 +174,7 @@ function Flow() {
     return code;
   };
 
-  const type = (key: TextKey, value: string) => {
+  const type = (key: TextKey, value: string, el: Element) => {
     const pre: Prefix = key.startsWith('f-') ? 'f-' : '';
     const part = key.slice(pre.length);
     const next: CheckoutForm = { ...form, [key]: value };
@@ -146,8 +185,19 @@ function Flow() {
     }
     if (part === 'straat' || part === 'plaats') filled.current[pre] = false;
     setForm(next);
-    setSendError('');
+    setSaid('');
     if (isFieldKey(key) && errors[key]) mark(key, value);
+    // a saved address arrives with its number in the street; by hand that waits until the field is left
+    if (part === 'straat') window.setTimeout(() => autofilled(el) && moveNumber(pre), 0);
+  };
+
+  /** "Esserbroekweg 12" in the street: the number goes to its own field (lib/checkout/postcode, splitStreet) */
+  const moveNumber = (pre: Prefix) => {
+    const f = formRef.current;
+    const moved = splitStreet(f[`${pre}straat`], f[`${pre}huisnr`], f[`${pre}toev`]);
+    if (!moved) return;
+    setForm(v => ({ ...v, [`${pre}straat`]: moved.straat, [`${pre}huisnr`]: moved.huisnr, [`${pre}toev`]: moved.toev }));
+    setErrors(e => ({ ...e, [`${pre}huisnr`]: undefined }));
   };
 
   /** the mockup has no address service: only the sample postcode fills street and town (content: sampleAddress) */
@@ -178,9 +228,13 @@ function Flow() {
         setForm(f => ({ ...f, [`${pre}huisnr`]: split.huisnr, [`${pre}toev`]: split.toev }));
       }
     }
-    if (part === 'postcode' || part === 'huisnr') {
+    if (ADDRESS_PARTS.includes(part)) {
       window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => lookUp(pre), 0);
+      timer.current = window.setTimeout(() => {
+        // also after another field: a browser that fills in the whole address never leaves the street itself
+        if (document.activeElement?.id !== `${pre}straat`) moveNumber(pre);
+        if (part === 'postcode' || part === 'huisnr') lookUp(pre);
+      }, 0);
     }
     if (isFieldKey(key) && (value.trim() || errors[key])) {
       const code = mark(key, value);
@@ -193,7 +247,7 @@ function Flow() {
     name: key,
     value: form[key],
     error: isFieldKey(key) && errors[key] ? errorText[key][errors[key]] : undefined,
-    onChange: (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => type(key, e.target.value),
+    onChange: (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => type(key, e.target.value, e.target),
     onBlur: () => leave(key),
   });
 
@@ -201,21 +255,25 @@ function Flow() {
     const drop = way !== 'afhalen' && isSaturday(form.day);
     setForm({ ...form, way, day: drop ? '' : form.day });
     if (way === 'afhalen') setDayDropped(false);
-    else if (drop) setDayDropped(true);
+    else if (drop) {
+      setDayDropped(true);
+      dropSeen.current = false;
+    }
     setErrors(e => ({ ...e, way: undefined }));
-    setSendError('');
+    setSaid('');
   };
 
   const change = (part: Partial<CheckoutForm>) => {
     setForm(f => ({ ...f, ...part }));
-    setSendError('');
+    setSaid('');
   };
 
-  /** "Verder": the open step is checked; its first wrong field gets the focus */
-  const next = () => {
-    const n = steps.cur;
-    const problems = stepProblems(form, n);
+  /** is this step right? If not, its first wrong field gets the focus */
+  const checkStep = (n: number) => {
+    const tidy = tidyForm(formRef.current);
+    const problems = stepProblems(tidy, n);
     flushSync(() => {
+      setForm(tidy);
       setErrors(e => {
         const out: Errors = {};
         for (const [k, code] of Object.entries(e) as [FieldKey | 'way', ProblemCode][]) if (stepOfKey(k) !== n) out[k] = code;
@@ -225,7 +283,17 @@ function Flow() {
       setSaid('');
     });
     if (problems.length) focusProblem(problems[0]);
-    else steps.forward(dayDropped);
+    return !problems.length;
+  };
+
+  const steps = useSteps(form, ordering, checkStep);
+
+  /** "Verder"; after "Wijzig" on the overview "Terug" too: both keep what was changed and lead back to the overview */
+  const next = () => {
+    if (!checkStep(steps.cur)) return;
+    const calendarFirst = steps.cur === 1 && dayDropped && !dropSeen.current;
+    if (steps.cur === 1) dropSeen.current = true;
+    steps.forward(calendarFirst);
   };
 
   const submit = (e: FormEvent<HTMLFormElement>) => {
@@ -240,20 +308,12 @@ function Flow() {
     const problems = orderProblems(tidy);
     if (problems.length) {
       const first = problems[0];
-      const text =
-        problems.length > 1
-          ? sendMessage.many(problems.length)
-          : first.key === 'way'
-            ? sendMessage.way
-            : first.code === 'island'
-              ? sendMessage.island
-              : sendMessage.one;
       // drawn first, so the focused field is already described by its error
       flushSync(() => {
         setForm(tidy);
         setErrors(Object.fromEntries(problems.map(p => [p.key, p.code])));
-        setSendError(text);
-        setSaid('');
+        setRefused(true);
+        setSaid(sendText(problems));
       });
       const step = stepOfKey(first.key);
       if (isPhoneFlow() && step !== steps.cur) steps.show(step, false, tidy);
@@ -295,7 +355,7 @@ function Flow() {
   );
 
   return (
-    <div className={[s.page, ordering ? s.ordering : s.empty].join(' ')}>
+    <div className={[s.page, ordering ? s.ordering : ''].join(' ')}>
       <Head title={ordering ? head.title : head.emptyTitle} crumb say={ordering ? undefined : head.emptyText} />
       {ordering ? (
         <>
@@ -304,7 +364,7 @@ function Flow() {
               <Summary data={data} className={[s.summary, steps.cur === STEPS ? s.summaryLast : ''].join(' ')} />
               <form className={s.form} noValidate onSubmit={submit} onKeyDown={keys}>
                 <div className={s.wizard}>
-                  <button type="button" className={[s.back, steps.cur === 1 ? s.hidden : ''].join(' ')} onClick={steps.previous}>
+                  <button type="button" className={[s.back, steps.cur === 1 && !steps.editing ? s.hidden : ''].join(' ')} onClick={steps.editing ? next : steps.previous}>
                     <ChevronRightIcon size={16} />
                     {wizard.back}
                   </button>
@@ -345,7 +405,7 @@ function Flow() {
                 )}
                 {step(3, details.title, <DetailsStep form={form} field={field} onTick={(key, on) => change({ [key]: on })} />)}
                 {step(4, payment.title, <PaymentStep pay={form.pay} onPay={pay => change({ pay })} />)}
-                {step(5, overview.title, <OverviewStep form={form} data={data} onEdit={steps.edit} sendError={sendError} busy={!!sent} />)}
+                {step(5, overview.title, <OverviewStep form={form} data={data} onEdit={steps.edit} sendError={sendText(open)} busy={!!sent} />)}
                 <p className="sr-only" aria-live="polite">
                   {said}
                 </p>

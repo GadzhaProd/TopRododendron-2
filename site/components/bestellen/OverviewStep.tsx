@@ -75,6 +75,8 @@ export function OverviewStep({
         {copy.legal.end}
       </p>
       <div className={s.send}>
+        {/* a screen reader hears it once, at the press (Checkout, said) */}
+        {sendError ? <p className={[s.error, s.sendError].join(' ')}>{sendError}</p> : null}
         <Button type="submit" className={s.submit} disabled={busy}>
           {copy.send}
         </Button>
@@ -83,9 +85,6 @@ export function OverviewStep({
         {copy.questions.before}
         <a href={copy.questions.call.href}>{copy.questions.call.text}</a>
         {copy.questions.end}
-      </p>
-      <p className={[s.error, s.sendError].join(' ')} aria-live="polite">
-        {sendError}
       </p>
     </div>
   );

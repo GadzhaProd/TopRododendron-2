@@ -3,16 +3,18 @@ import { registerHooks } from 'node:module';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-// the sources import each other without extensions (the bundler's way)
+// the sources import each other without extensions, and from the root as "@/" (the bundler's way)
+const root = new URL('../../', import.meta.url);
 registerHooks({
   resolve(specifier, context, next) {
+    if (specifier.startsWith('@/')) specifier = new URL(`${specifier.slice(2)}.ts`, root).href;
     if (specifier.startsWith('.') && !/\.\w+$/.test(specifier)) specifier += '.ts';
     return next(specifier, context);
   },
 });
 
 const { easter, isHoliday, isOpenDay, isSaturday, calendarWindow, calendarMonths, isoDay, parseDay } = await import('./dates.ts');
-const { isPostcode, formatPostcode, isIslandPostcode, splitHouseNumber } = await import('./postcode.ts');
+const { isPostcode, formatPostcode, isIslandPostcode, splitHouseNumber, splitStreet } = await import('./postcode.ts');
 const form = await import('./form.ts');
 const order = await import('./order.ts');
 
@@ -93,6 +95,43 @@ test('house number with its addition', () => {
   assert.deepEqual(splitHouseNumber('12', ''), { huisnr: '12', toev: '' });
 });
 
+test('a house number typed or filled in behind the street moves to its own field', () => {
+  const moved = (street, nr = '', add = '') => {
+    const x = splitStreet(street, nr, add);
+    return x && [x.straat, x.huisnr, x.toev];
+  };
+  assert.deepEqual(moved('Esserbroekweg 12'), ['Esserbroekweg', '12', '']);
+  assert.deepEqual(moved(' Esserbroekweg  12a '), ['Esserbroekweg', '12', 'A']);
+  assert.deepEqual(moved('Esserbroekweg 12 a'), ['Esserbroekweg', '12', 'A']);
+  assert.deepEqual(moved('Esserbroekweg 12-2'), ['Esserbroekweg', '12', '2']);
+  assert.deepEqual(moved('Esserbroekweg 12 2'), ['Esserbroekweg', '12', '2'], 'as in the number field: "12 2"');
+  assert.deepEqual(moved('Prinsengracht 263 hs'), ['Prinsengracht', '263', 'HS']);
+  assert.deepEqual(moved('Esserbroekweg, 12'), ['Esserbroekweg', '12', '']);
+  assert.deepEqual(moved('Postbus 45'), ['Postbus', '45', '']);
+  assert.deepEqual(moved('2e Dwarsstraat 14'), ['2e Dwarsstraat', '14', '']);
+  assert.deepEqual(moved('Straat 1e 12'), ['Straat 1e', '12', '']);
+  assert.deepEqual(moved('Kralingseweg 1200'), ['Kralingseweg', '1200', '']);
+});
+
+test('a street name that ends in a year keeps it', () => {
+  const moved = (street, nr = '', add = '') => splitStreet(street, nr, add);
+  assert.equal(moved('Plein 1944'), null);
+  assert.equal(moved('Plein 1940-1945'), null);
+  assert.equal(moved('Laan 1813', '7'), null);
+  assert.deepEqual(moved('Plein 1944 12'), { straat: 'Plein 1944', huisnr: '12', toev: '' });
+  assert.deepEqual(moved('Plein 1944 12a'), { straat: 'Plein 1944', huisnr: '12', toev: 'A' });
+  assert.deepEqual(moved('Laan 1940-1945 12'), { straat: 'Laan 1940-1945', huisnr: '12', toev: '' });
+});
+
+test('streets that stay as they are', () => {
+  for (const street of ['', ' ', '12', 'Esserbroekweg', '2e Dwarsstraat', 'Weg12', 'A12', 'Laan 0', 'Laan 123456', 'Laan 12, Otterlo', '12 Esserbroekweg', 'Laan 12/14'])
+    assert.equal(splitStreet(street, '', ''), null, street);
+  assert.equal(splitStreet('Dok 4', '12', ''), null, 'the number is filled in: the 4 belongs to the name');
+  assert.equal(splitStreet('Esserbroekweg 12a', '', 'B'), null, 'two different additions: nothing is thrown away');
+  assert.deepEqual(splitStreet('Esserbroekweg 12', '12', ''), { straat: 'Esserbroekweg', huisnr: '12', toev: '' }, 'twice the same number');
+  assert.deepEqual(splitStreet('Esserbroekweg 12', '', 'B'), { straat: 'Esserbroekweg', huisnr: '12', toev: 'B' });
+});
+
 const filled = (extra = {}) => ({
   ...form.EMPTY_FORM,
   way: 'bezorgen',
@@ -117,6 +156,18 @@ test('field rules', () => {
   assert.equal(form.checkField('btw', 'NL123456789B01'), null);
   assert.equal(form.checkField('btw', 'NL 1234.56.789 B01'), null);
   assert.equal(form.checkField('btw', 'BE123'), 'invalid');
+});
+
+test('telephone: a Dutch number has exactly 10 digits, an international one 9 to 15', () => {
+  const tel = v => form.checkField('tel', v);
+  for (const v of ['0612345678', '06-12345678', '06 12 34 56 78', '06.1234.5678', '(0318) 591 234', '0318-591234', '(0)6 12345678', '06\u00a01234\u00a05678'])
+    assert.equal(tel(v), null, v);
+  for (const v of ['+31612345678', '+31 (0)6 12345678', '+31-6-12345678', '(+31) 6 12345678', '0031 6 12345678', '0031 (0)6 12345678', '+32 470 12 34 56', '+49 151 12345678', '612345678'])
+    assert.equal(tel(v), null, v);
+  for (const v of ['06-1234567', '061234567', '06 123456789', '0318 59123', '+31 612', '0031 612', '12345678', '+1234567890123456', '06 12345678 thuis', '++31612345678'])
+    assert.equal(tel(v), 'invalid', v);
+  assert.equal(tel(''), 'empty');
+  assert.equal(tel('  '), 'empty');
 });
 
 test('an empty form: the way first, then the details', () => {
@@ -186,6 +237,50 @@ test('tidying: postcode with spaces, house number with a letter', () => {
   assert.equal(t.huisnr, '12');
   assert.equal(t.toev, 'A');
   assert.equal(t['f-postcode'], '1234 AB');
+  const u = form.tidyForm(filled({ huisnr: '', straat: 'Esserbroekweg 12a', 'f-huisnr': '', 'f-straat': 'Plein 1944 5' }));
+  assert.deepEqual([u.straat, u.huisnr, u.toev], ['Esserbroekweg', '12', 'A']);
+  assert.deepEqual([u['f-straat'], u['f-huisnr'], u['f-toev']], ['Plein 1944', '5', '']);
+  assert.equal(form.stepProblems(u, 1).length, 0);
+});
+
+test('the cart: a line taken out can be put back in its place', async () => {
+  const { cart: shop, lineKey, priced, readCart } = await import('../cart.ts');
+  let now;
+  const read = () => (now = readCart());
+  shop.addPlants('nova-zembla', '60-80', 3);
+  shop.addPlants('cunninghams-white', '80-100', 1);
+  shop.addPlants('ponticum', '60-80', 2);
+  shop.addBags(4);
+  const key = lineKey({ slug: 'cunninghams-white', sizeId: '80-100' });
+  const before = priced(read());
+  shop.remove(key);
+  assert.deepEqual(priced(read()).lines.map(l => l.slug), ['nova-zembla', 'ponticum']);
+  assert.equal(priced(now).count, before.count - 1);
+  assert.ok(priced(now).undoable && priced(now).rows.length === 3);
+  // another line changes meanwhile: putting back leaves that alone
+  shop.setQty(lineKey({ slug: 'ponticum', sizeId: '60-80' }), 5);
+  shop.restore(key);
+  assert.deepEqual(read(), { lines: [{ slug: 'nova-zembla', sizeId: '60-80', qty: 3 }, { slug: 'cunninghams-white', sizeId: '80-100', qty: 1 }, { slug: 'ponticum', sizeId: '60-80', qty: 5 }], bags: 4 });
+  shop.remove('bags');
+  assert.equal(priced(read()).bags, 0);
+  shop.restore('bags');
+  assert.equal(read().bags, 4);
+  assert.ok(!priced(now).undoable);
+  // the offer passes: gone for good
+  shop.remove(key);
+  shop.remove('bags');
+  shop.forget('bags');
+  shop.restore('bags');
+  assert.equal(read().bags, 0);
+  shop.forget();
+  shop.restore(key);
+  assert.equal(read().lines.length, 2);
+  assert.ok(!priced(now).undoable);
+  // added again while the offer still stood: only what was added
+  shop.remove(lineKey({ slug: 'ponticum', sizeId: '60-80' }));
+  shop.addPlants('ponticum', '60-80', 2);
+  assert.deepEqual(read().lines.at(-1), { slug: 'ponticum', sizeId: '60-80', qty: 2 });
+  assert.ok(!priced(now).undoable);
 });
 
 test('parseForm survives rubbish', () => {

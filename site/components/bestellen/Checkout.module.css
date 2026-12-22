@@ -4,10 +4,16 @@
 
 .page {
   overflow-x: clip;
+  /* what the page holds is only known in the browser (the cart, the last order): until then this keeps the footer under
+     the screen, so it does not jump when the order, the empty cart or the confirmation appears */
+  min-height: 100svh;
   padding-bottom: var(--section);
 }
-.empty {
-  min-height: min(62svh, 600px);
+/* without scripts nothing appears, so nothing is kept free */
+@media (scripting: none) {
+  .page {
+    min-height: 0;
+  }
 }
 
 /* ---------- the head ---------- */

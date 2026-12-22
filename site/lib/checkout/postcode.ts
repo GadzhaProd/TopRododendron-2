@@ -32,3 +32,27 @@ export function splitHouseNumber(huisnr: string, toev: string): { huisnr: string
   const x = /^(\d+)\s*(?:[-\s]\s*([A-Za-z0-9]{1,4})|([A-Za-z][A-Za-z0-9]{0,3}))$/.exec(huisnr.trim());
   return x && !toev.trim() ? { huisnr: x[1], toev: (x[2] || x[3]).toUpperCase() } : { huisnr, toev };
 }
+
+/** a four-digit number that can be a year, as in the street names "Plein 1944" and "Laan 1813" */
+const isYear = (n: string) => n.length === 4 && n >= '1500' && n <= '2099';
+
+/**
+ * A street written with its house number ("Esserbroekweg 12a"), as a browser fills in a whole address line: the number
+ * and its addition go to their own fields, when those are empty or already hold the same. null = nothing to move.
+ * Only a separate number at the end counts ("Laan 1940-1945 12" gives 12), and one that can be a year stays in the name
+ * ("Plein 1944"). A real house number from 1500 to 2099 therefore stays too; its own field then asks for it.
+ */
+export function splitStreet(straat: string, huisnr: string, toev: string): { straat: string; huisnr: string; toev: string } | null {
+  const value = straat.trim();
+  const number = huisnr.trim();
+  const addition = toev.trim().toUpperCase();
+  for (const m of value.matchAll(/[\s,]+([1-9]\d{0,4})(?!\d)/g)) {
+    const street = value.slice(0, m.index);
+    const found = splitHouseNumber(m[1] + value.slice(m.index + m[0].length), '');
+    if (!/\p{L}/u.test(street) || found.huisnr !== m[1]) continue;
+    if (number ? number !== found.huisnr : isYear(found.huisnr)) continue;
+    if (found.toev && addition && found.toev !== addition) return null;
+    return { straat: street, huisnr: found.huisnr, toev: found.toev || toev };
+  }
+  return null;
+}
