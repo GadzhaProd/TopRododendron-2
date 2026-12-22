@@ -93,7 +93,6 @@ export const planting = {
   rows: [
     {
       label: 'Planten',
-      tone: 'plant',
       bars: [
         { from: 1, to: 13, light: true },
         { from: 3, to: 5, light: false },
@@ -102,7 +101,6 @@ export const planting = {
     },
     {
       label: 'Bloei',
-      tone: 'bloom',
       bars: [
         { from: 4, to: 5, light: true },
         { from: 5, to: 7, light: false },

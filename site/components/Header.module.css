@@ -31,7 +31,7 @@
     height var(--t-header) var(--ease-header), margin-top var(--t-header) var(--ease-header),
     padding var(--t-header) var(--ease-header), border-radius var(--t-header) var(--ease-header),
     background-color var(--t-header) ease, box-shadow var(--t-header) ease, border-color var(--t-header) ease,
-    transform 0.4s var(--ease-header);
+    transform 0.4s var(--ease-header), opacity var(--fade, 0s);
 }
 @media (min-width: 1100px) {
   .bar {
@@ -40,13 +40,17 @@
   }
 }
 
-/* the phone header slides away on the way down (not from 1100) */
+/* the phone header slides away on the way down (not from 1100). The shadow reaches further down than the bar and would
+   stay behind as a grey strip: once the bar is off the screen the rest fades, and on the way back it is there at once. */
 .away:not(.menuOpen) .bar {
+  --fade: 0.15s linear 0.25s;
   transform: translateY(calc(-100% - 20px));
+  opacity: 0;
 }
 @media (min-width: 1100px) {
   .away:not(.menuOpen) .bar {
     transform: none;
+    opacity: 1;
   }
 }
 
@@ -216,7 +220,7 @@
   }
 }
 
-/* the cart (from 1100; below it the cart lives in the menu) */
+/* the cart (from 600; on the phone it lives in the menu, with the count on the menu button) */
 .cart {
   position: relative;
   display: none;
@@ -236,9 +240,16 @@
   background: var(--ink-a06);
   color: var(--moss);
 }
-@media (min-width: 1100px) {
+@media (min-width: 600px) {
   .cart {
     display: inline-flex;
+    /* one of three round buttons in a row */
+    border-color: var(--ink-a25);
+  }
+}
+@media (min-width: 1100px) {
+  .cart {
+    border-color: transparent;
   }
 }
 .count {
@@ -275,26 +286,38 @@
   width: 20px;
   height: 1px;
   background: currentColor;
+  translate: 0 -3px;
   transition: translate 0.3s ease, rotate 0.3s ease;
 }
-.line:first-of-type {
-  translate: 0 -3px;
-}
-.line:last-of-type {
+.line + .line {
   translate: 0 3px;
 }
-.menuBtn[aria-expanded='true'] .line:first-of-type {
+.menuBtn[aria-expanded='true'] .line {
   translate: 0 0;
   rotate: 45deg;
 }
-.menuBtn[aria-expanded='true'] .line:last-of-type {
+.menuBtn[aria-expanded='true'] .line + .line {
   translate: 0 0;
   rotate: -45deg;
 }
-.menuCount {
+/* on the edge of a round button, not inside it */
+.onEdge {
   top: -4px;
   right: -6px;
   box-shadow: 0 0 0 2px var(--page);
+}
+@media (min-width: 1100px) {
+  .cart .onEdge {
+    top: 1px;
+    right: 0;
+    box-shadow: none;
+  }
+}
+/* the count stands in one place: from 600 on the cart */
+@media (min-width: 600px) {
+  .menuCount {
+    display: none;
+  }
 }
 @media (min-width: 1100px) {
   .menuBtn {

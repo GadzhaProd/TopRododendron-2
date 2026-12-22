@@ -199,9 +199,6 @@
 
 /* ---- the sheet with the answer ---- */
 .sheet {
-  width: 100%;
-  max-width: 520px;
-  justify-self: center;
   padding: clamp(22px, 2.6vw, 36px);
   border-radius: var(--r-photo);
   background: var(--wash-result);
@@ -373,7 +370,6 @@
   .sheet {
     position: sticky;
     top: calc(var(--header-clear) + 24px);
-    max-width: none;
   }
   .mini {
     display: none;

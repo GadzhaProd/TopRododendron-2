@@ -1,23 +1,30 @@
 /* On top of the homepage's assortment block (home/Assortment.module.css): its field and grid, here with seven cards and
    no substrate tile, so a last short row stands in the middle. */
 
+/* above the heading one section step, half of it here, as between the other bands of the page */
+section.sorts > .in {
+  padding-top: calc(var(--section) / 2);
+}
 .title span {
   display: block;
   text-wrap: balance;
 }
 
+/* no price row, so less room under a card; between two rows the grid's own gap brings it back to the homepage's, and a
+   caption stays with the photo above it */
 .sorts .grid {
+  --room: clamp(16px, 1.4vw, 20px);
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  row-gap: calc(28px - var(--room));
+}
+.grid > .card > a {
+  padding-bottom: var(--room);
 }
 .grid > .card {
   grid-column: span 2;
 }
 .grid > .card:nth-child(7) {
   grid-column: 2 / span 2;
-}
-/* no price row: less room under the cards */
-.grid > .card > a {
-  padding-bottom: clamp(16px, 1.4vw, 20px);
 }
 
 .large {
@@ -39,11 +46,27 @@
   font-weight: var(--w-medium);
 }
 .more {
-  justify-self: end;
   margin-top: 18px;
 }
 
-@media (min-width: 861px) {
+@media (min-width: 600px) {
+  .sorts .grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: calc(clamp(40px, 3.6vw, 56px) - var(--room));
+  }
+  .grid > .card:nth-child(7) {
+    grid-column: 3 / span 2;
+  }
+  /* the short last row of the field: one card, from 720 three */
+  .grid > .field {
+    --turn: calc(100% - 36.3vw - 90px);
+    --side: 35%;
+  }
+  .more {
+    justify-self: end;
+  }
+}
+@media (min-width: 720px) {
   .sorts .grid {
     grid-template-columns: repeat(8, minmax(0, 1fr));
   }
@@ -52,6 +75,10 @@
   }
   .grid > .card:nth-child(5) {
     grid-column: 2 / span 2;
+  }
+  .grid > .field {
+    --turn: calc(100% - 27vw - 95px);
+    --side: 15.8%;
   }
 }
 @media (min-width: 1100px) {

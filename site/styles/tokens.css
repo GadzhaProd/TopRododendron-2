@@ -9,6 +9,7 @@
    Exceptions kept on purpose (DESIGN.md, Technical decisions 2):
      (min-width: 1024px)  the two-column checkout only
      (min-width: 560px), (min-width: 720px)  the Plantgids; (min-width: 720px) the legal pages
+     (min-width: 720px)  the variety cards four in a row (homepage, Groothandel)
      (min-width: 1600px)  beyond the 1440 frame (hero text block, assortment)
      (max-width: 340 | 350 | 360 | 375 | 380 | 420px)  narrow-phone fixes below the first breakpoint
 */
@@ -44,7 +45,6 @@
   --night-line: rgba(233, 232, 226, 0.2);
   --error: #9b3b2f;
   --white: #ffffff;
-  --bloom: #dfb1c2; /* the flowering months of the planting calendar */
   --scrim: #0c0e0b; /* the shadow behind the hero text on wide screens */
 
   /* translucent tints of the tokens above, for overlays, hovers and quiet edges */

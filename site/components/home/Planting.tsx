@@ -50,7 +50,7 @@ export function Planting() {
                     {row.bars.map(bar => (
                       <i
                         key={bar.from + '-' + bar.to}
-                        className={[s[row.tone], bar.light ? s.light : ''].join(' ')}
+                        className={bar.light ? s.also : s.best}
                         style={{ gridColumn: `${bar.from} / ${bar.to}` }}
                       />
                     ))}

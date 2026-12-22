@@ -323,7 +323,8 @@ capitals labels, no italics for emphasis.
   80px) (20 px at 390, 41 px at 1024, 58 px at 1440). The hero text column is measured from the same gutter.
 - **Section rhythm:** clamp(64px, 7vw, 100px) between blocks (about 100 px on desktop, 64 px on phone).
 - **Header clearance:** the header is fixed; pages start under a 56 px pill set 12 px from the top.
-- **Grids:** the assortment is seven cards in one row on desktop, with the seventh centred on the phone; variety pages have
+- **Grids:** the assortment is seven cards in one row from 1100 px, four in a row from 720, three from 600, two on the
+  phone; a short last row stands in the middle and the field behind it narrows with it (600–1099). Variety pages have
   the photos left and the order right from 600 px, on the phone the first photo, the order and then the second photo;
   legal pages and the Plantgids are one calm sheet with a side contents list on desktop.
 - **Sticky parts:** from 1100 px the price list's column head stays 16 px under the header on a page-coloured ground, so a
@@ -382,9 +383,11 @@ Soft wine cushions: calm, unmistakable, always text only (no arrows, owner 14 De
 A frosted paper pill floating over the page. Fixed, centred, 56 px high, 12 px from the top, at most 1024 px wide (100 % −
 32 px from 1100 px, 100 % − 22 px below). Fill rgba(252,251,248,.94), 1 px Line Moss edge, Header float shadow. From 1100
 px: the logo left, the five menu items in the true centre (gap 20 px, Nav type, 40 px tall), the Compact "Bestellen" and
-the cart (44 px circle, count in Ink) right. Below 1100 px: the logo, the phone number with its icon where it fits, a round
-phone button where it does not, and the menu button; the menu drops down under the bar, which returns to full width while
-it is open, and on the phone the header slides out of view on the way down. Shape changes ease over .45s cubic-bezier(.22,.61,.36,1).
+the cart (44 px circle, count in Ink) right. Below 1100 px: the logo, a round phone button, from 600 px the
+cart (44 px, with the same round edge and the count on it) and the menu button. On the phone the cart is a row of the menu
+and its count stands on the menu button; the count shows in one place only. The menu drops down under the bar, which
+returns to full width while it is open. The header slides out of view on the way down and leaves no shadow behind. Shape
+changes ease over .45s cubic-bezier(.22,.61,.36,1).
 
 ### Cards
 - **Field card** (Waarom wij facts, guarantee): card radius, a radial wash of the field palette (top #dee4d1, sides
@@ -411,7 +414,8 @@ it is open, and on the phone the header slides out of view on the way down. Shap
   state with the tick at the right.
 - **Option card** (checkout delivery options, the payment list, the calendar box): white at 62 %, 16 px radius, moss
   inset edge at 80 % (`--edge`, also for its round mark, the tick box, the payment list and the calendar box). Checked:
-  the chosen state with a 1.5 px moss edge.
+  the chosen state with a 1.5 px moss edge. In the quote form on Groothandel the two choices are 48 px pills with the same
+  round mark.
 - **Text field**: 52 px high, 13px 16px padding, white at 62 %, 1 px moss edge at 80 % (`--edge`), 14 px radius, 16 px text,
   everywhere (quote form, checkout, cancellation form). Focus: 2 px moss ring, offset 3 px. Error: Error colour text under
   the field.
@@ -538,6 +542,8 @@ AA; only visible changes to approved blocks, copy, prices, terms and photos go t
      line; at 1100 the H1 runs into "Uw bestelling." The two-column checkout needs exactly this width.
    - **Plantgids 560 and 720, legal pages 720** (`plantgids.css`, `legal.css`): moving either edge makes the contents
      links and the Plantgids calendar labels run into each other.
+   - **Variety cards 720** (homepage and Groothandel, 22 Dec): four in a row from 720 px, as in the mockup; two columns
+     made the block two and a half screens high at 768. From 600 to 719 px three in a row.
    - **Wide screens 1600** (hero text block, assortment): applies only beyond the 1440 frame; moving it down would change
      the approved 1440 desktop view.
    - **Variety page and substraat 1280** (`soort.css`, the "Over" layout; added 20 Dec during the port): from 861 to
@@ -561,7 +567,9 @@ AA; only visible changes to approved blocks, copy, prices, terms and photos go t
    (#3f4a37) bar, 8.96:1 to Paper (#fbfaf8) and 7.72:1 to the current month's pale column (#efead0); it was Sage,
    1.80:1 and 1.55:1. "Kan ook": a light bar (Sage at 38 %) with a 1.5 px Moss outline, the outline 8.96:1 and 7.72:1;
    it was the fill alone, 1.23:1. The legend uses the same two swatches, 22 × 10 px like the bars' height. Measured at
-   390 and 1440 px on the real page. Bar height 10 px, month column and everything else unchanged.
+   390 and 1440 px on the real page. Bar height 10 px, month column and everything else unchanged. Since 22 Dec the
+   small calendar on the homepage has the same bars, for planting and for flowering (8.14:1 to the page, 7.30:1 to the
+   current month; it was 1.2–1.6:1). It has no legend, its caption says the months. The bloom pink is gone.
 8. **Groothandel H1 on the phone (20 Dec; size rule 21 Dec).** Goal (20 Dec): two to three lines on a phone, never
    four. At Display 34 px that is impossible below 484 px: "Groothandel in rhododendrons." is 445 px wide and
    "Rechtstreeks van de kweker." 390 px (11.47 em), so a 390 px phone showed four lines. Below 600 px the two sentences
@@ -571,3 +579,7 @@ AA; only visible changes to approved blocks, copy, prices, terms and photos go t
    stands on its own line at Display, as before. The mockup's own rule (`(100vw − 2 × gutter) / 13.1`, two lines, 26.7 px
    at 390) was not taken: it would set the H1 below the page's 30 px H2s on every phone; this rule keeps it level with them
    from 390 px.
+9. **Groothandel first screen (22 Dec).** From 861 px the lorry photo takes 44–48 % of the screen height, at most half of its
+   own width (43 % from 1100 px) and at least 26 %; the air around it shrinks on low screens. "Vraag een offerte aan" is
+   on the first screen from 1280 × 720. Replaces the minimum of 37 % of the width (28 Nov); on low laptops the lamps on the
+   roof and the lower half of the front wheels fall outside the photo.

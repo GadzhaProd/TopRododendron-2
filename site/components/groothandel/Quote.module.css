@@ -10,10 +10,6 @@
   margin-top: clamp(12px, 1.4vw, 18px);
   color: var(--ink-2);
 }
-.call {
-  font-size: var(--t-body);
-  color: var(--ink-muted);
-}
 /* a tall target without moving the line */
 .tel {
   display: inline-block;
@@ -69,7 +65,7 @@
   font-weight: var(--w-strong);
   line-height: var(--lh-small);
 }
-/* the shared option card as two pills, full width on the phone */
+/* the shared option card, with its round mark, as two pills; full width on the phone */
 .pick {
   display: flex;
   flex-direction: column;
@@ -85,6 +81,10 @@
 .pick .option b {
   font-weight: var(--w-medium);
   white-space: nowrap;
+}
+/* the round mark on the middle of the pill's one line */
+.pick .option > span > :first-child {
+  margin-top: 0;
 }
 .pick[aria-invalid='true'] .option > span {
   box-shadow: inset 0 0 0 1px var(--error);
@@ -146,7 +146,7 @@
 }
 @media (min-width: 861px) {
   .section {
-    padding-block: calc(var(--section) / 2);
+    padding-block: calc(var(--section) / 2) var(--section);
   }
   .section .card {
     padding: clamp(28px, 3.2vw, 48px) clamp(22px, 3.2vw, 48px);
@@ -195,7 +195,9 @@
     align-self: end;
     margin-top: 0;
   }
-  .pick .option > span {
-    padding: 0 14px;
+  /* one third of the card is too narrow for two pills with a mark in a row: one under the other, equally wide */
+  .pick {
+    display: grid;
+    justify-content: start;
   }
 }

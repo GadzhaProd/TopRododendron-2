@@ -42,7 +42,7 @@ export function ChoiceTile({
   );
 }
 
-/** An option card (checkout delivery and payment, the cancellation form): white at 62 %, 16 px radius, moss edge at 50 %. */
+/** An option card (checkout delivery and payment, the cancellation form): white at 62 %, 16 px radius, moss edge at 80 %. */
 export function OptionCard({
   type = 'radio',
   title,

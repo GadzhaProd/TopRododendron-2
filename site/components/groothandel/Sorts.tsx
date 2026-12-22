@@ -8,12 +8,12 @@ import { EqualNames } from '../home/EqualNames';
 import { VarietyCard } from '../VarietyCard';
 import s from './Sorts.module.css';
 
-const SIZES = '(min-width: 1600px) 180px, (min-width: 1100px) 13vw, (min-width: 861px) 23vw, 46vw';
+const SIZES = '(min-width: 1600px) 180px, (min-width: 1100px) 13vw, (min-width: 720px) 23vw, (min-width: 600px) 30vw, 46vw';
 
 export function Sorts() {
   return (
     <section className={[sd.sd, s.sorts].join(' ')} aria-labelledby="h-var">
-      <div className={['frame', sd.in].join(' ')}>
+      <div className={['frame', sd.in, s.in].join(' ')}>
         <div className={sd.head}>
           <h2 id="h-var" className={['t-headline', s.title].join(' ')}>
             <span>{copy.title[0]}</span> <span>{copy.title[1]}</span>
@@ -31,7 +31,7 @@ export function Sorts() {
               className={s.card}
             />
           ))}
-          <div className={sd.field} aria-hidden="true">
+          <div className={[sd.field, s.field].join(' ')} aria-hidden="true">
             <span className={sd.wash} />
             <span className={sd.grain} />
           </div>

@@ -86,13 +86,11 @@ export function Quote() {
           {copy.intro.before}
           <Link href={copy.intro.link.href}>{copy.intro.link.text}</Link>
           {copy.intro.after}{' '}
-          <span className={s.call}>
-            {copy.intro.call}{' '}
-            <a className={s.tel} href={copy.intro.phone.href}>
-              {copy.intro.phone.text}
-            </a>
-            .
-          </span>
+          {copy.intro.call}{' '}
+          <a className={s.tel} href={copy.intro.phone.href}>
+            {copy.intro.phone.text}
+          </a>
+          .
         </p>
 
         {/* the phone bar goes once this card comes up */}
@@ -130,7 +128,6 @@ export function Quote() {
                       name="wijze"
                       value={option.value}
                       title={option.label}
-                      mark={false}
                       className={s.option}
                       checked={wijze === option.value}
                       aria-describedby={errors.wijze ? 'e-wijze' : undefined}

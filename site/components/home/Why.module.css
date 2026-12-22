@@ -31,7 +31,7 @@
 .list p {
   max-width: 31.2em;
   margin-top: 8px;
-  color: var(--ink-muted);
+  color: var(--ink-2);
 }
 .grid > .card {
   margin-top: 32px;

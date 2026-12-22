@@ -1,5 +1,6 @@
 // Smoke test of the shared shell on any page: phone menu (open, Escape, focus back), the cart drawer with two lines
-// (counts, total, quantity, remove), the header count. Usage: node scripts/smoke-shell.mjs <url>
+// (counts, total, quantity, remove), the header count (phone: on the menu button; from 600 px: on the cart).
+// Usage: node scripts/smoke-shell.mjs <url>
 import { launch } from './browser.mjs';
 const url = process.argv[2] || 'http://localhost:3000/';
 const browser = await launch();
@@ -15,7 +16,9 @@ await page.evaluate(() => localStorage.setItem('tr-cart-v1', JSON.stringify({ li
 await page.reload({ waitUntil: 'load' });
 await page.waitForTimeout(300);
 const menuBtn = page.locator('button[aria-controls="mobile-menu"]');
-ok((await menuBtn.getAttribute('aria-label')) === 'Menu openen, 5 in winkelwagen', 'menu button label counts the cart: ' + (await menuBtn.getAttribute('aria-label')));
+const named = (p, name) => p.locator('header').getByRole('button', { name, exact: true }).count();
+ok((await named(page, 'Menu openen, 5 in winkelwagen')) === 1, 'the menu button is named with the count');
+ok(!(await page.locator('header button[aria-controls="winkelwagen"]').first().isVisible()), 'no cart button in the bar on the phone');
 await menuBtn.click(); await page.waitForTimeout(450);
 ok(await page.locator('#mobile-menu').isVisible(), 'phone menu opens');
 ok((await menuBtn.getAttribute('aria-expanded')) === 'true', 'aria-expanded true');
@@ -39,6 +42,19 @@ ok(await page.evaluate(() => JSON.parse(localStorage.getItem('tr-cart-v1')).bags
 await page.keyboard.press('Escape'); await page.waitForTimeout(600);
 ok(!(await page.locator('#winkelwagen').isVisible()), 'Escape closes the cart');
 ok(errs.length === 0, 'no page errors ' + errs.join(' | '));
+await page.close();
+
+// tablet: the cart stands in the bar and carries the count, the menu button does not
+page = await browser.newPage({ viewport: { width: 768, height: 1024 } });
+await page.goto(url, { waitUntil: 'load' });
+await page.evaluate(() => localStorage.setItem('tr-cart-v1', JSON.stringify({ lines: [{ slug: 'nova-zembla', sizeId: '60-80', qty: 3 }], bags: 2 })));
+await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(300);
+ok((await named(page, 'Winkelwagen, 5: 3 planten, 2 zakken substraat')) === 1 && (await named(page, 'Menu openen')) === 1, 'tablet: the cart button counts, the menu button does not');
+await page.locator('button[aria-controls="mobile-menu"]').click(); await page.waitForTimeout(450);
+await page.locator('header button[aria-controls="winkelwagen"]').first().click(); await page.waitForTimeout(600);
+ok(await page.locator('#winkelwagen').isVisible() && !(await page.locator('#mobile-menu').isVisible()), 'tablet: the cart opens from the bar and closes the menu');
+await page.keyboard.press('Escape'); await page.waitForTimeout(600);
+ok(await page.evaluate(() => document.activeElement?.getAttribute('aria-controls') === 'winkelwagen'), 'tablet: focus back on the cart button');
 await page.close();
 
 // desktop

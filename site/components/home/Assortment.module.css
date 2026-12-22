@@ -102,17 +102,39 @@
   .lead span {
     white-space: nowrap;
   }
+  /* three in a row, the last two in the middle: six half columns */
   .grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     column-gap: 16px;
+  }
+  .grid > article {
+    grid-column: span 2;
+  }
+  .grid > article:nth-child(7) {
+    grid-column: 2 / span 2;
   }
   .field {
     --sx: calc(var(--gutter) + 56px);
     --t: clamp(56px, 5vw, 72px);
     --b: clamp(110px, 9vw, 150px);
+    /* the short last row: where it begins, and the free space on either side of it */
+    --turn: calc(100% - 36.3vw - 140px);
+    --side: 19.7%;
     top: clamp(-28px, -2.2vw, -24px);
   }
   .wash {
     background: var(--wash-garden);
+  }
+  /* the field follows the cards: as wide as the full rows, then no wider than the short row, so no colour lies bare */
+  .wash,
+  .grain {
+    --follow:
+      linear-gradient(to bottom, black calc(var(--turn) - 56px), rgba(0, 0, 0, 0.5) var(--turn), transparent calc(var(--turn) + 56px)),
+      linear-gradient(to right, transparent calc(var(--side) - 64px), rgba(0, 0, 0, 0.5) calc(var(--side) - 24px),
+        black calc(var(--side) + 16px), black calc(100% - var(--side) - 16px), rgba(0, 0, 0, 0.5) calc(100% - var(--side) + 24px),
+        transparent calc(100% - var(--side) + 64px));
+    -webkit-mask-image: var(--follow);
+    mask-image: var(--follow);
   }
   .foot {
     margin-top: 0;
@@ -121,10 +143,19 @@
     width: auto;
   }
 }
-@media (min-width: 861px) {
+/* four from 720: the seven varieties side by side on a tablet standing upright (Technical decisions 2) */
+@media (min-width: 720px) {
   .grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     column-gap: clamp(16px, 1.8vw, 28px);
+  }
+  .grid > article,
+  .grid > article:nth-child(7) {
+    grid-column: auto;
+  }
+  /* two full rows */
+  .field {
+    --turn: 200%;
   }
 }
 @media (min-width: 1100px) {
@@ -140,6 +171,11 @@
   }
   .wash {
     background: var(--wash-garden-wide);
+  }
+  .wash,
+  .grain {
+    -webkit-mask-image: none;
+    mask-image: none;
   }
   .foot {
     justify-content: space-between;

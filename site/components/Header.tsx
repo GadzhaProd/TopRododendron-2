@@ -1,8 +1,9 @@
 'use client';
 // The header (DESIGN.md, Header): a frosted paper pill, fixed, 56 px high, 12 px from the top.
 // From 1100 px: logo, five menu items in the true centre, the compact "Bestellen" and the cart.
-// Below 1100 px: logo, a round phone button and the menu button; the menu drops down under a full-width bar, and the
-// header slides away on the way down the page (back on any move up).
+// Below 1100 px: logo, a round phone button, the cart (from 600 px; on the phone it is a row of the menu and its count
+// stands on the menu button) and the menu button; the menu drops down under a full-width bar, and the header slides away
+// on the way down the page (back on any move up).
 // "Bestellen" in the header appears once the page's own hero button ([data-hero-cta]) has scrolled under the header;
 // pages without one show it at once.
 
@@ -172,7 +173,6 @@ export function Header() {
   }, [hasHeroCta, pathname]);
 
   const isCurrent = (href: string) => (href === '/' ? pathname === '/' : !href.includes('#') && cleanPathname.startsWith(href.replace(/\/$/, '')));
-  const menuLabel = menuOpen ? copy.menu.close : copy.menu.open + (count ? `, ${count} in winkelwagen` : '');
   const badge = count > 99 ? '99+' : String(count);
 
   return (
@@ -211,10 +211,13 @@ export function Header() {
             aria-haspopup="dialog"
             aria-controls="winkelwagen"
             aria-label={`${copy.cart.label}, ${!count ? copy.cart.empty : (plants && bags) || count > 99 ? `${badge}: ${words}` : words}`}
-            onClick={e => cartDrawer.open(e.currentTarget)}
+            onClick={e => {
+              closeMenu();
+              cartDrawer.open(e.currentTarget);
+            }}
           >
             <CartIcon />
-            {count ? <span className={s.count}>{badge}</span> : null}
+            {count ? <span className={[s.count, s.onEdge].join(' ')}>{badge}</span> : null}
           </button>
           <button
             ref={menuBtnRef}
@@ -222,12 +225,20 @@ export function Header() {
             className={s.menuBtn}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
-            aria-label={menuLabel}
             onClick={() => (menuOpen ? closeMenu() : openMenu())}
           >
             <span className={s.line} />
             <span className={s.line} />
-            {count ? <b className={[s.count, s.menuCount].join(' ')}>{badge}</b> : null}
+            {/* the name is text, not an aria-label: the count is part of it only where the button shows it */}
+            <span className="sr-only">
+              {menuOpen ? copy.menu.close : copy.menu.open}
+              {count && !menuOpen ? <span className={s.menuCount}>{copy.menu.count(count)}</span> : null}
+            </span>
+            {count ? (
+              <b className={[s.count, s.onEdge, s.menuCount].join(' ')} aria-hidden="true">
+                {badge}
+              </b>
+            ) : null}
           </button>
         </div>
       </div>

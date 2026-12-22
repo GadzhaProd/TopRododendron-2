@@ -102,7 +102,13 @@ export const header = {
   order: { label: 'Bestellen', href: routes.assortiment },
   callLabel: `Bel de kweker: ${phone.call.display}`,
   cart: { label: 'Winkelwagen', empty: 'leeg' },
-  menu: { open: 'Menu openen', close: 'Menu sluiten', label: 'Menu' },
+  menu: {
+    open: 'Menu openen',
+    close: 'Menu sluiten',
+    label: 'Menu',
+    /** after "Menu openen", where the menu button carries the count (the phone) */
+    count: (n: number) => `, ${n} in winkelwagen`,
+  },
 } as const;
 
 export const footer = {

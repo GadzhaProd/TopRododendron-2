@@ -11,7 +11,7 @@ import { PlantCard, VarietyCard } from '../VarietyCard';
 import { EqualNames } from './EqualNames';
 import s from './Assortment.module.css';
 
-const SIZES = '(min-width: 1600px) 180px, (min-width: 1100px) 13vw, (min-width: 861px) 23vw, 46vw';
+const SIZES = '(min-width: 1600px) 180px, (min-width: 1100px) 13vw, (min-width: 720px) 23vw, (min-width: 600px) 30vw, 46vw';
 
 export function Assortment() {
   const price = euro(substrate.price);
