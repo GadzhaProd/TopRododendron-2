@@ -135,15 +135,6 @@
   outline-offset: var(--focus-offset);
 }
 
-/* disabled: saturation .6, opacity .55 */
-.btn:disabled,
-.btn[aria-disabled='true'] {
-  filter: saturate(0.6);
-  opacity: 0.55;
-  cursor: not-allowed;
-  transform: none;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .btn {
     transition: background-position 0.8s var(--ease-out), box-shadow 0.4s ease, filter 0.3s ease, opacity 0.3s ease,

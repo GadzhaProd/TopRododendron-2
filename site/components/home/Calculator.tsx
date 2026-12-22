@@ -1,18 +1,18 @@
 'use client';
 // The hedge calculator (#haag): a hedge in metres, or a group or border by its shape, becomes a number of plants, a
 // price and, if wanted, bags of substrate, shown on a sheet beside the questions (below them on the phone). It starts
-// empty (owner, 22 Dec): until the measures, the variety and the size are chosen the sheet says what is still open, and
-// there is no number of plants and no sum anywhere. On the phone a small bar then carries the total wherever it covers
+// empty (owner, 22 Dec), but the sheet is all there: dashes fill in with every choice, and until the last one the place of
+// the button says what is still to be chosen. On the phone a small bar then carries the total wherever it covers
 // no choice and no price. The arithmetic: lib/calculator.ts; texts and norms: content/pages/home.ts.
 
 import Link from 'next/link';
-import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { calculator as copy } from '@/content/pages/home';
 import { btw } from '@/content/shop';
 import { sizeSlots, substrate, varieties } from '@/content/varieties';
-import { emptyChoice, extent, figure, MAX, measure, MIN, missing, plan, stepped, withVariety, type Choice, type Field } from '@/lib/calculator';
+import { emptyChoice, figure, known, MAX, measure, MIN, missing, plan, stepped, withVariety, type Choice, type Field } from '@/lib/calculator';
 import { cart, MAX_QTY, useCart } from '@/lib/cart';
-import { euro, nbsp } from '@/lib/format';
+import { euro, nbsp, sizeText } from '@/lib/format';
 import { Button, buttonClass } from '../Button';
 import { ChoiceTile } from '../Choice';
 import { MinusIcon, PlusIcon } from '../icons';
@@ -53,6 +53,17 @@ function Measure({ label, value, field, onChange, describedBy }: { label: string
   );
 }
 
+/** A figure that is not known yet: the dash for the eye, words for a screen reader. */
+function Dash({ children, said }: { children: ReactNode; said: string }) {
+  return (
+    <span className={s.muted}>
+      <span aria-hidden="true">{children}</span>
+      <span className="sr-only">{said}</span>
+    </span>
+  );
+}
+const noSum = `€\u00a0${copy.dash}`;
+
 export function Calculator() {
   const [choice, setChoice] = useState<Choice>(emptyChoice);
   const { mode, shape, texts, variety: varietyIndex, slot, withSubstrate } = choice;
@@ -63,13 +74,17 @@ export function Calculator() {
   const bed = mode === 'border';
   const round = shape === 'rond';
   const kind = bed ? (round ? 'groep' : 'border') : 'haag';
-  const prices = varietyIndex == null ? null : varieties[varietyIndex].prices;
+  const variety = varietyIndex == null ? null : varieties[varietyIndex];
+  const prices = variety?.prices;
   const size = slot == null ? null : sizeSlots[slot];
-  const area = bed ? extent(choice) : null;
 
+  const k = known(choice);
   const p = plan(choice);
   const done = p != null;
-  const openText = done ? '' : copy.openText(missing(choice).map(m => copy.open[m]));
+  const plantCount = k.plants && copy.between(String(k.plants.min), String(k.plants.max));
+  const title = k.extent == null ? copy.titleOpen[kind] : bed ? copy.titleBed(shape, figure(k.extent)) : copy.titleHedge(figure(k.extent));
+  const total = p ? euro(p.total) : noSum;
+  const left = missing(choice).map(m => copy.open[m]).join(', ');
   const sentence = p
     ? copy.said({
         plants: p.plants,
@@ -80,11 +95,12 @@ export function Calculator() {
         bags: p.bags,
         total: euro(p.total),
       })
-    : '';
+    : `${copy.openLead} ${left}.`;
   const largest = sizeSlots[sizeSlots.length - 1].max;
   const substrateHint = copy.substrateHint(substrate.bag, euro(substrate.price));
 
-  /* the result in one sentence for a screen reader, a moment after the last change; silent when the page loads */
+  /* the result, or what is still to be chosen, in one sentence for a screen reader, a moment after the last change; silent
+     when the page loads */
   const [said, setSaid] = useState('');
   const lastSaid = useRef(sentence);
   useEffect(() => {
@@ -212,9 +228,9 @@ export function Calculator() {
                   <Measure label={copy.fields.bedWidth} field="bedWidth" value={texts.bedWidth} onChange={setText('bedWidth')} describedBy={`${id}-bed`} />
                 </div>
               )}
-              {area == null ? null : (
+              {k.extent == null ? null : (
                 <p className={['t-lead', s.area].join(' ')}>
-                  = <b>{figure(area)}</b>&nbsp;{copy.areaUnit}
+                  = <b>{figure(k.extent)}</b>&nbsp;{copy.areaUnit}
                 </p>
               )}
               <p className={[s.hint, s.long].join(' ')} id={`${id}-bed`}>
@@ -277,81 +293,98 @@ export function Calculator() {
           </fieldset>
         </div>
 
+        {/* the sheet is complete from the start (owner, 22 Dec): what is not known yet is a dash in the same place and size,
+            so nothing moves while it fills */}
         <div className={s.sheet} id="sx-res" ref={sheetRef}>
-          <p className={['t-title', s.sheetTitle].join(' ')}>
-            {!p ? copy.titleOpen[kind] : bed ? copy.titleBed(shape, figure(p.extent)) : copy.titleHedge(figure(p.extent))}
+          <p className={['t-title', s.sheetTitle].join(' ')} style={{ '--n': title.length } as CSSProperties}>
+            {title}
           </p>
-          {p ? (
-            <>
-              <p className={s.chosen}>
-                {p.variety.name}, {p.size.label}
-              </p>
-              <p className={s.norm}>
-                {copy.normLead[kind]}: {(bed ? copy.perSquareMetre : copy.perMetre)(figure(p.density), p.density === 1)}
-                {p.density === 1 && !bed ? '' : copy.apart(p.apart)}. {copy.denser(copy.kind[kind])} <Link href={copy.guide.href}>{copy.guide.label}</Link>
-              </p>
-              <dl className={s.lines}>
-                <div>
-                  <dt>
-                    {p.plants} {copy.plantWord(p.plants)}
-                    <small>{copy.eachPlant(euro(p.price))}</small>
-                  </dt>
-                  <dd>{euro(p.plantsSum)}</dd>
-                </div>
-                {p.bags ? (
-                  <div>
-                    <dt>
-                      {p.bags} {copy.bagWord(p.bags)} {copy.substrateLine}
-                      <small>{copy.eachBag(euro(substrate.price), substrate.bag)}</small>
-                    </dt>
-                    <dd>{euro(p.bagsSum)}</dd>
-                  </div>
-                ) : null}
-                <div className={s.total}>
-                  <dt>
-                    {copy.total}
-                    <small>{btw.inclExcl}</small>
-                  </dt>
-                  <dd className="t-headline">{euro(p.total)}</dd>
-                </div>
-              </dl>
-            </>
-          ) : (
-            <p className={s.open} id={`${id}-open`}>
-              {openText}
+          <div className={s.words}>
+            <p className={s.chosen}>
+              {!variety && !size ? (
+                <span className={s.muted}>{copy.choose.both}</span>
+              ) : (
+                <>
+                  {variety ? variety.name : size && sizeText(size.label)}, {variety && size ? sizeText(size.label) : <span className={s.muted}>{variety ? copy.choose.size : copy.choose.variety}</span>}
+                </>
+              )}
             </p>
-          )}
-          {/* the words above say why the button waits */}
-          <Button block className={s.add} disabled={!p} aria-describedby={p ? undefined : `${id}-open`} onClick={add}>
-            {added ? copy.added : copy.add}
-          </Button>
+            <p className={s.norm}>
+              {copy.normLead[kind]}: {(bed ? copy.perSquareMetre : copy.perMetre)(copy.between(figure(k.density.min), figure(k.density.max)), k.density.max === 1)}
+              {k.apart == null ? copy.byHeight : k.density.max === 1 && !bed ? '' : copy.apart(k.apart)}. {copy.denser(copy.kind[kind])}{' '}
+              <Link href={copy.guide.href}>{copy.guide.label}</Link>
+            </p>
+          </div>
+          <dl className={s.lines}>
+            <div>
+              <dt>
+                {plantCount ? `${plantCount} ${copy.plantWord(k.plants?.max ?? 0)}` : <Dash said={copy.unknown.plants}>{`${copy.dash} ${copy.plantWord(0)}`}</Dash>}
+                <small>{k.price != null ? copy.eachPlant(euro(k.price)) : <Dash said={copy.unknown.each}>{copy.eachPlant(noSum)}</Dash>}</small>
+              </dt>
+              <dd>{p ? euro(p.plantsSum) : <Dash said={copy.unknown.sum}>{noSum}</Dash>}</dd>
+            </div>
+            {withSubstrate ? (
+              <div>
+                <dt>
+                  {plantCount ? (
+                    `${plantCount} ${copy.bagWord(k.plants?.max ?? 0)} ${copy.substrateLine}`
+                  ) : (
+                    <Dash said={copy.unknown.bags}>{`${copy.dash} ${copy.bagWord(0)} ${copy.substrateLine}`}</Dash>
+                  )}
+                  <small>{copy.eachBag(euro(substrate.price), nbsp(substrate.bag))}</small>
+                </dt>
+                <dd>{p ? euro(p.bags * substrate.price) : <Dash said={copy.unknown.sum}>{noSum}</Dash>}</dd>
+              </div>
+            ) : null}
+            <div className={s.total}>
+              <dt>
+                {copy.total}
+                <small>{btw.inclExcl}</small>
+              </dt>
+              <dd className="t-headline" style={{ '--n': total.length } as CSSProperties}>
+                {p ? total : <Dash said={copy.unknown.sum}>{total}</Dash>}
+              </dd>
+            </div>
+          </dl>
+          {/* one place for both: what is still to be chosen, then the button */}
+          <div className={s.action}>
+            {p ? (
+              <Button block onClick={add}>
+                {added ? copy.added : copy.add}
+              </Button>
+            ) : (
+              <p className={s.left}>
+                {copy.openLead} <b>{left}</b>
+              </p>
+            )}
+          </div>
           <p className={s.status} role="status">
             {p && status.for === sentence ? status.text : ''}
           </p>
-          {p ? (
-            <dl className={s.info}>
-              <div>
-                <dt>{copy.info.delivery.label}</dt>
-                <dd>{copy.info.delivery.text}</dd>
-              </div>
-              <div>
-                <dt>{copy.info.pickup.label}</dt>
-                <dd>{copy.info.pickup.text}</dd>
-              </div>
-              {p.variety.range.max > largest ? (
-                <div>
-                  <dt>{copy.info.larger.label}</dt>
-                  <dd>
-                    {copy.info.larger.before(p.variety.range.max)}{' '}
-                    <a href={copy.info.larger.whatsapp.href} target="_blank" rel="noopener noreferrer">
-                      {copy.info.larger.whatsapp.label}
-                    </a>{' '}
-                    {copy.info.larger.middle} <a href={copy.info.larger.call.href}>{nbsp(copy.info.larger.call.label)}</a>
-                  </dd>
-                </div>
-              ) : null}
-            </dl>
-          ) : null}
+          <dl className={s.info}>
+            <div>
+              <dt>{copy.info.delivery.label}</dt>
+              <dd>{copy.info.delivery.text}</dd>
+            </div>
+            <div>
+              <dt>{copy.info.pickup.label}</dt>
+              <dd>{copy.info.pickup.text}</dd>
+            </div>
+            <div>
+              <dt>{copy.info.larger.label}</dt>
+              {variety && variety.range.max <= largest ? (
+                <dd className={s.larger}>{copy.info.larger.none(variety.range.max)}</dd>
+              ) : (
+                <dd className={s.larger}>
+                  {variety ? copy.info.larger.before(variety.range.max) : copy.info.larger.open(largest)}{' '}
+                  <a href={copy.info.larger.whatsapp.href} target="_blank" rel="noopener noreferrer">
+                    {copy.info.larger.whatsapp.label}
+                  </a>{' '}
+                  {copy.info.larger.middle} <a href={copy.info.larger.call.href}>{nbsp(copy.info.larger.call.label)}</a>
+                </dd>
+              )}
+            </div>
+          </dl>
         </div>
         <p className="sr-only" aria-live="polite">
           {said}

@@ -154,6 +154,8 @@
   /* the one chosen state for every kind of choice (DESIGN.md, Choices and fields) */
   --chosen: radial-gradient(ellipse 70% 130% at 4% 40%, var(--sage-soft) 0%, transparent 70%),
     radial-gradient(ellipse 60% 130% at 100% 70%, var(--butter-pale) 0%, transparent 72%), var(--sage-mist);
+  /* a tile under the pointer: a breath of the chosen state */
+  --tile-hint: color-mix(in oklab, var(--sage-soft) 38%, var(--paper));
   /* the field card ("Veld", approved 9 Nov; surfaces 16 Nov): the hero photo's leaves, light, soil and a touch of blush.
      Desktop wash from 861 px; the phone wash below it. */
   --wash-field-phone: radial-gradient(ellipse 90% 60% at 50% -10%, var(--sage-mist) 0%, transparent 70%),

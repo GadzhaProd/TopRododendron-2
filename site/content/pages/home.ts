@@ -170,20 +170,17 @@ export const calculator = {
   }),
   guaranteeHref: routes.garantie,
 
-  /* the result sheet, before everything is chosen: what is still open, in the order of the form */
+  /* the result sheet, complete from the start (owner, 22 Dec): what is not chosen yet is a dash */
   titleOpen: { haag: 'Uw haag', groep: 'Uw ronde groep', border: 'Uw border' },
-  open: {
-    length: 'de lengte',
-    diameter: 'de doorsnede',
-    bedLength: 'de lengte',
-    bedWidth: 'de breedte',
-    variety: 'de soort',
-    size: 'de hoogte',
-  },
-  openText: (parts: string[]) =>
-    `Kies ${parts.length > 1 ? `${parts.slice(0, -1).join(', ')} en ` : ''}${parts[parts.length - 1]}. Dan ziet u hier hoeveel planten u nodig heeft en wat het kost.`,
-
-  /* the result sheet */
+  choose: { both: 'Kies soort en hoogte', size: 'kies de hoogte', variety: 'kies de soort' },
+  dash: '—',
+  /** what a screen reader hears for a dash */
+  unknown: { plants: 'aantal planten nog niet bekend', bags: 'aantal zakken substraat nog niet bekend', each: 'prijs per plant nog niet bekend', sum: 'nog niet bekend' },
+  /** in the place of the button: what is still open, in the order of the form */
+  open: { length: 'lengte', diameter: 'doorsnede', bedLength: 'lengte', bedWidth: 'breedte', variety: 'soort', size: 'hoogte' },
+  openLead: 'Nog te kiezen:',
+  between: (min: string, max: string) => (min === max ? min : `${min} tot ${max}`),
+  byHeight: ', afhankelijk van de hoogte',
   titleHedge: (length: string) => `Uw haag van ${length} meter`,
   titleBed: (shape: Shape, area: string) => `Uw ${shape === 'rond' ? 'ronde groep' : 'border'} van ${area} m²`,
   normLead: { haag: 'Richtlijn voor één rij', groep: 'Richtlijn voor een groep', border: 'Richtlijn voor een border' },
@@ -207,6 +204,10 @@ export const calculator = {
     larger: {
       label: 'Grotere maten',
       before: (max: number) => `Tot ${max}\u00a0cm, op aanvraag:`,
+      /** before a variety is chosen: above the sizes of the shop */
+      open: (max: number) => `Boven ${max}\u00a0cm, op aanvraag:`,
+      /** a variety that does not come larger than the sizes of the shop */
+      none: (max: number) => `Deze soort leveren wij tot ${max}\u00a0cm.`,
       whatsapp: { label: phone.whatsapp.label, href: phone.whatsapp.href },
       middle: 'of bel',
       call: { label: phone.call.display, href: phone.call.href },

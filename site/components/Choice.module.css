@@ -1,4 +1,4 @@
-/* DESIGN.md, Choices and fields; Resolved 16 (one chosen state). */
+/* DESIGN.md, Choices and fields; Resolved 16 (one chosen state) and 20 (a tile answers the pointer). */
 
 .input {
   position: absolute;
@@ -8,6 +8,7 @@
   margin: 0;
   opacity: 0;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent; /* the tile answers a tap itself */
 }
 
 /* ---- tile ---- */
@@ -17,7 +18,10 @@
   cursor: pointer;
 }
 .tileFace {
+  --face: var(--chosen);
+  --hint: linear-gradient(var(--tile-hint), var(--tile-hint));
   position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -29,7 +33,24 @@
   background: var(--paper);
   color: var(--ink);
   pointer-events: none;
-  transition: background-color 0.2s ease;
+}
+/* two layers behind the words, so a gradient can fade: a breath of the chosen state (::after) and the chosen state itself
+   (::before) */
+.tileFace::before,
+.tileFace::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.tileFace::before {
+  background: var(--face);
+}
+.tileFace::after {
+  background: var(--hint);
 }
 .tileText {
   display: flex;
@@ -62,13 +83,22 @@
   right: 10px;
   bottom: 9px;
 }
+/* a tile that is not chosen answers: under the pointer, with the keyboard, and for the length of a tap. Never :hover on
+   touch, where it would stay after the finger. The chosen tile does not change */
+.input:not(:checked):focus-visible + .tileFace::after,
+.input:not(:checked):active + .tileFace::after {
+  opacity: var(--hint-strength, 1);
+}
+.input:not(:checked):active + .tileFace::after {
+  transition-duration: 0s;
+}
 @media (hover: hover) {
-  .tile:hover .tileFace {
-    background: var(--white);
+  .input:not(:checked):hover + .tileFace::after {
+    opacity: var(--hint-strength, 1);
   }
 }
-.input:checked + .tileFace {
-  background: var(--chosen);
+.input:checked + .tileFace::before {
+  opacity: 1;
 }
 /* a chosen variety: the light of the steps' card on Groothandel (--wash-route: the same shapes, direction and stops), sage
    from the top left through a pale cream, with the flower's colour, as pale as the card's pink, from the bottom right. The
@@ -76,12 +106,16 @@
 .tinted {
   --tint: color-mix(in oklab, var(--g) 55%, var(--paper));
 }
-.tinted .input:checked + .tileFace {
-  background: radial-gradient(ellipse 58% 210% at 0% 0%, var(--route-sage) 0%, color-mix(in srgb, var(--route-sage) 55%, transparent) 38%,
+.tinted .tileFace {
+  --hint: var(--face);
+  --hint-strength: 0.45;
+  --face: radial-gradient(ellipse 58% 210% at 0% 0%, var(--route-sage) 0%, color-mix(in srgb, var(--route-sage) 55%, transparent) 38%,
       color-mix(in srgb, var(--route-sage) 18%, transparent) 68%, transparent 100%),
     radial-gradient(ellipse 52% 220% at 100% 100%, var(--tint) 0%, color-mix(in srgb, var(--tint) 60%, transparent) 36%,
       color-mix(in srgb, var(--tint) 20%, transparent) 66%, transparent 100%),
     linear-gradient(100deg, var(--route-from) 0%, var(--route-mid) 48%, color-mix(in oklab, var(--tint) 50%, var(--paper)) 100%);
+}
+.tinted .tileFace::before {
   box-shadow: inset 0 0 0 1px var(--edge);
 }
 .input:checked + .tileFace .tick {

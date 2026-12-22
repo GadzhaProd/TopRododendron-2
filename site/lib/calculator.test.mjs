@@ -13,7 +13,7 @@ registerHooks({
   },
 });
 
-const { emptyChoice, measure, missing, plan, stepped, withVariety } = await import('./calculator.ts');
+const { emptyChoice, known, measure, missing, plan, stepped, withVariety } = await import('./calculator.ts');
 const { calculator: copy } = await import('../content/pages/home.ts');
 const { sizeSlots, varieties } = await import('../content/varieties.ts');
 
@@ -46,20 +46,48 @@ test('no result until the length, the variety and the size are all chosen, in an
   }
 });
 
-test('the words of the empty sheet name only what is still open', () => {
-  const words = c => copy.openText(missing(c).map(m => copy.open[m])).split('.')[0];
-  assert.equal(words(emptyChoice), 'Kies de lengte, de soort en de hoogte');
-  assert.equal(words(with_({ texts: { length: '12' } })), 'Kies de soort en de hoogte');
-  assert.equal(words(with_({ texts: { length: '12' }, variety: NOVA })), 'Kies de hoogte');
-  assert.equal(words(with_({ mode: 'border' })), 'Kies de doorsnede, de soort en de hoogte');
-  assert.equal(words(with_({ mode: 'border', shape: 'recht' })), 'Kies de lengte, de breedte, de soort en de hoogte');
-  assert.equal(words(with_({ mode: 'border', shape: 'recht', texts: { bedLength: '4' }, variety: NOVA, slot: 2 })), 'Kies de breedte');
+test('the place of the button names only what is still open', () => {
+  const words = c => missing(c).map(m => copy.open[m]).join(', ');
+  assert.equal(words(emptyChoice), 'lengte, soort, hoogte');
+  assert.equal(words(with_({ texts: { length: '12' } })), 'soort, hoogte');
+  assert.equal(words(with_({ texts: { length: '12' }, variety: NOVA })), 'hoogte');
+  assert.equal(words(with_({ mode: 'border' })), 'doorsnede, soort, hoogte');
+  assert.equal(words(with_({ mode: 'border', shape: 'recht' })), 'lengte, breedte, soort, hoogte');
+  assert.equal(words(with_({ mode: 'border', shape: 'recht', texts: { bedLength: '4' }, variety: NOVA, slot: 2 })), 'breedte');
+});
+
+test('what is known fills in step by step, and never says more than is certain', () => {
+  const start = known(emptyChoice);
+  assert.deepEqual(start, { extent: null, density: { min: 1, max: 2 }, apart: null, plants: null, price: null });
+  const length = known(with_({ texts: { length: '12' } }));
+  assert.deepEqual([length.extent, length.plants, length.price], [12, null, null]);
+  // the number depends on the size: before it is chosen, from the tallest to the smallest size of this variety
+  const variety = known(with_({ texts: { length: '12' }, variety: NOVA }));
+  assert.deepEqual([variety.plants, variety.price], [{ min: 12, max: 24 }, null]);
+  const size = known(with_({ texts: { length: '12' }, slot: slot('60-80') }));
+  assert.deepEqual([size.plants, size.density.min, size.apart, size.price], [{ min: 18, max: 18 }, 1.5, 65, null]);
+  const price = known(with_({ variety: NOVA, slot: slot('60-80') }));
+  assert.deepEqual([price.plants, price.price], [null, 31.5]);
+  for (const c of [{}, { texts: { length: '12' } }, { texts: { length: '12' }, variety: NOVA }, { texts: { length: '12' }, slot: 2 }, { variety: NOVA, slot: 2 }])
+    assert.equal(plan(with_(c)), null, 'no sum before everything is chosen');
+});
+
+test('the range before a size is chosen holds every size of the variety', () => {
+  varieties.forEach((v, i) => {
+    for (const part of [{ texts: { length: '7,5' } }, { mode: 'border', texts: { diameter: '4' } }]) {
+      const c = with_({ ...part, variety: i });
+      const { min, max } = known(c).plants;
+      const all = v.prices.flatMap((x, n) => (x == null ? [] : [plan({ ...c, slot: n }).plants]));
+      assert.deepEqual([min, max], [Math.min(...all), Math.max(...all)], v.slug);
+    }
+  });
 });
 
 test('hedge: 12 m Nova Zembla 60–80 is 18 plants, € 567,00; with substrate € 864,00', () => {
   const c = with_({ texts: { length: '12' }, variety: NOVA, slot: slot('60-80') });
   const p = plan(c);
-  assert.deepEqual([p.plants, p.price, p.total, p.bags, p.apart], [18, 31.5, 567, 0, 65]);
+  assert.deepEqual([p.plants, p.plantsSum, p.total, p.bags], [18, 567, 567, 0]);
+  assert.deepEqual([known(c).price, known(c).apart], [31.5, 65]);
   assert.deepEqual([plan({ ...c, withSubstrate: true }).bags, plan({ ...c, withSubstrate: true }).total], [18, 864]);
 });
 

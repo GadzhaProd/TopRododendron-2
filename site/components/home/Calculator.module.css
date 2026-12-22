@@ -220,8 +220,11 @@
   margin-top: 6px;
 }
 
-/* ---- the sheet with the answer ---- */
+/* ---- the sheet with the answer ----
+   It is as high empty as it is full: the texts that change have the room of their longest version, by the width of the
+   sheet (`container`), and a long figure gets smaller instead of taking a second line (--n: its number of characters). */
 .sheet {
+  container-type: inline-size;
   padding: clamp(22px, 2.6vw, 36px);
   border-radius: var(--r-photo);
   background: var(--wash-result);
@@ -229,14 +232,17 @@
   scroll-margin-top: 90px;
 }
 .sheetTitle {
-  text-wrap: pretty;
+  font-size: min(var(--t-sub), 100cqi / (var(--n) * 0.485));
+  line-height: calc(var(--t-sub) * 1.2);
 }
-/* before everything is chosen: what is still open */
-.open {
-  max-width: 26em;
-  margin-top: 10px;
-  color: var(--ink-2);
-  text-wrap: pretty;
+.words {
+  --rows: 5;
+  min-height: calc(var(--rows) * var(--t-small) * 1.5 + 14px);
+  margin-bottom: 16px;
+}
+/* not chosen or not known yet: the same type in the same place, only quieter */
+.muted {
+  color: var(--ink-muted);
 }
 .chosen {
   margin-top: 4px;
@@ -246,7 +252,7 @@
   color: var(--ink-2);
 }
 .norm {
-  margin: 14px 0 16px;
+  margin-top: 14px;
   font-size: var(--t-small);
   font-weight: var(--w-small);
   line-height: 1.5;
@@ -270,7 +276,7 @@
   display: block;
   margin-top: 1px;
   font-size: var(--t-small);
-  font-weight: var(--w-regular);
+  font-weight: var(--w-small);
   line-height: var(--lh-small);
   color: var(--ink-2);
 }
@@ -289,12 +295,26 @@
   font-weight: var(--w-strong);
 }
 .lines .total dd {
+  --note: 171px; /* the note under "Totaal" on one line, and the gap */
+  font-size: min(var(--t-h2), (100cqi - var(--note)) / (var(--n) * 0.5));
   font-weight: var(--w-serif);
   font-variant-numeric: lining-nums;
-  line-height: 1;
+  line-height: var(--t-h2);
 }
-.sheet .add {
+/* as high as the button, which comes here once everything is chosen */
+.action {
+  display: flex;
+  align-items: center;
+  min-height: 54px;
   margin-top: 24px;
+}
+.left {
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.left b {
+  font-weight: var(--w-strong);
+  color: var(--ink);
 }
 .status {
   margin-top: 10px;
@@ -324,6 +344,59 @@
 }
 .info a {
   padding-block: 4px; /* a 24 px target on a line of text */
+}
+.larger {
+  --rows: 3;
+  min-height: calc(var(--rows) * var(--t-small) * 1.5);
+}
+@container (width < 268px) {
+  .words {
+    --rows: 6;
+  }
+}
+@container (width < 240px) {
+  .words {
+    --rows: 7;
+  }
+}
+@container (width >= 328px) {
+  .words {
+    --rows: 4;
+  }
+}
+@container (width >= 344px) {
+  .larger {
+    --rows: 2;
+  }
+}
+@container (width >= 476px) {
+  .words {
+    --rows: 3;
+  }
+}
+@container (width >= 620px) {
+  .larger {
+    --rows: 1;
+  }
+}
+/* a narrow sheet: the note under "Totaal" on two lines, so the sum keeps its size */
+@container (width < 300px) {
+  .total small {
+    max-width: 7em;
+  }
+  .lines .total dd {
+    --note: 114px;
+  }
+}
+@media (min-width: 861px) {
+  @container (width < 344px) {
+    .total small {
+      max-width: 7em;
+    }
+    .lines .total dd {
+      --note: 114px;
+    }
+  }
 }
 
 /* ---- the total bar on the phone and the tablet (one column only) ---- */

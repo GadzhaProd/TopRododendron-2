@@ -1,5 +1,6 @@
 // The arithmetic of the hedge calculator (components/home/Calculator.tsx), without React. It starts empty: a result
-// exists only once the measures, the variety and the size are all chosen; until then `missing` names what is left.
+// (`plan`) exists only once the measures, the variety and the size are all chosen; until then `known` gives what can
+// already be said and `missing` names what is left.
 // Norms: content/pages/home.ts; prices: content/varieties.ts.
 import { norms } from '@/content/pages/home';
 import { sizeSlots, substrate, varieties } from '@/content/varieties';
@@ -82,32 +83,43 @@ export function withVariety(c: Choice, variety: number): Choice {
   return { ...c, variety, slot: c.slot != null && varieties[variety].prices[c.slot] == null ? null : c.slot };
 }
 
-/** The result, or null while something is missing. */
-export function plan(c: Choice) {
+const range = (n: number[]) => ({ min: Math.min(...n), max: Math.max(...n) });
+
+/** What can already be said, also while something is open. The number of plants follows from the measures and the size (a
+ *  taller plant stands further apart), not from the variety: before a size is chosen it lies between the sizes the variety
+ *  is sold in. */
+export function known(c: Choice) {
   const of = extent(c);
-  if (of == null || c.variety == null || c.slot == null) return null;
-  const variety = varieties[c.variety];
-  const price = variety.prices[c.slot];
-  if (price == null) return null;
-  const density = (c.mode === 'border' ? norms.perSquareMetre : norms.perMetre)[c.slot];
-  const plants = Math.ceil(of * density - 1e-9);
-  const plantsSum = plants * price;
-  const bags = c.withSubstrate ? plants : 0;
-  const bagsSum = bags * substrate.price;
+  const prices = c.variety == null ? null : varieties[c.variety].prices;
+  const slots = c.slot != null ? [c.slot] : sizeSlots.map((_, i) => i).filter(i => !prices || prices[i] != null);
+  const norm = c.mode === 'border' ? norms.perSquareMetre : norms.perMetre;
+  const density = range(slots.map(i => norm[i]));
   return {
-    variety,
-    size: sizeSlots[c.slot],
-    price,
     /** metres of hedge, or square metres of bed */
     extent: of,
     /** plants per metre or per square metre */
     density,
-    /** the distance between the plants, to 5 cm */
-    apart: Math.round(100 / (c.mode === 'border' ? Math.sqrt(density) : density) / 5) * 5,
+    /** the distance between the plants, to 5 cm; null while it depends on the size */
+    apart: density.min === density.max ? Math.round(100 / (c.mode === 'border' ? Math.sqrt(density.min) : density.min) / 5) * 5 : null,
+    /** null without the measures, and while neither the variety nor the size is chosen */
+    plants: of == null || (prices == null && c.slot == null) ? null : range(slots.map(i => Math.ceil(of * norm[i] - 1e-9))),
+    /** per plant */
+    price: prices && c.slot != null ? prices[c.slot] : null,
+  };
+}
+/** The result, or null while something is missing. */
+export function plan(c: Choice) {
+  const { extent: of, plants: count, price } = known(c);
+  if (of == null || count == null || price == null || c.variety == null || c.slot == null) return null;
+  const plants = count.min;
+  const bags = c.withSubstrate ? plants : 0;
+  return {
+    variety: varieties[c.variety],
+    size: sizeSlots[c.slot],
+    extent: of,
     plants,
-    plantsSum,
+    plantsSum: plants * price,
     bags,
-    bagsSum,
-    total: plantsSum + bagsSum,
+    total: plants * price + bags * substrate.price,
   };
 }

@@ -377,8 +377,9 @@ things: the action buttons (a soft cushion), the floating header pill, and the p
 Soft wine cushions: calm, unmistakable, always text only (no arrows, owner 14 Dec). Three sizes and no others.
 - **Primary** (Wine fill, Wine Light label, Nunito Sans 650 16 px, pill, 54 px high, 32 px side padding): every primary
   action. A fine grain and a lighter top-left with depth on the right. Hover: brightness 1.09, deeper shadow, lift 1 px.
-  Press: brightness .93, inset shadow, scale .99. Focus: 2 px Logo Wine ring, offset 3 px. Disabled: saturation .6,
-  opacity .55.
+  Press: brightness .93, inset shadow, scale .99. Focus: 2 px Logo Wine ring, offset 3 px. **No disabled look** (owner,
+  22 Dec): a wine button is there only when it can be pressed. While something is still missing, a quiet line in its place
+  says what; while a form is being sent it keeps its full colour and says so ("Bezig met verzenden…").
 - **Hero** (Hero Wine fill, white label, 56 px high, 32 px side padding): only on the photo of the home hero, with a light
   inner rim against the scrim.
 - **Compact** (Wine, 40 px high, 16 px side padding, 14 px label): the header's "Bestellen", which appears once the hero's
@@ -422,17 +423,26 @@ changes ease over .45s cubic-bezier(.22,.61,.36,1).
   from the bottom right, after the steps' card on Groothandel (`--wash-route`: the same shapes, stops and direction). The
   colour is `glow` in `site/content/varieties.ts`, 55 % in Paper, so as pale as the card's pink. A 1 px moss edge
   (`--edge`) and the moss tick keep it a chosen tile, also on Cunningham's White.
-- **Calculator** (homepage, owner, 22 Dec): starts empty and counts only after the choice. The mode ("Haag") is set;
-  the measures (an example in the field, "bijv. 12"), the variety and the size are not. Until all three are there the
-  sheet says what is still open ("Kies de lengte, de soort en de hoogte. Dan ziet u hier …"), shows no number of plants and
-  no sum, and "In winkelwagen" is disabled. A size shows its price per plant once a variety is chosen.
+- **Calculator** (homepage, owner, 22 Dec): starts empty. The mode ("Haag") is set; the measures (an example in the field,
+  "bijv. 12"), the variety and the size are not. A size shows its price per plant once a variety is chosen.
+- **Calculator card** (the sheet with the answer; ground, padding and type as in the mockup): complete from the start, and
+  as high empty as full. Title "Uw haag", with the length "Uw haag van 12 meter"; the variety and the size, or "Kies soort
+  en hoogte"; the guideline; "— planten" with "€ — per plant"; "Totaal" with "€ —" in the size of the sum; delivery, pick-up
+  and larger sizes. What is not known yet is a dash in Ink Muted (#5f5e58, at least 4.5:1 on the card) in the same type and
+  place. With the length and the variety the plants fill in as a range ("12 tot 24 planten": the number follows from the
+  height), with the height everything does. In the place of the button, 54 px high: "Nog te kiezen: **lengte, soort,
+  hoogte**", from which every choice disappears; after the last one the wine button stands there. Texts that change keep
+  the room of their longest version (by the width of the card), and a long title or sum gets smaller, never a second line.
 - **Calculator bar** (below 861 px): the total, the number of plants and the compact wine button "Bekijk de berekening" on a
   60 px pill, 10 px from the edges plus the safe area. It comes only with a result and is away from the first tile to the
   end of the sheet, so it never lies over a tile or a price: it stands over the calculator's heading and the block before
   it, and for one screen after the sheet.
-- **Tile** (variety page, calculator): Paper, 14 px radius, at least 44 px high, 16 px side padding, 16 px label. Hover:
-  white (the price tiles of the assortment ledger take the flower's colour instead, Resolved 18). Checked: the chosen
-  state with the tick at the right (a variety in the calculator: its own gradient, above).
+- **Tile** (variety page, calculator): Paper, 14 px radius, at least 44 px high, 16 px side padding, 16 px label. Checked:
+  the chosen state with the tick at the right (a variety in the calculator: its own gradient, above). A tile that is not
+  chosen answers the pointer with a breath of its chosen state, fading in 150 ms: pale sage (`--tile-hint`, Soft Sage at
+  38 % in Paper), a variety in the calculator its own gradient at 45 %, without the edge and the tick. The same light with
+  the keyboard, plus the focus ring, and under the finger for the length of a tap; `:hover` only inside
+  `@media (hover: hover)`, so nothing stays after a tap. The chosen tile does not change under the pointer (Resolved 20).
 - **Option card** (checkout delivery options, the payment list, the calendar box): white at 62 %, 16 px radius, moss
   inset edge at 80 % (`--edge`, also for its round mark, the tick box, the payment list and the calendar box). Checked:
   the chosen state with a 1.5 px moss edge. The round mark is always there, on the cancellation form too. In the quote
@@ -489,6 +499,7 @@ the list has two or three (600 and 1100 px). The price list, the receipt and the
 - **Don't** put a dark charcoal band (the rejected trust bar) between light blocks.
 - **Don't** use icons in circles, "STAP 1" labels in capitals, payment chips or white cards in step blocks.
 - **Don't** put arrows, dots or rolling text on action buttons.
+- **Don't** show a pale or disabled wine button: say what is missing instead.
 - **Don't** add a "Bekijk alle planten" card to the assortment, or show any variety twice on a page.
 - **Don't** add a second action colour, a third typeface, or a struck-through price.
 - **Don't** show reviews, ratings or testimonials until real ones exist.
@@ -541,13 +552,18 @@ Next.js port; the mockup is not changed. Each line says what the port uses and w
     transparent 78%)` over Paper (no transition, none under `prefers-reduced-motion`). The colours are the calculator's
     old glows, now `glow` in `site/content/varieties.ts`: Nova Zembla #f2adb4, Catawbiense Grandiflorum #e1cff2,
     Cunningham's White #f8f3e8, Catawbiense Boursault #dfb9df, Roseum Elegans #efc1dc, Ponticum #cec8ed, Ponticum
-    Roseum #f8ccd6, the substrate #ece4cf. Exception to Tile ("Hover: white") and to Resolved 16 ("no colour taken
+    Roseum #f8ccd6, the substrate #ece4cf. Exception to Tile (its pale sage under the pointer) and to Resolved 16 ("no colour taken
     from the variety"), for this ledger only. Text on the fill, at full colour (the worst case): Ink 10.0 to 16.7:1,
     Ink Two 5.3 to 8.8:1 (lowest on Nova Zembla); AA holds for all eight.
 19. **The calculator (owner, 22 Dec).** It starts empty and counts only after the choice (it opened with 12 m, Nova Zembla,
     60–80 cm and a sum). A chosen variety takes the gradient of Groothandel's steps' card, sage → cream → the flower's
     colour; every other tile keeps the one chosen state (16). The bar appears after the choice and hides over the tiles and
     the sheet. On all seven varieties Ink is at least 11.5:1 and the tick 5.8:1, measured on every pixel of the tile.
+20. **The card of the calculator and the answer of a tile (owner, 22 Dec).** The empty card was one line of text over a pale
+    button and read as a grey stub: it is now the whole card of the mockup, with dashes for what is not known. The pale
+    wine button (saturation .6, opacity .55) is gone from the site. Tiles turned from Paper to white under the pointer,
+    which nobody saw: they now show a breath of the state they get when chosen. Text on a hovered or chosen tile, on every
+    pixel: Ink at least 11.3:1, the price under it 6.0:1.
 
 Not carried into the port: the Tailwind theme tokens `--color-flower` (#a33a52), `--color-flower-2` (#e0a3b6),
 `--radius-panel`, `--radius-img`, `--radius-field` and `--color-accent`.

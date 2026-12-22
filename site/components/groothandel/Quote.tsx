@@ -54,6 +54,7 @@ export function Quote() {
 
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (sending) return;
     const form = e.currentTarget;
     const data = new FormData(form);
     const next: Errors = {};
@@ -151,7 +152,7 @@ export function Quote() {
               </div>
 
               <div className={s.send}>
-                <Button type="submit" className={s.submit} disabled={sending}>
+                <Button type="submit" className={s.submit} aria-disabled={sending || undefined}>
                   {sending ? copy.sending : copy.send}
                 </Button>
                 <p className={['t-small', s.privacy].join(' ')}>

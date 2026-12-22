@@ -405,7 +405,7 @@ function Flow() {
                 )}
                 {step(3, details.title, <DetailsStep form={form} field={field} onTick={(key, on) => change({ [key]: on })} />)}
                 {step(4, payment.title, <PaymentStep pay={form.pay} onPay={pay => change({ pay })} substrateOnly={cart.onlySubstrate} />)}
-                {step(5, overview.title, <OverviewStep form={form} data={data} onEdit={steps.edit} sendError={sendText(open)} busy={!!sent} />)}
+                {step(5, overview.title, <OverviewStep form={form} data={data} onEdit={steps.edit} sendError={sendText(open)} />)}
                 <p className="sr-only" aria-live="polite">
                   {said}
                 </p>

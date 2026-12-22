@@ -19,13 +19,11 @@ export function OverviewStep({
   data,
   onEdit,
   sendError,
-  busy,
 }: {
   form: CheckoutForm;
   data: SummaryData;
   onEdit: (step: number) => void;
   sendError: string;
-  busy: boolean;
 }) {
   const delivered = form.way === 'bezorgen';
   const address = (pre: '' | 'f-') => {
@@ -94,7 +92,7 @@ export function OverviewStep({
       <div className={s.send}>
         {/* a screen reader hears it once, at the press (Checkout, said) */}
         {sendError ? <p className={[s.error, s.sendError].join(' ')}>{sendError}</p> : null}
-        <Button type="submit" className={s.submit} disabled={busy}>
+        <Button type="submit" className={s.submit}>
           {copy.send}
         </Button>
       </div>
