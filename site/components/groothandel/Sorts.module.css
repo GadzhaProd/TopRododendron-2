@@ -34,12 +34,13 @@ section.sorts > .in {
   row-gap: 6px;
   margin-top: clamp(24px, 2.6vw, 36px);
   padding-top: clamp(16px, 1.6vw, 20px);
-  border-top: 1px solid var(--line-moss);
+  border-top: 1px solid var(--line-neutral);
 }
+/* a label as in the list of facts above (../soort/Rows) */
 .large h3 {
   font-family: var(--font-sans);
-  font-weight: var(--w-strong);
-  color: var(--moss);
+  font-weight: var(--w-small);
+  color: var(--ink-2);
 }
 .large p {
   max-width: 44em;

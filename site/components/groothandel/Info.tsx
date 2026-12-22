@@ -1,6 +1,7 @@
 // "U koopt bij de kweker zelf." (six points) and "Van aanvraag tot levering, in vier stappen." (the house card of the
 // homepage's steps).
 import { get, steps } from '@/content/pages/groothandel';
+import { Rows } from '../soort/Rows';
 import s from './Info.module.css';
 
 export function Get() {
@@ -10,14 +11,7 @@ export function Get() {
         <h2 id="h-get" className="t-headline">
           {get.title}
         </h2>
-        <dl className={s.get}>
-          {get.rows.map(row => (
-            <div key={row.term}>
-              <dt className="t-small">{row.term}</dt>
-              <dd>{row.text}</dd>
-            </div>
-          ))}
-        </dl>
+        <Rows columns className={s.get} rows={get.rows.map(row => ({ term: row.term, value: [row.text] }))} />
       </div>
     </section>
   );

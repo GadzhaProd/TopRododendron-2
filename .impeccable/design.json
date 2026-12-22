@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-21T23:54:41+00:00",
+  "generatedAt": "2026-12-22T02:46:42+00:00",
   "title": "Design System: Top Rhododendrons",
   "extensions": {
     "colorMeta": {
@@ -413,7 +413,7 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "H1 of index, assortiment, soort-*, substraat, garantie, groothandel."
+        "purpose": "H1 of index, assortiment, soort-*, substraat, garantie, groothandel; larger on tablets (40.7 px at 768), the variety names excepted."
       },
       "page-title": {
         "displayName": "Page title",
@@ -449,7 +449,7 @@
       },
       "small": {
         "displayName": "Small",
-        "purpose": "\"vanaf\", bloom time, facts labels, legends, footer headings."
+        "purpose": "\"vanaf\", bloom time, the labels of every facts list, legends, footer headings."
       },
       "nav": {
         "displayName": "Nav",
@@ -557,6 +557,11 @@
         "purpose": "Plantgids contents and calendar labels; legal pages at 720."
       },
       {
+        "name": "exception-cards",
+        "value": "720px",
+        "purpose": "Variety cards on the homepage and Groothandel: four in a row from here (three from 600, seven from 1100)."
+      },
+      {
         "name": "exception-over",
         "value": "1280px",
         "purpose": "Variety page and substraat: \"Over\" stands under the order from here; below it the photos share the height of the order column."
@@ -602,8 +607,8 @@
       "name": "Header Pill",
       "kind": "nav",
       "refersTo": "header-pill",
-      "description": "The fixed frosted header from 1100 px; below 1100 the logo, phone number or phone button and the menu button.",
-      "html": "<nav class=\"ds-hdr\"><b class=\"ds-hdr-logo\">Top Rhododendrons</b><span class=\"ds-hdr-nav\"><a href=\"#\">Planten</a><a href=\"#\">Hoe het werkt</a><a href=\"#\">Garantie</a><a href=\"#\">Groothandel</a><a href=\"#\">Contact</a></span><a class=\"ds-hdr-cta\" href=\"#\">Bestellen</a></nav>",
+      "description": "The fixed frosted header from 1100 px with the menu, \"Bestellen\" and the cart; below 1100 the logo, the phone, the cart (a round 44 px button with a count, from 600 px) and the menu button.",
+      "html": "<nav class=\"ds-hdr\"><b class=\"ds-hdr-logo\">Top Rhododendrons</b><span class=\"ds-hdr-nav\"><a href=\"#\">Planten</a><a href=\"#\">Over ons</a><a href=\"#\">Advies</a><a href=\"#\">Groothandel</a><a href=\"#\">Contact</a></span><a class=\"ds-hdr-cta\" href=\"#\">Bestellen</a></nav>",
       "css": ".ds-hdr{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1024px;height:56px;padding:0 10px 0 20px;border:1px solid rgba(63,74,55,.2);border-radius:999px;background-color:rgba(252,251,248,.94);-webkit-backdrop-filter:blur(22px) saturate(1.15);backdrop-filter:blur(22px) saturate(1.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(63,74,55,.12),0 4px 10px -4px rgba(63,74,55,.14),0 16px 30px -14px rgba(63,74,55,.4);font-family:'Nunito Sans', system-ui, sans-serif;color:#141413} .ds-hdr-logo{font:650 16px/1 'Avenir Next','Nunito Sans', system-ui, sans-serif} .ds-hdr-nav{display:flex;gap:20px} .ds-hdr-nav a{display:inline-flex;align-items:center;height:40px;color:#141413;text-decoration:none;font-size:14px;font-weight:430;letter-spacing:.01em;transition:color .2s ease} .ds-hdr-nav a:hover{color:#3f4a37} .ds-hdr-nav a:focus-visible{outline:2px solid #3f4a37;outline-offset:3px;border-radius:6px} .ds-hdr-cta{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;background:#7b2843;color:#fdf3ee;text-decoration:none;font-size:14px;font-weight:650} .ds-hdr-cta:focus-visible{outline:2px solid #5e1d31;outline-offset:3px}"
     },
     {
@@ -628,7 +633,7 @@
       "refersTo": "input-field",
       "description": "Text fields in the quote form, checkout and cancellation form.",
       "html": "<label class=\"ds-fld\"><span>Naam</span><input type=\"text\" placeholder=\"Voor- en achternaam\"></label>",
-      "css": ".ds-fld{display:grid;gap:6px;max-width:360px;font:650 14px/1.4 'Nunito Sans', system-ui, sans-serif;color:#141413} .ds-fld input{height:52px;padding:13px 16px;border:1px solid rgba(63,74,55,.5);border-radius:14px;background:rgba(255,255,255,.62);font:400 16px/1.5 'Nunito Sans', system-ui, sans-serif;color:#141413;transition:border-color .2s ease} .ds-fld input::placeholder{color:#5f5e58} .ds-fld input:hover{border-color:#3f4a37} .ds-fld input:focus-visible{outline:2px solid #3f4a37;outline-offset:3px} .ds-fld input[aria-invalid=true]{border-color:#9b3b2f}"
+      "css": ".ds-fld{display:grid;gap:6px;max-width:360px;font:650 14px/1.4 'Nunito Sans', system-ui, sans-serif;color:#141413} .ds-fld input{height:52px;padding:13px 16px;border:1px solid rgba(63,74,55,.8);border-radius:14px;background:rgba(255,255,255,.62);font:400 16px/1.5 'Nunito Sans', system-ui, sans-serif;color:#141413;transition:border-color .2s ease} .ds-fld input::placeholder{color:#5f5e58} .ds-fld input:hover{border-color:#3f4a37} .ds-fld input:focus-visible{outline:2px solid #3f4a37;outline-offset:3px} .ds-fld input[aria-invalid=true]{border-color:#9b3b2f}"
     },
     {
       "name": "Variety Card",
@@ -650,9 +655,16 @@
       "name": "Option Card",
       "kind": "card",
       "refersTo": "choice-checked",
-      "description": "Delivery and payment options in the checkout; chosen = sage → butter wash with a 1.5 px moss edge.",
+      "description": "Delivery and payment options in the checkout, the two choices of the cancellation form; a round mark at the left, a moss edge at 80 %. Chosen = sage → butter wash with a 1.5 px moss edge and a filled mark.",
       "html": "<label class=\"ds-opt\"><input type=\"radio\" name=\"ds-o\" checked><span><b>Bezorgen</b> € 75 per bestelling</span></label><label class=\"ds-opt\"><input type=\"radio\" name=\"ds-o\"><span><b>Afhalen</b> in Wekerom, gratis</span></label>",
-      "css": ".ds-opt{display:block;max-width:360px;margin-bottom:10px} .ds-opt input{position:absolute;opacity:0} .ds-opt span{display:block;padding:13px 16px;border-radius:16px;background:rgba(255,255,255,.62);box-shadow:inset 0 0 0 1px rgba(63,74,55,.5);font:400 16px/1.6 'Nunito Sans',system-ui,sans-serif;color:#141413;cursor:pointer;transition:background .2s ease,box-shadow .2s ease} .ds-opt b{display:block;font-weight:650} .ds-opt input:checked+span{background:radial-gradient(ellipse 70% 130% at 4% 40%,#c3cfae 0%,transparent 70%),radial-gradient(ellipse 60% 130% at 100% 70%,#eae1bf 0%,transparent 72%),#e4e9d8;box-shadow:inset 0 0 0 1.5px #3f4a37} .ds-opt input:focus-visible+span{outline:2px solid #3f4a37;outline-offset:3px}"
+      "css": ".ds-opt{display:block;max-width:360px;margin-bottom:10px} .ds-opt input{position:absolute;opacity:0} .ds-opt span{display:block;position:relative;padding:13px 16px 13px 48px;border-radius:16px;background:rgba(255,255,255,.62);box-shadow:inset 0 0 0 1px rgba(63,74,55,.8);font:400 16px/1.6 'Nunito Sans',system-ui,sans-serif;color:#141413;cursor:pointer;transition:background .2s ease,box-shadow .2s ease} .ds-opt b{display:block;font-weight:650} .ds-opt input:checked+span{background:radial-gradient(ellipse 70% 130% at 4% 40%,#c3cfae 0%,transparent 70%),radial-gradient(ellipse 60% 130% at 100% 70%,#eae1bf 0%,transparent 72%),#e4e9d8;box-shadow:inset 0 0 0 1.5px #3f4a37} .ds-opt input:focus-visible+span{outline:2px solid #3f4a37;outline-offset:3px} .ds-opt span::before{content:'';position:absolute;left:16px;top:16px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px rgba(63,74,55,.8)} .ds-opt input:checked+span::before{box-shadow:inset 0 0 0 6px #3f4a37}"
+    },
+    {
+      "name": "Facts List",
+      "kind": "custom",
+      "description": "A term and its value on neutral hairlines: delivery terms and plant facts on Groothandel, assortiment, variety pages and substraat.",
+      "html": "<dl class=\"ds-facts\"><div><dt>Bezorgen</dt><dd>€ 75 per bestelling, meestal binnen een week</dd></div><div><dt>Afhalen</dt><dd>Gratis, in Wekerom</dd></div></dl>",
+      "css": ".ds-facts{max-width:420px;margin:0;font-family:'Nunito Sans', system-ui, sans-serif;color:#141413} .ds-facts div{display:grid;grid-template-columns:34% 1fr;column-gap:16px;align-items:baseline;padding:13px 0;border-top:1px solid rgba(20,20,19,.14)} .ds-facts div:last-child{border-bottom:1px solid rgba(20,20,19,.14)} .ds-facts dt{font-size:14px;font-weight:430;color:#45443f} .ds-facts dd{margin:0;font-size:16px;font-weight:500;line-height:1.6}"
     }
   ],
   "narrative": {

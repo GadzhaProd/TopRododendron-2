@@ -175,7 +175,7 @@ export const calculator = {
   normLead: { haag: 'Richtlijn voor één rij', groep: 'Richtlijn voor een groep', border: 'Richtlijn voor een border' },
   perMetre: (n: string, one: boolean) => `${n} ${one ? 'plant' : 'planten'} per meter`,
   perSquareMetre: (n: string, one: boolean) => `${n} ${one ? 'plant' : 'planten'} per m²`,
-  apart: (cm: number) => `, ongeveer ${cm === 100 ? '1 meter' : `${cm} cm`} uit elkaar`,
+  apart: (cm: number) => `, ongeveer ${cm === 100 ? '1\u00a0meter' : `${cm}\u00a0cm`} uit elkaar`,
   denser: (kind: string) => `Dichter geplant groeit de ${kind} sneller dicht.`,
   guide: { label: 'Zo plant en snoeit u een haag', href: `${routes.plantgids}#haag` },
   plantWord: (n: number) => (n === 1 ? 'plant' : 'planten'),

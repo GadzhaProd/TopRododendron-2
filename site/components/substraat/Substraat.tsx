@@ -15,7 +15,7 @@ export function Substraat() {
   return (
     <div id="substraat">
       <div className={['frame', layout.in].join(' ')}>
-        <Breadcrumb className={layout.crumb} trail={[crumb]} current={substrate.name} />
+        <Breadcrumb trail={[crumb]} current={substrate.name} />
         <div className={layout.grid}>
           <div className={[layout.pics, s.pics].join(' ')} role="group" aria-label={photo.groupLabel}>
             <figure className={s.photo}>

@@ -100,13 +100,21 @@
   display: block;
 }
 .end a {
-  padding-block: 8px;
+  padding-block: 13px;
   font-weight: var(--w-strong);
   color: var(--ink);
   white-space: nowrap;
 }
 .end p:first-child a {
+  padding-bottom: 12px;
   white-space: normal;
+}
+/* the phone reaches up and WhatsApp down: where the line breaks between them, the one does not cover the other */
+.end .contact a:first-of-type {
+  padding-block: 23.5px 1.5px;
+}
+.end .contact a:last-of-type {
+  padding-block: 1.5px 23.5px;
 }
 
 /* wide enough (a tablet, the rules under the card): two columns, read down (the plants; the substrate and the money). The

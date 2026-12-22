@@ -18,10 +18,11 @@
 
 /* ---------- the head ---------- */
 .head {
-  padding-top: calc(var(--header-clear) + 12px + clamp(20px, 2.4vw, 36px));
+  padding-top: var(--page-top);
 }
-.crumb {
-  margin-bottom: clamp(14px, 1.6vw, 22px);
+/* the confirmation has no breadcrumb: its title keeps a little more air under the header */
+.head:not(:has(nav)) {
+  padding-top: calc(var(--page-top) + 10px);
 }
 .say {
   max-width: 36em;
@@ -192,7 +193,7 @@
     padding-bottom: var(--section);
   }
   .ordering .head {
-    padding-top: calc(var(--header-clear) + 12px + clamp(20px, 2.4vw, 36px));
+    padding-top: var(--page-top);
   }
   .ordering .crumb {
     display: block;

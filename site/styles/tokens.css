@@ -72,7 +72,9 @@
   --font-serif: var(--font-newsreader), Georgia, 'Times New Roman', serif;
   --font-sans: var(--font-nunito-sans), system-ui, sans-serif;
 
-  --t-display: clamp(34px, 4.6vw, 66px);
+  /* from 500 to 1024 px the first size grows from the phone's 34 px to the desktop's line, so on a tablet it stands as
+     clearly above the H2 as on the desktop (40.7 to 30 at 768; Technical decisions 11) */
+  --t-display: clamp(34px, max(4.6vw, 2.5vw + 21.5px), 66px);
   --t-page-title: clamp(34px, 3.6vw, 54px);
   --t-h2: clamp(30px, 3.35vw, 48px);
   --t-subhead: clamp(26px, 2.4vw, 34px);
@@ -112,6 +114,9 @@
   --header-inset: 12px;
   --header-h: 56px;
   --header-clear: calc(var(--header-inset) + var(--header-h));
+  /* the top of every inner page: where the breadcrumb starts (without one: the title), and the air under it */
+  --page-top: calc(var(--header-clear) + 14px);
+  --crumb-gap: 16px;
   --tap: 44px;
   --measure: 57.5ch; /* running text: at most 80 characters a line (57.5 widths of the figure 0) */
 
@@ -271,6 +276,9 @@
 @media (min-width: 861px) {
   :root {
     --r-card: 28px;
+    /* 20 px under the header on a low laptop (720 px high), 36 px from 880, the same on every page: so "Vraag een offerte
+       aan" stays on Groothandel's first screen */
+    --page-top: calc(var(--header-clear) + var(--header-inset) + clamp(4px, 10svh - 64px, 24px));
     --wash-field: var(--wash-field-wide);
   }
 }

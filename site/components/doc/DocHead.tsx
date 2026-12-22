@@ -11,7 +11,7 @@ export function DocHead({ id = 'kop', crumb, title, lead, version }: Props) {
   return (
     <section id={id} aria-labelledby={heading}>
       <div className={['frame', s.in].join(' ')}>
-        <Breadcrumb className={s.crumb} current={crumb} />
+        <Breadcrumb current={crumb} />
         <h1 id={heading} className="t-page-title">
           {title}
         </h1>

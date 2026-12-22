@@ -4,7 +4,7 @@
 // in a text are filled in with what the visitor entered (and the moment of confirming).
 
 import type { Rich } from '@/components/doc/RichText';
-import { nbsp } from '@/lib/format';
+import { nbsp, sizeText } from '@/lib/format';
 import { phone, routes } from '../site';
 
 export const meta = {
@@ -46,7 +46,7 @@ export const step1 = {
   },
   part: {
     label: 'Welke planten of hoeveel substraat?',
-    placeholder: 'Bijvoorbeeld: 2 × Nova Zembla, 80–100 cm',
+    placeholder: `Bijvoorbeeld: 2\u00a0× Nova Zembla, ${sizeText('80–100 cm')}`,
     error: 'Schrijf welke planten of hoeveel substraat u wilt annuleren.',
   },
   next: 'Verder',

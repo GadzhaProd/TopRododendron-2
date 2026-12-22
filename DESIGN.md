@@ -32,7 +32,7 @@ colors:
 typography:
   display:
     fontFamily: "Newsreader, Georgia, 'Times New Roman', serif"
-    fontSize: "clamp(34px, 4.6vw, 66px)"
+    fontSize: "clamp(34px, max(4.6vw, 2.5vw + 21.5px), 66px)"
     fontWeight: 500
     lineHeight: 1.02
     letterSpacing: "-0.018em"
@@ -284,8 +284,9 @@ The scale (desktop / phone): display 66 / 34, page title 54 / 34, heading 48 / 3
 18 / 17, body 16, small 14, micro 13. 13 px is the minimum. Nunito Sans uses four weights: 400, 430, 500 and 650.
 
 ### Hierarchy
-- **Display** (Newsreader 500, clamp(34px, 4.6vw, 66px), line-height 1.02, tracking -0.018em): the H1 of index (the
-  hero), assortiment, soort-*, substraat, garantie and groothandel.
+- **Display** (Newsreader 500, clamp(34px, max(4.6vw, 2.5vw + 21.5px), 66px), line-height 1.02, tracking -0.018em): the
+  H1 of index (the hero), assortiment, soort-*, substraat, garantie and groothandel. The variety names stay on
+  clamp(34px, 4.6vw, 66px) (Technical decisions 11).
 - **Page title** (Newsreader 500, clamp(34px, 3.6vw, 54px), line-height 1.02, tracking -0.018em): the H1 of bestellen,
   bestellen-bedankt, voorwaarden, privacy, plantgids and annuleren.
 - **Headline** (Newsreader 500, clamp(30px, 3.35vw, 48px), line-height 1.05, tracking -0.014em): every section H2 on every
@@ -325,6 +326,9 @@ capitals labels, no italics for emphasis.
   80px) (20 px at 390, 41 px at 1024, 58 px at 1440). The hero text column is measured from the same gutter.
 - **Section rhythm:** clamp(64px, 7vw, 100px) between blocks (about 100 px on desktop, 64 px on phone).
 - **Header clearance:** the header is fixed; pages start under a 56 px pill set 12 px from the top.
+- **Top of the inner pages:** the breadcrumb stands at one place on every page, `--page-top`: 82 px from the top below 861 px;
+  from 861 it follows the window's height, 88 px at 720 high to 104 px from 880. The title comes 16 px under it
+  (`--crumb-gap`).
 - **Grids:** the assortment is seven cards in one row from 1100 px, four in a row from 720, three from 600, two on the
   phone; a short last row stands in the middle and the field behind it narrows with it (600–1099). Variety pages have
   the photos left and the order right from 600 px, on the phone the first photo, the order and then the second photo;
@@ -335,7 +339,8 @@ capitals labels, no italics for emphasis.
   price never stands without its size; from 861 px the substrate photo stays beside the order, never taller than the
   window.
 - **Targets:** interactive elements are at least 44 px (cart, phone button, tiles, bin icon), footer links at least 32 px,
-  inline phone numbers and the address at least 24 px.
+  inline phone numbers and the address at least 24 px. Separate phone, WhatsApp and mail links are 44 px high without
+  looking it; of two in a row the first reaches up and the second down, so they never cover each other.
 
 ## Elevation & Depth
 
@@ -448,6 +453,11 @@ wordmark across the full column at the foot (`site/public/img/logo/top-rhododend
 #dfa8b7). Text Night Text, labels Night Label, dividers Night Text at 20 %. Phone layout below 861 px, two columns from
 861, the wide arrangement from 1100.
 
+### Facts list
+One look for every list of a term and its value (Groothandel, assortiment, variety pages, substraat): label Small in Ink
+Two, value Body at 500 in Ink, hairlines Line Neutral. The label stands beside the value in one column and above it where
+the list has two or three (600 and 1100 px). The price list, the receipt and the big facts numbers have their own look.
+
 ## Do's and Don'ts
 
 ### Do:
@@ -476,7 +486,7 @@ wordmark across the full column at the foot (`site/public/img/logo/top-rhododend
 The owner's decisions of 20 Dec 2026 on the values the mockup set differently in different files. They apply to the
 Next.js port; the mockup is not changed. Each line says what the port uses and what it replaces.
 
-1. **H1, two levels.** Display clamp(34px,4.6vw,66px) on index, assortiment, soort-*, substraat, garantie and groothandel
+1. **H1, two levels.** Display clamp(34px,4.6vw,66px) (larger on tablets since 22 Dec, Technical decisions 11) on index, assortiment, soort-*, substraat, garantie and groothandel
    (replaces groothandel's clamp(38px,3.4vw,52px)). Page title clamp(34px,3.6vw,54px) on bestellen, bestellen-bedankt,
    voorwaarden, privacy, plantgids and annuleren.
 2. **H2.** 48 / 30 px on every page, including Groothandel (replaces 37.44 / 23 px). Headings inside the flow
@@ -590,3 +600,7 @@ AA; only visible changes to approved blocks, copy, prices, terms and photos go t
    roof and the lower half of the front wheels fall outside the photo.
 10. **Cancellation steps (22 Dec).** "Zo werkt het." stands in two columns, read down, where its box is at least 540 px
     wide (600 to 1099 px); one column on the phone and from 1100 px, beside the form.
+11. **Tablet headings (22 Dec).** On a tablet the Display H1 was only 1.18 times the H2 (35 to 30 px at 768). Between 500 and
+    1023 px it now rises on a flatter line: 40.7 px at 768, 1.36 times the H2, as on the desktop (1.375). At 390 and from
+    1024 px nothing changes, and no H1 gains a line. Not on the variety names (they fill their column beside the photos) and
+    not on the page titles (their H2s are 22 to 26 px, the step is large enough).

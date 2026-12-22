@@ -8,7 +8,7 @@ import s from './Head.module.css';
 export function Head() {
   return (
     <section className={['frame', s.head].join(' ')} aria-labelledby="h-gh">
-      <Breadcrumb current={copy.crumb} className={s.crumb} />
+      <Breadcrumb current={copy.crumb} />
       <h1 id="h-gh" className={['t-display', s.title].join(' ')}>
         <span>{copy.title[0]}</span> <span>{copy.title[1]}</span>
       </h1>

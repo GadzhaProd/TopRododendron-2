@@ -77,8 +77,17 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+/* 44 px each without moving a line: half the gap between the two, the rest above the first and below the second
+   (positioned: over the empty top of the words below) */
 .phones a {
+  position: relative;
   display: inline-block;
+  margin-block: -5px -13px;
+  padding-block: 5px 13px;
+}
+.phones > div:first-child a {
+  margin-block: -13px -4px;
+  padding-block: 13px 4px;
 }
 .text {
   padding: 28px 22px 0;

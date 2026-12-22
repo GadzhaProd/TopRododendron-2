@@ -100,6 +100,19 @@
   margin-block: -10px;
   padding-block: 10px;
 }
+/* the phone reaches up and WhatsApp down: on the phone they stand on two lines, and the one must not cover the other
+   (positioned: over the empty top of the signature) */
+.question a {
+  position: relative;
+}
+.question a:not(:last-child) {
+  margin-block: -18px 0;
+  padding-block: 18px 0;
+}
+.question a:last-child {
+  margin-block: 0 -18px;
+  padding-block: 0 18px;
+}
 .nowrap {
   white-space: nowrap;
 }

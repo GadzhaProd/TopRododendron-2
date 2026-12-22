@@ -7,7 +7,7 @@ export function Head() {
   return (
     <section id="kop" aria-labelledby="h-pa">
       <div className={['frame', s.in].join(' ')}>
-        <Breadcrumb className={s.crumb} current={copy.crumb} />
+        <Breadcrumb current={copy.crumb} />
         <h1 id="h-pa" className="t-display">
           {copy.title}
         </h1>

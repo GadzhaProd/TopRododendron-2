@@ -4,6 +4,7 @@
 
 import { delivery } from '../shop';
 import { phone, routes } from '../site';
+import type { Row } from './soort';
 
 /** keeps the last two words together: "een week" */
 const keepLast = (text: string) => text.replace(/ (?=\S+$)/, '\u00a0');
@@ -43,12 +44,6 @@ export const substrateRow = {
   priceLabel: (name: string) => `Prijs van ${name}`,
 } as const;
 
-export type InfoPart =
-  | string
-  | { text: string; href: string; external?: boolean }
-  /** kept on one line */
-  | { keep: InfoPart[] };
-
 export const info = {
   title: 'Goed om te weten.',
   lead: 'Dit geldt voor alle soorten en maten.',
@@ -70,7 +65,7 @@ export const info = {
         { keep: ['bel ', { text: phone.call.display.replace(/ /g, '\u00a0'), href: phone.call.href }] },
       ],
     },
-  ] as { term: string; value: InfoPart[] }[],
+  ] as Row[],
 } as const;
 
 export const close = {

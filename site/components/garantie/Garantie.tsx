@@ -11,7 +11,7 @@ export function Garantie() {
     <div className={s.wrap}>
       <div className={['frame', s.gt].join(' ')}>
         <div className={s.head}>
-          <Breadcrumb className={s.crumb} current={head.crumb} />
+          <Breadcrumb current={head.crumb} />
           <h1 className="t-display">
             {head.title.map(line => (
               <span key={line} className={s.line}>

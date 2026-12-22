@@ -1,4 +1,5 @@
-// A calm list on hairlines: a term and its value (the delivery facts and the plant's facts). Mockup: .so-ken.
+// A calm list on hairlines: a term and its value (the delivery facts and the plant's facts; `columns`: the six facts of
+// assortiment and Groothandel over the whole width). Mockup: .so-ken, .pa-info.
 import Link from 'next/link';
 import { Fragment } from 'react';
 import type { Row, ValuePart } from '@/content/pages/soort';
@@ -23,9 +24,9 @@ function Part({ part }: { part: ValuePart }) {
   return <Link href={part.href}>{part.text}</Link>;
 }
 
-export function Rows({ rows, className }: { rows: Row[]; className?: string }) {
+export function Rows({ rows, columns = false, className }: { rows: Row[]; columns?: boolean; className?: string }) {
   return (
-    <dl className={[s.rows, className ?? ''].join(' ')}>
+    <dl className={[s.rows, columns ? s.columns : '', className ?? ''].join(' ')}>
       {rows.map(row => (
         // a row with an id is led to from another page: it can take the focus there
         <div key={row.term} id={row.id} tabIndex={row.id ? -1 : undefined}>

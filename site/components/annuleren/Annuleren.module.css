@@ -7,10 +7,7 @@
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  padding-top: calc(var(--header-clear) + var(--header-inset) + clamp(20px, 2.4vw, 36px));
-}
-.crumb {
-  margin-bottom: 22px;
+  padding-top: var(--page-top);
 }
 .lead {
   max-width: var(--measure);

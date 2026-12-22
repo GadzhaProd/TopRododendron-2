@@ -3,10 +3,7 @@
    the words about the plant; from 600 px both stand beside the order. */
 
 .in {
-  padding-top: calc(var(--header-clear) + 14px);
-}
-.crumb {
-  margin-bottom: clamp(18px, 2vw, 28px);
+  padding-top: var(--page-top);
 }
 .two {
   display: flex;
@@ -19,6 +16,12 @@
 .info {
   grid-area: info;
   min-width: 0;
+}
+/* the names fill their column beside the photos to the letter ("Catawbiense Boursault" at 768, "Cunningham’s White" from
+   861), so on a tablet they stay on the desktop's line and do not grow with the other H1s. Two classes: the global
+   .t-display, loaded after this file, sets the size too */
+.info .name {
+  font-size: min(var(--t-display), max(34px, 4.6vw));
 }
 .delivery {
   grid-area: delivery;
@@ -74,9 +77,6 @@
 }
 /* 861–1279 px: the photos take the column's height and "Over" lies under both, its text and its facts side by side */
 @media (min-width: 861px) {
-  .in {
-    padding-top: calc(var(--header-clear) + var(--header-inset) + clamp(20px, 2.4vw, 36px));
-  }
   .grid {
     display: grid;
     grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);

@@ -12,7 +12,7 @@ export function Annuleren() {
     <section id="kop" aria-labelledby="h-kop" className={s.page}>
       <div className={['frame', s.grid].join(' ')}>
         <div className={s.intro}>
-          <Breadcrumb className={s.crumb} current={head.crumb} />
+          <Breadcrumb current={head.crumb} />
           <h1 id="h-kop" className="t-page-title">
             {head.title}
           </h1>

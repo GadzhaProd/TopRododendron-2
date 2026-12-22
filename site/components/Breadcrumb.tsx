@@ -7,7 +7,7 @@ import s from './Breadcrumb.module.css';
 export function Breadcrumb({ trail, current, className }: { trail?: { label: string; href: string }[]; current: string; className?: string }) {
   const items = [{ label: copy.home, href: routes.home }, ...(trail ?? [])];
   return (
-    <nav className={className} aria-label={copy.label}>
+    <nav className={[s.crumb, className ?? ''].join(' ')} aria-label={copy.label}>
       <ol className={s.list} role="list">
         {items.map(item => (
           <li key={item.href} className={s.item}>

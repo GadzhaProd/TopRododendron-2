@@ -55,7 +55,8 @@ export const buy = {
     `${cartCopy.plants(p.qty)} ${p.name}, ${p.min} tot ${p.max} centimeter${p.bags ? `, met ${cartCopy.bags(p.bags)}` : ', zonder substraat'}, samen ${p.total}.`,
 } as const;
 
-/** a row of the two fact lists: a term and a value; a value may hold links; a row another page leads to has an id */
+/** a row of a list of facts: a term and a value; a value may hold links, `keep` holds words on one line; a row another page
+    leads to has an id */
 export type ValuePart = string | { text: string; href: string; external?: boolean } | { keep: ValuePart[] };
 export type Row = { id?: string; term: string; value: ValuePart[] };
 

@@ -1,8 +1,10 @@
-/* Mockup: .so-ken (tools/soort.css). */
+/* Mockup: .so-ken (tools/soort.css), .pa-info (tools/assortiment_a.css). The one look of a list of facts: a Small label in
+   Ink Two and the value at the body size, on neutral hairlines. */
 
 .rows > div {
   display: grid;
   grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
+  align-items: baseline;
   column-gap: 16px;
   padding: 13px 0;
   border-top: 1px solid var(--line-neutral);
@@ -11,12 +13,62 @@
   border-bottom: 1px solid var(--line-neutral);
 }
 .rows dt {
+  font-size: var(--t-small);
+  font-weight: var(--w-small);
+  line-height: var(--lh-small);
   color: var(--ink-2);
 }
 .rows dd {
   font-weight: var(--w-medium);
 }
-/* a taller target round a link without moving the line */
+/* a taller target round a link without moving the line; of two links in a value (WhatsApp, phone) the first reaches up and
+   the second down, so they never cover each other when the text breaks between them */
 .rows a {
-  padding-block: 13px;
+  padding-block: 11px;
+}
+.rows a:has(~ a, ~ span a) {
+  padding-block: 20.4px 1.6px;
+}
+.rows a ~ a,
+.rows a ~ span a {
+  padding-block: 1.6px 20.4px;
+}
+@media (max-width: 359.98px) {
+  .rows > div {
+    grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+  }
+}
+
+/* six facts over the whole width: two columns from 600 px, three from 1100, the label above the value */
+@media (min-width: 600px) {
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(28px, 3.4vw, 56px);
+  }
+  .columns > div {
+    display: block;
+    padding: 16px 0 18px;
+  }
+  .columns > div:last-child {
+    border-bottom: 0;
+  }
+  .columns > div:nth-last-child(-n + 2) {
+    border-bottom: 1px solid var(--line-neutral);
+  }
+  .columns dd {
+    margin-top: 4px;
+    text-wrap: balance;
+  }
+}
+@media (min-width: 1100px) {
+  .columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .columns > div:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+  .columns > div:nth-last-child(-n + 3) {
+    border-bottom: 1px solid var(--line-neutral);
+  }
 }

@@ -1,11 +1,8 @@
 /* Mockup: .ghd-head (tools/groothandel_d.css). Its 1024 px edge is 1100 here (DESIGN.md, Technical decisions 1). */
 
 .head {
-  padding-top: calc(var(--header-clear) + 14px);
+  padding-top: var(--page-top);
   padding-bottom: calc(var(--section) / 2);
-}
-.crumb {
-  margin-bottom: clamp(12px, 2vw, 24px);
 }
 /* the phone: the two sentences run on as one text; from 600 px each stands on its own line. Below 430 px the Display
    size shrinks with the column just enough for "Rechtstreeks van de kweker." (11.47 em wide) to fit one line, so the H1
@@ -58,10 +55,6 @@
     --air: clamp(14px, 3.2svh - 9px, 24px);
     --photo-w: calc(min(100vw, var(--frame)) - 2 * var(--gutter));
     --photo-max: 0.5;
-    padding-top: calc(var(--header-clear) + 12px + clamp(8px, 15svh - 105px, clamp(36px, 4.6vw, 76px)));
-  }
-  .crumb {
-    margin-bottom: clamp(10px, 3svh - 12px, 20px);
   }
   .photo {
     aspect-ratio: auto;
@@ -84,10 +77,6 @@
   .head {
     --air: clamp(14px, 3.2svh - 9px, 20px);
     --photo-max: 0.43;
-    padding-top: calc(var(--header-clear) + 12px + clamp(8px, 6svh - 36px, 20px));
-  }
-  .crumb {
-    margin-bottom: clamp(10px, 1vw, 16px);
   }
   .lead {
     max-width: none;

@@ -1,5 +1,9 @@
-/* Mockup: .pa-crumb (tools/assortiment_a.css); the other pages' crumbs are the same line. */
+/* Mockup: .pa-crumb (tools/assortiment_a.css); the other pages' crumbs are the same line. Its place is the same on every
+   page: the page's head starts at --page-top, the line keeps --crumb-gap to what follows. */
 
+.crumb {
+  margin-bottom: var(--crumb-gap);
+}
 .list {
   display: flex;
   flex-wrap: wrap;

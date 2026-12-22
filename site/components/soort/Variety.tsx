@@ -18,11 +18,11 @@ export function Variety({ variety: v }: { variety: VarietyData }) {
   return (
     <div id="soort">
       <div className={['frame', s.in].join(' ')}>
-        <Breadcrumb className={s.crumb} trail={[crumb]} current={v.name} />
+        <Breadcrumb trail={[crumb]} current={v.name} />
         <div className={[s.two, s.grid].join(' ')}>
           <Photos variety={v} className={s.pics} />
           <div className={s.info}>
-            <h1 className="t-display">{v.name}</h1>
+            <h1 className={['t-display', s.name].join(' ')}>{v.name}</h1>
             <Facts variety={v} />
             {/* the address is read in the browser; the static page shows the first size */}
             <Suspense fallback={<Order variety={v} />}>
