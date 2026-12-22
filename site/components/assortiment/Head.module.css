@@ -1,6 +1,8 @@
 /* Mockup: .pa-head (tools/assortiment_a.css). */
 
 .in {
+  position: relative;
+  z-index: 1; /* over the ground of the price list's column head, which reaches up behind these words */
   padding-top: calc(var(--header-clear) + var(--header-inset) + clamp(20px, 2.4vw, 36px));
 }
 .crumb {

@@ -8,6 +8,7 @@ import { useSearchParams } from 'next/navigation';
 import { useEffect, useId, useRef, useState } from 'react';
 import { buy as copy } from '@/content/pages/soort';
 import { addCopy, btw } from '@/content/shop';
+import { largerSizesId } from '@/content/site';
 import { sizesOf, substrate, type Variety } from '@/content/varieties';
 import { cart, MAX_QTY, useCart } from '@/lib/cart';
 import { euro, sizeText } from '@/lib/format';
@@ -19,6 +20,10 @@ import s from './Order.module.css';
 
 /** The order with the size from the address: that size, if this variety is sold in it, else its first one. */
 export function OrderFromAddress({ variety }: { variety: Variety }) {
+  // the price list's "op aanvraag" leads to the line about the larger sizes: the router scrolls there, the focus follows
+  useEffect(() => {
+    if (window.location.hash === `#${largerSizesId}`) document.getElementById(largerSizesId)?.focus({ preventScroll: true });
+  }, []);
   const asked = useSearchParams().get('maat');
   const size = sizesOf(variety).find(x => x.id === asked)?.id;
   // a new address (another size, another variety) starts the order afresh
@@ -54,6 +59,9 @@ export function Order({ variety, initialSize }: { variety: Variety; initialSize?
   const inCart = useCart();
   const [status, setStatus] = useState('');
   const [added, setAdded] = useState<'button' | 'bar' | null>(null);
+  /** the last order from this page that went into the cart: the phone's bar then leads to the cart */
+  const [ordered, setOrdered] = useState('');
+  const order = `${size.id} ${qty} ${bags}`;
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
   const add = (from: 'button' | 'bar') => {
@@ -66,6 +74,7 @@ export function Order({ variety, initialSize }: { variety: Variety; initialSize?
     timers.current.forEach(clearTimeout);
     setStatus('');
     setAdded(from);
+    setOrdered(order);
     timers.current = [
       // emptied first, so a screen reader announces the same words again on a second tap
       setTimeout(() => setStatus(newPlants || newBags ? addCopy.status(newPlants, newBags) : ''), 60),
@@ -80,6 +89,7 @@ export function Order({ variety, initialSize }: { variety: Variety; initialSize?
       setSizeId(initialSize ?? firstSize);
       setQty(1);
       setWithSubstrate(false);
+      setOrdered('');
     };
     window.addEventListener('pageshow', onShow);
     return () => window.removeEventListener('pageshow', onShow);
@@ -167,8 +177,10 @@ export function Order({ variety, initialSize }: { variety: Variety; initialSize?
         anchor={button}
         total={euro(total)}
         line={copy.barLine(qty, size.label, withSubstrate)}
-        action={added === 'bar' ? addCopy.added : addCopy.add}
-        onAction={() => add('bar')}
+        answering={added === 'bar'}
+        ordered={ordered !== ''}
+        done={ordered === order && inCart.lines.some(l => l.slug === variety.slug && l.sizeId === size.id)}
+        onAdd={() => add('bar')}
       />
     </>
   );

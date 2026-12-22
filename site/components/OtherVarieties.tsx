@@ -2,6 +2,7 @@
 // (six cards) and "Onze rhododendrons" on the substrate page (all seven). Mockup: .so-oth (tools/soort.css,
 // tools/substraat.css).
 import { varieties } from '@/content/varieties';
+import { EqualNames } from './home/EqualNames';
 import { VarietyCard } from './VarietyCard';
 import s from './OtherVarieties.module.css';
 
@@ -15,7 +16,7 @@ export function OtherVarieties({ id, title, except }: { id: string; title: strin
         <h2 id={`h-${id}`} className={['t-headline', s.title].join(' ')}>
           {title}
         </h2>
-        <ul className={seven ? `${s.grid} ${s.seven}` : s.grid} role="list">
+        <EqualNames list className={seven ? `${s.grid} ${s.seven}` : s.grid}>
           {shelf.map(v => (
             <li key={v.slug}>
               <VarietyCard
@@ -26,7 +27,7 @@ export function OtherVarieties({ id, title, except }: { id: string; title: strin
               />
             </li>
           ))}
-        </ul>
+        </EqualNames>
       </div>
     </section>
   );

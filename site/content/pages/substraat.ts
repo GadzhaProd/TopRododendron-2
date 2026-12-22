@@ -77,4 +77,4 @@ export const about = {
   ] as Row[],
 };
 
-export const others = { title: 'Onze rhododendrons' } as const;
+export const others = { title: 'Onze rhododendrons.' } as const;

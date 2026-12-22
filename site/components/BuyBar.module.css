@@ -17,12 +17,14 @@
   box-shadow: inset 0 0 0 1px var(--line-moss);
   opacity: 0;
   visibility: hidden;
+  pointer-events: none; /* while it fades out over the page's own button, a tap is for that button */
   transform: translateY(16px);
   transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s;
 }
 .on {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
   transform: none;
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
@@ -49,15 +51,49 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-/* the compact pill (40 px) with a 48 px target */
-.add {
+/* the compact pill (40 px) with a 50 px target */
+.step {
   position: relative;
   flex: none;
 }
-.add::after {
+.step::after {
   content: '';
   position: absolute;
   inset: -5px 0;
+}
+/* the cart beside it: the header's round button with its count */
+.cart {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+  margin-left: auto;
+  padding: 0;
+  border: 1px solid var(--ink-a25);
+  border-radius: var(--r-pill);
+  background: none;
+}
+.cart span {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--paper);
+  color: var(--page);
+  font: var(--w-strong) var(--t-micro) / 20px var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+/* what takes the focus stays clear of the bar, on show or not */
+:global(html):has(.bar) {
+  scroll-padding-bottom: 88px;
 }
 
 /* the narrowest phones: the bar keeps the whole sum, also a long one */
@@ -68,12 +104,15 @@
   .sum b {
     font-size: var(--t-body);
   }
-  .add {
+  .step {
     padding: 0 12px;
   }
 }
 @media (min-width: 861px) {
   .bar {
     display: none;
+  }
+  :global(html):has(.bar) {
+    scroll-padding-bottom: 0;
   }
 }

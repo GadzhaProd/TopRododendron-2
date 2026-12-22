@@ -17,7 +17,7 @@ export function Substraat() {
       <div className={['frame', layout.in].join(' ')}>
         <Breadcrumb className={layout.crumb} trail={[crumb]} current={substrate.name} />
         <div className={layout.grid}>
-          <div className={layout.pics} role="group" aria-label={photo.groupLabel}>
+          <div className={[layout.pics, s.pics].join(' ')} role="group" aria-label={photo.groupLabel}>
             <figure className={s.photo}>
               <Image src={substrate.photo.src} alt={photo.alt} fill sizes="(min-width: 861px) 48vw, 94vw" priority />
             </figure>
@@ -26,12 +26,14 @@ export function Substraat() {
             <h1 className="t-display">{substrate.name}</h1>
             <p className={s.lead}>{head.lead}</p>
             <p className={s.price}>
-              <b className="t-headline">{euro(substrate.price)}</b>
+              <b className="t-figure">{euro(substrate.price)}</b>
               <span>{head.perBag}</span>
             </p>
             <BagOrder />
+          </div>
+          <div className={layout.delivery}>
             <h2 className="sr-only">{info.title}</h2>
-            <Rows className={layout.delivery} rows={info.rows} />
+            <Rows rows={info.rows} />
           </div>
           <section className={layout.over} aria-labelledby="h-over">
             <div>

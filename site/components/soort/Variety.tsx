@@ -19,7 +19,7 @@ export function Variety({ variety: v }: { variety: VarietyData }) {
     <div id="soort">
       <div className={['frame', s.in].join(' ')}>
         <Breadcrumb className={s.crumb} trail={[crumb]} current={v.name} />
-        <div className={s.grid}>
+        <div className={[s.two, s.grid].join(' ')}>
           <Photos variety={v} className={s.pics} />
           <div className={s.info}>
             <h1 className="t-display">{v.name}</h1>
@@ -28,10 +28,12 @@ export function Variety({ variety: v }: { variety: VarietyData }) {
             <Suspense fallback={<Order variety={v} />}>
               <OrderFromAddress variety={v} />
             </Suspense>
-            <h2 className="sr-only">{info.title}</h2>
-            <Rows className={s.delivery} rows={info.rows(v, TOP)} />
           </div>
-          <section className={s.over} aria-labelledby="h-over">
+          <div className={s.delivery}>
+            <h2 className="sr-only">{info.title}</h2>
+            <Rows rows={info.rows(v, TOP)} />
+          </div>
+          <section className={[s.over, s.words].join(' ')} aria-labelledby="h-over">
             <div>
               <h2 id="h-over" className="sr-only">
                 {about.title}

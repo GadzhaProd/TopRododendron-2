@@ -295,7 +295,8 @@ The scale (desktop / phone): display 66 / 34, page title 54 / 34, heading 48 / 3
 - **Title** (Newsreader 500, 24 / 22 px, line-height 1.2): variety names in the price list, article titles in the legal
   pages and the Plantgids, step titles. An H2 at this step ("Uw bestelling." on annuleren) keeps the H2 line-height 1.05.
   The legal contents heading "Inhoud" is 22 px.
-- **Figure** (Nunito Sans 650, 24 / 22 px): prices ("€ 19,50"), phone numbers, the Waarom wij reasons.
+- **Figure** (Nunito Sans 650, 24 / 22 px): prices ("€ 19,50", the price per bag on the substrate page), phone numbers,
+  the Waarom wij reasons.
 - **Lead** (Nunito Sans 400, 18 / 17 px, line-height 1.55): the hero line, section leads, the guarantee paragraph. The
   footer's phone numbers use Figure on desktop and the lead size (17 px, at 650) on the phone.
 - **Body** (Nunito Sans 400, 16 px, line-height 1.6): running text everywhere; card names, buttons, the labels of tiles
@@ -322,9 +323,12 @@ capitals labels, no italics for emphasis.
   80px) (20 px at 390, 41 px at 1024, 58 px at 1440). The hero text column is measured from the same gutter.
 - **Section rhythm:** clamp(64px, 7vw, 100px) between blocks (about 100 px on desktop, 64 px on phone).
 - **Header clearance:** the header is fixed; pages start under a 56 px pill set 12 px from the top.
-- **Grids:** the assortment is seven cards in one row on desktop, with the seventh centred on the phone; variety pages are
-  photo left, order panel right on desktop; legal pages and the Plantgids are one calm sheet with a side contents list on
-  desktop.
+- **Grids:** the assortment is seven cards in one row on desktop, with the seventh centred on the phone; variety pages have
+  the photos left and the order right from 600 px, on the phone the first photo, the order and then the second photo;
+  legal pages and the Plantgids are one calm sheet with a side contents list on desktop.
+- **Sticky parts:** from 1100 px the price list's column head stays 16 px under the header on a page-coloured ground, so a
+  price never stands without its size; from 861 px the substrate photo stays beside the order, never taller than the
+  window.
 - **Targets:** interactive elements are at least 44 px (cart, phone button, tiles, bin icon), footer links at least 32 px,
   inline phone numbers and the address at least 24 px.
 
@@ -414,6 +418,11 @@ it is open, and on the phone the header slides out of view on the way down. Shap
 - **Checkout below 1024 px**: the summary bar and the step card share their edges, 6 px from the screen on the phone and
   600 px wide in the middle from 600 px. Calendar and button fill the card's content width. The empty cart drawer has the
   words of the empty checkout page on the left, no icon.
+- **Buy bar** (variety pages and substrate, below 861 px): a 60 px Paper pill, 10 px from the edges, with one compact wine
+  button for the next step. Past the page's own button: the total and "In winkelwagen", with a round 44 px cart button
+  when the cart is filled. When the choice is in the cart: the cart's total and "Bekijk winkelwagen", which opens the
+  cart. It never lies over the page's button, does not come over the first screen for a cart filled elsewhere, and is
+  gone at the footer.
 
 ### Links
 Text links carry a 1 px underline 3 px below the text in the link's own colour at reduced strength: 35 % on light ground
@@ -493,14 +502,9 @@ Next.js port; the mockup is not changed. Each line says what the port uses and w
     options and the calendar day (replaces #dde5cf and the sage pill gradient on the calendar day). The calculator's
     gradient from the variety's colour is removed. Tile side padding 16 px.
 
-17. **The field behind the price list (owner, 20 Dec).** On assortiment the price list lies on the homepage's garden
-    field, as the page was approved in November: the sage → butter wash of the seven variety cards (`--wash-garden`,
-    plus `--wash-garden-edge` on the phone), the paper grain over it at .26. It is no box: on the phone it runs the
-    full screen width and fades only at the top (120 px) and the bottom (76 px); from 600 px it reaches a little past
-    the frame (gutter − 0.62 f on each side, f = clamp(84px, 9vw, 150px)) and fades on every edge with the same eased
-    ramp (sides and bottom over f, the top over 1.5 f). One wash from 600 px, without the homepage field's wide variant at 1100 (the
-    6 Dec edit). Replaces the mockup's collapsed layer
-    (zero height since the 6 Dec edit of the homepage field).
+17. **The field behind the price list: cancelled (22 Dec).** No field: the page ground is plain at every width and the
+    price tiles are solid Paper, so they read as buttons and the sage → butter wash keeps its one meaning, "chosen".
+    `--wash-garden-edge` is removed; the homepage's field is unchanged.
 18. **Flower colour on the price tile (owner, 20 Dec).** On assortiment, from 1100 px and only where the pointer
     hovers, a price tile takes the flower's own soft colour: `radial-gradient(ellipse 90% 140% at 0% 40%, <colour> 0%,
     transparent 78%)` over Paper (no transition, none under `prefers-reduced-motion`). The colours are the calculator's
@@ -539,7 +543,8 @@ AA; only visible changes to approved blocks, copy, prices, terms and photos go t
    - **Variety page and substraat 1280** (`soort.css`, the "Over" layout; added 20 Dec during the port): from 861 to
      1279 px the two photos share the height of the order column and "Over" lies under both columns; from 1280 "Over"
      stands under the order, beside the photos. Moved to 1100, the order column is too narrow there and leaves up to
-     600 px of empty page under the photos.
+     600 px of empty page under the photos. From 600 to 860 px (22 Dec) the two photos stand beside the order, down to
+     its button; the columns are 1 : 1.08, so that each fact stays on one line at 768, and the lists run under both.
    - **Narrow phones 320–420** (the max-width fixes at 340, 350, 360, 375, 380 and 420): small fixes below the first
      breakpoint so names, numbers and buttons fit on the narrowest phones.
 3. **17 px text (20 Dec).** The price list on assortiment goes to 16 px at every width (it is 16 on the phone already),

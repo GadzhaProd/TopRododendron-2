@@ -58,6 +58,8 @@ export const cartCopy = {
   onlySubstrateLong: 'Alleen substraat bezorgen wij niet; u haalt het gratis af in Wekerom.',
   onlySubstrateShort: 'Alleen afhalen, gratis in Wekerom.',
   checkout: { label: 'Verder naar bestellen', href: routes.bestellen },
+  /** opens the cart from the phone's buy bar */
+  view: 'Bekijk winkelwagen',
   close: 'Sluiten',
   remove: (title: string) => `${title} verwijderen`,
   removeTitle: 'Verwijder',

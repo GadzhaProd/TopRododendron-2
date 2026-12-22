@@ -205,7 +205,7 @@ export const cardCopy = {
   sizeNote: (size: string) => `voor ${size}, met kluit`,
 } as const;
 
-/** The fact phrases shared by the price list and the variety page. */
+/** The fact phrases of the variety page; the price list shows the height too. */
 export const factCopy = {
   height: (metres: string) => `Tot ${metres}\u00a0m hoog`,
   hardy: (degrees: number) => `Winterhard tot −${degrees}\u00a0°C`,

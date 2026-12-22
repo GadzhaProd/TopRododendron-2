@@ -1,14 +1,16 @@
 // The price list: the seven varieties, each once, with every size and its price, and the substrate as the last row.
 // From 1100 px one ledger (the size classes once, as column heads); below it each variety carries its own sizes as
-// hairline rows. Every size is a link to the variety page with that size chosen (?maat=<min>-<max>).
+// hairline rows. Every size is a link to the variety page with that size chosen (?maat=<min>-<max>); the large sizes on
+// request lead to that page's line about them.
 import Image from 'next/image';
 import Link from 'next/link';
 import type { CSSProperties, ReactNode } from 'react';
 import { list as copy, substrateRow } from '@/content/pages/assortiment';
+import { facts } from '@/content/pages/soort';
 import { routes } from '@/content/site';
-import { cardCopy, factCopy, sizeSlots, substrate, varieties, type Photo, type Variety } from '@/content/varieties';
+import { cardCopy, factCopy, positionLabel, sizeSlots, substrate, varieties, type Photo, type Variety } from '@/content/varieties';
 import { euro, sizeText } from '@/lib/format';
-import { BloomIcon, ChevronRightIcon, HardyIcon, HeightIcon } from '../icons';
+import { BloomIcon, ChevronRightIcon, HeightIcon, PositionIcon } from '../icons';
 import s from './PriceList.module.css';
 
 /** above the largest price class the price is on request */
@@ -67,7 +69,7 @@ function sizeCells(v: Variety) {
       })}
       {large ? (
         <li className={[s.size, s.divided, s.large].join(' ')} style={column(LARGE)}>
-          <Price href={href} range={copy.large.range(TOP, v.range.max)}>
+          <Price href={routes.largerSizes(v.slug)} range={copy.large.range(TOP, v.range.max)}>
             <em>
               <span className={s.upTo}>{copy.large.upTo(v.range.max)}</span> <span>{copy.large.onRequest}</span>
             </em>
@@ -107,8 +109,11 @@ function VarietyRow({ variety: v, eager }: { variety: Variety; eager: boolean })
             <span>{factCopy.height(v.height)}</span>
           </li>
           <li>
-            <HardyIcon />
-            <span>{factCopy.hardy(v.hardy)}</span>
+            <PositionIcon position={v.position} />
+            <span>
+              <span className="sr-only">{facts.position}: </span>
+              {positionLabel[v.position]}
+            </span>
           </li>
         </ul>
       </div>
@@ -144,11 +149,6 @@ export function PriceList() {
   return (
     <section id="prijslijst" className={s.list} aria-label={copy.label}>
       <div className={['frame', s.in].join(' ')}>
-        {/* the garden field of the homepage's varieties lies behind the whole list */}
-        <div className={s.field} aria-hidden="true">
-          <span className={s.wash} />
-          <span className={s.grain} />
-        </div>
         {/* the head of the ledger (from 1100 px); each link already says its own size */}
         <div className={s.cols} aria-hidden="true">
           <span className={s.colsLead}>{copy.sizeHead}</span>

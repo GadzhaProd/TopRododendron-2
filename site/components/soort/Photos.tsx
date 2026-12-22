@@ -1,11 +1,12 @@
-// The two photos of a variety: the bush in flower, then the flower from close by. One under the other; from 861 to
-// 1099 px they share the height of the column beside them equally. Mockup: .so-pics.
+// The two photos of a variety: the bush in flower, then the flower from close by. On the phone the second one stands lower,
+// below the order (its place: Photos.module.css; a screen reader hears both together, before the name). From 600 px one
+// under the other, beside the order. Mockup: .so-pics.
 import Image from 'next/image';
 import { photos as copy } from '@/content/pages/soort';
 import type { Variety } from '@/content/varieties';
 import s from './Photos.module.css';
 
-const SIZES = '(min-width: 861px) 48vw, 94vw';
+const SIZES = '(min-width: 600px) 48vw, 94vw';
 
 export function Photos({ variety, className }: { variety: Variety; className?: string }) {
   const { bush, flower } = variety.photos;

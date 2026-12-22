@@ -37,6 +37,8 @@ export function BagOrder() {
   const inCart = useCart();
   const [status, setStatus] = useState('');
   const [added, setAdded] = useState<'button' | 'bar' | null>(null);
+  /** the last number of bags from this page that went into the cart: the phone's bar then leads to the cart */
+  const [ordered, setOrdered] = useState(0);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
   const add = (from: 'button' | 'bar') => {
@@ -46,6 +48,7 @@ export function BagOrder() {
     timers.current.forEach(clearTimeout);
     setStatus('');
     setAdded(from);
+    setOrdered(qty);
     timers.current = [
       // emptied first, so a screen reader announces the same words again on a second tap
       setTimeout(() => setStatus(newBags ? addCopy.status(0, newBags) : ''), 60),
@@ -56,7 +59,9 @@ export function BagOrder() {
   // a page that comes back from the browser's memory starts fresh at one bag
   useEffect(() => {
     const onShow = (e: PageTransitionEvent) => {
-      if (e.persisted) setQty(1);
+      if (!e.persisted) return;
+      setQty(1);
+      setOrdered(0);
     };
     window.addEventListener('pageshow', onShow);
     return () => window.removeEventListener('pageshow', onShow);
@@ -106,8 +111,10 @@ export function BagOrder() {
         anchor={button}
         total={euro(total)}
         line={copy.barLine(qty)}
-        action={added === 'bar' ? addCopy.added : addCopy.add}
-        onAction={() => add('bar')}
+        answering={added === 'bar'}
+        ordered={ordered > 0}
+        done={ordered === qty && inCart.bags > 0}
+        onAdd={() => add('bar')}
       />
     </>
   );

@@ -1,5 +1,6 @@
 /* Mockup: .so, .so-n .so-grid (tools/soort.css). One column on the phone; from 861 px the photos on the left and one calm
-   column on the right. */
+   column on the right. A variety (.two, .words) has two photos: on the phone the second one waits below the order, over
+   the words about the plant; from 600 px both stand beside the order. */
 
 .in {
   padding-top: calc(var(--header-clear) + 14px);
@@ -7,17 +8,29 @@
 .crumb {
   margin-bottom: clamp(18px, 2vw, 28px);
 }
+.two {
+  display: flex;
+  flex-direction: column;
+}
 .pics {
-  margin-bottom: 22px;
+  grid-area: pics;
+  min-width: 0;
 }
 .info {
+  grid-area: info;
   min-width: 0;
 }
 .delivery {
+  grid-area: delivery;
   margin-top: clamp(48px, 5vw, 64px);
 }
 .over {
+  grid-area: over;
   margin-top: clamp(40px, 4.4vw, 60px);
+}
+.words {
+  order: 2; /* the second photo is 1: Photos.module.css */
+  margin-top: 22px;
 }
 .about {
   max-width: 36em;
@@ -43,6 +56,22 @@
   padding-block: 13px;
 }
 
+/* a variety from 600 to 860 px: the two photos are together as tall as the name and the order, down to the button; the
+   lists run under both columns. The order's column is a little the wider one, so that at 768 px each of its facts still
+   stands on one line */
+@media (min-width: 600px) {
+  .two {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 1.08fr);
+    grid-template-areas: 'pics info' 'delivery delivery' 'over over';
+    column-gap: clamp(24px, 4.2vw, 36px);
+    align-items: start;
+  }
+  .words {
+    order: 0;
+    margin-top: clamp(40px, 4.4vw, 60px);
+  }
+}
 /* 861–1279 px: the photos take the column's height and "Over" lies under both, its text and its facts side by side */
 @media (min-width: 861px) {
   .in {
@@ -51,19 +80,11 @@
   .grid {
     display: grid;
     grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
-    grid-template-areas: 'pics info' 'over over';
+    grid-template-areas: 'pics info' 'pics delivery' 'over over';
     column-gap: clamp(40px, 5.5vw, 96px);
     align-items: start;
   }
-  .pics {
-    grid-area: pics;
-    margin-bottom: 0;
-  }
-  .info {
-    grid-area: info;
-  }
   .over {
-    grid-area: over;
     display: grid;
     grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
     column-gap: clamp(40px, 5.5vw, 96px);
@@ -78,8 +99,8 @@
    order column is too narrow and would leave an empty band under the photos) */
 @media (min-width: 1280px) {
   .grid {
-    grid-template-rows: auto 1fr;
-    grid-template-areas: 'pics info' 'pics over';
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas: 'pics info' 'pics delivery' 'pics over';
   }
   .over {
     display: block;

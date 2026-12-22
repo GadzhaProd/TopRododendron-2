@@ -27,7 +27,8 @@ export function Rows({ rows, className }: { rows: Row[]; className?: string }) {
   return (
     <dl className={[s.rows, className ?? ''].join(' ')}>
       {rows.map(row => (
-        <div key={row.term}>
+        // a row with an id is led to from another page: it can take the focus there
+        <div key={row.term} id={row.id} tabIndex={row.id ? -1 : undefined}>
           <dt>{row.term}</dt>
           <dd>
             {row.value.map((part, i) => (

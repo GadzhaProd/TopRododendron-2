@@ -1,6 +1,9 @@
 /* Mockup: tools/substraat.css, on top of the variety page's layout (../soort/Variety.module.css, Order.module.css).
-   One photo instead of two; under the name a line and the price per bag in the total's serif. */
+   One photo instead of two; under the name a line and the price per bag, smaller than the total: one main price. */
 
+.pics {
+  margin-bottom: 22px;
+}
 .photo {
   position: relative;
   overflow: hidden;
@@ -36,8 +39,17 @@ div.buy {
   margin-top: clamp(22px, 2.4vw, 30px);
 }
 
+/* the column beside the photo is longer: the photo stays in view while it scrolls, and is never taller than a low window
+   shows below the header */
 @media (min-width: 861px) {
+  .pics {
+    position: sticky;
+    top: calc(var(--header-clear) + 24px);
+    margin-bottom: 0;
+  }
   .photo {
+    width: 100%;
+    max-height: max(280px, calc(100svh - var(--header-clear) - 48px));
     aspect-ratio: 1 / 1;
   }
 }

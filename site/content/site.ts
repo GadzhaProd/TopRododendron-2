@@ -49,11 +49,15 @@ export const openingHours = {
   note: 'Zonder afspraak welkom',
 } as const;
 
+export const largerSizesId = 'grotere-maten';
+
 /** Routes of the site. One place, so a page never hard-codes another page's path. */
 export const routes = {
   home: '/',
   assortiment: '/assortiment',
   variety: (slug: string) => `/assortiment/${slug}`,
+  /** the line about the sizes on request, on the page of a variety */
+  largerSizes: (slug: string) => `/assortiment/${slug}#${largerSizesId}`,
   substraat: '/substraat',
   plantgids: '/plantgids',
   groothandel: '/groothandel',

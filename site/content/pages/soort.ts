@@ -4,7 +4,7 @@
 
 import { euro, nbsp } from '@/lib/format';
 import { cartCopy, delivery } from '../shop';
-import { phone, routes } from '../site';
+import { largerSizesId, phone, routes } from '../site';
 import { fromPrice, plantingTime, substrate, type Variety } from '../varieties';
 
 export const meta = {
@@ -55,9 +55,9 @@ export const buy = {
     `${cartCopy.plants(p.qty)} ${p.name}, ${p.min} tot ${p.max} centimeter${p.bags ? `, met ${cartCopy.bags(p.bags)}` : ', zonder substraat'}, samen ${p.total}.`,
 } as const;
 
-/** a row of the two fact lists: a term and a value; a value may hold links */
+/** a row of the two fact lists: a term and a value; a value may hold links; a row another page leads to has an id */
 export type ValuePart = string | { text: string; href: string; external?: boolean } | { keep: ValuePart[] };
-export type Row = { term: string; value: ValuePart[] };
+export type Row = { id?: string; term: string; value: ValuePart[] };
 
 const askParts: ValuePart[] = [
   { text: phone.whatsapp.label, href: phone.whatsapp.href, external: true },
@@ -73,7 +73,7 @@ export const info = {
     { term: 'Garantie', value: [{ text: '3 maanden aangroeigarantie', href: routes.garantie }] },
     { term: 'Vers', value: ['Gerooid vlak voor levering, met kluit'] },
     v.range.max > largestSize
-      ? { term: 'Grotere maten', value: [`Tot ${v.range.max}\u00a0cm, op aanvraag: `, ...askParts] }
+      ? { id: largerSizesId, term: 'Grotere maten', value: [`Tot ${v.range.max}\u00a0cm, op aanvraag: `, ...askParts] }
       : { term: 'Vragen', value: ['Stuur een ', ...askParts] },
   ],
 };
@@ -95,4 +95,4 @@ export const about = {
   ],
 } as const;
 
-export const others = { title: 'Andere soorten' } as const;
+export const others = { title: 'Andere soorten.' } as const;
