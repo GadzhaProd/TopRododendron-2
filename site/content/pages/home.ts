@@ -118,10 +118,6 @@ export const norms = {
   perMetre: [2, 2, 1.5, 1, 1],
   /** plants per square metre of a group or border */
   perSquareMetre: [3, 3, 2, 1, 1],
-  /** the size a variety falls back to when it is not sold in the chosen one (50–60 cm) */
-  fallbackSlot: 1,
-  /** what the calculator opens with: a hedge of 12 m, Nova Zembla, 60–80 cm, without substrate */
-  start: { length: 12, diameter: 3, bedLength: 4, bedWidth: 3, slot: 2 },
   limits: { min: 1, length: 200, bed: 50 },
 } as const;
 
@@ -150,6 +146,8 @@ export const calculator = {
     less: (label: string) => `${label}: één meter minder`,
     more: (label: string) => `${label}: één meter meer`,
   },
+  /** an example in the empty field (owner, 22 Dec: the calculator starts empty) */
+  examples: { length: 'bijv. 12', diameter: 'bijv. 3', bedLength: 'bijv. 4', bedWidth: 'bijv. 3' },
   measuresLabel: 'Lengte en breedte',
   lengthHint: 'Van 1 tot 200 meter, ook halve meters.',
   bedHint: 'Van 1 tot 50 meter, ook halve meters.',
@@ -157,8 +155,11 @@ export const calculator = {
   areaUnit: 'm²',
   varietyLegend: 'Soort',
   sizeLegend: 'Hoogte bij levering, prijs per plant',
+  /** before a variety is chosen: the price depends on it */
+  sizeLegendOpen: 'Hoogte bij levering',
   sizeNote: (min: number, max: number) =>
     `U krijgt planten van ${min} tot ${max}\u00a0cm hoog, gemeten vanaf de bovenkant van de kluit.`,
+  sizeNoteOpen: 'De hoogte wordt gemeten vanaf de bovenkant van\u00a0de\u00a0kluit.',
   substrateLegend: 'Tuinturf-substraat',
   substrateYes: 'Ja, erbij',
   substrateNo: 'Nee, niet nodig',
@@ -168,6 +169,19 @@ export const calculator = {
     after: '.',
   }),
   guaranteeHref: routes.garantie,
+
+  /* the result sheet, before everything is chosen: what is still open, in the order of the form */
+  titleOpen: { haag: 'Uw haag', groep: 'Uw ronde groep', border: 'Uw border' },
+  open: {
+    length: 'de lengte',
+    diameter: 'de doorsnede',
+    bedLength: 'de lengte',
+    bedWidth: 'de breedte',
+    variety: 'de soort',
+    size: 'de hoogte',
+  },
+  openText: (parts: string[]) =>
+    `Kies ${parts.length > 1 ? `${parts.slice(0, -1).join(', ')} en ` : ''}${parts[parts.length - 1]}. Dan ziet u hier hoeveel planten u nodig heeft en wat het kost.`,
 
   /* the result sheet */
   titleHedge: (length: string) => `Uw haag van ${length} meter`,

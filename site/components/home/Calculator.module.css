@@ -132,6 +132,12 @@
   border-radius: var(--r-field);
   background: var(--paper);
 }
+.stepper button:disabled {
+  cursor: default;
+}
+.stepper button:disabled svg {
+  opacity: 0.3;
+}
 /* a 44 px target in a tile that looks 38 px wide a side (owner, 29 Nov) */
 .stepper button {
   display: flex;
@@ -147,9 +153,10 @@
   background: none;
   color: var(--ink-2);
 }
-/* the field is at least 44 px wide, with the unit inside its right edge: figure and unit stand centred together */
+/* the field holds its example ("bijv. 12"), so it does not move under the finger when the first figure comes; the unit is
+   inside its right edge: figure and unit stand centred together */
 .value {
-  --box: max(var(--tap), var(--n) * 1ch + 14px);
+  --box: max(76px, var(--n) * 1ch + 14px);
   position: relative;
   display: flex;
   font-weight: var(--w-medium);
@@ -164,6 +171,17 @@
   font-variant-numeric: tabular-nums;
   font-weight: var(--w-medium);
   text-align: center;
+}
+.measures .value {
+  --box: max(60px, var(--n) * 1ch + 14px);
+}
+.value input::placeholder {
+  font-weight: var(--w-regular);
+  color: var(--ink-muted);
+  opacity: 1;
+}
+.value input:placeholder-shown {
+  padding-right: 0;
 }
 .value i {
   position: absolute;
@@ -211,6 +229,13 @@
   scroll-margin-top: 90px;
 }
 .sheetTitle {
+  text-wrap: pretty;
+}
+/* before everything is chosen: what is still open */
+.open {
+  max-width: 26em;
+  margin-top: 10px;
+  color: var(--ink-2);
   text-wrap: pretty;
 }
 .chosen {
@@ -301,35 +326,41 @@
   padding-block: 4px; /* a 24 px target on a line of text */
 }
 
-/* ---- the total bar while the questions fill the screen (one column only) ---- */
+/* ---- the total bar on the phone and the tablet (one column only) ---- */
 .mini {
   position: fixed;
   right: 10px;
-  bottom: 10px;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
   left: 10px;
   z-index: calc(var(--z-header) - 10);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  min-height: 56px;
-  padding: 8px 20px;
+  gap: 10px;
+  min-height: 60px;
+  padding: 8px 10px 8px 20px;
   border-radius: var(--r-pill);
   background: var(--wash-mini);
   box-shadow: var(--hairline);
   text-decoration: none;
   opacity: 0;
   visibility: hidden;
+  pointer-events: none; /* while it goes, a tap is for the choice that comes up */
   transform: translateY(16px);
-  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s;
+  transition: opacity 0.12s ease, transform 0.12s ease, visibility 0s linear 0.12s;
 }
 .mini.on {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
   transform: none;
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
-.mini b {
+.sum {
+  min-width: 0;
+  white-space: nowrap;
+}
+.sum b {
   display: block;
   font-family: var(--font-serif);
   font-size: var(--t-sub);
@@ -337,7 +368,7 @@
   font-variant-numeric: lining-nums;
   line-height: 1.1;
 }
-.mini i {
+.sum i {
   display: block;
   font-size: var(--t-small);
   font-style: normal;
@@ -345,13 +376,20 @@
   line-height: 1.3;
   color: var(--ink-2);
 }
-.mini em {
-  font-size: var(--t-small);
+.go {
+  flex: none;
   font-style: normal;
-  font-weight: var(--w-strong);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+}
+@media (max-width: 380px) {
+  .mini {
+    padding-left: 16px;
+  }
+  .sum b {
+    font-size: var(--t-body);
+  }
+  .mini .go {
+    padding: 0 12px;
+  }
 }
 /* controls that take the focus stay clear of the bar */
 .ask input,

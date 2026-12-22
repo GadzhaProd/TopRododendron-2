@@ -416,11 +416,23 @@ changes ease over .45s cubic-bezier(.22,.61,.36,1).
   the checkout, the calendar day, the choices in the Groothandel form and the cancellation form): the sage → butter wash
   `radial-gradient(ellipse 70% 130% at 4% 40%, #c3cfae 0%, transparent 70%), radial-gradient(ellipse 60% 130% at 100% 70%,
   #eae1bf 0%, transparent 72%), #e4e9d8`, plus moss: a moss tick on tiles, a 1.5 px moss inset edge on option cards, the
-  moss edge on the calendar day. No colour taken from the variety (the one exception is the price tile on the
-  assortment ledger under the pointer, Resolved 18).
+  moss edge on the calendar day. No colour taken from the variety, with two exceptions: the price tile on the
+  assortment ledger under the pointer (Resolved 18) and the chosen variety in the calculator (Resolved 19).
+- **Variety tile in the calculator** (owner, 22 Dec), chosen: sage from the top left → pale cream → the flower's colour
+  from the bottom right, after the steps' card on Groothandel (`--wash-route`: the same shapes, stops and direction). The
+  colour is `glow` in `site/content/varieties.ts`, 55 % in Paper, so as pale as the card's pink. A 1 px moss edge
+  (`--edge`) and the moss tick keep it a chosen tile, also on Cunningham's White.
+- **Calculator** (homepage, owner, 22 Dec): starts empty and counts only after the choice. The mode ("Haag") is set;
+  the measures (an example in the field, "bijv. 12"), the variety and the size are not. Until all three are there the
+  sheet says what is still open ("Kies de lengte, de soort en de hoogte. Dan ziet u hier …"), shows no number of plants and
+  no sum, and "In winkelwagen" is disabled. A size shows its price per plant once a variety is chosen.
+- **Calculator bar** (below 861 px): the total, the number of plants and the compact wine button "Bekijk de berekening" on a
+  60 px pill, 10 px from the edges plus the safe area. It comes only with a result and is away from the first tile to the
+  end of the sheet, so it never lies over a tile or a price: it stands over the calculator's heading and the block before
+  it, and for one screen after the sheet.
 - **Tile** (variety page, calculator): Paper, 14 px radius, at least 44 px high, 16 px side padding, 16 px label. Hover:
   white (the price tiles of the assortment ledger take the flower's colour instead, Resolved 18). Checked: the chosen
-  state with the tick at the right.
+  state with the tick at the right (a variety in the calculator: its own gradient, above).
 - **Option card** (checkout delivery options, the payment list, the calendar box): white at 62 %, 16 px radius, moss
   inset edge at 80 % (`--edge`, also for its round mark, the tick box, the payment list and the calendar box). Checked:
   the chosen state with a 1.5 px moss edge. The round mark is always there, on the cancellation form too. In the quote
@@ -519,7 +531,7 @@ Next.js port; the mockup is not changed. Each line says what the port uses and w
     behind it, sage cards included (WCAG 1.4.11). .75 is not enough on annuleren.
 16. **Chosen state.** One treatment: the sage → butter wash with a moss tick or edge, for tiles, payment and delivery
     options and the calendar day (replaces #dde5cf and the sage pill gradient on the calendar day). The calculator's
-    gradient from the variety's colour is removed. Tile side padding 16 px.
+    gradient from the variety's colour is removed (back in a new form since 22 Dec, 19). Tile side padding 16 px.
 
 17. **The field behind the price list: cancelled (22 Dec).** No field: the page ground is plain at every width and the
     price tiles are solid Paper, so they read as buttons and the sage → butter wash keeps its one meaning, "chosen".
@@ -532,6 +544,10 @@ Next.js port; the mockup is not changed. Each line says what the port uses and w
     Roseum #f8ccd6, the substrate #ece4cf. Exception to Tile ("Hover: white") and to Resolved 16 ("no colour taken
     from the variety"), for this ledger only. Text on the fill, at full colour (the worst case): Ink 10.0 to 16.7:1,
     Ink Two 5.3 to 8.8:1 (lowest on Nova Zembla); AA holds for all eight.
+19. **The calculator (owner, 22 Dec).** It starts empty and counts only after the choice (it opened with 12 m, Nova Zembla,
+    60–80 cm and a sum). A chosen variety takes the gradient of Groothandel's steps' card, sage → cream → the flower's
+    colour; every other tile keeps the one chosen state (16). The bar appears after the choice and hides over the tiles and
+    the sheet. On all seven varieties Ink is at least 11.5:1 and the tick 5.8:1, measured on every pixel of the tile.
 
 Not carried into the port: the Tailwind theme tokens `--color-flower` (#a33a52), `--color-flower-2` (#e0a3b6),
 `--radius-panel`, `--radius-img`, `--radius-field` and `--color-accent`.

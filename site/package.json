@@ -11,7 +11,7 @@
     "start": "node scripts/serve-out.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --test lib/checkout/checkout.test.mjs",
+    "test": "node --test lib/checkout/checkout.test.mjs lib/calculator.test.mjs",
     "check:tokens": "node scripts/check-tokens.mjs",
     "shots": "node scripts/shots.mjs",
     "audit:page": "node scripts/audit-page.mjs"

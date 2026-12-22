@@ -1,66 +1,51 @@
 'use client';
 // The hedge calculator (#haag): a hedge in metres, or a group or border by its shape, becomes a number of plants, a
-// price and, if wanted, bags of substrate, shown on a sheet beside the questions (below them on the phone, with a small
-// total bar while the questions fill the screen). Norms and texts: content/pages/home.ts; prices: content/varieties.ts.
+// price and, if wanted, bags of substrate, shown on a sheet beside the questions (below them on the phone). It starts
+// empty (owner, 22 Dec): until the measures, the variety and the size are chosen the sheet says what is still open, and
+// there is no number of plants and no sum anywhere. On the phone a small bar then carries the total wherever it covers
+// no choice and no price. The arithmetic: lib/calculator.ts; texts and norms: content/pages/home.ts.
 
 import Link from 'next/link';
 import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
-import { calculator as copy, norms } from '@/content/pages/home';
+import { calculator as copy } from '@/content/pages/home';
 import { btw } from '@/content/shop';
 import { sizeSlots, substrate, varieties } from '@/content/varieties';
+import { emptyChoice, extent, figure, MAX, measure, MIN, missing, plan, stepped, withVariety, type Choice, type Field } from '@/lib/calculator';
 import { cart, MAX_QTY, useCart } from '@/lib/cart';
 import { euro, nbsp } from '@/lib/format';
-import { Button } from '../Button';
+import { Button, buttonClass } from '../Button';
 import { ChoiceTile } from '../Choice';
 import { MinusIcon, PlusIcon } from '../icons';
 import s from './Calculator.module.css';
 
-type Mode = (typeof copy.modes)[number]['id'];
-type Shape = (typeof copy.shapes)[number]['id'];
-type Field = 'length' | 'diameter' | 'bedLength' | 'bedWidth';
-
-const num = new Intl.NumberFormat('nl-NL', { maximumFractionDigits: 1 });
-const { min, length: maxLength, bed: maxBed } = norms.limits;
-const MAX: Record<Field, number> = { length: maxLength, diameter: maxBed, bedLength: maxBed, bedWidth: maxBed };
-
-/** A typed measure: digits with one optional decimal (comma or point); a point before three digits is a thousands mark. */
-function parse(text: string) {
-  const m = /^\d+(?:[.,]\d*)?/.exec(text.replace(/\s/g, '').replace(/\.(?=\d{3}(?:\D|$))/g, ''));
-  return m ? parseFloat(m[0].replace(',', '.')) : NaN;
-}
-
-/** The number the calculation uses: inside the limits, in half metres. */
-function measure(text: string, field: Field) {
-  const v = parse(text);
-  return Math.min(MAX[field], Math.max(min, Math.round((Number.isNaN(v) ? min : v) * 2) / 2));
-}
-
 function Measure({ label, value, field, onChange, describedBy }: { label: string; value: string; field: Field; onChange: (text: string) => void; describedBy: string }) {
   const id = useId();
-  const step = (by: number) => onChange(num.format(measure(String(measure(value, field) + by), field)));
+  const v = measure(value, field);
+  const example = copy.examples[field];
   return (
     <div className={s.measure}>
       <label className={s.label} htmlFor={id}>
         {label}
       </label>
       <div className={s.stepper}>
-        <button type="button" aria-label={copy.fields.less(label)} onClick={() => step(-1)}>
+        <button type="button" aria-label={copy.fields.less(label)} disabled={v == null || v <= MIN} onClick={() => onChange(stepped(value, field, -1))}>
           <MinusIcon />
         </button>
-        <span className={s.value} style={{ '--n': Math.max(1, value.length) } as CSSProperties}>
+        <span className={s.value} style={{ '--n': value.length } as CSSProperties}>
           <input
             id={id}
             type="text"
             inputMode="decimal"
             autoComplete="off"
+            placeholder={example}
             value={value}
             aria-describedby={describedBy}
             onChange={e => onChange(e.target.value)}
-            onBlur={() => onChange(num.format(measure(value, field)))}
+            onBlur={() => onChange(v == null ? '' : figure(v))}
           />
-          <i aria-hidden="true">{copy.unit}</i>
+          {value ? <i aria-hidden="true">{copy.unit}</i> : null}
         </span>
-        <button type="button" aria-label={copy.fields.more(label)} onClick={() => step(1)}>
+        <button type="button" aria-label={copy.fields.more(label)} disabled={v != null && v >= MAX[field]} onClick={() => onChange(stepped(value, field, 1))}>
           <PlusIcon />
         </button>
       </div>
@@ -69,57 +54,35 @@ function Measure({ label, value, field, onChange, describedBy }: { label: string
 }
 
 export function Calculator() {
-  const [mode, setMode] = useState<Mode>('haag');
-  const [shape, setShape] = useState<Shape>('rond');
-  const [texts, setTexts] = useState<Record<Field, string>>(() => ({
-    length: num.format(norms.start.length),
-    diameter: num.format(norms.start.diameter),
-    bedLength: num.format(norms.start.bedLength),
-    bedWidth: num.format(norms.start.bedWidth),
-  }));
-  const [varietyIndex, setVarietyIndex] = useState(0);
-  const [slot, setSlot] = useState<number>(norms.start.slot);
-  const [withSubstrate, setWithSubstrate] = useState(false);
+  const [choice, setChoice] = useState<Choice>(emptyChoice);
+  const { mode, shape, texts, variety: varietyIndex, slot, withSubstrate } = choice;
+  const set = (part: Partial<Choice>) => setChoice(c => ({ ...c, ...part }));
+  const setText = (field: Field) => (text: string) => setChoice(c => ({ ...c, texts: { ...c.texts, [field]: text } }));
 
   const id = useId();
-  const variety = varieties[varietyIndex];
-  const size = sizeSlots[slot];
-  const price = variety.prices[slot] as number;
   const bed = mode === 'border';
   const round = shape === 'rond';
-
-  const length = measure(texts.length, 'length');
-  const area = round ? (Math.PI * measure(texts.diameter, 'diameter') ** 2) / 4 : measure(texts.bedLength, 'bedLength') * measure(texts.bedWidth, 'bedWidth');
-  const density = (bed ? norms.perSquareMetre : norms.perMetre)[slot];
-  const plants = Math.ceil((bed ? area : length) * density - 1e-9);
-  const plantsSum = plants * price;
-  const bags = withSubstrate ? plants : 0;
-  const bagsSum = bags * substrate.price;
-  const total = plantsSum + bagsSum;
-
   const kind = bed ? (round ? 'groep' : 'border') : 'haag';
-  const apart = Math.round(100 / (bed ? Math.sqrt(density) : density) / 5) * 5;
-  const spacing =
-    (bed ? copy.perSquareMetre : copy.perMetre)(num.format(density), density === 1) + (density === 1 && !bed ? '' : copy.apart(apart));
-  const title = bed ? copy.titleBed(shape, num.format(area)) : copy.titleHedge(num.format(length));
-  const sentence = copy.said({
-    plants,
-    variety: variety.name,
-    min: size.min,
-    max: size.max,
-    what: bed ? copy.saidBed(shape, num.format(area)) : copy.saidHedge(num.format(length)),
-    bags,
-    total: euro(total),
-  });
+  const prices = varietyIndex == null ? null : varieties[varietyIndex].prices;
+  const size = slot == null ? null : sizeSlots[slot];
+  const area = bed ? extent(choice) : null;
+
+  const p = plan(choice);
+  const done = p != null;
+  const openText = done ? '' : copy.openText(missing(choice).map(m => copy.open[m]));
+  const sentence = p
+    ? copy.said({
+        plants: p.plants,
+        variety: p.variety.name,
+        min: p.size.min,
+        max: p.size.max,
+        what: bed ? copy.saidBed(shape, figure(p.extent)) : copy.saidHedge(figure(p.extent)),
+        bags: p.bags,
+        total: euro(p.total),
+      })
+    : '';
   const largest = sizeSlots[sizeSlots.length - 1].max;
   const substrateHint = copy.substrateHint(substrate.bag, euro(substrate.price));
-
-  const setText = (field: Field) => (text: string) => setTexts(t => ({ ...t, [field]: text }));
-  const pickVariety = (i: number) => {
-    setVarietyIndex(i);
-    // the chosen size stays; where the new variety is not sold in it, 50–60 cm
-    if (varieties[i].prices[slot] == null) setSlot(norms.fallbackSlot);
-  };
 
   /* the result in one sentence for a screen reader, a moment after the last change; silent when the page loads */
   const [said, setSaid] = useState('');
@@ -141,12 +104,13 @@ export function Calculator() {
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
   const add = () => {
-    const line = inCart.lines.find(l => l.slug === variety.slug && l.sizeId === size.id);
+    if (!p) return;
+    const line = inCart.lines.find(l => l.slug === p.variety.slug && l.sizeId === p.size.id);
     // the cart holds at most MAX_QTY of a line: say what really went in
-    const newPlants = Math.min(plants, MAX_QTY - (line?.qty ?? 0));
-    const newBags = Math.min(bags, MAX_QTY - inCart.bags);
-    cart.addPlants(variety.slug, size.id, plants);
-    cart.addBags(bags);
+    const newPlants = Math.min(p.plants, MAX_QTY - (line?.qty ?? 0));
+    const newBags = Math.min(p.bags, MAX_QTY - inCart.bags);
+    cart.addPlants(p.variety.slug, p.size.id, p.plants);
+    cart.addBags(p.bags);
     timers.current.forEach(clearTimeout);
     setStatus({ for: sentence, text: '' });
     setAdded(true);
@@ -157,39 +121,50 @@ export function Calculator() {
     ];
   };
 
-  /* phone: a small bar with the total, only while the questions fill the upper part of the screen and the sheet is not
-     in view */
-  const askRef = useRef<HTMLDivElement>(null);
+  /* phone: a small bar with the total and the way to the sheet. Only with a result, and never from the first choice to the
+     end of the sheet: there it would lie over a choice or a price. So it stands over the block before the calculator and its
+     heading (not over the cards and prices before that), and for one screen after the sheet */
+  const sectionRef = useRef<HTMLElement>(null);
+  const firstRef = useRef<HTMLDivElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLAnchorElement>(null);
   const [bar, setBar] = useState(false);
   useEffect(() => {
-    const ask = askRef.current;
-    const sheet = sheetRef.current;
-    if (!ask || !sheet) return;
-    const seen = { ask: false, sheet: false };
-    const watch = (el: Element, key: keyof typeof seen, rootMargin: string) => {
-      const io = new IntersectionObserver(
-        es => {
-          seen[key] = es[es.length - 1].isIntersecting;
-          setBar(seen.ask && !seen.sheet);
-        },
-        { rootMargin },
-      );
-      io.observe(el);
-      return io;
+    if (!done) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const [section, first, sheet, el] = [sectionRef.current, firstRef.current, sheetRef.current, barRef.current];
+      if (!section || !first || !sheet || !el) return;
+      const height = window.innerHeight;
+      const before = (section.previousElementSibling ?? section).getBoundingClientRect();
+      // the top of the bar when it is shown (its own box moves while it fades)
+      const top = height - (parseFloat(getComputedStyle(el).bottom) || 0) - el.offsetHeight;
+      const above = first.getBoundingClientRect().top >= height && before.top <= top;
+      const below = sheet.getBoundingClientRect().bottom <= 0 && section.getBoundingClientRect().bottom > -height;
+      setBar(above || below);
     };
-    const a = watch(ask, 'ask', '-96px 0px -45% 0px');
-    const b = watch(sheet, 'sheet', '0px 0px -10px 0px');
+    const ask = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    ask();
+    const resized = new ResizeObserver(ask);
+    if (sectionRef.current) resized.observe(sectionRef.current);
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
     return () => {
-      a.disconnect();
-      b.disconnect();
+      cancelAnimationFrame(frame);
+      resized.disconnect();
+      window.removeEventListener('scroll', ask);
+      window.removeEventListener('resize', ask);
+      setBar(false);
     };
-  }, []);
+  }, [done]);
 
   return (
-    <section id="haag" className={s.calc} aria-labelledby="h-haag">
+    <section id="haag" className={s.calc} aria-labelledby="h-haag" ref={sectionRef}>
       <div className={['frame', s.in].join(' ')}>
-        <div className={s.ask} ref={askRef}>
+        <div className={s.ask}>
           <h2 id="h-haag" className="t-headline">
             <span className={s.block}>{copy.title[0]} </span>
             <span className={s.block}>
@@ -200,9 +175,9 @@ export function Calculator() {
 
           <fieldset className={s.set}>
             <legend className="sr-only">{copy.modeLegend}</legend>
-            <div className={s.row}>
+            <div className={s.row} ref={firstRef}>
               {copy.modes.map(m => (
-                <ChoiceTile key={m.id} name={`${id}-mode`} value={m.id} label={m.label} checked={mode === m.id} onChange={() => setMode(m.id)} />
+                <ChoiceTile key={m.id} name={`${id}-mode`} value={m.id} label={m.label} checked={mode === m.id} onChange={() => set({ mode: m.id })} />
               ))}
             </div>
           </fieldset>
@@ -220,7 +195,7 @@ export function Calculator() {
                 <legend>{copy.shapeLegend}</legend>
                 <div className={s.row}>
                   {copy.shapes.map(x => (
-                    <ChoiceTile key={x.id} name={`${id}-shape`} value={x.id} label={x.label} checked={shape === x.id} onChange={() => setShape(x.id)} />
+                    <ChoiceTile key={x.id} name={`${id}-shape`} value={x.id} label={x.label} checked={shape === x.id} onChange={() => set({ shape: x.id })} />
                   ))}
                 </div>
               </fieldset>
@@ -237,9 +212,11 @@ export function Calculator() {
                   <Measure label={copy.fields.bedWidth} field="bedWidth" value={texts.bedWidth} onChange={setText('bedWidth')} describedBy={`${id}-bed`} />
                 </div>
               )}
-              <p className={['t-lead', s.area].join(' ')}>
-                = <b>{num.format(area)}</b>&nbsp;{copy.areaUnit}
-              </p>
+              {area == null ? null : (
+                <p className={['t-lead', s.area].join(' ')}>
+                  = <b>{figure(area)}</b>&nbsp;{copy.areaUnit}
+                </p>
+              )}
               <p className={[s.hint, s.long].join(' ')} id={`${id}-bed`}>
                 {copy.bedHint}
                 {round ? ` ${copy.ovalHint}` : ''}
@@ -251,37 +228,46 @@ export function Calculator() {
             <legend>{copy.varietyLegend}</legend>
             <div className={[s.row, s.varieties].join(' ')}>
               {varieties.map((v, i) => (
-                <ChoiceTile key={v.slug} name={`${id}-variety`} value={v.slug} label={v.name} checked={varietyIndex === i} onChange={() => pickVariety(i)} />
+                <ChoiceTile
+                  key={v.slug}
+                  name={`${id}-variety`}
+                  value={v.slug}
+                  label={v.name}
+                  tint={v.glow}
+                  checked={varietyIndex === i}
+                  onChange={() => setChoice(c => withVariety(c, i))}
+                />
               ))}
             </div>
           </fieldset>
 
           <fieldset className={[s.set, s.sizes].join(' ')}>
-            <legend>{copy.sizeLegend}</legend>
-            <div className={s.sizeGrid} data-n={variety.prices.filter(p => p != null).length}>
+            <legend>{prices ? copy.sizeLegend : copy.sizeLegendOpen}</legend>
+            {/* all five sizes until a variety is chosen; then the ones it is sold in, each with its price */}
+            <div className={s.sizeGrid} data-n={prices ? prices.filter(x => x != null).length : sizeSlots.length}>
               {sizeSlots.map((x, i) =>
-                variety.prices[i] == null ? null : (
+                prices && prices[i] == null ? null : (
                   <ChoiceTile
                     key={x.id}
                     name={`${id}-size`}
                     value={x.id}
                     label={x.label}
-                    sub={euro(variety.prices[i] as number)}
+                    sub={prices ? euro(prices[i] as number) : undefined}
                     tick="corner"
                     checked={slot === i}
-                    onChange={() => setSlot(i)}
+                    onChange={() => set({ slot: i })}
                   />
                 ),
               )}
             </div>
-            <p className={s.hint}>{copy.sizeNote(size.min, size.max)}</p>
+            <p className={s.hint}>{size ? copy.sizeNote(size.min, size.max) : copy.sizeNoteOpen}</p>
           </fieldset>
 
           <fieldset className={s.set}>
             <legend>{copy.substrateLegend}</legend>
             <div className={s.row}>
-              <ChoiceTile name={`${id}-substrate`} value="1" label={copy.substrateYes} checked={withSubstrate} onChange={() => setWithSubstrate(true)} />
-              <ChoiceTile name={`${id}-substrate`} value="0" label={copy.substrateNo} checked={!withSubstrate} onChange={() => setWithSubstrate(false)} />
+              <ChoiceTile name={`${id}-substrate`} value="1" label={copy.substrateYes} checked={withSubstrate} onChange={() => set({ withSubstrate: true })} />
+              <ChoiceTile name={`${id}-substrate`} value="0" label={copy.substrateNo} checked={!withSubstrate} onChange={() => set({ withSubstrate: false })} />
             </div>
             <p className={[s.hint, s.long].join(' ')}>
               {substrateHint.before}
@@ -292,81 +278,97 @@ export function Calculator() {
         </div>
 
         <div className={s.sheet} id="sx-res" ref={sheetRef}>
-          <p className={['t-title', s.sheetTitle].join(' ')}>{title}</p>
-          <p className={s.chosen}>
-            {variety.name}, {size.label}
+          <p className={['t-title', s.sheetTitle].join(' ')}>
+            {!p ? copy.titleOpen[kind] : bed ? copy.titleBed(shape, figure(p.extent)) : copy.titleHedge(figure(p.extent))}
           </p>
-          <p className={s.norm}>
-            {copy.normLead[kind]}: {spacing}. {copy.denser(copy.kind[kind])} <Link href={copy.guide.href}>{copy.guide.label}</Link>
-          </p>
-          <dl className={s.lines}>
-            <div>
-              <dt>
-                {plants} {copy.plantWord(plants)}
-                <small>{copy.eachPlant(euro(price))}</small>
-              </dt>
-              <dd>{euro(plantsSum)}</dd>
-            </div>
-            {withSubstrate ? (
-              <div>
-                <dt>
-                  {bags} {copy.bagWord(bags)} {copy.substrateLine}
-                  <small>{copy.eachBag(euro(substrate.price), substrate.bag)}</small>
-                </dt>
-                <dd>{euro(bagsSum)}</dd>
-              </div>
-            ) : null}
-            <div className={s.total}>
-              <dt>
-                {copy.total}
-                <small>{btw.inclExcl}</small>
-              </dt>
-              <dd className="t-headline">{euro(total)}</dd>
-            </div>
-          </dl>
-          <Button block className={s.add} onClick={add}>
+          {p ? (
+            <>
+              <p className={s.chosen}>
+                {p.variety.name}, {p.size.label}
+              </p>
+              <p className={s.norm}>
+                {copy.normLead[kind]}: {(bed ? copy.perSquareMetre : copy.perMetre)(figure(p.density), p.density === 1)}
+                {p.density === 1 && !bed ? '' : copy.apart(p.apart)}. {copy.denser(copy.kind[kind])} <Link href={copy.guide.href}>{copy.guide.label}</Link>
+              </p>
+              <dl className={s.lines}>
+                <div>
+                  <dt>
+                    {p.plants} {copy.plantWord(p.plants)}
+                    <small>{copy.eachPlant(euro(p.price))}</small>
+                  </dt>
+                  <dd>{euro(p.plantsSum)}</dd>
+                </div>
+                {p.bags ? (
+                  <div>
+                    <dt>
+                      {p.bags} {copy.bagWord(p.bags)} {copy.substrateLine}
+                      <small>{copy.eachBag(euro(substrate.price), substrate.bag)}</small>
+                    </dt>
+                    <dd>{euro(p.bagsSum)}</dd>
+                  </div>
+                ) : null}
+                <div className={s.total}>
+                  <dt>
+                    {copy.total}
+                    <small>{btw.inclExcl}</small>
+                  </dt>
+                  <dd className="t-headline">{euro(p.total)}</dd>
+                </div>
+              </dl>
+            </>
+          ) : (
+            <p className={s.open} id={`${id}-open`}>
+              {openText}
+            </p>
+          )}
+          {/* the words above say why the button waits */}
+          <Button block className={s.add} disabled={!p} aria-describedby={p ? undefined : `${id}-open`} onClick={add}>
             {added ? copy.added : copy.add}
           </Button>
           <p className={s.status} role="status">
-            {status.for === sentence ? status.text : ''}
+            {p && status.for === sentence ? status.text : ''}
           </p>
-          <dl className={s.info}>
-            <div>
-              <dt>{copy.info.delivery.label}</dt>
-              <dd>{copy.info.delivery.text}</dd>
-            </div>
-            <div>
-              <dt>{copy.info.pickup.label}</dt>
-              <dd>{copy.info.pickup.text}</dd>
-            </div>
-            {variety.range.max > largest ? (
+          {p ? (
+            <dl className={s.info}>
               <div>
-                <dt>{copy.info.larger.label}</dt>
-                <dd>
-                  {copy.info.larger.before(variety.range.max)}{' '}
-                  <a href={copy.info.larger.whatsapp.href} target="_blank" rel="noopener noreferrer">
-                    {copy.info.larger.whatsapp.label}
-                  </a>{' '}
-                  {copy.info.larger.middle} <a href={copy.info.larger.call.href}>{nbsp(copy.info.larger.call.label)}</a>
-                </dd>
+                <dt>{copy.info.delivery.label}</dt>
+                <dd>{copy.info.delivery.text}</dd>
               </div>
-            ) : null}
-          </dl>
+              <div>
+                <dt>{copy.info.pickup.label}</dt>
+                <dd>{copy.info.pickup.text}</dd>
+              </div>
+              {p.variety.range.max > largest ? (
+                <div>
+                  <dt>{copy.info.larger.label}</dt>
+                  <dd>
+                    {copy.info.larger.before(p.variety.range.max)}{' '}
+                    <a href={copy.info.larger.whatsapp.href} target="_blank" rel="noopener noreferrer">
+                      {copy.info.larger.whatsapp.label}
+                    </a>{' '}
+                    {copy.info.larger.middle} <a href={copy.info.larger.call.href}>{nbsp(copy.info.larger.call.label)}</a>
+                  </dd>
+                </div>
+              ) : null}
+            </dl>
+          ) : null}
         </div>
         <p className="sr-only" aria-live="polite">
           {said}
         </p>
       </div>
 
-      <a className={[s.mini, bar ? s.on : ''].join(' ')} href="#sx-res" data-sticky>
-        <span>
-          <b>{euro(total)}</b>
-          <i>
-            {plants} {copy.plantWord(plants)}
-          </i>
-        </span>
-        <em>{copy.mini}</em>
-      </a>
+      {p ? (
+        <a ref={barRef} className={[s.mini, bar ? s.on : ''].join(' ')} href="#sx-res" data-sticky>
+          <span className={s.sum}>
+            <b>{euro(p.total)}</b>
+            <i>
+              {p.plants} {copy.plantWord(p.plants)}
+            </i>
+          </span>
+          <em className={buttonClass('compact', false, s.go)}>{copy.mini}</em>
+        </a>
+      ) : null}
     </section>
   );
 }

@@ -1,7 +1,7 @@
 'use client';
 // Every kind of choice has one chosen state: the sage → butter wash, with a moss tick on tiles and a 1.5 px moss edge on
 // option cards (DESIGN.md, Choices and fields). The native input stays in the DOM for keyboard and screen readers.
-import type { InputHTMLAttributes, ReactNode } from 'react';
+import type { CSSProperties, InputHTMLAttributes, ReactNode } from 'react';
 import { CheckIcon } from './icons';
 import s from './Choice.module.css';
 
@@ -14,6 +14,7 @@ export function ChoiceTile({
   label,
   sub,
   tick = true,
+  tint,
   className,
   ...input
 }: InputProps & {
@@ -22,10 +23,12 @@ export function ChoiceTile({
   sub?: ReactNode;
   /** 'corner': the tick sits bottom right, beside the second line, so it never meets a long label */
   tick?: boolean | 'corner';
+  /** a variety's own soft colour (`glow`): the chosen tile flows from the sage into it (the calculator's varieties only) */
+  tint?: string;
   className?: string;
 }) {
   return (
-    <label className={[s.tile, className ?? ''].join(' ')}>
+    <label className={[s.tile, tint ? s.tinted : '', className ?? ''].join(' ')} style={tint ? ({ '--g': tint } as CSSProperties) : undefined}>
       <input type={type} className={s.input} {...input} />
       <span className={s.tileFace}>
         <span className={s.tileText}>
