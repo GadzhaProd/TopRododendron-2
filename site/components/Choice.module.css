@@ -1,4 +1,6 @@
-/* DESIGN.md, Choices and fields; Resolved 16 (one chosen state) and 20 (a tile answers the pointer). */
+/* Every choice on the site (DESIGN.md, Choices and fields; Resolved 21): one face with one set of answers. At rest a plain
+   surface; under the pointer, with the keyboard and for the length of a tap a breath of the chosen state; chosen, the
+   sage → butter wash and the moss tick. An outline means one thing only: the focus of the keyboard. */
 
 .input {
   position: absolute;
@@ -8,7 +10,68 @@
   margin: 0;
   opacity: 0;
   cursor: pointer;
-  -webkit-tap-highlight-color: transparent; /* the tile answers a tap itself */
+  -webkit-tap-highlight-color: transparent; /* the face answers a tap itself */
+}
+.input:disabled {
+  cursor: default;
+}
+
+/* ---- the face ---- */
+.face {
+  --face: var(--chosen);
+  --hint: linear-gradient(var(--tile-hint), var(--tile-hint));
+  position: relative;
+  isolation: isolate;
+  background: var(--tile);
+  color: var(--ink);
+  pointer-events: none;
+}
+/* two layers behind the words, so a gradient can fade: a breath of the chosen state (::after) and the chosen state itself
+   (::before) */
+.face::before,
+.face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.face::before {
+  background: var(--face);
+}
+.face::after {
+  background: var(--hint);
+}
+/* never :hover on touch, where it would stay after the finger; the chosen one does not change */
+.input:enabled:not(:checked):focus-visible:not([data-pointer]) + .face::after,
+.input:enabled:not(:checked):active + .face::after {
+  opacity: var(--hint-strength, 1);
+}
+.input:enabled:not(:checked):active + .face::after {
+  transition-duration: 0s;
+}
+@media (hover: hover) {
+  .input:enabled:not(:checked):hover + .face::after {
+    opacity: var(--hint-strength, 1);
+  }
+}
+.input:checked + .face::before {
+  opacity: 1;
+}
+/* data-pointer: the last touch of this one was a pointer (Choice.tsx, keyboardRing) */
+.input:focus-visible:not([data-pointer]) + .face {
+  outline: var(--focus-w) solid var(--moss);
+  outline-offset: var(--focus-offset);
+}
+.tick {
+  display: none;
+  flex: none;
+  color: var(--moss);
+}
+.input:checked + .face .tick {
+  display: inline-flex;
 }
 
 /* ---- tile ---- */
@@ -18,10 +81,6 @@
   cursor: pointer;
 }
 .tileFace {
-  --face: var(--chosen);
-  --hint: linear-gradient(var(--tile-hint), var(--tile-hint));
-  position: relative;
-  isolation: isolate;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -30,27 +89,6 @@
   height: 100%;
   padding: 0 16px;
   border-radius: var(--r-field);
-  background: var(--paper);
-  color: var(--ink);
-  pointer-events: none;
-}
-/* two layers behind the words, so a gradient can fade: a breath of the chosen state (::after) and the chosen state itself
-   (::before) */
-.tileFace::before,
-.tileFace::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  opacity: 0;
-  transition: opacity 0.15s ease;
-}
-.tileFace::before {
-  background: var(--face);
-}
-.tileFace::after {
-  background: var(--hint);
 }
 .tileText {
   display: flex;
@@ -73,36 +111,13 @@
   line-height: 1.2;
   color: var(--ink-2);
 }
-.tick {
-  display: none;
-  flex: none;
-  color: var(--moss);
-}
 .corner {
   position: absolute;
   right: 10px;
   bottom: 9px;
 }
-/* a tile that is not chosen answers: under the pointer, with the keyboard, and for the length of a tap. Never :hover on
-   touch, where it would stay after the finger. The chosen tile does not change */
-.input:not(:checked):focus-visible + .tileFace::after,
-.input:not(:checked):active + .tileFace::after {
-  opacity: var(--hint-strength, 1);
-}
-.input:not(:checked):active + .tileFace::after {
-  transition-duration: 0s;
-}
-@media (hover: hover) {
-  .input:not(:checked):hover + .tileFace::after {
-    opacity: var(--hint-strength, 1);
-  }
-}
-.input:checked + .tileFace::before {
-  opacity: 1;
-}
-/* a chosen variety: the light of the steps' card on Groothandel (--wash-route: the same shapes, direction and stops), sage
-   from the top left through a pale cream, with the flower's colour, as pale as the card's pink, from the bottom right. The
-   moss edge keeps the tile a chosen one where that colour is nearly white (Cunningham's White) */
+/* a variety: the light of the steps' card on Groothandel (--wash-route: the same shapes, direction and stops), sage from
+   the top left through a pale cream, with the flower's colour, as pale as the card's pink, from the bottom right */
 .tinted {
   --tint: color-mix(in oklab, var(--g) 55%, var(--paper));
 }
@@ -114,19 +129,6 @@
     radial-gradient(ellipse 52% 220% at 100% 100%, var(--tint) 0%, color-mix(in srgb, var(--tint) 60%, transparent) 36%,
       color-mix(in srgb, var(--tint) 20%, transparent) 66%, transparent 100%),
     linear-gradient(100deg, var(--route-from) 0%, var(--route-mid) 48%, color-mix(in oklab, var(--tint) 50%, var(--paper)) 100%);
-}
-.tinted .tileFace::before {
-  box-shadow: inset 0 0 0 1px var(--edge);
-}
-.input:checked + .tileFace .tick {
-  display: inline-flex;
-}
-.input:focus-visible + .tileFace {
-  outline: var(--focus-w) solid var(--moss);
-  outline-offset: var(--focus-offset);
-}
-.input:disabled + .tileFace {
-  opacity: 0.5;
 }
 
 /* ---- option card ---- */
@@ -141,23 +143,20 @@
   gap: 12px;
   padding: 13px 16px;
   border-radius: var(--r-choice);
-  background: var(--white-a62);
-  box-shadow: inset 0 0 0 1px var(--edge);
-  color: var(--ink);
-  pointer-events: none;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
+/* an empty round: "one of these"; the tick comes in its place */
 .mark {
+  display: grid;
   flex: none;
+  place-items: center;
   width: 20px;
   height: 20px;
   margin-top: 2px;
   border-radius: 50%;
   box-shadow: inset 0 0 0 1.5px var(--edge);
-  background: var(--white);
 }
-.option:has(input[type='checkbox']) .mark {
-  border-radius: 6px;
+.input:checked + .optionFace .mark {
+  box-shadow: none;
 }
 .optionText {
   display: flex;
@@ -181,20 +180,34 @@
   font-weight: var(--w-strong);
   white-space: nowrap;
 }
-.input:checked + .optionFace {
-  background: var(--chosen);
-  box-shadow: inset 0 0 0 1.5px var(--moss);
+
+/* ---- day (the calendar of the checkout): a round in its cell, the tick under the number ---- */
+.day {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: var(--tap);
 }
-.input:checked + .optionFace .mark {
-  box-shadow: inset 0 0 0 6px var(--moss);
+.dayFace {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: none;
 }
-.option:has(input[type='checkbox']:checked) .mark {
-  box-shadow: none;
-  background: var(--moss)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5 6.5 11.5 12.5 4.5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
-    center / 14px no-repeat;
+.dayFace .tick {
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  translate: -50%;
 }
-.input:focus-visible + .optionFace {
-  outline: var(--focus-w) solid var(--moss);
-  outline-offset: var(--focus-offset);
+.input:checked + .dayFace b {
+  translate: 0 -4px;
+}
+@media (max-width: 360px) {
+  .dayFace {
+    width: 36px;
+    height: 36px;
+  }
 }

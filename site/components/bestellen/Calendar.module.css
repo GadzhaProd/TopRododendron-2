@@ -1,11 +1,10 @@
-/* Mockup: .w3, .w4 (tools/bestellen_a.css). One option card (16 px, moss edge); the chosen day wears the one chosen state
-   with its moss edge (DESIGN.md, Choices and fields; Resolved 16). */
+/* Mockup: .w3, .w4 (tools/bestellen_a.css). The box is the surface of the choices beside it; a day is a choice of its own
+   (../Choice.tsx, ChoiceDay; DESIGN.md, Choices and fields; Resolved 21). */
 
 .calendar {
   padding: 10px 10px 14px;
   border-radius: var(--r-choice);
-  background: var(--white-a62);
-  box-shadow: inset 0 0 0 1px var(--edge);
+  background: var(--tile);
 }
 .nav {
   display: grid;
@@ -62,76 +61,30 @@
 .grid {
   row-gap: 2px;
 }
-.day b {
+.grid b {
   font-family: var(--font-serif);
   font-size: var(--t-lead);
   font-weight: var(--w-serif);
   font-variant-numeric: lining-nums;
   line-height: 1;
 }
-.day {
-  position: relative;
-  display: block;
-}
-.day input {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-.day input:disabled {
-  cursor: default;
-}
-.day span {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: var(--tap);
-  border-radius: var(--r-field);
-}
-.day span::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  translate: -50% -50%;
-}
-.day b {
-  position: relative;
-}
-.day input:checked + span::before {
-  background: var(--chosen);
-  box-shadow: inset 0 0 0 1.5px var(--moss);
-}
-.day input:disabled + span b {
+.grid input:disabled + span b {
   color: var(--ink-a25);
 }
 /* the closed days, as in the mockup: working days at 35 % ink, weekends and holidays at 25 %; they are inactive options,
    so they keep the mockup's quiet tone (WCAG 1.4.3 asks no contrast of an inactive control) */
-.closed input:disabled + span b {
+.closed {
+  display: grid;
+  place-items: center;
+  height: var(--tap);
   color: var(--ink-a36);
 }
-.closed.off input:disabled + span b {
+.closed.off {
   color: var(--ink-a25);
-}
-.day input:focus-visible + span {
-  outline: var(--focus-w) solid var(--moss);
-  outline-offset: var(--focus-offset);
 }
 @media (hover: hover) {
   .arrow:not(:disabled):hover {
     background: var(--sage-mist);
-  }
-  .day input:not(:checked):not(:disabled):hover + span::before {
-    background: var(--ink-a06);
   }
 }
 .chosen {
@@ -171,20 +124,13 @@
   color: var(--ink);
 }
 
-@media (max-width: 360px) {
-  .day span::before {
-    width: 36px;
-    height: 36px;
-  }
-}
 @media (min-width: 1024px) {
   .calendar {
     max-width: 420px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .arrow,
-  .day span::before {
+  .arrow {
     transition: background-color 0.2s ease, opacity 0.2s ease;
   }
 }

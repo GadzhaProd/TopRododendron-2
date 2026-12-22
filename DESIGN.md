@@ -165,7 +165,7 @@ components:
     padding: "0 16px"
     height: "44px"
   option-card:
-    backgroundColor: "rgba(255, 255, 255, 0.62)"
+    backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
     typography: "{typography.body}"
     rounded: "{rounded.choice}"
@@ -241,8 +241,8 @@ A low-chroma garden palette on warm cream, with moss for structure and a single 
   white label.
 
 ### Secondary
-- **Moss** (#3f4a37): structure. Focus rings on light ground, ticks, checked boxes, the edge of a chosen option, field
-  edges at 80 % (`--edge`) and card hairlines at 12 %.
+- **Moss** (#3f4a37): structure. Focus rings on light ground, the tick of a chosen tile, checked boxes, field edges at
+  80 % (`--edge`) and card hairlines at 12 %.
 - **Leaf** (#8b9a7c): the muted green wash in icons and small accents.
 
 ### Tertiary
@@ -413,16 +413,28 @@ changes ease over .45s cubic-bezier(.22,.61,.36,1).
 - **Legal sheet**: Paper, 10 px radius, Sheet shadow.
 
 ### Choices and fields
+**The One Voice Rule** (owner, 22 Dec, Resolved 21). Everything of which one is chosen looks and answers the same, on every
+page. One class, `.face` in `components/Choice.module.css`, holds the four states; a page never styles them itself.
+
+| State | What is seen |
+|---|---|
+| At rest | A plain light surface (`--tile`), no outline |
+| Under the pointer | A breath of the chosen state, in 150 ms; only inside `@media (hover: hover)` |
+| Chosen | The wash and the moss tick, no outline; it does not change under the pointer |
+| Keyboard focus | A 2 px moss ring, offset 3 px, on whatever the tile shows; never after a click or a tap |
+
+An outline around a choice means one thing: the keyboard is here. The one exception is the red edge of a choice that was
+skipped, until it is made.
+
 - **Chosen state** (one for every kind of choice: size and variety tiles, the calculator, delivery and payment options in
   the checkout, the calendar day, the choices in the Groothandel form and the cancellation form): the sage → butter wash
   `radial-gradient(ellipse 70% 130% at 4% 40%, #c3cfae 0%, transparent 70%), radial-gradient(ellipse 60% 130% at 100% 70%,
-  #eae1bf 0%, transparent 72%), #e4e9d8`, plus moss: a moss tick on tiles, a 1.5 px moss inset edge on option cards, the
-  moss edge on the calendar day. No colour taken from the variety, with two exceptions: the price tile on the
+  #eae1bf 0%, transparent 72%), #e4e9d8` (`--chosen`) and the moss tick. No edge. No colour taken from the variety, with two exceptions: the price tile on the
   assortment ledger under the pointer (Resolved 18) and the chosen variety in the calculator (Resolved 19).
 - **Variety tile in the calculator** (owner, 22 Dec), chosen: sage from the top left → pale cream → the flower's colour
   from the bottom right, after the steps' card on Groothandel (`--wash-route`: the same shapes, stops and direction). The
-  colour is `glow` in `site/content/varieties.ts`, 55 % in Paper, so as pale as the card's pink. A 1 px moss edge
-  (`--edge`) and the moss tick keep it a chosen tile, also on Cunningham's White.
+  colour is `glow` in `site/content/varieties.ts`, 55 % in Paper, so as pale as the card's pink. The sage
+  corner and the moss tick keep it a chosen tile, also on Cunningham's White.
 - **Calculator** (homepage, owner, 22 Dec): starts empty. The mode ("Haag") is set; the measures (an example in the field,
   "bijv. 12"), the variety and the size are not. A size shows its price per plant once a variety is chosen.
 - **Calculator card** (the sheet with the answer; ground, padding and type as in the mockup): complete from the start, and
@@ -437,16 +449,21 @@ changes ease over .45s cubic-bezier(.22,.61,.36,1).
   60 px pill, 10 px from the edges plus the safe area. It comes only with a result and is away from the first tile to the
   end of the sheet, so it never lies over a tile or a price: it stands over the calculator's heading and the block before
   it, and for one screen after the sheet.
-- **Tile** (variety page, calculator): Paper, 14 px radius, at least 44 px high, 16 px side padding, 16 px label. Checked:
+- **Tile** (`ChoiceTile`: variety page, calculator): Paper, 14 px radius, at least 44 px high, 16 px side padding, 16 px label. Checked:
   the chosen state with the tick at the right (a variety in the calculator: its own gradient, above). A tile that is not
   chosen answers the pointer with a breath of its chosen state, fading in 150 ms: pale sage (`--tile-hint`, Soft Sage at
-  38 % in Paper), a variety in the calculator its own gradient at 45 %, without the edge and the tick. The same light with
-  the keyboard, plus the focus ring, and under the finger for the length of a tap; `:hover` only inside
+  38 % in Paper), a variety in the calculator its own gradient at 45 %, without the tick. The same light with the
+  keyboard, plus the focus ring, and under the finger for the length of a tap; `:hover` only inside
   `@media (hover: hover)`, so nothing stays after a tap. The chosen tile does not change under the pointer (Resolved 20).
-- **Option card** (checkout delivery options, the payment list, the calendar box): white at 62 %, 16 px radius, moss
-  inset edge at 80 % (`--edge`, also for its round mark, the tick box, the payment list and the calendar box). Checked:
-  the chosen state with a 1.5 px moss edge. The round mark is always there, on the cancellation form too. In the quote
-  form on Groothandel the two choices are 48 px pills with the same round mark.
+- **Option card** (`OptionCard`: delivery and payment in the checkout, the cancellation form, the quote form on
+  Groothandel): the tile with room for a second line, a price or a logo. 16 px radius, 13px 16px padding, 8 to 12 px apart;
+  on Groothandel 48 px pills. At the left an empty round of 20 px (1.5 px `--edge`) says "one of these"; the moss tick comes
+  in its place. The three ways to pay are three cards, not one framed list.
+- **Day** (`ChoiceDay`: the calendar of the checkout): a 40 px round (36 px up to 360 px) in a 44 px cell, no surface at
+  rest; the tick stands under the number. The box around the month is a plain surface without an edge.
+- **The surface at rest** follows the ground (`--tile`): Paper, and White on the pale step card of the checkout on the phone
+  and on the cancellation card. That card's wash lies under a 40 % white veil (`--wash-cancel`), so that a chosen tile
+  stands off the sage behind it without an edge.
 - **Text field**: 52 px high, 13px 16px padding, white at 62 %, 1 px moss edge at 80 % (`--edge`), 14 px radius, 16 px text,
   everywhere (quote form, checkout, cancellation form). Focus: 2 px moss ring, offset 3 px. Error: Error colour text under
   the field.
@@ -489,11 +506,13 @@ the list has two or three (600 and 1100 px). The price list, the receipt and the
 - **Do** keep the scale (66, 54, 48, 34, 24, 18, 16, 14, 13 on desktop) and 13 px as the minimum.
 - **Do** give every card a 28 px radius (22 px on the phone) and a 1 px moss hairline at 12 % instead of a drop shadow.
 - **Do** build washes only from the field colours: sage, butter, blush, cream.
-- **Do** use one chosen state everywhere: the sage → butter wash with a moss tick or edge.
+- **Do** use one chosen state everywhere: the sage → butter wash with the moss tick, no outline. Build a new choice from
+  `ChoiceTile`, `OptionCard` or `ChoiceDay`, so that it gets every state from there.
 - **Do** keep interactive targets at least 44 px and the focus ring visible (2 px, offset 3 px).
 - **Do** use real photos of the field, the varieties and Gert; leave a slot empty rather than fill it with stock.
 
 ### Don't:
+- **Don't** draw an outline around a tile because it is chosen or was clicked; it belongs to the keyboard.
 - **Don't** use 21st.dev colour themes, the Royal Blue store theme, or any palette from outside the field photo.
 - **Don't** dissolve the hero photo into the next block, add video or a Ken Burns move to it.
 - **Don't** put a dark charcoal band (the rejected trust bar) between light blocks.
@@ -542,7 +561,8 @@ Next.js port; the mockup is not changed. Each line says what the port uses and w
     behind it, sage cards included (WCAG 1.4.11). .75 is not enough on annuleren.
 16. **Chosen state.** One treatment: the sage → butter wash with a moss tick or edge, for tiles, payment and delivery
     options and the calendar day (replaces #dde5cf and the sage pill gradient on the calendar day). The calculator's
-    gradient from the variety's colour is removed (back in a new form since 22 Dec, 19). Tile side padding 16 px.
+    gradient from the variety's colour is removed (back in a new form since 22 Dec, 19). Tile side padding 16 px. The edge
+    is gone since 22 Dec: always the tick (21).
 
 17. **The field behind the price list: cancelled (22 Dec).** No field: the page ground is plain at every width and the
     price tiles are solid Paper, so they read as buttons and the sage → butter wash keeps its one meaning, "chosen".
@@ -564,6 +584,15 @@ Next.js port; the mockup is not changed. Each line says what the port uses and w
     wine button (saturation .6, opacity .55) is gone from the site. Tiles turned from Paper to white under the pointer,
     which nobody saw: they now show a breath of the state they get when chosen. Text on a hovered or chosen tile, on every
     pixel: Ink at least 11.3:1, the price under it 6.0:1.
+21. **One voice for every choice (owner, 22 Dec).** A chosen variety had a dark edge, a chosen height, mode or substrate had
+    none, the option cards, the ways to pay and the day had a thicker one. Now: chosen is the wash and the tick, never an
+    outline; the pointer gets the same answer everywhere; the 2 px ring is for the keyboard only. Because an outline on the
+    tiles not chosen would say the opposite, those lost theirs too, and the frames of the payment list and the calendar.
+    A browser keeps `:focus-visible` when a tile that already has the focus is clicked, and turns it on when Shift or Cmd
+    is pressed after a click; `keyboardRing` in `Choice.tsx` marks the last touch as a pointer (`data-pointer`) until the next
+    real key, so the ring stays away there too. Text fields keep the ring on a click: there it says where the typing goes.
+    On a hovered or chosen face, on every pixel, all twelve groups at 390 and 1440 px: Ink at least 11.2:1, the second
+    line 5.9:1, the tick 5.7:1; the empty round and the ring at least 3:1.
 
 Not carried into the port: the Tailwind theme tokens `--color-flower` (#a33a52), `--color-flower-2` (#e0a3b6),
 `--radius-panel`, `--radius-img`, `--radius-field` and `--color-accent`.

@@ -5,6 +5,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { calendar as copy } from '@/content/pages/bestellen';
 import { calendarMonths } from '@/lib/checkout/dates';
+import { ChoiceDay } from '../Choice';
 import { ChevronRightIcon } from '../icons';
 import { dayWords } from './words';
 import s from './Calendar.module.css';
@@ -62,34 +63,28 @@ export function DayPicker({
             ))}
             {month.days.map(d =>
               d.open ? (
-                <label key={d.iso} className={s.day} onPointerDown={() => (was.current = d.iso === value ? d.iso : '')}>
-                  <input
-                    type="radio"
-                    name="day"
-                    value={d.iso}
-                    checked={value === d.iso}
-                    disabled={d.weekday === 6 && !pickup}
-                    aria-label={`${copy.daysLong[d.weekday]} ${d.day} ${copy.months[month.month]}`}
-                    onChange={() => onPick(d.iso)}
-                    onClick={e => {
-                      if (was.current !== d.iso) return;
-                      was.current = '';
-                      e.preventDefault();
-                      clear(`input[value="${d.iso}"]`);
-                    }}
-                  />
-                  <span>
-                    <b>{d.day}</b>
-                  </span>
-                </label>
+                <ChoiceDay
+                  key={d.iso}
+                  day={d.day}
+                  onPointerDown={() => (was.current = d.iso === value ? d.iso : '')}
+                  name="day"
+                  value={d.iso}
+                  checked={value === d.iso}
+                  disabled={d.weekday === 6 && !pickup}
+                  aria-label={`${copy.daysLong[d.weekday]} ${d.day} ${copy.months[month.month]}`}
+                  onChange={() => onPick(d.iso)}
+                  onClick={e => {
+                    if (was.current !== d.iso) return;
+                    was.current = '';
+                    e.preventDefault();
+                    clear(`input[value="${d.iso}"]`);
+                  }}
+                />
               ) : (
                 // a closed day is an inactive option (WCAG 1.4.3 asks no contrast of it), kept out of the screen reader's way
-                <label key={d.iso} className={[s.day, s.closed, d.off ? s.off : ''].join(' ')} aria-hidden="true">
-                  <input type="radio" disabled tabIndex={-1} />
-                  <span>
-                    <b>{d.day}</b>
-                  </span>
-                </label>
+                <span key={d.iso} className={[s.closed, d.off ? s.off : ''].join(' ')} aria-hidden="true">
+                  <b>{d.day}</b>
+                </span>
               ),
             )}
           </div>

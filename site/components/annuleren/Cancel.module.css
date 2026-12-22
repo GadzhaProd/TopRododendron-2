@@ -7,6 +7,7 @@
 }
 .flow.flow {
   background: var(--wash-cancel);
+  --tile: var(--white);
 }
 .no {
   margin-bottom: 6px;

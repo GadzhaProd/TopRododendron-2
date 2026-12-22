@@ -10,7 +10,8 @@
 .way > span {
   height: 100%;
 }
-.ways[aria-invalid='true'] .way > span {
+.ways[aria-invalid='true'] .way > span,
+.ways[aria-invalid='true'] .way > span::after {
   box-shadow: inset 0 0 0 1px var(--error);
 }
 .wayBlock {
@@ -226,34 +227,18 @@
   text-decoration-color: currentColor;
 }
 
-/* ---------- payment: one card, hairlines between the methods, the chosen row in the chosen state ---------- */
+/* ---------- payment: the methods under each other ---------- */
 .payments {
-  border-radius: var(--r-choice);
-  background: var(--white-a62);
-  box-shadow: inset 0 0 0 1px var(--edge);
-}
-.payment + .payment {
-  border-top: 1px solid var(--line-moss);
+  display: grid;
+  gap: 8px;
 }
 .payment > span {
   align-items: center;
   min-height: 58px;
-  padding: 8px 18px;
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
+  padding: 8px 16px;
 }
 .payment input:checked + span {
   padding-block: 14px;
-}
-.payment:first-child > span {
-  border-radius: var(--r-choice) var(--r-choice) 0 0;
-}
-.payment:last-child > span {
-  border-radius: 0 0 var(--r-choice) var(--r-choice);
-}
-.payment input:focus-visible + span {
-  outline-offset: -3px;
 }
 /* on the narrowest phones the note goes under the name instead of over the edge */
 .payment b {

@@ -86,7 +86,8 @@
 .pick .option > span > :first-child {
   margin-top: 0;
 }
-.pick[aria-invalid='true'] .option > span {
+.pick[aria-invalid='true'] .option > span,
+.pick[aria-invalid='true'] .option > span::after {
   box-shadow: inset 0 0 0 1px var(--error);
 }
 .error {

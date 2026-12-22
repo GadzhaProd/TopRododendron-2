@@ -1,4 +1,4 @@
-// Step 4, "Betalen.": iDEAL by default, one card with hairlines between the methods; the chosen one says when and how
+// Step 4, "Betalen.": iDEAL by default, an option card for every method; the chosen one says when and how
 // the customer pays. Mockup: .bs-pay.bs-payc.
 import Image from 'next/image';
 import { payment as copy } from '@/content/pages/bestellen';
