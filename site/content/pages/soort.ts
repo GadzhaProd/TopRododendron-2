@@ -2,10 +2,10 @@
 // (tools/soort.py, tools/build_soorten.py), taken word for word. Names, facts, texts, photos and prices per variety:
 // content/varieties.ts; delivery, btw and the cart button's words: content/shop.ts; phone and routes: content/site.ts.
 
-import { euro, nbsp } from '@/lib/format';
+import { euro, nbsp, sizeText } from '@/lib/format';
 import { cartCopy, delivery } from '../shop';
 import { largerSizesId, phone, routes } from '../site';
-import { fromPrice, plantingTime, substrate, type Variety } from '../varieties';
+import { fromPrice, plantingTime, positionLabel, sizeSlots, substrate, type Variety } from '../varieties';
 
 export const meta = {
   /** the root layout adds "| Top Rhododendrons" */
@@ -23,11 +23,24 @@ export const photos = {
   label: 'Foto’s',
 } as const;
 
-export const facts = {
-  bloom: 'Bloei',
-  position: 'Standplaats',
-  height: 'Hoogte, volgroeid',
-} as const;
+/** a sentence of the page: plain words, the facts that have to be found at a glance (darker) and links */
+export type Sentence = (string | { fact: string } | { text: string; href: string })[];
+
+const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
+/** a range of months or numbers never breaks at its dash */
+const whole = (text: string) => text.replace(/–/g, '\u2060–\u2060');
+
+/** the plant in two lines under its name (owner, 27 Dec): when it flowers and where, how high and how hardy */
+export const facts = (v: Variety): Sentence[] => [
+  ['Bloeit in ', { fact: whole(lower(v.bloom)) }, `, in ${lower(positionLabel[v.position])}.`],
+  ['Wordt ', { fact: nbsp(`tot ${v.height} m hoog`) }, ', winterhard ', { fact: nbsp(`tot −${v.hardy} °C`) }, '.'],
+];
+
+const askParts: ValuePart[] = [
+  { text: phone.whatsapp.label, href: phone.whatsapp.href, external: true },
+  ' of bel ',
+  { text: nbsp(phone.call.display), href: phone.call.href },
+];
 
 export const buy = {
   label: 'Bestellen',
@@ -47,6 +60,12 @@ export const buy = {
     after: '.',
     href: routes.garantie,
   },
+  /** the line under the sizes: larger ones on request, or, where there are none, simply how to ask (no id: the price list
+      leads here only from "op aanvraag") */
+  ask: (v: Variety): { id?: string; term: string; value: ValuePart[] } =>
+    v.range.max > sizeSlots[sizeSlots.length - 1].max
+      ? { id: largerSizesId, term: 'Grotere maten', value: [` tot ${v.range.max}\u00a0cm, op aanvraag: `, ...askParts] }
+      : { term: 'Vragen?', value: [' Stuur een ', ...askParts] },
   total: 'Totaal',
   /** the line in the phone bar: "3 × 60–80 cm + substraat" */
   barLine: (qty: number, size: string, withSubstrate: boolean) => `${qty} × ${size}${withSubstrate ? ' + substraat' : ''}`,
@@ -55,40 +74,29 @@ export const buy = {
     `${cartCopy.plants(p.qty)} ${p.name}, ${p.min} tot ${p.max} centimeter${p.bags ? `, met ${cartCopy.bags(p.bags)}` : ', zonder substraat'}, samen ${p.total}.`,
 } as const;
 
-/** a row of a list of facts: a term and a value; a value may hold links, `keep` holds words on one line; a row another page
-    leads to has an id */
+/** a row of a list of facts (assortiment, Groothandel, substraat): a term and a value; a value may hold links, `keep` holds
+    words on one line */
 export type ValuePart = string | { text: string; href: string; external?: boolean } | { keep: ValuePart[] };
-export type Row = { id?: string; term: string; value: ValuePart[] };
+export type Row = { term: string; value: ValuePart[] };
 
-const askParts: ValuePart[] = [
-  { text: phone.whatsapp.label, href: phone.whatsapp.href, external: true },
-  ' of bel ',
-  { text: nbsp(phone.call.display), href: phone.call.href },
-];
-
+/** the card under the photos and the order (owner, 27 Dec): the terms in the nursery's own voice, one thought a line, then
+    the plant's needs */
 export const info = {
   title: 'Bezorgen, afhalen en garantie',
-  rows: (v: Variety, largestSize: number): Row[] => [
-    { term: delivery.label, value: [delivery.short.replace('€ ', '€\u00a0').replace('een week', 'een\u00a0week')] },
-    { term: delivery.pickupLabel, value: [delivery.pickupShort] },
-    { term: 'Garantie', value: [{ text: '3 maanden aangroeigarantie', href: routes.garantie }] },
-    { term: 'Vers', value: ['Gerooid vlak voor levering, met kluit'] },
-    v.range.max > largestSize
-      ? { id: largerSizesId, term: 'Grotere maten', value: [`Tot ${v.range.max}\u00a0cm, op aanvraag: `, ...askParts] }
-      : { term: 'Vragen', value: ['Stuur een ', ...askParts] },
-  ],
+  sentences: [
+    ['Vers gerooid met kluit bezorgen wij uw planten voor ', { fact: `€\u00a0${delivery.price}` }, ' per\u00a0bestelling, meestal binnen een\u00a0week.'],
+    ['Afhalen in Wekerom is ', { fact: 'gratis' }, '.'],
+    ['U krijgt ', { fact: '3\u00a0maanden' }, ' ', { text: 'aangroeigarantie', href: routes.garantie }, '.'],
+  ] satisfies Sentence[],
 };
 
 export const about = {
   title: 'Over deze soort',
-  factsTitle: 'Kenmerken',
-  rows: (v: Variety): Row[] => [
-    { term: 'Breedte', value: [`Tot ${v.width}\u00a0m`] },
-    { term: 'Groei', value: [v.growth] },
-    { term: 'Grond', value: ['Zuur en los, pH 4,5–6'] },
-    { term: 'Planttijd', value: [plantingTime] },
+  sentences: (v: Variety): Sentence[] => [
+    [`${v.name} groeit ${lower(v.growth)} en wordt tot ${v.width}\u00a0m breed, in zure en losse grond met pH\u00a0${sizeText('4,5–6')}.`],
+    [`Planten kan ${whole(lower(plantingTime))}.`],
   ],
-  /** quiet lines under the lists: a question and where its answer is */
+  /** quiet lines under the card: a question and where its answer is */
   links: [
     { question: 'Haag of groep?', label: 'Reken het aantal planten uit', href: routes.calculator },
     { question: 'Hovenier of grootverbruiker?', label: 'Vraag een prijsopgave aan', href: routes.groothandel },

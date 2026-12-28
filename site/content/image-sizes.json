@@ -11,6 +11,11 @@
     "width": 1344,
     "height": 1800
   },
+  "/img/catawbiense-boursault-los.webp": {
+    "width": 1200,
+    "height": 984,
+    "full": true
+  },
   "/img/catawbiense-boursault-sm.webp": {
     "width": 672,
     "height": 900
@@ -27,6 +32,11 @@
     "width": 1344,
     "height": 1800
   },
+  "/img/catawbiense-grandiflorum-los.webp": {
+    "width": 1160,
+    "height": 1192,
+    "full": true
+  },
   "/img/catawbiense-grandiflorum-sm.webp": {
     "width": 672,
     "height": 900
@@ -42,6 +52,10 @@
   "/img/cunninghams-white-lg.webp": {
     "width": 1344,
     "height": 1800
+  },
+  "/img/cunninghams-white-los.webp": {
+    "width": 1100,
+    "height": 952
   },
   "/img/cunninghams-white-sm.webp": {
     "width": 672,
@@ -100,6 +114,11 @@
     "width": 1024,
     "height": 1024
   },
+  "/img/nova-zembla-los.webp": {
+    "width": 1200,
+    "height": 1100,
+    "full": true
+  },
   "/img/nova-zembla-sm.webp": {
     "width": 900,
     "height": 900
@@ -130,6 +149,10 @@
     "width": 1024,
     "height": 1536
   },
+  "/img/ponticum-los.webp": {
+    "width": 1100,
+    "height": 1116
+  },
   "/img/ponticum-roseum-2-lg.webp": {
     "width": 1344,
     "height": 1800
@@ -141,6 +164,11 @@
   "/img/ponticum-roseum-lg.webp": {
     "width": 1344,
     "height": 1800
+  },
+  "/img/ponticum-roseum-los.webp": {
+    "width": 1074,
+    "height": 1215,
+    "full": true
   },
   "/img/ponticum-roseum-sm.webp": {
     "width": 672,
@@ -161,6 +189,11 @@
   "/img/roseum-elegans-lg.webp": {
     "width": 1024,
     "height": 1024
+  },
+  "/img/roseum-elegans-los.webp": {
+    "width": 940,
+    "height": 1008,
+    "full": true
   },
   "/img/roseum-elegans-sm.webp": {
     "width": 900,

@@ -82,8 +82,8 @@ export const CheckIcon = ({ size = 16, ...p }: IconProps) => (
   </svg>
 );
 
-/* The facts of a variety (owner, 25 Nov): one family, a 24 box, one round stroke, no fills but the small heart of the
-   bloom. Mockup: tools/soort.py. */
+/* The facts of a variety in the price list (owner, 25 Nov): one family, a 24 box, one round stroke, no fills but the small
+   heart of the bloom. Mockup: tools/soort.py. */
 export const BloomIcon = (p: IconProps) => (
   <Icon size={17} strokeWidth={1.5} {...p}>
     {[0, 72, 144, 216, 288].map(a => (
@@ -95,13 +95,6 @@ export const BloomIcon = (p: IconProps) => (
 export const HeightIcon = (p: IconProps) => (
   <Icon size={17} strokeWidth={1.5} {...p}>
     <path d="M6.5 3.5h11M6.5 20.5h11M12 7v10M8.8 10.2 12 7l3.2 3.2M8.8 13.8 12 17l3.2-3.2" />
-  </Icon>
-);
-export const HardyIcon = (p: IconProps) => (
-  <Icon size={17} strokeWidth={1.5} {...p}>
-    {[0, 60, 120, 180, 240, 300].map(a => (
-      <path key={a} d="M12 12V3.6M10.3 5.2 12 6.9l1.7-1.7" transform={`rotate(${a} 12 12)`} />
-    ))}
   </Icon>
 );
 

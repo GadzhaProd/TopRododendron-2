@@ -109,7 +109,7 @@ Assortiment (шаг 3):
 21. **Текущий пункт меню** в шапке теперь весом 650, как в макете (на шаге 1 отличался только цветом).
 
 Общие компоненты, добавленные на шаге 3: `Breadcrumb` (крошки внутренних страниц, тексты — `breadcrumb` в
-`content/site.ts`); иконки `BloomIcon`, `HeightIcon`, `HardyIcon`, `ChevronRightIcon`.
+`content/site.ts`); иконки `BloomIcon`, `HeightIcon`, `ChevronRightIcon`.
 
 Шаблон сорта (шаг 4):
 
@@ -129,8 +129,12 @@ Assortiment (шаг 3):
 
 Общие компоненты, добавленные на шаге 4: `BuyBar` (нижняя панель покупки на телефоне), `OtherVarieties` («Andere
 soorten»), `QtyStepper` с вводом числа (`inputId`), `VarietyCard` с вариантом `short`, `PositionIcon`; тексты кнопки
-покупки — `addCopy` в `content/shop.ts` (ими пользуется и калькулятор главной); фразы «Tot … m hoog» и «Winterhard tot
-…» — `factCopy` в `content/varieties.ts`.
+покупки — `addCopy` в `content/shop.ts` (ими пользуется и калькулятор главной); фразы «Tot … m hoog» и «Standplaats»
+— `factCopy` в `content/varieties.ts`.
+
+**С 27 декабря верх страницы сорта другой** (решение хозяина, DESIGN.md → Variety page): два предложения под названием,
+строка о больших размерах под плитками высоты, карточка с цветком вместо списков фактов, на телефоне листание двух фото.
+Пункты 23 и 27 выше описывают прежний вид; край 1280 теперь значит «куст один рядом с заказом».
 
 Substraat (шаг 5):
 

@@ -23,6 +23,21 @@ export const positionLabel: Record<Position, string> = {
 
 export type Photo = { src: string; width: number; height: number; alt: string };
 
+/** A whole truss of the variety cut out of a photo (transparent WebP): it grows out of the corner of the card on the variety page
+    (components/soort/FlowerCard.tsx). `wide` is its place there from 861 px, in % of the card's width: how wide it is and how
+    far it runs past the right edge. Its height is the same for all seven (FlowerCard.module.css). */
+export type Cutout = {
+  src: string;
+  width: number;
+  height: number;
+  wide: { width: number; right: number };
+  /** below 861 px: how much of its height shows above the foot of the card (0.8 where not given) */
+  seen?: number;
+  /** below 861 px: how far it stands to the right of the middle, in % of its own width, for a truss whose main flower is
+      not in its middle; on a phone its right side then runs past the edge of the card, as it does on the desktop */
+  shift?: number;
+};
+
 export type Variety = {
   slug: string;
   name: string;
@@ -44,6 +59,9 @@ export type Variety = {
   /** object-position of the bush photo on a card */
   focus: string;
   photos: { flower: Photo; bush: Photo };
+  cutout: Cutout;
+  /** the card's own colour where `glow` is too pale to carry the flower (white petals) */
+  ground?: string;
 };
 
 const SUN = '; verdraagt zon als de grond vochtig blijft.';
@@ -53,6 +71,13 @@ const photo = (slug: string, kind: 'flower' | 'bush', name: string, width: numbe
   width,
   height,
   alt: kind === 'bush' ? `${name}, bloeiende struik` : `${name}, bloem van dichtbij`,
+});
+
+const cutout = (slug: string, width: number, height: number, wide: Cutout['wide']): Cutout => ({
+  src: `/img/${slug}-los.webp`,
+  width,
+  height,
+  wide,
 });
 
 export const varieties: Variety[] = [
@@ -76,6 +101,7 @@ export const varieties: Variety[] = [
       flower: photo('nova-zembla', 'flower', 'Nova Zembla', 1024, 1024),
       bush: photo('nova-zembla', 'bush', 'Nova Zembla', 896, 1200),
     },
+    cutout: { ...cutout('nova-zembla', 1200, 1100, { width: 38.5, right: 6.5 }), seen: 0.82, shift: 11 },
   },
   {
     slug: 'catawbiense-grandiflorum',
@@ -97,6 +123,7 @@ export const varieties: Variety[] = [
       flower: photo('catawbiense-grandiflorum', 'flower', 'Catawbiense Grandiflorum', 1344, 1800),
       bush: photo('catawbiense-grandiflorum', 'bush', 'Catawbiense Grandiflorum', 1344, 1800),
     },
+    cutout: cutout('catawbiense-grandiflorum', 1160, 1192, { width: 34, right: 4 }),
   },
   {
     slug: 'cunninghams-white',
@@ -117,6 +144,8 @@ export const varieties: Variety[] = [
       flower: photo('cunninghams-white', 'flower', 'Cunningham’s White', 1344, 1800),
       bush: photo('cunninghams-white', 'bush', 'Cunningham’s White', 1344, 1800),
     },
+    cutout: cutout('cunninghams-white', 1100, 952, { width: 38, right: 6.5 }),
+    ground: '#efe6c4',
   },
   {
     slug: 'catawbiense-boursault',
@@ -137,6 +166,7 @@ export const varieties: Variety[] = [
       flower: photo('catawbiense-boursault', 'flower', 'Catawbiense Boursault', 1344, 1800),
       bush: photo('catawbiense-boursault', 'bush', 'Catawbiense Boursault', 1344, 1800),
     },
+    cutout: cutout('catawbiense-boursault', 1200, 984, { width: 39.5, right: 7 }),
   },
   {
     slug: 'roseum-elegans',
@@ -157,6 +187,7 @@ export const varieties: Variety[] = [
       flower: photo('roseum-elegans', 'flower', 'Roseum Elegans', 1024, 1024),
       bush: photo('roseum-elegans', 'bush', 'Roseum Elegans', 1024, 1024),
     },
+    cutout: { ...cutout('roseum-elegans', 940, 1008, { width: 38, right: 5.5 }), seen: 0.72 },
   },
   {
     slug: 'ponticum',
@@ -176,6 +207,7 @@ export const varieties: Variety[] = [
       flower: photo('ponticum', 'flower', 'Ponticum', 1024, 1536),
       bush: photo('ponticum', 'bush', 'Ponticum', 1344, 1800),
     },
+    cutout: cutout('ponticum', 1100, 1116, { width: 33, right: 3 }),
   },
   {
     slug: 'ponticum-roseum',
@@ -195,6 +227,7 @@ export const varieties: Variety[] = [
       flower: photo('ponticum-roseum', 'flower', 'Ponticum Roseum', 1344, 1800),
       bush: photo('ponticum-roseum', 'bush', 'Ponticum Roseum', 1344, 1800),
     },
+    cutout: cutout('ponticum-roseum', 1074, 1215, { width: 33, right: 3 }),
   },
 ];
 
@@ -205,10 +238,10 @@ export const cardCopy = {
   sizeNote: (size: string) => `voor ${size}, met kluit`,
 } as const;
 
-/** The fact phrases of the variety page; the price list shows the height too. */
+/** The facts of a variety in the price list: the grown height, and what the planting place is called. */
 export const factCopy = {
   height: (metres: string) => `Tot ${metres}\u00a0m hoog`,
-  hardy: (degrees: number) => `Winterhard tot −${degrees}\u00a0°C`,
+  position: 'Standplaats',
 } as const;
 
 /** When to plant, the owner's own words (faq of the old site, shortened). */

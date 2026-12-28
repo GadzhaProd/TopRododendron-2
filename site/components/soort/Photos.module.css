@@ -1,61 +1,62 @@
-/* Mockup: .so-pics (tools/soort.css). */
-
-/* phone: the two figures are items of the page's own column (Variety.module.css), the order between them */
+/* phone: a strip from edge to edge of the screen that stops at each photo; 26 px of the next one shows */
 .pics {
-  display: contents;
+  display: flex;
+  gap: 10px;
+  margin: 0 calc(-1 * var(--gutter)) 22px;
+  padding-inline: var(--gutter);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.pics::-webkit-scrollbar {
+  display: none;
+}
+.pics:focus-visible {
+  outline-offset: -2px;
 }
 .pics figure {
   position: relative;
-  flex: none;
+  flex: 0 0 calc(100% - 26px);
   overflow: hidden;
   aspect-ratio: 4 / 5;
   border-radius: var(--r-photo);
   background: var(--photo-ground);
-}
-.pics .bush {
-  margin-bottom: 22px;
-}
-.pics .flower {
-  order: 1;
-  margin-top: 40px;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 .pics img {
   object-fit: cover;
 }
 
-/* the column beside the photos sets their height (they do not size the row): from 600 px the bush takes the larger part,
-   from 861 to 1279 px, where the column is longer, the two share it equally */
+/* the column beside the photos sets their height (they do not size the row). On a tablet two upright photos of the same
+   height; from 861 px, where they are wider, the bush takes the larger part */
 @media (min-width: 600px) {
   .pics {
     display: grid;
-    grid-template-rows: minmax(0, 8fr) minmax(0, 5fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
     gap: clamp(12px, 1.2vw, 18px);
     align-self: stretch;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
     contain: size;
   }
   .pics figure {
     aspect-ratio: auto;
   }
-  .pics .bush,
-  .pics .flower {
-    margin-block: 0;
-  }
 }
 @media (min-width: 861px) {
   .pics {
-    grid-template-rows: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 8fr) minmax(0, 5fr);
   }
 }
 @media (min-width: 1280px) {
   .pics {
-    grid-template-rows: none;
-    align-self: start;
-    contain: none;
-  }
-  .pics .bush {
-    aspect-ratio: 4 / 5;
+    grid-template-rows: minmax(0, 1fr);
   }
   .pics .flower {
-    aspect-ratio: 4 / 3;
+    display: none;
   }
 }

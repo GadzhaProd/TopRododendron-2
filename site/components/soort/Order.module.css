@@ -74,6 +74,27 @@
   }
 }
 
+/* larger sizes, asked for in person; led to from the price list, with the sizes above it still in sight. Of its two links
+   the first reaches up and the second down, so they never cover each other when the text breaks between them */
+.ask {
+  padding-top: 12px;
+  font-size: var(--t-small);
+  font-weight: var(--w-small);
+  line-height: var(--lh-small);
+  color: var(--ink-2);
+  scroll-margin-top: calc(var(--header-clear) + 180px);
+}
+.ask b {
+  font-weight: var(--w-strong);
+  color: var(--ink);
+}
+.ask a {
+  padding-block: 12px 4px;
+}
+.ask a ~ a {
+  padding-block: 4px 20px;
+}
+
 .row {
   display: flex;
   flex-wrap: wrap;

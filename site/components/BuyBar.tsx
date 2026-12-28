@@ -8,7 +8,6 @@
 // A cart filled on another page does not bring it over the first screen.
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { addCopy, cartCopy } from '@/content/shop';
-import { largerSizesId } from '@/content/site';
 import { cartDrawer, useCart } from '@/lib/cart';
 import { euro } from '@/lib/format';
 import { Button } from './Button';
@@ -46,19 +45,13 @@ export function BuyBar({
 
   useEffect(() => {
     let frame = 0;
-    // who comes for the larger sizes lands below the order and has not seen it: no bar with a small size and its price,
-    // until the order's own button has been on the screen
-    let unseen = window.location.hash === `#${largerSizesId}`;
-    let landed = false;
     const update = () => {
       frame = 0;
       if (!anchor.current || !bar.current) return;
       const box = anchor.current.getBoundingClientRect();
       const past = box.bottom < 0;
-      if (past) landed = true;
-      else if (landed) unseen = false;
       const top = window.innerHeight - (parseFloat(getComputedStyle(bar.current).bottom) || 0) - bar.current.offsetHeight;
-      setReal(past && !unseen ? 'past' : !past && (box.bottom <= top - AIR || box.top >= window.innerHeight) ? 'clear' : 'covered');
+      setReal(past ? 'past' : box.bottom <= top - AIR || box.top >= window.innerHeight ? 'clear' : 'covered');
       const foot = document.querySelector('footer');
       setAtFoot(!!foot && foot.getBoundingClientRect().top <= window.innerHeight - 80);
     };

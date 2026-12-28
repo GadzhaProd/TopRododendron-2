@@ -331,8 +331,8 @@ capitals labels, no italics for emphasis.
   (`--crumb-gap`).
 - **Grids:** the assortment is seven cards in one row from 1100 px, four in a row from 720, three from 600, two on the
   phone; a short last row stands in the middle and the field behind it narrows with it (600–1099). Variety pages have
-  the photos left and the order right from 600 px, on the phone the first photo, the order and then the second photo;
-  legal pages and the Plantgids are one calm sheet with a side contents list on desktop. On that sheet the text starts
+  the photos left and the order right from 600 px, on the phone both photos in a strip to swipe through at the top (see
+  Variety page); legal pages and the Plantgids are one calm sheet with a side contents list on desktop. On that sheet the text starts
   8 px under its title and the margin note runs beside it. On garantie the title, the label and the help share one left
   edge from 600 to 860 px.
 - **Sticky parts:** from 1100 px the price list's column head stays 16 px under the header on a page-coloured ground, so a
@@ -410,6 +410,10 @@ changes ease over .45s cubic-bezier(.22,.61,.36,1).
   padding, text Ink and Ink Two, labels Ink Two. No navy.
 - **Variety card**: photo on Photo Ground, 20 px radius; name in Body 650; "vanaf" in Small; price in Figure; size line in
   Micro. Seven cards, every variety once.
+- **Flower card** (variety pages, one per page): the full width of the frame under the photos and the order, card radius,
+  moss hairline, paper grain at .42 (overlay). Sage from the top left into the variety's own flower colour at the bottom
+  right (`glow` at 72 % in Paper; Cunningham's White has its own cream, `ground`). No icons, no second card beside it, no
+  table: sentences. See Variety page.
 - **Legal sheet**: Paper, 10 px radius, Sheet shadow.
 
 ### Choices and fields
@@ -492,8 +496,48 @@ wordmark across the full column at the foot (`site/public/img/logo/top-rhododend
 #dfa8b7). Text Night Text, labels Night Label, dividers Night Text at 20 %. Phone layout below 861 px, two columns from
 861, the wide arrangement from 1100.
 
+### Variety page
+Approved by the owner on 27 Dec, the same for all seven varieties (`site/components/soort/`).
+- **Order of things**: the name; two sentences; the order; the description; the flower card; three quiet links (Small,
+  Ink Two, side by side from 1100 px, one under the other below).
+- **The plant in two sentences**, straight under the name: "Bloeit in **mei–juni**, in halfschaduw of zon." and "Wordt
+  **tot 3 m hoog**, winterhard **tot −15 °C**." Newsreader 500, 16 to 20 px on the phone and tablet, 18 to 24 px from
+  861 px; the words in Moss at 88 %, the facts in Ink. Each stands on one line from 360 px. No labels, no icons.
+- **Larger sizes**: one Small line under the height tiles ("**Grotere maten** tot 180 cm, op aanvraag: WhatsApp of bel …",
+  `#grotere-maten`, where the price list's "op aanvraag" leads). Ponticum has none and asks "Vragen?" instead.
+- **Flower card**: three sentences in Newsreader 500 (24 px on the phone, 28 px on a tablet, 2.83 % of the card's width from
+  861 px, 24 to 38 px): delivery, pick-up, guarantee. The words in Moss at 84 % (3.7:1 or more; large text only, never
+  below 24 px), the facts in Ink. Under them two Body sentences in Ink Two: growth and soil, planting time.
+- **The flower** is a whole truss cut out of the variety's own second photo (`site/public/img/<slug>-los.webp`), never
+  drawn, never a single bloom. Ponticum's second photo shows one bloom, so its truss comes from another photo of the
+  species, by Agnes Monkelbaan (Wikimedia Commons, "Rhododendron ponticum actm 05", CC BY-SA 4.0). Cunningham's White has
+  a fuller white truss than its own photo gives, from a photo the owner supplied; the file names Dominicus Johannes
+  Bergsma as its maker and rights holder (18 May 2025) and gives no variety. Catawbiense Boursault's truss (28 Dec) is the
+  one of its own second photo, cut anew from the lighter file the owner supplied ("AdobeStock 1001951"), because our copy
+  had turned a heavy violet; whether the licence of that stock photo is held still has to be confirmed, for the photo as
+  much as for the cut-out. Nova Zembla's truss (28 Dec) comes from an 800 × 600 px photo the owner supplied
+  ("Rhody-Nova-Zembla"), enlarged on our own machine, a crumpled petal and a stem taken out and the pink of the hard sun
+  brought back towards red, the burnt petals on the right evened out with one soft curve; the notches
+  in its outline (crown, upper left, two at the lower left) are each closed by one petal of the same photo, set behind
+  the others in their shade, so that the truss reads as a circle (owner, 28 Dec); its maker is unknown, so **the
+  right to use it still has to be confirmed**. The project owner reports that the first two photographers agreed to the
+  use on the site and chose the white truss as fitting the variety (28 Dec); no credit on the page. It stands on the
+  card's foot and is cut off by it. **All seven stand alike** (owner, 28 Dec): from 1280 px every truss rises over the top
+  edge by the same 2 % of the card's width (24 to 27 px); from 861 to 1279 px every one stays inside. Below 861 px it
+  closes the card, centred under the words, and shows as a whole truss: the top 80 % of it is in sight, never only its
+  crown (28 Dec, after the owner's remark on Roseum Elegans; that one shows 72 %, so that the dark leaf at its base stays
+  out). The strip for the flower is equally high for all seven, so every card is as high as the next (owner, 28 Dec). Nova
+  Zembla's truss is uneven (its main flower left of the middle, its right side sloping down) and looked crooked there, so
+  below 861 px it stands as on the desktop: 82 % of it, 11 % further right (`shift`), the lower flowers in sight and on a
+  phone the right side past the edge of the card. Its place is set per variety (`cutout` in `content/varieties.ts`: from
+  861 px its width and how far it runs past the right edge, in % of the card's width; below it `seen`). From 861 px at
+  least 40 px between a line of text and the petals; below it 18 px of air over them.
+- **Photos**: on the phone a strip with the bush first and 26 px of the flower in sight, one swipe per photo, no dots or
+  arrows; the arrow keys move it. From 600 to 1279 px the two stand one under the other beside the order; from 1280 px
+  the bush alone, as tall as the column beside it, because the flower is in the card below.
+
 ### Facts list
-One look for every list of a term and its value (Groothandel, assortiment, variety pages, substraat): label Small in Ink
+One look for every list of a term and its value (Groothandel, assortiment, substraat): label Small in Ink
 Two, value Body at 500 in Ink, hairlines Line Neutral. The label stands beside the value in one column and above it where
 the list has two or three (600 and 1100 px). The price list, the receipt and the big facts numbers have their own look.
 
@@ -622,8 +666,10 @@ AA; only visible changes to approved blocks, copy, prices, terms and photos go t
      made the block two and a half screens high at 768. From 600 to 719 px three in a row.
    - **Wide screens 1600** (hero text block, assortment): applies only beyond the 1440 frame; moving it down would change
      the approved 1440 desktop view.
-   - **Variety page and substraat 1280** (`soort.css`, the "Over" layout; added 20 Dec during the port): from 861 to
-     1279 px the two photos share the height of the order column and "Over" lies under both columns; from 1280 "Over"
+   - **Variety page 1280** (27 Dec): from here the bush stands alone beside the order and the truss rises over its card (28 Dec). Below it the column is too narrow
+     for that, and the photo would be cut to a strip; two photos share the height (8 : 5 from 861, 1 : 1 from 600 px).
+   - **Substraat 1280** (`soort.css`, the "Over" layout; added 20 Dec during the port, until 27 Dec for the variety page too):
+     from 861 to 1279 px the two photos share the height of the order column and "Over" lies under both columns; from 1280 "Over"
      stands under the order, beside the photos. Moved to 1100, the order column is too narrow there and leaves up to
      600 px of empty page under the photos. From 600 to 860 px (22 Dec) the two photos stand beside the order, down to
      its button; the columns are 1 : 1.08, so that each fact stays on one line at 768, and the lists run under both.
@@ -671,3 +717,12 @@ AA; only visible changes to approved blocks, copy, prices, terms and photos go t
     1023 px it now rises on a flatter line: 40.7 px at 768, 1.36 times the H2, as on the desktop (1.375). At 390 and from
     1024 px nothing changes, and no H1 gains a line. Not on the variety names (they fill their column beside the photos) and
     not on the page titles (their H2s are 22 to 26 px, the step is large enough).
+12. **Variety page (27 Dec).** The owner approved the design (Components, Variety page); these values are ours. The card's text and
+    flower are sized in % of the card, not of the window, so the gap between them holds from 861 px to the widest screen
+    (42 px at the least, measured for all seven varieties at eleven widths). The first group is at most 64 % of the card
+    wide; the second 63 % from 1280 px (each sentence on one line), 60 % and at most 560 px below it (two balanced lines each), so
+    the card is equally high for all varieties and the trusses can stand alike. Only Catawbiense Grandiflorum takes a third small
+    line between 1280 and about 1350 px. The buy button stands up to 46 px lower than before, because the line about larger sizes now stands
+    above it. Below 861 px the strip for the flower is as high as 64.4 % of the window's width, between 192 and 305 px (28
+    Dec). The page is about 380 px shorter on the phone and 135 to 160 px shorter at 1440 px, but 135 to 205 px longer on
+    a tablet, where the flower stands under the words.

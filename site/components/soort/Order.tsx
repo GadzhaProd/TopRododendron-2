@@ -16,6 +16,7 @@ import { BuyBar } from '../BuyBar';
 import { Button } from '../Button';
 import { ChoiceTile } from '../Choice';
 import { QtyStepper } from '../QtyStepper';
+import { Part } from './Rows';
 import s from './Order.module.css';
 
 /** The order with the size from the address: that size, if this variety is sold in it, else its first one. */
@@ -37,6 +38,7 @@ export function Order({ variety, initialSize }: { variety: Variety; initialSize?
   const [qty, setQty] = useState(1);
   const [withSubstrate, setWithSubstrate] = useState(false);
   const id = useId();
+  const ask = copy.ask(variety);
 
   const size = sizes.find(x => x.id === sizeId) ?? sizes[0];
   const bags = withSubstrate ? qty : 0;
@@ -119,6 +121,13 @@ export function Order({ variety, initialSize }: { variety: Variety; initialSize?
               />
             ))}
           </div>
+          {/* the line about the larger sizes is led to from the price list: it can take the focus */}
+          <p className={s.ask} id={ask.id} tabIndex={ask.id ? -1 : undefined}>
+            <b>{ask.term}</b>
+            {ask.value.map((part, i) => (
+              <Part key={i} part={part} />
+            ))}
+          </p>
         </fieldset>
 
         <div className={s.row}>

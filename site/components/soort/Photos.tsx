@@ -1,17 +1,30 @@
-// The two photos of a variety: the bush in flower, then the flower from close by. On the phone the second one stands lower,
-// below the order (its place: Photos.module.css; a screen reader hears both together, before the name). From 600 px one
-// under the other, beside the order. Mockup: .so-pics.
+'use client';
+// The two photos of a variety: the bush in flower, then the flower from close by. On the phone they lie side by side, to
+// swipe through, with the edge of the second one in sight (owner, 27 Dec); from 600 px one under the other, beside the
+// order; from 1280 px the bush alone, as tall as the column beside it: the flower is in the card below.
 import Image from 'next/image';
+import { useEffect, useRef, useState } from 'react';
 import { photos as copy } from '@/content/pages/soort';
 import type { Variety } from '@/content/varieties';
 import s from './Photos.module.css';
 
-const SIZES = '(min-width: 600px) 48vw, 94vw';
+const SIZES = '(min-width: 600px) 48vw, 86vw';
 
 export function Photos({ variety, className }: { variety: Variety; className?: string }) {
   const { bush, flower } = variety.photos;
+  /* a strip that can be scrolled is reached with the keyboard too (the arrow keys move it); where it stands still it is
+     no stop of the Tab key */
+  const strip = useRef<HTMLDivElement>(null);
+  const [scrolls, setScrolls] = useState(false);
+  useEffect(() => {
+    const el = strip.current;
+    if (!el) return;
+    const seen = new ResizeObserver(() => setScrolls(el.scrollWidth > el.clientWidth + 1));
+    seen.observe(el);
+    return () => seen.disconnect();
+  }, []);
   return (
-    <div className={[s.pics, className ?? ''].join(' ')} role="group" aria-label={copy.label}>
+    <div ref={strip} className={[s.pics, className ?? ''].join(' ')} role="group" aria-label={copy.label} tabIndex={scrolls ? 0 : undefined}>
       <figure className={s.bush}>
         <Image src={bush.src} alt={bush.alt} fill sizes={SIZES} style={{ objectPosition: variety.focus }} priority />
       </figure>

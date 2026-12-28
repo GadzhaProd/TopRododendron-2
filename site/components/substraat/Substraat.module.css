@@ -1,8 +1,33 @@
-/* Mockup: tools/substraat.css, on top of the variety page's layout (../soort/Variety.module.css, Order.module.css).
-   One photo instead of two; under the name a line and the price per bag, smaller than the total: one main price. */
+/* Mockup: .so-grid (tools/soort.css) and tools/substraat.css; the order's parts: ../soort/Order.module.css. One column on
+   the phone; from 861 px the photo on the left and one calm column on the right. Under the name a line and the price per
+   bag, smaller than the total: one main price. */
 
+.in {
+  padding-top: var(--page-top);
+}
 .pics {
+  grid-area: pics;
+  min-width: 0;
   margin-bottom: 22px;
+}
+.info {
+  grid-area: info;
+  min-width: 0;
+}
+.delivery {
+  grid-area: delivery;
+  margin-top: clamp(48px, 5vw, 64px);
+}
+.over {
+  grid-area: over;
+  margin-top: clamp(40px, 4.4vw, 60px);
+}
+.about {
+  max-width: 36em;
+  color: var(--ink-2);
+}
+.kenmerken {
+  margin-top: 22px;
 }
 .photo {
   position: relative;
@@ -42,6 +67,24 @@ div.buy {
 /* the column beside the photo is longer: the photo stays in view while it scrolls, and is never taller than a low window
    shows below the header */
 @media (min-width: 861px) {
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+    grid-template-areas: 'pics info' 'pics delivery' 'over over';
+    column-gap: clamp(40px, 5.5vw, 96px);
+    align-items: start;
+  }
+  /* 861–1279 px: "Over" lies under both, its text and its facts side by side */
+  .over {
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+    column-gap: clamp(40px, 5.5vw, 96px);
+    align-items: start;
+    margin-top: clamp(48px, 6vw, 72px);
+  }
+  .over .kenmerken {
+    margin-top: 0;
+  }
   .pics {
     position: sticky;
     top: calc(var(--header-clear) + 24px);
@@ -51,5 +94,19 @@ div.buy {
     width: 100%;
     max-height: max(280px, calc(100svh - var(--header-clear) - 48px));
     aspect-ratio: 1 / 1;
+  }
+}
+/* from 1280 px "Over" stands under the order, beside the photo (DESIGN.md, breakpoint exceptions) */
+@media (min-width: 1280px) {
+  .grid {
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas: 'pics info' 'pics delivery' 'pics over';
+  }
+  .over {
+    display: block;
+    margin-top: clamp(40px, 4.4vw, 60px);
+  }
+  .over .kenmerken {
+    margin-top: 22px;
   }
 }

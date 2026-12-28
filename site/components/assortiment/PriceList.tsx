@@ -6,7 +6,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { CSSProperties, ReactNode } from 'react';
 import { list as copy, substrateRow } from '@/content/pages/assortiment';
-import { facts } from '@/content/pages/soort';
 import { routes } from '@/content/site';
 import { cardCopy, factCopy, positionLabel, sizeSlots, substrate, varieties, type Photo, type Variety } from '@/content/varieties';
 import { euro, sizeText } from '@/lib/format';
@@ -111,7 +110,7 @@ function VarietyRow({ variety: v, eager }: { variety: Variety; eager: boolean })
           <li>
             <PositionIcon position={v.position} />
             <span>
-              <span className="sr-only">{facts.position}: </span>
+              <span className="sr-only">{factCopy.position}: </span>
               {positionLabel[v.position]}
             </span>
           </li>
