@@ -70,12 +70,24 @@
   font-size: var(--t-small);
   font-weight: var(--w-medium);
   color: var(--ink-2);
+  line-height: var(--lh-micro);
 }
 .phones dd {
   margin: 0;
   font-size: var(--t-lead);
   font-variant-numeric: tabular-nums;
+  font-weight: var(--w-strong);
   white-space: nowrap;
+}
+@media (max-width: 21.25em) {
+  .phones {
+    column-gap: 10px;
+  }
+}
+@media (min-width: 37.5em) {
+  .phones dd {
+    font-size: var(--t-sub);
+  }
 }
 /* 44 px each without moving a line: half the gap between the two, the rest above the first and below the second
    (positioned: over the empty top of the words below) */

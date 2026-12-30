@@ -83,11 +83,13 @@ p.note {
   vertical-align: bottom;
   font-weight: var(--w-strong);
   color: var(--ink-muted);
+  line-height: var(--lh-micro);
 }
 .table td {
   padding: 10px 12px 10px 0;
   vertical-align: top;
   border-top: 1px solid var(--line-neutral);
+  text-wrap: pretty;
 }
 .table td:first-child {
   font-weight: var(--w-strong);

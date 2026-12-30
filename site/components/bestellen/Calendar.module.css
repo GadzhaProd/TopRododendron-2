@@ -62,25 +62,24 @@
   row-gap: 2px;
 }
 .grid b {
-  font-family: var(--font-serif);
-  font-size: var(--t-lead);
-  font-weight: var(--w-serif);
-  font-variant-numeric: lining-nums;
+  font-size: var(--t-body);
+  font-weight: var(--w-medium);
+  font-variant-numeric: tabular-nums;
   line-height: 1;
 }
 .grid input:disabled + span b {
-  color: var(--ink-a25);
+  color: var(--ink-a40);
 }
-/* the closed days, as in the mockup: working days at 35 % ink, weekends and holidays at 25 %; they are inactive options,
-   so they keep the mockup's quiet tone (WCAG 1.4.3 asks no contrast of an inactive control) */
+/* the closed days: working days at 45 % ink (3:1), weekends and holidays at 40 % (2.5:1). WCAG 1.4.3 asks no contrast of an
+   inactive option, but without its numbers a calendar is hard to follow; a free day is ink on a sage ground */
 .closed {
   display: grid;
   place-items: center;
   height: var(--tap);
-  color: var(--ink-a36);
+  color: var(--ink-a45);
 }
 .closed.off {
-  color: var(--ink-a25);
+  color: var(--ink-a40);
 }
 @media (hover: hover) {
   .arrow:not(:disabled):hover {
@@ -117,7 +116,8 @@
   margin-top: 10px;
   font-size: var(--t-small);
   line-height: var(--lh-small);
-  color: var(--ink-muted);
+  color: var(--ink-2);
+  font-weight: var(--w-small);
 }
 .saturday {
   font-weight: var(--w-strong);

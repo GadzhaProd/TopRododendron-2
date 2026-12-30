@@ -7,6 +7,7 @@
 
 .cols {
   display: none;
+  line-height: var(--lh-micro);
 }
 
 /* ---- a variety: the photo, the name, the three facts ---- */

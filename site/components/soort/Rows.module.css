@@ -15,7 +15,7 @@
 .rows dt {
   font-size: var(--t-small);
   font-weight: var(--w-small);
-  line-height: var(--lh-small);
+  line-height: var(--lh-micro);
   color: var(--ink-2);
 }
 .rows dd {

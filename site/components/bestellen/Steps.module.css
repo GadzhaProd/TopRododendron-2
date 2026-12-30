@@ -31,7 +31,8 @@
   margin-top: 8px;
   font-size: var(--t-small);
   line-height: var(--lh-small);
-  color: var(--ink-muted);
+  color: var(--ink-2);
+  font-weight: var(--w-small);
 }
 .island {
   margin-top: 16px;
@@ -119,8 +120,9 @@
 }
 .pickup dt {
   font-size: var(--t-small);
-  line-height: var(--lh-small);
-  color: var(--ink-muted);
+  line-height: var(--lh-micro);
+  color: var(--ink-2);
+  font-weight: var(--w-small);
 }
 .pickup dd {
   font-weight: var(--w-medium);
@@ -173,11 +175,12 @@
   outline-offset: var(--focus-offset);
 }
 .businessHint {
-  max-width: 44em;
+  max-width: var(--measure);
   margin: 6px 0 16px;
   font-size: var(--t-small);
   line-height: var(--lh-small);
-  color: var(--ink-muted);
+  color: var(--ink-2);
+  font-weight: var(--w-small);
 }
 .invoice {
   margin-top: 8px;
@@ -194,7 +197,8 @@
   margin-top: 16px;
   font-size: var(--t-small);
   line-height: var(--lh-small);
-  color: var(--ink-muted);
+  color: var(--ink-2);
+  font-weight: var(--w-small);
 }
 .quote a {
   display: inline-block;
@@ -273,7 +277,8 @@
   line-height: var(--lh-small);
 }
 .readback dt {
-  color: var(--ink-muted);
+  color: var(--ink-2);
+  font-weight: var(--w-small);
 }
 /* what is checked here is read at the size of the text, as on the confirmation */
 .readback dd {
@@ -329,11 +334,12 @@
   line-height: var(--lh-lead);
 }
 .legal {
-  max-width: 40em;
+  max-width: var(--measure);
   margin-top: 8px;
   font-size: var(--t-small);
-  line-height: 1.55;
-  color: var(--ink-muted);
+  line-height: var(--lh-small);
+  color: var(--ink-2);
+  font-weight: var(--w-small);
 }
 .legal a {
   display: inline-block;

@@ -46,7 +46,7 @@
   font-size: var(--t-small);
   font-style: normal;
   font-weight: var(--w-small);
-  line-height: 1.3;
+  line-height: var(--lh-micro);
   color: var(--ink-2);
   white-space: nowrap;
   text-overflow: ellipsis;

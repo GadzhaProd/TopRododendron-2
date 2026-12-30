@@ -22,8 +22,9 @@ ol.cal {
 .job {
   font-size: var(--t-small);
   font-weight: var(--w-strong);
-  line-height: var(--lh-small);
+  line-height: var(--lh-micro);
   color: var(--ink);
+  text-wrap: balance;
 }
 .months .job {
   display: none;
@@ -88,7 +89,8 @@ ol.cal {
   margin-top: 12px;
   font-size: var(--t-small);
   font-weight: var(--w-small);
-  color: var(--ink-muted);
+  color: var(--ink-2);
+  line-height: var(--lh-micro);
 }
 .key span {
   display: inline-flex;

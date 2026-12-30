@@ -8,6 +8,7 @@
   padding-top: clamp(22px, 3vw, 38px);
 }
 .how h2 {
+  font-size: var(--t-screen);
   margin-bottom: clamp(18px, 1.6vw, 22px);
 }
 .tl {
@@ -63,14 +64,14 @@
   opacity: 0.75;
 }
 .tl h3 {
-  font-size: var(--t-lead);
-  line-height: 1.45;
-  letter-spacing: -0.005em;
+  font-size: var(--t-contents);
+  line-height: var(--lh-title);
+  letter-spacing: var(--tr-h2);
   color: var(--ink);
 }
 .tl p {
   margin-top: 3px;
-  max-width: 34em;
+  max-width: var(--measure);
   line-height: var(--lh-body);
   color: var(--ink-2);
 }
@@ -87,12 +88,12 @@
 }
 .end p {
   font-size: var(--t-small);
-  line-height: 1.6;
+  line-height: var(--lh-small);
   color: var(--ink-2);
+  font-weight: var(--w-small);
 }
 .end .contact {
   margin-top: 10px;
-  color: var(--ink-muted);
   text-wrap: wrap;
 }
 .contact span {
@@ -107,6 +108,10 @@
 .end p:first-child a {
   padding-bottom: 12px;
   white-space: normal;
+}
+/* a number inside a sentence has the weight of the sentence */
+.end .contact a {
+  font-weight: inherit;
 }
 /* the phone reaches up and WhatsApp down: where the line breaks between them, the one does not cover the other */
 .end .contact a:first-of-type {
@@ -148,14 +153,18 @@
     align-self: stretch;
     padding-top: 40px;
   }
+  .how h2 {
+    margin-bottom: 14px;
+  }
   .tl {
     display: flex;
     flex: 1 0 auto;
     flex-direction: column;
-    margin-bottom: 26px;
+    margin-bottom: 22px;
   }
   .tl li:not(:last-child) {
     flex: 1 0 auto;
+    padding-bottom: 20px;
   }
   .end {
     margin-top: auto;

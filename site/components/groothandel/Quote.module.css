@@ -5,8 +5,7 @@
   padding-block: calc(var(--section) / 2) 60px;
 }
 .intro {
-  /* a readable measure for the lead (about 75 characters; the mockup's 52em ran to ~110 at 18 px) */
-  max-width: 60ch;
+  max-width: var(--measure);
   margin-top: clamp(12px, 1.4vw, 18px);
   color: var(--ink-2);
 }
@@ -15,7 +14,6 @@
   display: inline-block;
   margin-block: -11px;
   padding-block: 11px;
-  font-weight: var(--w-medium);
   color: var(--ink);
   white-space: nowrap;
 }
@@ -63,7 +61,7 @@
   padding: 0;
   font-size: var(--t-small);
   font-weight: var(--w-strong);
-  line-height: var(--lh-small);
+  line-height: var(--lh-micro);
 }
 /* the shared option card, with its round mark, as two pills; full width on the phone */
 .pick {
@@ -106,7 +104,7 @@
 }
 /* Ink Two, not muted: muted falls under 4.5:1 on the darker parts of the card's light */
 .privacy {
-  max-width: 42em;
+  max-width: var(--measure);
   color: var(--ink-2);
 }
 .privacy a {
@@ -117,7 +115,7 @@
 }
 
 .done p {
-  max-width: 38em;
+  max-width: var(--measure);
   margin-top: 10px;
   color: var(--ink-2);
 }

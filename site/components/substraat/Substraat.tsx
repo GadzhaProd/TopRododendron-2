@@ -21,7 +21,7 @@ export function Substraat() {
           </figure>
           <div className={s.info}>
             <h1 className="t-display">{substrate.name}</h1>
-            <p className={s.lead}>{head.lead}</p>
+            <p className={['t-lead', s.lead].join(' ')}>{head.lead}</p>
             <p className={s.price}>
               <b className="t-figure">{euro(substrate.price)}</b>
               <span>{head.perBag}</span>

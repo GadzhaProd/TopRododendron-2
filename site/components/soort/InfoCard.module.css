@@ -65,6 +65,7 @@
   margin-top: 0.34em;
 }
 .quiet {
+  max-width: var(--measure);
   margin-top: 20px;
   color: var(--ink-2);
   text-wrap: pretty;
@@ -144,13 +145,14 @@
     font-size: clamp(1.5rem, 2.4vw, 2.125rem);
     line-height: 1.25;
   }
-  .voice span + span,
-  .quiet span + span {
+  .voice span + span {
     margin-top: 0;
   }
+  /* the small sentences run on as one text: three lines, so the card stays low */
+  .quiet span {
+    display: inline;
+  }
   .quiet {
-    max-width: min(60 * var(--u), 560px);
-    text-wrap: balance;
     margin-top: calc(1.75 * var(--u));
   }
   .picture {
@@ -178,20 +180,13 @@
     max-width: calc(62 * var(--u));
   }
   .heap .quiet {
-    max-width: calc(43 * var(--u));
-    text-wrap: pretty;
-  }
-  .heap .quiet span + span {
-    margin-top: 0.5em;
+    max-width: min(43 * var(--u), var(--measure));
   }
 }
 
-/* from here each small sentence has room for one line, the card is low enough, and all seven rise over its top edge by the
-   same 2 % of its width; narrower, all seven stay inside */
+/* from here the card is low enough: all seven rise over its top edge by the same 2 % of its width; narrower, all seven
+   stay inside */
 @media (min-width: 80em) {
-  .quiet {
-    max-width: calc(63 * var(--u));
-  }
   .picture img {
     top: calc(90px - 2 * var(--u));
   }

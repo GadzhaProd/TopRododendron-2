@@ -52,7 +52,7 @@
   column-gap: 6px;
   font-size: var(--t-small);
   font-weight: var(--w-small);
-  line-height: 1.5;
+  line-height: var(--lh-micro);
   color: var(--ink-2);
 }
 .price b {
@@ -65,7 +65,6 @@
 .price .note {
   grid-column: 1 / -1;
   margin-top: 3px;
-  font-size: var(--t-micro);
   line-height: var(--lh-micro);
 }
 @media (hover: hover) {

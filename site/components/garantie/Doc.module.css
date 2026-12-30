@@ -94,7 +94,7 @@
 .foot {
   padding-top: clamp(18px, 2vw, 26px);
   font-size: var(--t-micro);
-  line-height: 1.6;
+  line-height: var(--lh-small);
   color: var(--ink-muted);
 }
 

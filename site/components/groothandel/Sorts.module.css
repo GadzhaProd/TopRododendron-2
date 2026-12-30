@@ -43,7 +43,7 @@ section.sorts > .in {
   color: var(--ink-2);
 }
 .large p {
-  max-width: 44em;
+  max-width: var(--measure);
   font-weight: var(--w-medium);
 }
 .more {

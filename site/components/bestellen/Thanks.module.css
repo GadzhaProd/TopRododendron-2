@@ -14,7 +14,7 @@
 }
 .done,
 .more {
-  max-width: 36em;
+  max-width: var(--measure);
   color: var(--ink-2);
 }
 .done p {

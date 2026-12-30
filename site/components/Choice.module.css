@@ -107,7 +107,7 @@
   font-style: normal;
   font-size: var(--t-small);
   font-weight: var(--w-small);
-  line-height: 1.2;
+  line-height: var(--lh-micro);
   color: var(--ink-2);
 }
 .corner {

@@ -33,11 +33,13 @@
   display: block;
   font-family: var(--font-sans);
   font-size: var(--t-small);
-  line-height: 1.72;
+  line-height: var(--lh-micro);
   font-weight: var(--w-medium);
   font-variant-numeric: normal;
   letter-spacing: var(--tr-h2);
   color: var(--moss);
+  /* its first line on the line of the title beside it */
+  padding-block: 0.185em;
 }
 .title {
   display: block;
@@ -104,7 +106,7 @@
 .foot {
   padding-top: clamp(18px, 2vw, 26px);
   font-size: var(--t-micro);
-  line-height: 1.6;
+  line-height: var(--lh-small);
   color: var(--ink-muted);
 }
 
@@ -128,8 +130,9 @@
   padding-bottom: 0;
   border-bottom: 0;
   font-size: var(--t-small);
-  line-height: 1.5;
-  color: var(--ink-muted);
+  line-height: var(--lh-small);
+  color: var(--ink-2);
+  font-weight: var(--w-small);
 }
 
 @media (min-width: 37.5em) {
@@ -141,11 +144,16 @@
     hyphens: manual;
   }
 }
+/* the Plantgids: its labels are seasons, and "september–oktober" stands on one line */
+.seasons {
+  --label: 7.875rem;
+}
+
 /* the label in the margin (DESIGN.md, breakpoint exceptions: the legal pages 720); it runs down beside the text, so the
    text starts right under the title however many lines the label takes */
 @media (min-width: 45em) {
   .art {
-    grid-template-columns: clamp(5.25rem, 8vw, 7rem) minmax(0, 1fr);
+    grid-template-columns: var(--label, clamp(5.25rem, 8vw, 7rem)) minmax(0, 1fr);
     grid-template-rows: auto 1fr;
   }
   .heading {
@@ -168,6 +176,9 @@
 }
 
 @media (min-width: 68.75em) {
+  .seasons {
+    --label: 8.75rem;
+  }
   .grid {
     grid-template-columns: clamp(13.75rem, 19vw, 17.5rem) minmax(0, 1fr);
     column-gap: clamp(36px, 5vw, 88px);

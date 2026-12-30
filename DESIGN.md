@@ -88,7 +88,7 @@ typography:
     fontFamily: "'Nunito Sans', system-ui, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 430
-    lineHeight: 1.45
+    lineHeight: 1.5
   nav:
     fontFamily: "'Nunito Sans', system-ui, sans-serif"
     fontSize: "0.875rem"
@@ -99,7 +99,7 @@ typography:
     fontFamily: "'Nunito Sans', system-ui, sans-serif"
     fontSize: "0.8125rem"
     fontWeight: 430
-    lineHeight: 1.4
+    lineHeight: 1.35
 rounded:
   pill: "999px"
   card: "28px"
@@ -299,18 +299,22 @@ follows the size a visitor has set (Technical decisions 13).
 - **Title** (Newsreader 500, 24 / 22 px, line-height 1.2): variety names in the price list, article titles in the legal
   pages and the Plantgids, step titles. An H2 at this step ("Uw bestelling." on annuleren) keeps the H2 line-height 1.05.
   The legal contents heading "Inhoud" is 22 px.
-- **Figure** (Nunito Sans 650, 24 / 22 px): prices ("€ 19,50", the price per bag on the substrate page), phone numbers,
-  the Waarom wij reasons.
-- **Lead** (Nunito Sans 400, 18 / 17 px, line-height 1.55): the hero line, section leads, the guarantee paragraph. The
-  footer's phone numbers use Figure on desktop and the lead size (17 px, at 650) on the phone.
+- **Figure** (Nunito Sans 650, 24 / 22 px): prices ("€ 19,50", the price per bag on the substrate page), the main phone
+  number, the Waarom wij reasons.
+- **Phone numbers** have two looks. The number a page offers (the footer, Gert's card, "Gaat een plant achteruit?" on
+  garantie): 650, 17 px on the phone, Figure from 600 px. A number inside a sentence looks like the sentence, underlined.
+- **Lead** (Nunito Sans 400, 18 / 17 px, line-height 1.55): the hero line (at 500, it lies on a photo), section
+  leads, the guarantee paragraph.
 - **Body** (Nunito Sans 400, 16 px, line-height 1.6): running text everywhere; card names, buttons, the labels of tiles
   and the rows of the price list on assortiment, at 650 or 400 as the component says, always 16 px. Running text in the
-  documents and the notes keeps to `--measure` (57.5ch, at most 80 characters a line). Tables, the calendar and photos may
-  go to 68ch; the one-line company details at the foot of a document are not limited.
-- **Small** (Nunito Sans 430, 14 px): "vanaf", bloom time, facts labels, form legends (at 650), footer headings.
+  documents, notes, hints and answers keeps to `--measure` (52ch, about 70 characters a line, at most 75). Tables, the
+  calendar and photos may go to 68ch; the one-line company details at the foot of a document and the quiet links under the
+  card are not limited.
+- **Small** (Nunito Sans 430, 14 px), in two forms. A label of one line has line-height 1.35: "vanaf", the size of a price,
+  bloom time, facts labels, form legends (at 650), footer headings. A note has 1.5 and Ink Two: hints, conditions, captions.
 - **Nav** (Nunito Sans 430, 14 px, tracking 0.01em): header menu items, 40 px tall targets.
-- **Micro** (Nunito Sans 430, 13 px): the size line on variety cards, footer small labels, and the month letters and
-  labels of the planting calendar on the homepage.
+- **Micro** (Nunito Sans 430, 13 px, line-height 1.35): footer small labels, and the month letters and labels of the
+  planting calendar on the homepage.
 
 In the mockup, a script (`mockup-v3/block-mockups/waarom-kweker/tools/font_nunito.py`) changes Nunito Sans weights in the browser: declared 600 renders as 650,
 14.5 px and smaller at 400 renders as 430, figures are proportional (tabular only in the cart's quantity). The port declares
@@ -414,7 +418,7 @@ changes ease over .45s cubic-bezier(.22,.61,.36,1).
   the right (ellipse 60 % × 150 px at 106 % 150 px), the paper grain over it at .26 (soft light); 28 px / 22 px
   padding, text Ink and Ink Two, labels Ink Two. No navy.
 - **Variety card**: photo on Photo Ground, 20 px radius; name in Body 650; "vanaf" in Small; price in Figure; size line in
-  Micro. Seven cards, every variety once.
+  Small. Seven cards, every variety once.
 - **Info card** (`InfoCard`; variety pages with a truss, the substrate page with a heap, one per page): the full width of the frame under the photos and the order, card radius,
   moss hairline, paper grain at .42 (overlay). Sage from the top left into the variety's own flower colour at the bottom
   right (`glow` at 72 % in Paper; Cunningham's White has its own cream and the substrate its own sand, `ground`). No icons, no second card beside it, no
@@ -469,7 +473,8 @@ skipped, until it is made.
   on Groothandel 48 px pills. At the left an empty round of 20 px (1.5 px `--edge`) says "one of these"; the moss tick comes
   in its place. The three ways to pay are three cards, not one framed list.
 - **Day** (`ChoiceDay`: the calendar of the checkout): a 40 px round (36 px up to 360 px) in a 44 px cell, no surface at
-  rest; the tick stands under the number. The box around the month is a plain surface without an edge.
+  rest; the number in Nunito Sans 500, 16 px, the tick under it. A closed day keeps its number at 45 % ink (3:1), a weekend
+  or holiday at 40 % (2.5:1). The box around the month is a plain surface without an edge.
 - **The surface at rest** follows the ground (`--tile`): Paper, and White on the pale step card of the checkout on the phone
   and on the cancellation card. That card's wash lies under a 40 % white veil (`--wash-cancel`), so that a chosen tile
   stands off the sage behind it without an edge.
@@ -498,7 +503,8 @@ The dark "large name" footer (design 4 of `mockup-v3/block-mockups/waarom-kweker
 logo centred at the top, then columns for contact (two phone lines as large targets, both addresses, field opening hours),
 menu and service; the ways of paying (iDEAL with its mark, transfer, on receipt) as a short list; the logo's name
 wordmark across the full column at the foot (`site/public/img/logo/top-rhododendrons-naam-wit.svg`, in the logo's light rose
-#dfa8b7). Text Night Text, labels Night Label, dividers Night Text at 20 %. Phone layout below 861 px, two columns from
+#dfa8b7). Text Night Text at 430 with line-height 1.7 and tracking 0.01em (light letters on a dark ground look
+thinner and closer), labels Night Label, dividers Night Text at 20 %. Phone layout below 861 px, two columns from
 861, the wide arrangement from 1100.
 
 ### Variety page
@@ -512,7 +518,8 @@ Approved by the owner on 27 Dec, the same for all seven varieties (`site/compone
   `#grotere-maten`, where the price list's "op aanvraag" leads). Ponticum has none and asks "Vragen?" instead.
 - **Flower card**: three sentences in Newsreader 500 (22 px on the phone, 24 px on a tablet, from 861 px 2.4 % of the
   window's width, 24 to 34 px): delivery, pick-up, guarantee. The words in Moss at 92 % (4.8:1 or more: at 22 px it is small
-  text), the facts in Ink. Under them two Body sentences in Ink Two: growth and soil, planting time.
+  text), the facts in Ink. Under them two Body sentences in Ink Two: growth and soil, planting time;
+  from 861 px they run on as one text of three lines.
 - **The flower** is a whole truss cut out of the variety's own second photo (`<slug>-los.webp` in `site/public/img/`), never
   drawn, never a single bloom. Ponticum's second photo shows one bloom, so its truss comes from another photo of the
   species, by Agnes Monkelbaan (Wikimedia Commons, "Rhododendron ponticum actm 05", CC BY-SA 4.0). Cunningham's White has
@@ -551,7 +558,7 @@ Owner, 30 Dec: the substrate gets the same card as the varieties (`site/componen
 - **The heap** is cut out of our own photo of the peat (`site/public/img/tuinturf-los.webp`); its left slope and its foot are
   continued with pieces of the same heap. It lies on the card's foot: on the phone over the whole width, from 600 px at the right
   side, and from 1280 px its top rises over the edge by the same 2 % as the trusses. Its shadow is Ink, not wine. It widens
-  downwards, so the words take 62 % and 43 % of the card's width; at least 40 px stay between a line and the slope.
+  downwards, so the words take 62 % and at most 43 % of the card's width; at least 40 px stay between a line and the slope.
 - **Open**: the main photo shows the same heap. The owner will replace that photo; the cut-out stays.
 
 ### Facts list
@@ -716,8 +723,8 @@ AA; only visible changes to approved blocks, copy, prices, terms and photos go t
    holds it is 7 : 3, with `object-position: 50% 67%`: 14 px of sky over the horns, 36 px of road under the front wheel.
    From 861 px the photo is as high as the screen leaves after the title, the line, the button and 30 px to spare
    (`100svh − --rest`). Where that is less than the full column needs, the frame gets narrower, never flatter, on the left
-   edge of the title and the text: 832 px of 942 at 1024 × 768, 817 of 1257 at 1366 × 768, 1055 of 1325 at 1440 × 900, the full
-   1286 at 1920 × 1080; never under 55 % of the column. A high tablet gets up to 2 : 1. Below 861 px it stays 16 : 9, the whole
+   edge of the title and the text: 835 px of 942 at 1024 × 768, 759 of 1257 at 1366 × 768, 990 of 1325 at 1440 × 900, the full
+   1286 at 1920 × 1080 (measured again on 30 Dec, when the line under the photo took two lines instead of one, 20); never under 55 % of the column. A high tablet gets up to 2 : 1. Below 861 px it stays 16 : 9, the whole
    picture. Replaces "44–48 % of the screen height at the full width" (22 Dec), which cut the wheels and the roof. A new
    picture needs these numbers measured again; one of about 3.7 : 1 would fill the column on a low laptop too.
 10. **Cancellation steps (22 Dec).** "Zo werkt het." stands in two columns, read down, where its box is at least 540 px
@@ -729,9 +736,8 @@ AA; only visible changes to approved blocks, copy, prices, terms and photos go t
 12. **Variety page (27 Dec).** The owner approved the design (Components, Variety page); these values are ours. The card's text and
     flower are sized in % of the card, not of the window, so the gap between them holds from 861 px to the widest screen
     (42 px at the least, measured for all seven varieties at eleven widths). The first group is at most 64 % of the card
-    wide (its size follows the window since 30 Dec, 16); the second 63 % from 1280 px (each sentence on one line), 60 % and at most 560 px below it (two balanced lines each), so
-    the card is equally high for all varieties and the trusses can stand alike. Only Catawbiense Grandiflorum takes a third small
-    line between 1280 and about 1350 px. The buy button stands up to 46 px lower than before, because the line about larger sizes now stands
+    wide (its size follows the window since 30 Dec, 16). The second keeps to the measure since 30 Dec (20): one text of three lines for every
+    variety at every width from 861 px, so the card is equally high for all and the trusses can stand alike. The buy button stands up to 46 px lower than before, because the line about larger sizes now stands
     above it. Below 861 px the strip for the flower is as high as 64.4 % of the window's width, between 192 and 305 px (28
     Dec). The page is about 380 px shorter on the phone and 135 to 160 px shorter at 1440 px, but 135 to 205 px longer on
     a tablet, where the flower stands under the words.
@@ -764,3 +770,16 @@ AA; only visible changes to approved blocks, copy, prices, terms and photos go t
     From 600 px the words do not divide.
 19. **The address in the checkout (30 Dec).** Street and town each have the whole width below 600 px, so a long street can be
     read back; step 1 still fits a 390 × 844 screen with its button.
+20. **Lines of at most 75 characters (30 Dec).** `--measure` went from 57.5ch to 52ch: measured on the documents, the longest
+    line of a paragraph was 78 characters and is now 73, usually 68. The places that had their own width (34em to 60ch, or none: up
+    to 132 characters under the lorry) use it too: leads, hints, the answers to the questions, the small sentences of the
+    card. One exception: the line under the lorry has 56ch, so that it stands on two lines, 74 characters at the most.
+21. **Text of 14 px has two forms (30 Dec).** There were ten line-heights between 1 and 1.72, and notes in two greys and two
+    weights. A label of one line: `--lh-micro` (1.35). A note: `--lh-small` (1.5), 430, Ink Two. Ink Muted stays for
+    what is less than a note: the foot of a document, column heads, a number that is not there yet.
+22. **Newsreader is not set small (30 Dec).** The numbers of the checkout's calendar and the moments of "Zo werkt het." on
+    annuleren stood in Newsreader at 17 and 18 px, where its thin strokes read badly. The calendar is Nunito Sans now; the
+    moments are 22 px, and their heading went from 24 to the size of a screen's first heading (26 to 34 px), so the step
+    stays clear. The two short sentences under a variety's name keep Newsreader from 16 px: apart from the text and on one line.
+23. **Seasons beside the Plantgids (30 Dec).** The margin column holds "september–oktober" on one line: 126 px from 720, 140 px
+    from 1100 (`seasons` of `DocSheet`; 84 to 112 px on the legal pages). A range of months never breaks at its dash.

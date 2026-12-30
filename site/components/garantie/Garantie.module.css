@@ -29,7 +29,7 @@
 }
 .help p {
   margin-top: 8px;
-  max-width: 60ch;
+  max-width: var(--measure);
   color: var(--ink-2);
 }
 .help dl {
@@ -43,7 +43,6 @@
 }
 .help dd {
   font-size: var(--t-lead);
-  line-height: 1.4;
   font-weight: var(--w-strong);
   font-variant-numeric: tabular-nums;
 }
@@ -56,6 +55,9 @@
 @media (min-width: 37.5em) {
   .help {
     margin-left: 0;
+  }
+  .help dd {
+    font-size: var(--t-sub);
   }
   .help dl {
     grid-template-columns: repeat(3, auto);

@@ -24,12 +24,10 @@
 .head:not(:has(nav)) {
   padding-top: calc(var(--page-top) + 10px);
 }
-.say {
-  max-width: 36em;
-}
 .say p {
   margin-top: clamp(12px, 1.2vw, 18px);
   color: var(--ink-2);
+  max-width: var(--measure);
 }
 .say .sayButton {
   display: flex;
@@ -305,7 +303,7 @@
   .path p {
     max-width: 26em;
     margin-top: 6px;
-    color: var(--ink-muted);
+    color: var(--ink-2);
   }
 }
 

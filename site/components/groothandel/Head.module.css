@@ -22,7 +22,8 @@
   object-position: 35% 55%;
 }
 .lead {
-  max-width: 46em;
+  /* a little over the measure: the sentence stands on two lines from 600 px, 74 characters at most */
+  max-width: 56ch;
   margin-top: clamp(18px, 2.4vw, 32px);
   color: var(--ink-2);
 }
@@ -50,7 +51,7 @@
 @media (min-width: 53.8125em) {
   .head {
     --air: clamp(14px, 3.2svh - 9px, 24px);
-    --lead-h: 54px; /* two lines */
+    --lead-h: calc(2 * var(--t-lead) * var(--lh-lead));
     /* all that stands above and under the photo: breadcrumb 38, title, line, button 54, and 30 px to spare */
     --rest: calc(var(--page-top) + 122px + 2.04 * var(--t-display) + var(--lead-h) + 3 * var(--air));
     --room: calc(100svh - var(--rest));
@@ -75,10 +76,6 @@
 @media (min-width: 68.75em) {
   .head {
     --air: clamp(14px, 3.2svh - 9px, 20px);
-    --lead-h: 28px;
     --photo-max: 3 / 7;
-  }
-  .lead {
-    max-width: none;
   }
 }

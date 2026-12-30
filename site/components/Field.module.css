@@ -7,7 +7,7 @@
 .label {
   font-size: var(--t-small);
   font-weight: var(--w-strong);
-  line-height: var(--lh-small);
+  line-height: var(--lh-micro);
   color: var(--ink);
 }
 .optional {
@@ -53,6 +53,7 @@
   font-weight: var(--w-small);
   line-height: var(--lh-small);
   color: var(--ink-2);
+  max-width: var(--measure);
 }
 .error {
   font-size: var(--t-small);

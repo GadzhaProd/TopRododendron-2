@@ -52,6 +52,7 @@
 .lead {
   max-width: 36rem;
   color: rgba(255, 255, 255, 0.9);
+  font-weight: var(--w-medium);
 }
 .actions {
   display: flex;
