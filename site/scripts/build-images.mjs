@@ -7,7 +7,10 @@
 //
 // WebP at quality 80, effort 6: measured against the old optimizer (AVIF, next/image q75) on the hero, the field, a
 // variety photo and both portraits, every copy is closer to the source (PSNR +0.7 to +11 dB) at 1.5–2.3 × the bytes.
-// AVIF is not used: <img srcset> cannot fall back, and iPhones and iPads before iOS 16.4 would show no photos.
+// AVIF is not used in an <img srcset>: it cannot fall back, and iPhones and iPads before iOS 16.4 would show no photos.
+//
+// The main photo of a page (LEAD) has AVIF copies as well, for the <picture> of components/LeadPhoto.tsx, which does fall
+// back. Quality 55: no difference to see beside the WebP copies on a phone, at 40 to 60 % of their bytes (31 Dec).
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -19,11 +22,14 @@ const source = path.join(root, 'public/img');
 const output = path.join(root, 'public/_img');
 const manifestFile = path.join(root, 'content/image-sizes.json');
 const raster = new Set(['.webp', '.jpg', '.jpeg', '.png']);
-const { deviceSizes, imageSizes } = JSON.parse(await fs.readFile(path.join(root, 'lib/image-widths.json'), 'utf8'));
+const { deviceSizes, imageSizes, avif: avifWidths } = JSON.parse(await fs.readFile(path.join(root, 'lib/image-widths.json'), 'utf8'));
 const widths = [...new Set([...deviceSizes, ...imageSizes])].sort((a, b) => a - b);
 const WEBP = { quality: 80, effort: 6 };
 /** a copy at the file's own width must save at least this share of its bytes */
 const FULL_SAVING = 0.2;
+/** the main photos: the first screen, the bush of a variety, the substrate, the lorry */
+const LEAD = /^(hero-field(-telefoon)?\.jpg|.+-2-lg\.webp|tuinturf-sm\.webp|gh-truck\.webp)$/;
+const AVIF = { quality: 55, effort: 3 };
 
 const fresh = async (file, than) => {
   try {
@@ -69,7 +75,13 @@ async function prepare(name) {
       await fs.writeFile(skip, '');
     }
   }
-  manifest[rel] = { width: meta.width, height: meta.height, ...(hasFull ? { full: true } : {}) };
+  const lead = LEAD.test(name);
+  if (lead)
+    for (const width of [...avifWidths.filter(w => w < meta.width), meta.width]) {
+      const target = path.join(output, `${name}-${width}.avif`);
+      if (!(await fresh(target, stat.mtimeMs))) await sharp(input).resize({ width }).avif(AVIF).toFile(target);
+    }
+  manifest[rel] = { width: meta.width, height: meta.height, ...(hasFull ? { full: true } : {}), ...(lead ? { avif: true } : {}) };
 }
 
 // one WebP encode runs on one core: several files at a time

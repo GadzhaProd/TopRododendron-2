@@ -1,8 +1,8 @@
 // The head: breadcrumb, H1, the nursery's lorry, the line and the one action.
-import Image from 'next/image';
 import { formId, head as copy } from '@/content/pages/groothandel';
 import { Breadcrumb } from '../Breadcrumb';
 import { Button } from '../Button';
+import { LeadPhoto } from '../LeadPhoto';
 import s from './Head.module.css';
 
 export function Head() {
@@ -13,13 +13,7 @@ export function Head() {
         <span>{copy.title[0]}</span> <span>{copy.title[1]}</span>
       </h1>
       <figure className={s.photo}>
-        <Image
-          src={copy.photo.src}
-          alt={copy.photo.alt}
-          fill
-          priority
-          sizes="(min-width: 1600px) 1325px, 92vw"
-        />
+        <LeadPhoto src={copy.photo.src} alt={copy.photo.alt} sizes="(min-width: 1600px) 1325px, (min-width: 600px) 92vw, (min-resolution: 2.5dppx) 64vw, 92vw" />
       </figure>
       <p className={['t-lead', s.lead].join(' ')}>
         {copy.lead.before}

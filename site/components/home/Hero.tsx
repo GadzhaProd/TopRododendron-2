@@ -1,18 +1,24 @@
 // The first screen: the field photo, a scrim only behind the text (mockup-decisions, "Lichter"), the H1 broken by
 // meaning, the hero button and the text link to Groothandel. The header's "Bestellen" waits for [data-hero-cta].
-import Image from 'next/image';
 import Link from 'next/link';
 import { hero as copy } from '@/content/pages/home';
 import { Button } from '../Button';
 import { ArrowRightIcon } from '../icons';
+import { LeadPhoto } from '../LeadPhoto';
 import s from './Hero.module.css';
 
 export function Hero() {
   const [first, second, third] = copy.title;
   return (
     <section id="hero" className={[s.hero, 'on-dark'].join(' ')} aria-labelledby="h-hero">
-      <div className={s.media}>
-        <Image src={copy.photo.src} alt={copy.photo.alt} fill priority sizes="(orientation: portrait) 180vh, 100vw" />
+      {/* until the photo is there: its own colours, not a black screen */}
+      <div className={s.media} style={{ backgroundImage: `url(${copy.photo.soft})` }}>
+        <LeadPhoto
+          src={copy.photo.src}
+          alt={copy.photo.alt}
+          sizes="(orientation: portrait) 180vh, 100vw"
+          phone={{ src: copy.photo.phone, sizes: '75vh' }}
+        />
         <div className={s.scrim} aria-hidden="true" />
       </div>
       <div className={s.in}>

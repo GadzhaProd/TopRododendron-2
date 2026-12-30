@@ -1,7 +1,8 @@
 {
   "/img/catawbiense-boursault-2-lg.webp": {
     "width": 1344,
-    "height": 1800
+    "height": 1800,
+    "avif": true
   },
   "/img/catawbiense-boursault-2-sm.webp": {
     "width": 672,
@@ -22,7 +23,8 @@
   },
   "/img/catawbiense-grandiflorum-2-lg.webp": {
     "width": 1344,
-    "height": 1800
+    "height": 1800,
+    "avif": true
   },
   "/img/catawbiense-grandiflorum-2-sm.webp": {
     "width": 672,
@@ -43,7 +45,8 @@
   },
   "/img/cunninghams-white-2-lg.webp": {
     "width": 1344,
-    "height": 1800
+    "height": 1800,
+    "avif": true
   },
   "/img/cunninghams-white-2-sm.webp": {
     "width": 672,
@@ -72,12 +75,20 @@
   "/img/gh-truck.webp": {
     "width": 1376,
     "height": 768,
-    "full": true
+    "full": true,
+    "avif": true
+  },
+  "/img/hero-field-telefoon.jpg": {
+    "width": 858,
+    "height": 1143,
+    "full": true,
+    "avif": true
   },
   "/img/hero-field.jpg": {
     "width": 2048,
     "height": 1143,
-    "full": true
+    "full": true,
+    "avif": true
   },
   "/img/logo/apple-touch-icon.png": {
     "width": 180,
@@ -104,7 +115,8 @@
   },
   "/img/nova-zembla-2-lg.webp": {
     "width": 896,
-    "height": 1200
+    "height": 1200,
+    "avif": true
   },
   "/img/nova-zembla-2-sm.webp": {
     "width": 672,
@@ -139,7 +151,8 @@
   },
   "/img/ponticum-2-lg.webp": {
     "width": 1344,
-    "height": 1800
+    "height": 1800,
+    "avif": true
   },
   "/img/ponticum-2-sm.webp": {
     "width": 672,
@@ -155,7 +168,8 @@
   },
   "/img/ponticum-roseum-2-lg.webp": {
     "width": 1344,
-    "height": 1800
+    "height": 1800,
+    "avif": true
   },
   "/img/ponticum-roseum-2-sm.webp": {
     "width": 672,
@@ -180,7 +194,8 @@
   },
   "/img/roseum-elegans-2-lg.webp": {
     "width": 1024,
-    "height": 1024
+    "height": 1024,
+    "avif": true
   },
   "/img/roseum-elegans-2-sm.webp": {
     "width": 900,
@@ -205,7 +220,8 @@
   },
   "/img/tuinturf-sm.webp": {
     "width": 900,
-    "height": 900
+    "height": 900,
+    "avif": true
   },
   "/img/voorbeeld/hw-v3-veld.webp": {
     "width": 1920,

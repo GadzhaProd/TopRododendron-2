@@ -8,7 +8,7 @@ import { EqualNames } from '../home/EqualNames';
 import { VarietyCard } from '../VarietyCard';
 import s from './Sorts.module.css';
 
-const SIZES = '(min-width: 1600px) 180px, (min-width: 1100px) 13vw, (min-width: 720px) 23vw, (min-width: 600px) 30vw, 46vw';
+const SIZES = '(min-width: 1600px) 180px, (min-width: 1100px) 13vw, (min-width: 720px) 23vw, (min-width: 600px) 30vw, (min-resolution: 2.5dppx) 31vw, 46vw';
 
 export function Sorts() {
   return (

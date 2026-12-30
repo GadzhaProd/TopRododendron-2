@@ -8,7 +8,14 @@ import { addresses, nursery, phone, routes } from '../site';
 export type RichText = (string | { text: string; href: string })[];
 
 export const hero = {
-  photo: { src: '/img/hero-field.jpg', alt: 'Ons rhododendronveld in Wekerom, in bloei' },
+  photo: {
+    src: '/img/hero-field.jpg',
+    /** the middle of the same photo, for a phone: 858 px of its 2048, from 595 (components/LeadPhoto.tsx) */
+    phone: '/img/hero-field-telefoon.jpg',
+    /** the same photo at 32 px, seen for a moment while it loads */
+    soft: 'data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAABQBQCdASogABIAPtFYpEuoJSOhsAgBABoJZQCsACHhNQo/qB2kflDNJvsUlgV1adIWUAAA/XjwNqFS1OUBhpX9aeWAQO/NDi3htx3wTHLj85GI4lE0TCb4KVtOMLLvTHWfCRAuqlledDc07lKeNWAPyX5y7cvNMgCzrEg9edT6zJIgjG6Fpl8cvKFic2P6rhapQqnIme/jDLSweJ1PD2NmE7vUoXa6McsBZESVLK7dLLb/Q5ICIs4peFK1JQS1o5T3T2hTAAA=',
+    alt: 'Ons rhododendronveld in Wekerom, in bloei',
+  },
   /** the heading breaks by meaning: the second part stays together, the third starts its own line */
   title: ['Rhododendrons', 'die aanslaan.', 'Met aangroeigarantie.'],
   lead: ['Rechtstreeks van onze familiekwekerij in Otterlo,', 'sinds 2001.'],

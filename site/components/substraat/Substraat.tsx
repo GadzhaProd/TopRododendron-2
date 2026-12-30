@@ -1,11 +1,11 @@
 // The top of the substrate page: breadcrumb, the photo, and beside it the name, the price per bag, the order and why
 // tuinturf; under both the card with pick-up, delivery, use and composition, and two quiet lines, as on a variety page
 // (owner, 30 Dec; DESIGN.md, Substrate page).
-import Image from 'next/image';
 import { about, crumb, head, info, photo } from '@/content/pages/substraat';
 import { substrate } from '@/content/varieties';
 import { euro } from '@/lib/format';
 import { Breadcrumb } from '../Breadcrumb';
+import { LeadPhoto } from '../LeadPhoto';
 import { CardLinks, InfoCard } from '../soort/InfoCard';
 import { BagOrder } from './BagOrder';
 import s from './Substraat.module.css';
@@ -17,7 +17,7 @@ export function Substraat() {
         <Breadcrumb trail={[crumb]} current={substrate.name} />
         <div className={s.two}>
           <figure className={s.photo}>
-            <Image src={substrate.photo.src} alt={photo.alt} fill sizes="(min-width: 861px) 48vw, 94vw" priority />
+            <LeadPhoto src={substrate.photo.src} alt={photo.alt} sizes="(min-width: 861px) 48vw, (min-resolution: 2.5dppx) 64vw, 94vw" />
           </figure>
           <div className={s.info}>
             <h1 className="t-display">{substrate.name}</h1>

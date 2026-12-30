@@ -30,7 +30,7 @@ export function InfoCard({ ground, cutout, heap = false, voice, quiet }: { groun
           width={width}
           height={height}
           alt=""
-          sizes={heap ? '(min-width: 861px) 53vw, (min-width: 600px) 610px, 129vw' : '(min-width: 861px) 40vw, (min-width: 600px) 460px, 96vw'}
+          sizes={heap ? '(min-width: 861px) 53vw, (min-width: 600px) 610px, (min-resolution: 2.5dppx) 86vw, 129vw' : '(min-width: 861px) 40vw, (min-width: 600px) 460px, (min-resolution: 2.5dppx) 64vw, 96vw'}
         />
       </div>
     </div>

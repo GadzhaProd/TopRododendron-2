@@ -16,6 +16,8 @@
 .media {
   position: absolute;
   inset: 0;
+  background-size: cover;
+  background-position: 50% 60%;
 }
 .media img {
   object-fit: cover;
@@ -90,6 +92,9 @@
 }
 /* 360–374 px: the button and the link stay on one row */
 @media (min-width: 37.5em) {
+  .media {
+    background-position: 45% 60%;
+  }
   .media img {
     object-position: 45% 60%;
   }

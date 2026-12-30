@@ -6,9 +6,10 @@ import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { photos as copy } from '@/content/pages/soort';
 import type { Variety } from '@/content/varieties';
+import { LeadPhoto } from '../LeadPhoto';
 import s from './Photos.module.css';
 
-const SIZES = '(min-width: 600px) 48vw, 86vw';
+const SIZES = '(min-width: 600px) 48vw, (min-resolution: 2.5dppx) 64vw, 86vw';
 
 export function Photos({ variety, className }: { variety: Variety; className?: string }) {
   const { bush, flower } = variety.photos;
@@ -26,7 +27,7 @@ export function Photos({ variety, className }: { variety: Variety; className?: s
   return (
     <div ref={strip} className={[s.pics, className ?? ''].join(' ')} role="group" aria-label={copy.label} tabIndex={scrolls ? 0 : undefined}>
       <figure className={s.bush}>
-        <Image src={bush.src} alt={bush.alt} fill sizes={SIZES} style={{ objectPosition: variety.focus }} priority />
+        <LeadPhoto src={bush.src} alt={bush.alt} sizes={SIZES} style={{ objectPosition: variety.focus }} />
       </figure>
       <figure className={s.flower}>
         <Image src={flower.src} alt={flower.alt} fill sizes={SIZES} />
