@@ -752,7 +752,7 @@ AA; only visible changes to approved blocks, copy, prices, terms and photos go t
     phone whose text is so large that it is narrower than 20em (`max-width: 19.99em`, never reached at 16 px from 320 px)
     gets one column for the calculator's varieties, the facts, the footer, the overview and the receipt. Checked on 29
     states of the pages with 24 px at 390, 768, 1024 and 1440 px, with 20 px at 320 and with 32 px at 390: no word is cut off
-    or runs over another and no page scrolls sideways. `scripts/check-tokens.mjs` refuses font sizes and breakpoints in px.
+    or runs over another and no page scrolls sideways. `site/scripts/check-tokens.mjs` refuses font sizes and breakpoints in px.
 14. **Words that do not fit (30 Dec).** `overflow-wrap: break-word` on the body is the last resort: with the wider letter,
     word and line spacing of WCAG 1.4.12 nothing is cut off. Buttons and tiles have a least height and no `nowrap`, so a long
     label takes a second line. An e-mail address breaks after its "@" (`MailText`), a house number stays with its street

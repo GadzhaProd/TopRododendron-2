@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-22T02:46:42+00:00",
+  "generatedAt": "2026-12-30T19:25:14+00:00",
   "title": "Design System: Top Rhododendrons",
   "extensions": {
     "colorMeta": {
@@ -429,19 +429,19 @@
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Variety names in the price list, article and step titles."
+        "purpose": "Every heading of a part of a section: the Waarom wij reasons, steps, variety names in the price list, articles of all documents."
       },
       "figure": {
         "displayName": "Figure",
-        "purpose": "Prices, phone numbers, the Waarom wij reasons."
+        "purpose": "Prices, and the main phone number from 600 px (17 px on the phone)."
       },
       "lead": {
         "displayName": "Lead",
-        "purpose": "Hero line, section leads, the guarantee paragraph."
+        "purpose": "Hero line (at 500), section leads, the guarantee paragraph."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Running text at 16 px, line-height 1.6."
+        "purpose": "Running text at 16 px, line-height 1.6, at most 75 characters a line."
       },
       "label": {
         "displayName": "Label",
@@ -449,7 +449,7 @@
       },
       "small": {
         "displayName": "Small",
-        "purpose": "\"vanaf\", bloom time, the labels of every facts list, legends, footer headings."
+        "purpose": "In two forms: a label of one line at 1.35 (\"vanaf\", the size of a price, bloom time, facts, legends, footer headings), a note at 1.5 in Ink Two."
       },
       "nav": {
         "displayName": "Nav",
@@ -457,7 +457,7 @@
       },
       "micro": {
         "displayName": "Micro",
-        "purpose": "Size line, footer small labels, planting calendar. 13 px is the minimum."
+        "purpose": "Footer small labels, planting calendar. 13 px is the minimum."
       }
     },
     "shadows": [
@@ -585,7 +585,7 @@
       "refersTo": "button-primary",
       "description": "The one action colour: every primary action on every page.",
       "html": "<button class=\"ds-btn\">Bestellen en betalen</button>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 32px;border:0;border-radius:999px;background-color:#7b2843;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\"),linear-gradient(180deg,rgba(255,214,222,.10) 0%,rgba(255,214,222,0) 55%),linear-gradient(0deg,rgba(58,14,30,.16) 0%,rgba(58,14,30,0) 45%);color:#fdf3ee;font:650 16px/1.5 'Nunito Sans', system-ui, sans-serif;cursor:pointer;box-shadow:inset 0 3px 6px rgba(255,214,224,.30),inset 0 -4px 7px rgba(45,6,20,.42),0 1px 2px rgba(60,14,30,.22),0 14px 28px -14px rgba(94,29,49,.70);transition:box-shadow .4s ease,filter .3s ease,transform .5s cubic-bezier(.2,.7,.2,1)} .ds-btn:hover{filter:brightness(1.09) saturate(1.06);transform:translateY(-1px);box-shadow:inset 0 3px 6px rgba(255,214,224,.36),inset 0 -4px 7px rgba(45,6,20,.42),0 1px 2px rgba(60,14,30,.24),0 18px 32px -14px rgba(94,29,49,.80)} .ds-btn:active{filter:brightness(.93);transform:translateY(0) scale(.99);box-shadow:inset 0 2px 5px rgba(45,6,20,.45),inset 0 -1px 2px rgba(255,214,224,.18),0 1px 2px rgba(60,14,30,.25)} .ds-btn:focus-visible{outline:2px solid #5e1d31;outline-offset:3px}"
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:4px 32px;border:0;border-radius:999px;background-color:#7b2843;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\"),linear-gradient(180deg,rgba(255,214,222,.10) 0%,rgba(255,214,222,0) 55%),linear-gradient(0deg,rgba(58,14,30,.16) 0%,rgba(58,14,30,0) 45%);color:#fdf3ee;font:650 1rem/1.25 'Nunito Sans', system-ui, sans-serif;cursor:pointer;box-shadow:inset 0 3px 6px rgba(255,214,224,.30),inset 0 -4px 7px rgba(45,6,20,.42),0 1px 2px rgba(60,14,30,.22),0 14px 28px -14px rgba(94,29,49,.70);transition:box-shadow .4s ease,filter .3s ease,transform .5s cubic-bezier(.2,.7,.2,1)} .ds-btn:hover{filter:brightness(1.09) saturate(1.06);transform:translateY(-1px);box-shadow:inset 0 3px 6px rgba(255,214,224,.36),inset 0 -4px 7px rgba(45,6,20,.42),0 1px 2px rgba(60,14,30,.24),0 18px 32px -14px rgba(94,29,49,.80)} .ds-btn:active{filter:brightness(.93);transform:translateY(0) scale(.99);box-shadow:inset 0 2px 5px rgba(45,6,20,.45),inset 0 -1px 2px rgba(255,214,224,.18),0 1px 2px rgba(60,14,30,.25)} .ds-btn:focus-visible{outline:2px solid #5e1d31;outline-offset:3px}"
     },
     {
       "name": "Hero Button",
@@ -593,7 +593,7 @@
       "refersTo": "button-primary-hero",
       "description": "The home hero button on the photo: lighter wine, white label.",
       "html": "<div class=\"ds-hero-bg\"><a class=\"ds-btn-hero\" href=\"#\">Bekijk de planten</a></div>",
-      "css": ".ds-hero-bg{padding:32px;background:linear-gradient(135deg,#2a3022,#141413);border-radius:20px} .ds-btn-hero{display:inline-flex;align-items:center;height:56px;padding:0 32px;border-radius:999px;background-color:#8a2d4b;color:#fff;text-decoration:none;font:650 16px/1.5 'Nunito Sans', system-ui, sans-serif;box-shadow:inset 0 0 0 1px rgba(255,214,222,.34),inset 0 3px 6px rgba(255,214,224,.30),inset 0 -4px 7px rgba(30,4,14,.45),0 8px 22px -8px rgba(0,0,0,.6);transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .3s ease} .ds-btn-hero:hover{filter:brightness(1.07) saturate(1.03);transform:translateY(-1px)} .ds-btn-hero:active{transform:scale(.99)} .ds-btn-hero:focus-visible{outline:2px solid #fff;outline-offset:3px}"
+      "css": ".ds-hero-bg{padding:32px;background:linear-gradient(135deg,#2a3022,#141413);border-radius:20px} .ds-btn-hero{display:inline-flex;align-items:center;min-height:56px;padding:4px 32px;border-radius:999px;background-color:#8a2d4b;color:#fff;text-decoration:none;font:650 1rem/1.25 'Nunito Sans', system-ui, sans-serif;box-shadow:inset 0 0 0 1px rgba(255,214,222,.34),inset 0 3px 6px rgba(255,214,224,.30),inset 0 -4px 7px rgba(30,4,14,.45),0 8px 22px -8px rgba(0,0,0,.6);transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .3s ease} .ds-btn-hero:hover{filter:brightness(1.07) saturate(1.03);transform:translateY(-1px)} .ds-btn-hero:active{transform:scale(.99)} .ds-btn-hero:focus-visible{outline:2px solid #fff;outline-offset:3px}"
     },
     {
       "name": "Outline Button",
@@ -601,7 +601,7 @@
       "refersTo": "button-outline",
       "description": "Secondary action beside a primary one.",
       "html": "<a class=\"ds-btn-outline\" href=\"#\">Alle maten en prijzen</a>",
-      "css": ".ds-btn-outline{display:inline-flex;align-items:center;height:54px;padding:0 32px;border:1px solid rgba(123,40,67,.5);border-radius:999px;background:linear-gradient(180deg,#fbf9f6 0%,#f3eee8 100%);color:#6e2440;text-decoration:none;font:650 16px/1.5 'Nunito Sans', system-ui, sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 4px rgba(123,40,67,.06),0 1px 1.5px rgba(60,14,30,.10),0 6px 12px -9px rgba(94,29,49,.34);transition:background .2s ease,border-color .2s ease} .ds-btn-outline:hover{background:linear-gradient(180deg,#fbf5f4 0%,#f2e6e6 100%);border-color:#7b2843} .ds-btn-outline:active{background:linear-gradient(180deg,#f1e7e6 0%,#f5ecea 100%);transform:translateY(1px)} .ds-btn-outline:focus-visible{outline:2px solid #5e1d31;outline-offset:3px}"
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;min-height:54px;padding:4px 32px;border:1px solid rgba(123,40,67,.5);border-radius:999px;background:linear-gradient(180deg,#fbf9f6 0%,#f3eee8 100%);color:#6e2440;text-decoration:none;font:650 1rem/1.25 'Nunito Sans', system-ui, sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 4px rgba(123,40,67,.06),0 1px 1.5px rgba(60,14,30,.10),0 6px 12px -9px rgba(94,29,49,.34);transition:background .2s ease,border-color .2s ease} .ds-btn-outline:hover{background:linear-gradient(180deg,#fbf5f4 0%,#f2e6e6 100%);border-color:#7b2843} .ds-btn-outline:active{background:linear-gradient(180deg,#f1e7e6 0%,#f5ecea 100%);transform:translateY(1px)} .ds-btn-outline:focus-visible{outline:2px solid #5e1d31;outline-offset:3px}"
     },
     {
       "name": "Header Pill",
@@ -617,7 +617,7 @@
       "refersTo": "card-field",
       "description": "Waarom wij facts card and guarantee card: the field palette with a moss hairline.",
       "html": "<div class=\"ds-card\"><h3 class=\"ds-card-h\">Wij kweken alleen rhododendrons.</h3><p class=\"ds-card-p\">Op ons eigen veld in Otterlo, sinds 2001.</p></div>",
-      "css": ".ds-card{position:relative;max-width:520px;padding:24px;border-radius:22px;background:radial-gradient(ellipse 75% 38% at 50% -4%,#e4e9d8 0%,transparent 70%),radial-gradient(ellipse 34% 20% at 88% 20%,#ecd6d2 0%,transparent 70%),radial-gradient(ellipse 78% 50% at -6% 46%,#adbb98 0%,transparent 68%),radial-gradient(ellipse 120% 55% at 50% 108%,#eae1bf 0%,transparent 70%),#ebece3;box-shadow:inset 0 0 0 1px rgba(63,74,55,.12);color:#141413} .ds-card-h{margin:0 0 12px;font:500 clamp(30px,3.35vw,48px)/1.05 Newsreader, Georgia, 'Times New Roman', serif;letter-spacing:-.014em} .ds-card-p{margin:0;font:400 16px/1.6 'Nunito Sans', system-ui, sans-serif;color:#45443f} @media (min-width:861px){.ds-card{border-radius:28px;padding:40px}}"
+      "css": ".ds-card{position:relative;max-width:520px;padding:24px;border-radius:22px;background:radial-gradient(ellipse 75% 38% at 50% -4%,#e4e9d8 0%,transparent 70%),radial-gradient(ellipse 34% 20% at 88% 20%,#ecd6d2 0%,transparent 70%),radial-gradient(ellipse 78% 50% at -6% 46%,#adbb98 0%,transparent 68%),radial-gradient(ellipse 120% 55% at 50% 108%,#eae1bf 0%,transparent 70%),#ebece3;box-shadow:inset 0 0 0 1px rgba(63,74,55,.12);color:#141413} .ds-card-h{margin:0 0 12px;font:500 clamp(1.625rem,3.35vw,3rem)/1.05 Newsreader, Georgia, 'Times New Roman', serif;letter-spacing:-.014em} .ds-card-p{margin:0;font:400 1rem/1.6 'Nunito Sans', system-ui, sans-serif;color:#45443f} @media (min-width:861px){.ds-card{border-radius:28px;padding:40px}}"
     },
     {
       "name": "Choice Tile",
@@ -633,7 +633,7 @@
       "refersTo": "input-field",
       "description": "Text fields in the quote form, checkout and cancellation form.",
       "html": "<label class=\"ds-fld\"><span>Naam</span><input type=\"text\" placeholder=\"Voor- en achternaam\"></label>",
-      "css": ".ds-fld{display:grid;gap:6px;max-width:360px;font:650 14px/1.4 'Nunito Sans', system-ui, sans-serif;color:#141413} .ds-fld input{height:52px;padding:13px 16px;border:1px solid rgba(63,74,55,.8);border-radius:14px;background:rgba(255,255,255,.62);font:400 16px/1.5 'Nunito Sans', system-ui, sans-serif;color:#141413;transition:border-color .2s ease} .ds-fld input::placeholder{color:#5f5e58} .ds-fld input:hover{border-color:#3f4a37} .ds-fld input:focus-visible{outline:2px solid #3f4a37;outline-offset:3px} .ds-fld input[aria-invalid=true]{border-color:#9b3b2f}"
+      "css": ".ds-fld{display:grid;gap:6px;max-width:360px;font:650 .875rem/1.35 'Nunito Sans', system-ui, sans-serif;color:#141413} .ds-fld input{height:52px;padding:13px 16px;border:1px solid rgba(63,74,55,.8);border-radius:14px;background:rgba(255,255,255,.62);font:400 1rem/1.5 'Nunito Sans', system-ui, sans-serif;color:#141413;transition:border-color .2s ease} .ds-fld input::placeholder{color:#5f5e58} .ds-fld input:hover{border-color:#3f4a37} .ds-fld input:focus-visible{outline:2px solid #3f4a37;outline-offset:3px} .ds-fld input[aria-invalid=true]{border-color:#9b3b2f}"
     },
     {
       "name": "Variety Card",
@@ -641,7 +641,7 @@
       "refersTo": "variety-photo",
       "description": "One of the seven varieties in the assortment row.",
       "html": "<a class=\"ds-var\" href=\"#\"><span class=\"ds-var-ph\"></span><b class=\"ds-var-n\">Nova Zembla</b><span class=\"ds-var-s\">Bloeit mei–juni</span><span class=\"ds-var-p\"><small>vanaf</small> € 19,50</span><span class=\"ds-var-m\">voor 50–60 cm, met kluit</span></a>",
-      "css": ".ds-var{display:grid;gap:4px;width:180px;color:#141413;text-decoration:none;font-family:'Nunito Sans', system-ui, sans-serif} .ds-var-ph{display:block;aspect-ratio:4/5;margin-bottom:10px;border-radius:20px;background:#dcd9d0} .ds-var-n{font-size:16px;font-weight:650;letter-spacing:-.005em} .ds-var-s,.ds-var-p small{font-size:14px;font-weight:430;color:#45443f} .ds-var-p{font-size:24px;font-weight:650;letter-spacing:-.02em} .ds-var-m{font-size:13px;font-weight:430;color:#5f5e58} .ds-var:hover .ds-var-n{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px} .ds-var:focus-visible{outline:2px solid #3f4a37;outline-offset:3px;border-radius:20px}"
+      "css": ".ds-var{display:grid;gap:4px;width:180px;color:#141413;text-decoration:none;font-family:'Nunito Sans', system-ui, sans-serif} .ds-var-ph{display:block;aspect-ratio:4/5;margin-bottom:10px;border-radius:20px;background:#dcd9d0} .ds-var-n{font-size:16px;font-weight:650;letter-spacing:-.005em} .ds-var-s,.ds-var-p small{font-size:14px;font-weight:430;color:#45443f} .ds-var-p{font-size:24px;font-weight:650;letter-spacing:-.02em} .ds-var-m{font-size:.875rem;font-weight:430;line-height:1.35;color:#45443f} .ds-var:hover .ds-var-n{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px} .ds-var:focus-visible{outline:2px solid #3f4a37;outline-offset:3px;border-radius:20px}"
     },
     {
       "name": "Footer",
@@ -649,7 +649,7 @@
       "refersTo": "footer",
       "description": "The dark footer on every page; the large name at the foot is the logo SVG wordmark (top-rhododendrons-naam-wit.svg, #dfa8b7), shown here as a text stand-in.",
       "html": "<footer class=\"ds-ft\"><div class=\"ds-ft-cols\"><div><h4>Contact</h4><a href=\"#\">06 20 10 43 12</a><p>Esserbroekweg 2, Otterlo</p></div><div><h4>Openingstijden</h4><p>ma–vr 08:00–17:00<br>za 09:00–13:00</p></div></div><b class=\"ds-ft-name\">Top Rhododendrons</b></footer>",
-      "css": ".ds-ft{padding:48px 40px 24px;border-radius:28px 28px 0 0;background:#1e231b;color:#e9e8e2;font:400 16px/1.6 'Nunito Sans', system-ui, sans-serif} .ds-ft-cols{display:flex;gap:48px;padding-bottom:32px;border-bottom:1px solid rgba(233,232,226,.2)} .ds-ft h4{margin:0 0 8px;font-size:14px;font-weight:650;color:#b9c4ab} .ds-ft a{display:inline-flex;min-height:32px;align-items:center;color:#fff;font-size:24px;font-weight:650;text-decoration:none} .ds-ft a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)} .ds-ft a:hover{text-decoration-color:currentColor} .ds-ft a:focus-visible{outline:2px solid #fff;outline-offset:3px} .ds-ft p{margin:0} .ds-ft-name{display:block;margin-top:24px;font:400 clamp(28px,5vw,64px)/1 'Avenir Next','Nunito Sans',system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#dfa8b7}"
+      "css": ".ds-ft{padding:48px 40px 24px;border-radius:28px 28px 0 0;background:#1e231b;color:#e9e8e2;font:430 1rem/1.7 'Nunito Sans', system-ui, sans-serif} .ds-ft p{letter-spacing:.01em} .ds-ft-cols{display:flex;gap:48px;padding-bottom:32px;border-bottom:1px solid rgba(233,232,226,.2)} .ds-ft h4{margin:0 0 8px;font-size:14px;font-weight:650;color:#b9c4ab} .ds-ft a{display:inline-flex;min-height:32px;align-items:center;color:#fff;font-size:24px;font-weight:650;text-decoration:none} .ds-ft a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)} .ds-ft a:hover{text-decoration-color:currentColor} .ds-ft a:focus-visible{outline:2px solid #fff;outline-offset:3px} .ds-ft p{margin:0} .ds-ft-name{display:block;margin-top:24px;font:400 clamp(28px,5vw,64px)/1 'Avenir Next','Nunito Sans',system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#dfa8b7}"
     },
     {
       "name": "Option Card",
@@ -705,20 +705,24 @@
       "**Do** make every action button Wine (#7b2843) with a Wine Light (#fdf3ee) label, Nunito Sans 650, pill-shaped, in one of three sizes: 54, 56 (hero only) or 40 px.",
       "**Do** set H1, H2 and big figures in Newsreader 500 with negative tracking (-0.018em / -0.014em) and everything else in Nunito Sans.",
       "**Do** keep the scale (66, 54, 48, 34, 24, 18, 16, 14, 13 on desktop) and 13 px as the minimum.",
+      "**Do** put a season, a step or a number beside a heading, in it or under it.",
       "**Do** give every card a 28 px radius (22 px on the phone) and a 1 px moss hairline at 12 % instead of a drop shadow.",
       "**Do** build washes only from the field colours: sage, butter, blush, cream.",
-      "**Do** use one chosen state everywhere: the sage → butter wash with the moss tick, no outline.",
+      "**Do** use one chosen state everywhere: the sage → butter wash with the moss tick, no outline. Build a new choice from `ChoiceTile`, `OptionCard` or `ChoiceDay`, so that it gets every state from there.",
       "**Do** keep interactive targets at least 44 px and the focus ring visible (2 px, offset 3 px).",
       "**Do** use real photos of the field, the varieties and Gert; leave a slot empty rather than fill it with stock."
     ],
     "donts": [
+      "**Don't** draw an outline around a tile because it is chosen or was clicked; it belongs to the keyboard.",
       "**Don't** use 21st.dev colour themes, the Royal Blue store theme, or any palette from outside the field photo.",
       "**Don't** dissolve the hero photo into the next block, add video or a Ken Burns move to it.",
       "**Don't** put a dark charcoal band (the rejected trust bar) between light blocks.",
       "**Don't** use icons in circles, \"STAP 1\" labels in capitals, payment chips or white cards in step blocks.",
       "**Don't** put arrows, dots or rolling text on action buttons.",
+      "**Don't** show a pale or disabled wine button: say what is missing instead.",
       "**Don't** add a \"Bekijk alle planten\" card to the assortment, or show any variety twice on a page.",
       "**Don't** add a second action colour, a third typeface, or a struck-through price.",
+      "**Don't** set a small line above a heading.",
       "**Don't** show reviews, ratings or testimonials until real ones exist."
     ]
   }
