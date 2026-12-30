@@ -48,7 +48,7 @@ export function OverviewStep({
           <span>
             {lines.map((line, i) => (
               <span key={i} className={s.line}>
-                {line === mail?.trim() ? <MailText>{line}</MailText> : line}
+                {line === mail?.trim() ? <MailText narrow>{line}</MailText> : line}
               </span>
             ))}
           </span>

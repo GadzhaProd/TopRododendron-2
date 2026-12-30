@@ -4,15 +4,10 @@
   padding-top: var(--page-top);
   padding-bottom: calc(var(--section) / 2);
 }
-/* the phone: the two sentences run on as one text; from 600 px each stands on its own line. Below 430 px the Display
-   size shrinks with the column just enough for "Rechtstreeks van de kweker." (11.47 em wide) to fit one line, so the H1
-   takes three lines on every phone and never four (Technical decisions 8). From 430 px this is the Display size. */
+/* the phone: the two sentences run on as one text, at the size of every other H1 (Technical decisions 8); from 600 px each
+   stands on its own line */
 .title {
   text-wrap: balance;
-}
-/* two classes: the global .t-display, loaded after this file, sets the size too */
-.head .title {
-  font-size: min(var(--t-display), calc((100vw - 2 * var(--gutter)) / 11.6));
 }
 .photo {
   position: relative;

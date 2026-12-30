@@ -10,8 +10,10 @@
   grid-template-columns: minmax(0, 1fr);
   row-gap: 24px;
 }
+/* the phone: the sheet is as wide as the header's pill, a little wider than the page's column, so its text has 338 px at 390 */
 .sheet {
-  padding: clamp(20px, 3.6vw, 56px);
+  margin-inline: calc(11px - var(--gutter));
+  padding: 20px 15px;
 }
 
 .art {
@@ -47,6 +49,9 @@
   min-width: 0;
   margin-top: 8px;
   color: var(--ink-2);
+  /* a narrow column: long Dutch words divide, so the right edge stays even */
+  hyphens: auto;
+  hyphenate-limit-chars: 9 4 4;
 }
 .text :where(p, ul, ol) {
   max-width: var(--measure);
@@ -115,8 +120,6 @@
 .form p {
   padding-bottom: 10px;
   border-bottom: 1px dashed var(--moss-a28);
-  font-size: var(--t-small);
-  line-height: 1.55;
 }
 .form p + p {
   margin-top: 12px;
@@ -124,9 +127,20 @@
 .form .formNote {
   padding-bottom: 0;
   border-bottom: 0;
+  font-size: var(--t-small);
+  line-height: 1.5;
   color: var(--ink-muted);
 }
 
+@media (min-width: 37.5em) {
+  .sheet {
+    margin-inline: 0;
+    padding: clamp(20px, 3.6vw, 56px);
+  }
+  .text {
+    hyphens: manual;
+  }
+}
 /* the label in the margin (DESIGN.md, breakpoint exceptions: the legal pages 720); it runs down beside the text, so the
    text starts right under the title however many lines the label takes */
 @media (min-width: 45em) {

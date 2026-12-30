@@ -280,7 +280,7 @@ editorial serif for the H1, the H2s, article titles and the big facts numbers.
 card names, prices, phone numbers, buttons, navigation.
 **Logo:** the wordmark is set in Avenir Next and outlined in the SVG; it is not a web font.
 
-The scale (desktop / phone): display 66 / 34, page title 54 / 34, heading 48 / 30, subhead 34 / 26, sub 24 / 22, lead
+The scale (desktop / phone): display 66 / 34, page title 54 / 34, heading 48 / 26, subhead 34 / 22, sub 24 / 22, lead
 18 / 17, body 16, small 14, micro 13. 13 px is the minimum. Nunito Sans uses four weights: 400, 430, 500 and 650.
 The sizes in this file are in px at the browser's usual text size; in the code they are in `rem` (px / 16), so the text
 follows the size a visitor has set (Technical decisions 13).
@@ -291,10 +291,11 @@ follows the size a visitor has set (Technical decisions 13).
   clamp(34px, 4.6vw, 66px) (Technical decisions 11).
 - **Page title** (Newsreader 500, clamp(34px, 3.6vw, 54px), line-height 1.02, tracking -0.018em): the H1 of bestellen,
   bestellen-bedankt, voorwaarden, privacy, plantgids and annuleren.
-- **Headline** (Newsreader 500, clamp(30px, 3.35vw, 48px), line-height 1.05, tracking -0.014em): every section H2 on every
-  page, including Groothandel, and the facts numbers ("10.000").
-- **Subhead** (Newsreader 500, clamp(26px, 2.4vw, 34px), line-height 1.05): headings inside the flow of a page, such as
-  "Een haag of een groep?" on assortiment and the steps of the checkout.
+- **Headline** (Newsreader 500, 26 px on the phone, clamp(30px, 3.35vw, 48px) from 600 px, line-height 1.05, tracking
+  -0.014em): every section H2 on every page, including Groothandel, the totals, and the facts numbers ("10.000") from 861 px.
+- **Subhead** (Newsreader 500, 22 px on the phone, clamp(26px, 2.4vw, 34px) from 600 px, line-height 1.05): headings inside
+  the flow of a page, such as "Een haag of een groep?" on assortiment. Where it is the first heading of its screen (a step
+  of the checkout, the empty cart) it is never under 26 px (`--t-screen`).
 - **Title** (Newsreader 500, 24 / 22 px, line-height 1.2): variety names in the price list, article titles in the legal
   pages and the Plantgids, step titles. An H2 at this step ("Uw bestelling." on annuleren) keeps the H2 line-height 1.05.
   The legal contents heading "Inhoud" is 22 px.
@@ -505,13 +506,13 @@ Approved by the owner on 27 Dec, the same for all seven varieties (`site/compone
 - **Order of things**: the name; two sentences; the order; the description; the flower card; three quiet links (Small,
   Ink Two, side by side from 1100 px, one under the other below).
 - **The plant in two sentences**, straight under the name: "Bloeit in **mei–juni**, in halfschaduw of zon." and "Wordt
-  **tot 3 m hoog**, winterhard **tot −15 °C**." Newsreader 500, 16 to 20 px on the phone and tablet, 18 to 24 px from
-  861 px; the words in Moss at 88 %, the facts in Ink. Each stands on one line from 360 px. No labels, no icons.
+  **tot 3 m hoog**, winterhard **tot −15 °C**." Newsreader 500, 16 to 18 px on the phone and tablet, 18 to 24 px from
+  861 px (24 at 1440); the words in Moss at 88 %, the facts in Ink. Each stands on one line from 340 px. No labels, no icons.
 - **Larger sizes**: one Small line under the height tiles ("**Grotere maten** tot 180 cm, op aanvraag: WhatsApp of bel …",
   `#grotere-maten`, where the price list's "op aanvraag" leads). Ponticum has none and asks "Vragen?" instead.
-- **Flower card**: three sentences in Newsreader 500 (24 px on the phone, 28 px on a tablet, 2.83 % of the card's width from
-  861 px, 24 to 38 px): delivery, pick-up, guarantee. The words in Moss at 84 % (3.7:1 or more; large text only, never
-  below 24 px), the facts in Ink. Under them two Body sentences in Ink Two: growth and soil, planting time.
+- **Flower card**: three sentences in Newsreader 500 (22 px on the phone, 24 px on a tablet, from 861 px 2.4 % of the
+  window's width, 24 to 34 px): delivery, pick-up, guarantee. The words in Moss at 92 % (4.8:1 or more: at 22 px it is small
+  text), the facts in Ink. Under them two Body sentences in Ink Two: growth and soil, planting time.
 - **The flower** is a whole truss cut out of the variety's own second photo (`<slug>-los.webp` in `site/public/img/`), never
   drawn, never a single bloom. Ponticum's second photo shows one bloom, so its truss comes from another photo of the
   species, by Agnes Monkelbaan (Wikimedia Commons, "Rhododendron ponticum actm 05", CC BY-SA 4.0). Cunningham's White has
@@ -592,8 +593,8 @@ Next.js port; the mockup is not changed. Each line says what the port uses and w
 1. **H1, two levels.** Display clamp(34px,4.6vw,66px) (larger on tablets since 22 Dec, Technical decisions 11) on index, assortiment, soort-*, substraat, garantie and groothandel
    (replaces groothandel's clamp(38px,3.4vw,52px)). Page title clamp(34px,3.6vw,54px) on bestellen, bestellen-bedankt,
    voorwaarden, privacy, plantgids and annuleren.
-2. **H2.** 48 / 30 px on every page, including Groothandel (replaces 37.44 / 23 px). Headings inside the flow
-   ("Een haag of een groep?" on assortiment, the checkout steps) take the subhead step 34 / 26 (replaces
+2. **H2.** 48 / 30 px (26 on the phone since 30 Dec, Technical decisions 16) on every page, including Groothandel (replaces 37.44 / 23 px). Headings inside the flow
+   ("Een haag of een groep?" on assortiment, the checkout steps) take the subhead step 34 / 26 (22 on the phone since 30 Dec; replaces
    clamp(26px,2.5vw,36px) and clamp(22px,1.9vw,26px)). "Uw bestelling." on annuleren takes the 24 / 22 step.
 3. **Heading line-height.** Every H1 1.02, the hero included (replaces 0.98 and 1.04). Every H2 1.05 (replaces 1.04 and
    1.08).
@@ -704,15 +705,11 @@ AA; only visible changes to approved blocks, copy, prices, terms and photos go t
    390 and 1440 px on the real page. Bar height 10 px, month column and everything else unchanged. Since 22 Dec the
    small calendar on the homepage has the same bars, for planting and for flowering (8.14:1 to the page, 7.30:1 to the
    current month; it was 1.2–1.6:1). It has no legend, its caption says the months. The bloom pink is gone.
-8. **Groothandel H1 on the phone (20 Dec; size rule 21 Dec).** Goal (20 Dec): two to three lines on a phone, never
-   four. At Display 34 px that is impossible below 484 px: "Groothandel in rhododendrons." is 445 px wide and
-   "Rechtstreeks van de kweker." 390 px (11.47 em), so a 390 px phone showed four lines. Below 600 px the two sentences
-   run on as one balanced text, and below 434 px the size follows the column, `min(Display, (100vw − 2 × gutter) /
-   11.6)`, just small enough for the second sentence to fit one line. Result: three lines from 320 to about 483 px
-   (24 px at 320, 27.6 at 360, 30.2 at 390, 32.1 at 412, 34 from 434), two lines from 484 px; from 600 px each sentence
-   stands on its own line at Display, as before. The mockup's own rule (`(100vw − 2 × gutter) / 13.1`, two lines, 26.7 px
-   at 390) was not taken: it would set the H1 below the page's 30 px H2s on every phone; this rule keeps it level with them
-   from 390 px.
+8. **Groothandel H1 on the phone (20 Dec; withdrawn 30 Dec).** From 20 to 30 December the H1 shrank with the column, so that
+   it took three lines on every phone and never four: 24 px at 320, 30 at 390. That put the title of the page level with its
+   H2s or below them, and this page alone had a smaller H1 than all the others. It is now Display like the rest, 34 px: four
+   lines from 320 to 430 px ("Groothandel in / rhododendrons. / Rechtstreeks / van de kweker."), 47 px higher at 390. Below
+   600 px the two sentences run on as one balanced text; from 600 px each stands on its own line.
 9. **Groothandel first screen (22 Dec; the lorry whole, owner, 23 Dec).** Two rules: "Vraag een offerte aan" is on the first
    screen, and the lorry is never cut. Cab, trailer, every wheel and a strip of road under them show at every width; only sky
    and treetops may go. In the picture (`gh-truck.webp`, 1376 × 768) it stands from 135 to 674, so the flattest frame that
@@ -732,7 +729,7 @@ AA; only visible changes to approved blocks, copy, prices, terms and photos go t
 12. **Variety page (27 Dec).** The owner approved the design (Components, Variety page); these values are ours. The card's text and
     flower are sized in % of the card, not of the window, so the gap between them holds from 861 px to the widest screen
     (42 px at the least, measured for all seven varieties at eleven widths). The first group is at most 64 % of the card
-    wide; the second 63 % from 1280 px (each sentence on one line), 60 % and at most 560 px below it (two balanced lines each), so
+    wide (its size follows the window since 30 Dec, 16); the second 63 % from 1280 px (each sentence on one line), 60 % and at most 560 px below it (two balanced lines each), so
     the card is equally high for all varieties and the trusses can stand alike. Only Catawbiense Grandiflorum takes a third small
     line between 1280 and about 1350 px. The buy button stands up to 46 px lower than before, because the line about larger sizes now stands
     above it. Below 861 px the strip for the flower is as high as 64.4 % of the window's width, between 192 and 305 px (28
@@ -753,3 +750,17 @@ AA; only visible changes to approved blocks, copy, prices, terms and photos go t
     (`streetText`).
 15. **While Newsreader loads (30 Dec).** The first milliseconds show Times New Roman stretched to Newsreader's measure
     (`adjustFontFallback`), a serif like it; it was Arial, so every heading changed its face before the visitor's eyes.
+16. **The steps between the sizes (30 Dec).** On the phone the H1 (34) was only 1.13 times the H2 (30), and the variety page
+    had 30, 24 and 22 beside each other. The H2 is now 26 px and the subhead 22 below 600 px; from 600 px nothing changes.
+    The card and the two sentences of the variety page left their own sizes (37.5, 28, 23.6, 17.5) for the steps of the
+    scale: 34, 24, 22 and 24, 18. At 22 px the card's words are small text for WCAG, so their moss went from 84 to 92 %.
+17. **What is read is 16 px (30 Dec).** Tables of the Plantgids, "Zo werkt het." on annuleren, the values in "Overzicht.", the
+    model form for withdrawal, the guideline of the calculator and the soil as a condition of the guarantee were 14 px. 14 px
+    stays for labels, captions, column heads and hints at a field. The problems table divides 23 : 34 : 43 %. The room kept
+    for the calculator's guideline was measured again for all its texts at every width of the card.
+18. **Documents on the phone (30 Dec).** The sheet and "Inhoud" are as wide as the header's pill (11 px from the screen's edge)
+    with 15 px inside: the text has 338 px at 390 instead of 310. Long words divide there (`hyphens: auto`, from nine letters,
+    at least four on each side), and only short chains are kept together: a figure with its unit, a price, a date, a postcode.
+    From 600 px the words do not divide.
+19. **The address in the checkout (30 Dec).** Street and town each have the whole width below 600 px, so a long street can be
+    read back; step 1 still fits a 390 × 844 screen with its button.

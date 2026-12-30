@@ -178,6 +178,9 @@ dd {
 .nowrap {
   white-space: nowrap;
 }
+.no-hyphens {
+  hyphens: manual;
+}
 /* larger text on a phone (never at the usual size: 320 px is 20em): there is no room to keep words together */
 @media (max-width: 19.99em) {
   .nowrap {

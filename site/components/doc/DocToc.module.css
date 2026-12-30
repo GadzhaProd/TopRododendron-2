@@ -13,6 +13,15 @@
 .folded:not([open]) {
   background: var(--wash-contents-folded);
 }
+/* the phone: as wide as the sheet under it, its title on the edge of the text (DocSheet.module.css) */
+.folded {
+  margin-inline: calc(11px - var(--gutter));
+}
+@media (min-width: 37.5em) {
+  .folded {
+    margin-inline: 0;
+  }
+}
 .title {
   font-family: var(--font-serif);
   font-weight: var(--w-serif);
@@ -26,7 +35,7 @@
   align-items: center;
   justify-content: space-between;
   min-height: 56px;
-  padding: 0 20px;
+  padding: 0 15px;
   border-radius: var(--r-photo);
   list-style: none;
   cursor: pointer;

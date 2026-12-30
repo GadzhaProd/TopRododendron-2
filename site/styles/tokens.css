@@ -77,12 +77,15 @@
 
   /* in rem, so the text follows the size set in the browser (1rem = 16 px unless the visitor chose another). The first
      five stop at a part of the screen's width: with a text size of 24 a long word still fits a phone, and at the usual
-     size this never counts (at 320 px 11.5vw is 36.8 px). From 500 to 1024 px the first size grows from the phone's 34 px to the desktop's line, so on a tablet it stands as
-     clearly above the H2 as on the desktop (40.7 to 30 at 768; Technical decisions 11) */
+     size this never counts (at 320 px 11.5vw is 36.8 px). The steps stay clearly apart at every width: 34, 26 and 22 on the
+     phone, 40.7, 30 and 26 at 768 (from 500 to 1024 px the first size rises on a flatter line), 66, 48 and 34 on the
+     desktop (Technical decisions 11 and 16) */
   --t-display: min(11.5vw, clamp(2.125rem, max(4.6vw, 2.5vw + 1.34375rem), 4.125rem));
   --t-page-title: min(11.5vw, clamp(2.125rem, 3.6vw, 3.375rem));
-  --t-h2: min(10vw, clamp(1.875rem, 3.35vw, 3rem));
-  --t-subhead: min(8.5vw, clamp(1.625rem, 2.4vw, 2.125rem));
+  --t-h2: min(10vw, 1.625rem);
+  --t-subhead: min(8.5vw, 1.375rem);
+  /* a heading that is the first one of its screen (a step of the checkout, the cart): never under 26 px */
+  --t-screen: min(8.5vw, max(var(--t-subhead), 1.625rem));
   --t-sub: min(7.5vw, clamp(1.375rem, 1.7vw, 1.5rem));
   --t-lead: clamp(1.0625rem, 1.25vw, 1.125rem);
   --t-body: 1rem;
@@ -295,5 +298,13 @@
        aan" stays on Groothandel's first screen */
     --page-top: calc(var(--header-clear) + var(--header-inset) + clamp(4px, 10svh - 64px, 24px));
     --wash-field: var(--wash-field-wide);
+  }
+}
+
+/* the headings between the first and the text step up with the width (the phone's sizes are above) */
+@media (min-width: 37.5em) {
+  :root {
+    --t-h2: min(10vw, clamp(1.875rem, 3.35vw, 3rem));
+    --t-subhead: min(8.5vw, clamp(1.625rem, 2.4vw, 2.125rem));
   }
 }

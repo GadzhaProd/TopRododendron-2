@@ -147,8 +147,10 @@
 .step[data-open] {
   display: block;
 }
-.step h2 {
+/* the first heading of its screen. Two classes: the global .t-subhead, loaded after this file, sets the size too */
+.ordering .step h2 {
   scroll-margin-top: 88px;
+  font-size: var(--t-screen);
 }
 .step h2:focus {
   outline: none;

@@ -64,6 +64,13 @@
   line-height: 1.5;
   color: var(--ink-2);
 }
+/* the soil as a condition of the guarantee: read as text, as on the variety pages */
+.condition {
+  margin-top: 10px;
+  max-width: var(--measure);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
 /* a note of two sentences keeps to the reading measure; a note of one line stays on its line */
 .long,
 .norm {
@@ -235,9 +242,11 @@
   font-size: min(var(--t-sub), 100cqi / (var(--n) * 0.485));
   line-height: calc(var(--t-sub) * 1.2);
 }
+/* the choice (Small, one line or two) and the guideline (Body, --rows lines) */
 .words {
+  --chosen: 1;
   --rows: 5;
-  min-height: calc(var(--rows) * var(--t-small) * 1.5 + 14px);
+  min-height: calc((var(--chosen) * var(--t-small) + var(--rows) * var(--t-body)) * 1.5 + 14px);
   margin-bottom: 16px;
 }
 /* not chosen or not known yet: the same type in the same place, only quieter */
@@ -253,8 +262,6 @@
 }
 .norm {
   margin-top: 14px;
-  font-size: var(--t-small);
-  font-weight: var(--w-small);
   line-height: 1.5;
   color: var(--ink-2);
 }
@@ -349,17 +356,12 @@
   --rows: 3;
   min-height: calc(var(--rows) * var(--t-small) * 1.5);
 }
-@container (width < 16.75rem) {
+@container (width < 16rem) {
   .words {
-    --rows: 6;
+    --chosen: 2;
   }
 }
-@container (width < 15rem) {
-  .words {
-    --rows: 7;
-  }
-}
-@container (width >= 20.5rem) {
+@container (width >= 17.5rem) {
   .words {
     --rows: 4;
   }
@@ -369,9 +371,14 @@
     --rows: 2;
   }
 }
-@container (width >= 29.75rem) {
+@container (width >= 23.5rem) {
   .words {
     --rows: 3;
+  }
+}
+@container (width >= 34rem) {
+  .words {
+    --rows: 2;
   }
 }
 @container (width >= 38.75rem) {
@@ -494,6 +501,14 @@
 @media (min-width: 68.75em) {
   .in {
     grid-template-columns: minmax(0, 1fr) clamp(20rem, 33%, 28.25rem);
+  }
+}
+
+/* the narrowest phones: "Grandiflorum" fits beside the tick */
+@media (max-width: 21.25em) {
+  .varieties label > span {
+    gap: 4px;
+    padding-inline: 10px;
   }
 }
 

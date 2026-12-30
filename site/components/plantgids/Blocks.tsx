@@ -12,6 +12,13 @@ function DataTable({ table }: { table: Table }) {
   return (
     <div className={s.tableWrap}>
       <table className={[s.table, table.stacked ? s.stacked : ''].join(' ')} role="table">
+        {table.columns ? (
+          <colgroup>
+            {table.columns.map((width, i) => (
+              <col key={i} style={{ width }} />
+            ))}
+          </colgroup>
+        ) : null}
         <thead role="rowgroup">
           <tr role="row">
             {table.head.map(h => (

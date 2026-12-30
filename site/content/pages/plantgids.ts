@@ -4,7 +4,7 @@
 // content/varieties.ts; phone, WhatsApp and routes: content/site.ts. The ids are linked to from other pages.
 
 import type { Rich } from '@/components/doc/RichText';
-import { nbsp } from '@/lib/format';
+import { nbsp, sizeText } from '@/lib/format';
 import { phone, routes } from '../site';
 import { positionLabel, varieties } from '../varieties';
 
@@ -103,6 +103,8 @@ export type Table = {
   rows: Rich[][];
   /** on the phone every row becomes a small list, each value under its column's name */
   stacked?: boolean;
+  /** the widths of the columns, where the words alone do not divide the table well */
+  columns?: string[];
 };
 
 const hedge: Table = {
@@ -116,6 +118,7 @@ const hedge: Table = {
 
 const problems: Table = {
   stacked: true,
+  columns: ['23%', '34%', '43%'],
   head: ['Wat ziet u', 'Waardoor', 'Wat doet u'],
   rows: [
     [
@@ -153,7 +156,7 @@ const sevenVarieties: Table = {
   head: ['Soort', 'Bloei', 'Hoogte, volgroeid', 'Standplaats', 'Winterhard'],
   rows: varieties.map(v => [
     [{ text: v.name, href: routes.variety(v.slug) }],
-    v.bloom,
+    sizeText(v.bloom),
     nbsp(`tot ${v.height} m`),
     positionLabel[v.position],
     nbsp(`tot −${v.hardy} °C`),

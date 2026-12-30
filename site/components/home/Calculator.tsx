@@ -285,7 +285,7 @@ export function Calculator() {
               <ChoiceTile name={`${id}-substrate`} value="1" label={copy.substrateYes} checked={withSubstrate} onChange={() => set({ withSubstrate: true })} />
               <ChoiceTile name={`${id}-substrate`} value="0" label={copy.substrateNo} checked={!withSubstrate} onChange={() => set({ withSubstrate: false })} />
             </div>
-            <p className={[s.hint, s.long].join(' ')}>
+            <p className={s.condition}>
               {substrateHint.before}
               <Link href={copy.guaranteeHref}>{substrateHint.link}</Link>
               {substrateHint.after}

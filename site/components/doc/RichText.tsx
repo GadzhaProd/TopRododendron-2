@@ -2,9 +2,11 @@
 // this page ('#snoeien') is a plain anchor, a link to another page goes through next/link, tel: and outside addresses
 // are plain anchors.
 // What must not come apart at the end of a line is found here and set in a span, so the texts stay plain words, without
-// invisible characters: words with a hyphen, a figure with its unit, a day with its hours.
+// invisible characters: only a figure with what it counts, a price, a date, a number with the word before it. Longer
+// chains (maart–april, tuinturf-substraat) may divide: kept whole they leave holes at the right edge of a phone's column.
 import Link from 'next/link';
 import { Fragment } from 'react';
+import { MailText } from '../MailText';
 
 export type TextLink = { text: string; href: string; external?: boolean };
 export type Rich = string | (string | TextLink)[];
@@ -14,16 +16,16 @@ const UNIT = '(?:cm|m²|meter|m|liter|°C|dagen|maanden|jaar|planten|plant|zakke
 const MONTH = '(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)';
 const TOGETHER = new RegExp(
   [
-    String.raw`(?:maan|dins|woens|donder|vrij|zater|zon)dag ${FIGURE}`, // zaterdag 09:00–13:00
     String.raw`€\s${FIGURE}`, // € 1.000
     String.raw`\d{1,2} ${MONTH}(?: \d{4})?`, // 7 december 2026
     String.raw`\d{4}\s[A-Z]{2}(?![\p{L}\d])`, // 6731 DB
     String.raw`${FIGURE}(?: (?:en|tot) ${FIGURE})?\s${UNIT}(?: per m²)?`, // 14 dagen, 1,5 tot 2,5 meter
     String.raw`${FIGURE} en ${FIGURE}`, // tussen 4,5 en 6
-    String.raw`(?:artikel|KvK|pH|\p{L}+weg)\s${FIGURE}\p{L}?`, // artikel 6:230p, Esserbroekweg 2
-    String.raw`[\p{L}\d]+(?:[-–][\p{L}\d]+)+`, // e-mail, btw-nummer, maart–april
-    String.raw`\p{L}+- (?:en|of)(?!\p{L})`, // KvK- en
-    String.raw`[\p{L}\d]+ –(?= )`, // eind mei – begin juli: no line begins with the dash
+    String.raw`(?:artikel|KvK|pH)\s${FIGURE}\p{L}?`, // artikel 6:230p
+    String.raw`\p{Lu}\p{L}+weg(?:\s\d+\p{L}?)?`, // Apeldoornseweg, Esserbroekweg 2
+    String.raw`(?<![\p{L}\d])(?:[\p{L}\d]-\p{L}{2,6}|\d{2}:\d{2}–\d{2}:\d{2})(?![\p{L}\d])`, // e-mail, 09:00–13:00
+    String.raw`(?<![\p{L}\d])\p{L}{1,5}- (?:en|of)(?!\p{L})`, // KvK- en
+    String.raw`(?<![\p{L}\d])[\p{L}\d]{1,5} –(?= )`, // eind mei – begin juli: no line begins with the dash
   ].join('|'),
   'gu',
 );
@@ -50,7 +52,7 @@ function Part({ part }: { part: string | TextLink }) {
   if (part.external || /^(#|tel:|mailto:)/.test(part.href))
     return (
       <a href={part.href} {...(part.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-        <Words text={part.text} />
+        {part.href.startsWith('mailto:') ? <MailText>{part.text}</MailText> : <Words text={part.text} />}
       </a>
     );
   return (

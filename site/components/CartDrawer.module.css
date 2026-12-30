@@ -96,7 +96,7 @@
 .emptyTitle {
   margin-bottom: 10px;
   font-family: var(--font-serif);
-  font-size: var(--t-subhead);
+  font-size: var(--t-screen);
   font-weight: var(--w-serif);
   line-height: var(--lh-h2);
   letter-spacing: var(--tr-h2);

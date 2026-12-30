@@ -62,15 +62,12 @@
 .note textarea {
   scroll-margin-top: 150px;
 }
-/* the address in two compact rows on the phone too */
+/* the postcode, the number and the addition in one compact row on the phone too */
 .postcodeRow {
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.1fr) minmax(0, 1fr);
   column-gap: 10px;
 }
-.streetRow {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 10px;
-}
+/* .streetRow: on the phone the street has the whole width, so a long one can be read back in full */
 /* a label that needs two lines (larger text, wider spacing) keeps the three fields on one line */
 .postcodeRow:not(:has([aria-invalid])) {
   align-items: end;
@@ -86,8 +83,7 @@
   overflow: hidden;
   clip-path: inset(50%);
 }
-.postcodeRow input,
-.streetRow input {
+.postcodeRow input {
   padding-inline: 12px;
 }
 
@@ -279,7 +275,10 @@
 .readback dt {
   color: var(--ink-muted);
 }
+/* what is checked here is read at the size of the text, as on the confirmation */
 .readback dd {
+  font-size: var(--t-body);
+  line-height: 1.5;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -365,6 +364,14 @@
   .postcodeRow label {
     letter-spacing: -0.02em;
   }
+  /* a btw number of 14 characters stays whole */
+  .readback > div,
+  .readback dd {
+    column-gap: 8px;
+  }
+  .readback > div {
+    grid-template-columns: 5.2em minmax(0, 1fr);
+  }
 }
 @media (min-width: 37.5em) {
   .ways {
@@ -382,6 +389,7 @@
     column-gap: 16px;
   }
   .streetRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 16px;
   }
   .postcodeRow label span {
@@ -391,8 +399,7 @@
     overflow: visible;
     clip-path: none;
   }
-  .postcodeRow input,
-  .streetRow input {
+  .postcodeRow input {
     padding-inline: 16px;
   }
   /* the photo is as high as the two rows beside it */

@@ -13,12 +13,12 @@
 .info .name {
   font-size: min(var(--t-display), max(2.125rem, 4.6vw));
 }
-/* the plant in two lines, in the voice of the card (InfoCard.module.css): about 5 % of the column on the phone and beside
-   the photos on a tablet, 4 % on the desktop, so that each line stands on one line */
+/* the plant in two lines, in the voice of the card (InfoCard.module.css): the steps 18 and 24 of the scale, a little less
+   where the column is narrow, so that each line stands on one line from 360 px */
 .facts {
   margin-top: 14px;
   font-family: var(--font-serif);
-  font-size: clamp(1rem, 4.5vw, 1.25rem);
+  font-size: clamp(1rem, 4.5vw, 1.125rem);
   font-weight: var(--w-serif);
   line-height: 1.42;
   letter-spacing: -0.006em;
@@ -48,7 +48,7 @@
     align-items: start;
   }
   .facts {
-    font-size: clamp(1rem, 2.28vw, 1.25rem);
+    font-size: clamp(1rem, 2.35vw, 1.125rem);
   }
 }
 @media (min-width: 53.8125em) {
@@ -58,7 +58,7 @@
   }
   .facts {
     margin-top: 20px;
-    font-size: clamp(1.125rem, 1.64vw, 1.5rem);
+    font-size: clamp(1.125rem, 1.67vw, 1.5rem);
     line-height: 1.36;
   }
   .about {

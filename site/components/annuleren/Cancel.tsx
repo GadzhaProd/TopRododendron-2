@@ -186,7 +186,7 @@ export function Cancel({ className }: { className?: string }) {
           {c2.rows.map(row => (
             <div key={row.key}>
               <dt className="t-small">{row.label}</dt>
-              <dd>{row.key === 'email' ? <MailText>{values.email}</MailText> : values[row.key]}</dd>
+              <dd>{row.key === 'email' ? <MailText narrow>{values.email}</MailText> : values[row.key]}</dd>
             </div>
           ))}
         </dl>
