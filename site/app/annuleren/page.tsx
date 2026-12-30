@@ -3,8 +3,10 @@
 import type { Metadata } from 'next';
 import { Annuleren } from '@/components/annuleren/Annuleren';
 import { meta } from '@/content/pages/annuleren';
+import { routes } from '@/content/site';
+import { pageMeta } from '@/lib/page-meta';
 
-export const metadata: Metadata = { title: meta.title, description: meta.description };
+export const metadata: Metadata = pageMeta(routes.annuleren, meta);
 
 export default function AnnulerenPage() {
   return <Annuleren />;

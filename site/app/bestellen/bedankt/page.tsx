@@ -2,8 +2,9 @@
 import type { Metadata } from 'next';
 import { Thanks } from '@/components/bestellen/Thanks';
 import { thanksMeta } from '@/content/pages/bestellen';
+import { hiddenMeta } from '@/lib/page-meta';
 
-export const metadata: Metadata = { title: thanksMeta.title, description: thanksMeta.description, robots: { index: false, follow: false } };
+export const metadata: Metadata = hiddenMeta(thanksMeta);
 
 export default function BedanktPage() {
   return <Thanks />;

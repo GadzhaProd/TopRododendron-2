@@ -64,3 +64,11 @@ Uw e-mail loopt via Microsoft 365.
    - a. Ja, zet het ook bij "Bij ontvangst" op de bestelpagina.
    - b. Nee, haal het uit de voorwaarden.
    - c. Ja, maar met een ander bedrag of percentage (graag opgeven).
+
+## Btw-nummer
+
+10. **Wat is het btw-identificatienummer van het bedrijf?** Het begint met NL en heeft 14 tekens: NL, negen cijfers, een B
+    en twee cijfers. Het staat op uw facturen en op de brief van de Belastingdienst; het omzetbelastingnummer (zonder NL)
+    bedoelen wij niet.
+    *Waarom:* het nummer moet volgens de wet op de website staan. Nu staat er in de algemene voorwaarden nog "volgt";
+    zonder dit nummer kan de webwinkel niet open.

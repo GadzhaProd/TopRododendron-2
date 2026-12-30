@@ -150,5 +150,7 @@ export const quote = {
     text: 'U krijgt binnen één werkdag een offerte per e-mail. Hebben wij eerst een vraag, dan bellen of mailen wij u.',
     call: 'Liever meteen overleggen? Bel',
     phone: call,
+    /** the port sends nothing, so it says so; goes when the form is connected (MIGRATION.md) */
+    mock: 'Dit is een voorbeeld: er is niets verstuurd.',
   },
 } as const;

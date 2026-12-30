@@ -798,3 +798,6 @@ AA; only visible changes to approved blocks, copy, prices, terms and photos go t
     gone. Articles keep "Artikel 8" in the margin where there is one; without a margin (the legal pages and the Plantgids
     below 720 px, the guarantee below 1100 px) the number begins the title, "8. Aangroeigarantie", and a season follows under
     it. A screen reader hears "Artikel 8" at every width.
+27. **The islands beside the delivery (30 Dec).** "In heel Nederland" is the owner's wording and stays; its one exception,
+    "Waddeneilanden alleen in overleg per telefoon.", is a note right under the two options of step 1, so nobody finds out
+    after typing an address. It goes once pick-up is chosen. Step 1 still fits a 390 × 844 screen with its button (781 px).

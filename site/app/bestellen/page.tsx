@@ -2,8 +2,9 @@
 import type { Metadata } from 'next';
 import { Checkout } from '@/components/bestellen/Checkout';
 import { meta } from '@/content/pages/bestellen';
+import { hiddenMeta } from '@/lib/page-meta';
 
-export const metadata: Metadata = { title: meta.title, description: meta.description };
+export const metadata: Metadata = hiddenMeta(meta);
 
 export default function BestellenPage() {
   return <Checkout />;

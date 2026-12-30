@@ -15,6 +15,8 @@ import {
   ADDRESS_KEYS,
   checkField,
   fitDay,
+  formatBtw,
+  formatKvk,
   isFieldKey,
   orderProblems,
   parseForm,
@@ -47,6 +49,9 @@ import { Summary, type SummaryData } from './Summary';
 import { isPhoneFlow, stepHeading, useSteps } from './useSteps';
 import { WayStep } from './WayStep';
 import s from './Checkout.module.css';
+
+/** fields that are written the usual way once they are left */
+const FORMAT: Record<string, (v: string) => string> = { postcode: formatPostcode, kvk: formatKvk, btw: formatBtw };
 
 export function Checkout() {
   // the cart and the kept form live in the browser: before that only the head is drawn, and .page keeps the footer down
@@ -217,8 +222,8 @@ function Flow() {
     const pre: Prefix = key.startsWith('f-') ? 'f-' : '';
     const part = key.slice(pre.length);
     let value = form[key];
-    if (part === 'postcode') {
-      value = formatPostcode(value);
+    if (part in FORMAT) {
+      value = FORMAT[part](value);
       if (value !== form[key]) setForm(f => ({ ...f, [key]: value }));
     }
     if (part === 'huisnr') {

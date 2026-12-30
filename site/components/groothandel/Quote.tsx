@@ -173,6 +173,7 @@ export function Quote() {
               {copy.done.call}{' '}
               <a href={copy.done.phone.href}>{copy.done.phone.text}</a>.
             </p>
+            <p className="t-small">{copy.done.mock}</p>
           </div>
         </Card>
       </div>

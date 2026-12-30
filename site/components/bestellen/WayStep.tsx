@@ -2,6 +2,7 @@
 // substrate only there is no delivery. Mockup: .bs-way, [data-way].
 import Image from 'next/image';
 import { way as copy } from '@/content/pages/bestellen';
+import { delivery } from '@/content/shop';
 import type { Way } from '@/lib/checkout/form';
 import { isIslandPostcode } from '@/lib/checkout/postcode';
 import { OptionCard } from '../Choice';
@@ -34,7 +35,7 @@ export function WayStep({
       className={s.way}
       checked={way === value}
       onChange={() => onWay(value)}
-      aria-describedby={error ? 'e-way' : undefined}
+      aria-describedby={[error ? 'e-way' : '', value === 'bezorgen' && way !== 'afhalen' ? 'way-islands' : ''].filter(Boolean).join(' ') || undefined}
     >
       {copy.options[value].sub}
     </OptionCard>
@@ -52,6 +53,12 @@ export function WayStep({
         </p>
       ) : null}
       {substrateOnly ? <p className={s.hint}>{copy.substrateOnly}</p> : null}
+      {/* "In heel Nederland" has one exception: said before the address, gone once pick-up is chosen */}
+      {substrateOnly || way === 'afhalen' ? null : (
+        <p className={s.hint} id="way-islands">
+          {delivery.islandsNote}
+        </p>
+      )}
       {way === 'bezorgen' ? (
         <div className={s.wayBlock}>
           <AddressFields prefix="" field={field} />

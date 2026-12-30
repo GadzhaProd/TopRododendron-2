@@ -430,6 +430,7 @@ Groothandel, фото грузовика (правка владельца, 23 д
    (`content/pages/groothandel.ts`, `docs/b2b-besluiten-2026-11-26.md`), цены (`docs/prijzen.md`).
 6. **Предоплата 50 % от € 1.000 при оплате на месте** (vraag 9): в voorwaarden, artikel 5, она есть, в оформлении заказа —
    нет. До ответа сайт не меняем (IMPECCABLE-PLAN.md, пункт 15).
+7. **Btw-номер** (vraag 10): в voorwaarden, «Wie wij zijn», пока стоит «volgt» (IMPECCABLE-PLAN.md, A2).
 
 ### Обязательно до запуска
 
@@ -437,20 +438,23 @@ Groothandel, фото грузовика (правка владельца, 23 д
    Wikimedia Commons под CC BY-SA 4.0 (автор JoachimKohler-HB). До публичного запуска заменить своим фото или добавить
    подпись автора и лицензию. Вместе с ним удалить неиспользуемый `public/img/voorbeeld/hw-v3-veld.webp`.
 2. **IBAN** — настоящий номер и имя получателя в письме с платёжными данными (сейчас его нет нигде).
-3. **Заглушки магазина:** убрать «Dit is een voorbeeld…» на bedankt (`content/pages/bestellen.ts`, `thanks.mock`) и
-   annuleren (`content/pages/annuleren.ts`, `mock`); подключить оплату (iDEAL | Wero через провайдера), письма
+3. **Заглушки магазина:** убрать «Dit is een voorbeeld…» на bedankt (`content/pages/bestellen.ts`, `thanks.mock`),
+   annuleren (`content/pages/annuleren.ts`, `mock`) и groothandel (`content/pages/groothandel.ts`, `done.mock`); подключить оплату (iDEAL | Wero через провайдера), письма
    (подтверждение заказа, отказа, заявки groothandel), отправку форм groothandel и annuleren (пп. 47, 58, 66), номер
    заказа от системы магазина вместо случайного `TR-` (`lib/checkout/order.ts`), поиск адреса по BAG вместо подсказки
    только для 6731 DB (`sampleAddress`). Для этого нужна серверная часть — переход на Web Service (раздел ниже).
 4. **Юрист:** garantie (черновик, `content/pages/garantie.ts`), voorwaarden и privacy (на странице «Versie … ·
    concept», `version`) — после проверки убрать «concept» и пересобрать PDF гарантии.
 5. **noindex** — `site.indexable: true` в `content/meta.ts`; там же проверить `site.url` (от него строятся
-   `metadataBase` и Open Graph).
+   `metadataBase`, Open Graph, canonical, карта сайта и разметка товаров). Этот же флаг добавляет в `robots.txt` ссылку на
+   карту; bestellen и bedankt остаются закрытыми сами. Потом отправить `/sitemap.xml` в Google Search Console и проверить
+   страницу сорта в Google Rich Results Test.
 6. **Перенаправления со старого сайта:** собрать адреса старого сайта на ASP.NET (`.aspx`, например из карты сайта или
    Google Search Console) и настроить 301 на новые страницы. Статический сайт DigitalOcean редиректов не умеет — на
    Web Service через `redirects()` в `next.config.ts`.
 7. **DNS** — по разделу «Запуск: домен и DNS»: менять только записи A для `@` и `www` (или что потребует App Platform),
    не трогать MX, SPF и `autodiscover`, не переносить DNS-серверы из-за DNSSEC.
+8. **Btw-номер** — вписать в `content/pages/voorwaarden.ts` вместо «volgt» и как `vatID` в `lib/structured-data.ts`.
 
 ## Статический экспорт и превью на DigitalOcean
 
@@ -488,8 +492,8 @@ noindex.
   873 КБ). На сервере (см. ниже) вернётся AVIF.
 - **noindex:** флаг `site.indexable` в `content/meta.ts` (сейчас `false`) → `<meta name="robots" content="noindex,
   nofollow">` на всех 21 HTML, включая 404. Своих заголовков (`X-Robots-Tag`) у статического сайта DigitalOcean нет,
-  поэтому у PDF гарантии метки нет (ссылки на него — только со страниц с nofollow). `robots.txt` с `Disallow` не
-  ставим: он спрятал бы noindex от поисковиков.
+  поэтому у PDF гарантии метки нет (ссылки на него — только со страниц с nofollow). `robots.txt`
+  разрешает всё (`app/robots.ts`): `Disallow` спрятал бы noindex от поисковиков.
 - **`npm start`** — `scripts/serve-out.mjs`: раздаёт `out/` как статический хостинг (`/x` → 301 на `/x/`, неизвестный
   путь → `404.html` со статусом 404). `next start` с экспортом не работает.
 - **Node:** `engines.node` — `24.x` (DigitalOcean без него берёт 22.x). `sharp` — явная devDependency, в

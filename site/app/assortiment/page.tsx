@@ -6,11 +6,10 @@ import { Head } from '@/components/assortiment/Head';
 import { Info } from '@/components/assortiment/Info';
 import { PriceList } from '@/components/assortiment/PriceList';
 import { meta } from '@/content/pages/assortiment';
+import { routes } from '@/content/site';
+import { pageMeta } from '@/lib/page-meta';
 
-export const metadata: Metadata = {
-  title: meta.title,
-  description: meta.description,
-};
+export const metadata: Metadata = pageMeta(routes.assortiment, meta);
 
 export default function AssortimentPage() {
   return (

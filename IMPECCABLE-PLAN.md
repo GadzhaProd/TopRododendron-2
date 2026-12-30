@@ -4,7 +4,7 @@
 
 Разбор типографики от 30 декабря 2026 — раздел «Typeset», пункты T1–T24, все сделаны в тот же день четырьмя партиями.
 
-Техническая проверка и готовность к поисковикам от 30 декабря 2026 — раздел «Audit» в конце, пункты A1–A18, ждут решения владельца.
+Техническая проверка и готовность к поисковикам от 30 декабря 2026 — раздел «Audit» в конце, пункты A1–A18, первая партия сделана 30 декабря.
 
 ## Статус исправлений
 
@@ -981,8 +981,16 @@ privacy, annuleren, 404, меню и подвал — на 390, 768, 1024 и 144
 
 ## Audit
 
-Техническая проверка всего `site/` от 30 декабря 2026, коммит `4054ff8`. Номера с буквой A. Это только разбор: в коде ничего не
-изменено, исправления ждут решения владельца.
+Техническая проверка всего `site/` от 30 декабря 2026, коммит `4054ff8`. Номера с буквой A. Описания ниже говорят, как было до
+исправлений; что сделано, написано в строке «Статус» пункта.
+
+| Статус | Пунктов | № |
+|---|---|---|
+| Сделано | 8 | A3, A4, A5, A7, A10, A13, A14, A18 |
+| Наполовину | 1 | A1: предупреждение есть, отправки ещё нет |
+| Ждёт ответа владельца питомника | 1 | A2: btw-номер, вопрос 10 |
+| Ждёт одобрения | 2 | A6: картинка; A11: тексты для поиска |
+| Не начато | 6 | A8, A9, A12, A15, A16, A17 |
 
 **Итог: 17 из 20, «хорошо».** Сайт сделан крепко: в трёх браузерах нет ошибок доступности, ничего не едет вбок, все кнопки и формы
 работают. Слабые места в другом: сайт не подготовлен к поисковикам, а главные фото на медленном телефоне приходят поздно.
@@ -1054,6 +1062,8 @@ groothandel, plantgids, garantie, voorwaarden, privacy, annuleren, bestellen, be
   удалась, показать ошибку и телефон. Код: `components/groothandel/Quote.tsx:169`, `content/pages/groothandel.ts` (`quote.done`).
 - **Важность:** высокая; на открытом сайте — критическая. **До запуска:** обязательно. **Меняет вид:** чуть-чуть, одна строка.
 - **Снимок:** [A1-groothandel-sent.png](site/.review/audit/A1-groothandel-sent.png)
+- **Статус:** сделано наполовину, 30 дек: под подтверждением стоит «Dit is een voorbeeld: er is niets verstuurd.», как на annuleren.
+  Отправка — вместе с сервером, перед запуском.
 
 ### A2. В условиях нет btw-номера: написано «volgt»
 - **Страница:** voorwaarden, «Wie wij zijn».
@@ -1062,6 +1072,7 @@ groothandel, plantgids, garantie, voorwaarden, privacy, annuleren, bestellen, be
 - **Кому мешает:** вам: это нарушение. И деловым клиентам, которые проверяют поставщика.
 - **Как исправить:** спросить номер у Gert, добавить вопрос в список, вписать в `content/pages/voorwaarden.ts:53`.
 - **Важность:** высокая. **До запуска:** обязательно. **Меняет вид:** нет, одно слово в тексте.
+- **Статус:** ждёт номера. Вопрос 10 добавлен в `docs/vragen-gert.md` и в русскую версию.
 
 ### A3. Страницы не говорят поисковику свой основной адрес
 - **Страница:** все.
@@ -1071,6 +1082,8 @@ groothandel, plantgids, garantie, voorwaarden, privacy, annuleren, bestellen, be
 - **Как исправить:** `alternates.canonical` на каждой странице, всегда на `www.toprhododendrons.nl` со слешем и без `?maat`. На сервере
   адрес без слеша перенаправлять. После запуска превью оставить с `noindex` или закрыть.
 - **Важность:** высокая. **До запуска:** обязательно. **Меняет вид:** нет.
+- **Статус:** сделано 30 дек. У 16 страниц есть canonical на `www.toprhododendrons.nl`, со слешем и без `?maat`. У bestellen,
+  bedankt и 404 его нет: они закрыты от поиска. Перенаправление адресов без слеша — при переезде на сервер.
 
 ### A4. Нет карты сайта и robots.txt
 - **Страница:** весь сайт.
@@ -1080,6 +1093,8 @@ groothandel, plantgids, garantie, voorwaarden, privacy, annuleren, bestellen, be
   запуска не ставить в robots `Disallow`: он спрятал бы `noindex` (`MIGRATION.md`). После запуска отправить карту в Google Search
   Console.
 - **Важность:** высокая. **До запуска:** обязательно. **Меняет вид:** нет.
+- **Статус:** сделано 30 дек. В карте те же 16 страниц. Ссылка на карту появится в robots.txt сама, когда включат `site.indexable`:
+  проверено пробной сборкой.
 
 ### A5. Нет разметки товаров
 - **Страница:** семь сортов, substraat, главная.
@@ -1089,6 +1104,9 @@ groothandel, plantgids, garantie, voorwaarden, privacy, annuleren, bestellen, be
   часы, телефон. Цены брать из тех же данных, что и страница. Отзывы и оценки не добавлять: их нет. Наличие указывать, только если
   владелец его подтвердит.
 - **Важность:** высокая. **До запуска:** обязательно. **Меняет вид:** нет.
+- **Статус:** сделано 30 дек. Сорта — `ProductGroup`, каждый размер со своей ценой и адресом `?maat=…`; substraat — `Product`; главная —
+  компания, питомник с часами и координатами, сайт; путь страницы — на всех внутренних. Наличие не указано. Проверка в Google
+  возможна только на открытом сайте, она в списке запуска (`MIGRATION.md`).
 
 ### A6. У ссылки нет картинки
 - **Страница:** все.
@@ -1098,6 +1116,8 @@ groothandel, plantgids, garantie, voorwaarden, privacy, annuleren, bestellen, be
   программы. Фото поля `veld-L2` не брать, пока не решена его лицензия. Код: `app/layout.tsx:43` и страницы.
 - **Важность:** высокая. **До запуска:** обязательно. **Меняет вид:** сам сайт нет; появится картинка в сообщениях. Её покажу вам
   заранее.
+- **Статус:** образец готов, ждёт одобрения: [A6-voorstel.jpg](site/.review/audit/A6-voorstel.jpg). Для всего сайта — поле, для сорта —
+  цветок и куст рядом, снизу логотип, как в шапке. Файлы по 100–158 КБ.
 
 ### Средняя важность
 
@@ -1108,6 +1128,7 @@ groothandel, plantgids, garantie, voorwaarden, privacy, annuleren, bestellen, be
 - **Кому мешает:** человеку из поиска: он попадает в пустую корзину вместо товара.
 - **Как исправить:** свой `robots: { index: false }` в `app/bestellen/page.tsx`, как на bedankt.
 - **Важность:** средняя. **До запуска:** обязательно. **Меняет вид:** нет.
+- **Статус:** сделано 30 дек. Проверено пробной сборкой с `indexable: true`: bestellen и bedankt остаются закрытыми.
 
 ### A8. На медленном телефоне главные фото появляются поздно
 - **Страница:** главная, сорта, substraat, groothandel. **Ширина:** прежде всего телефон.
@@ -1142,6 +1163,8 @@ groothandel, plantgids, garantie, voorwaarden, privacy, annuleren, bestellen, be
 - **Как исправить:** увеличить `maxLength`, пробелы и точки убирать при выходе из поля, как уже сделано с адресом. Код:
   `components/bestellen/DetailsStep.tsx:41–42`.
 - **Важность:** средняя. **До запуска:** желательно. **Меняет вид:** нет.
+- **Статус:** сделано 30 дек. Пробелы, точки и дефисы убираются при выходе из поля и при отправке. Проверено вставкой в Chrome,
+  Firefox и WebKit, есть тест.
 
 ### A11. Заголовки сортов без слова «Rhododendron», описания слишком длинные
 - **Страница:** семь сортов; описания ещё у главной, assortiment, substraat, bestellen.
@@ -1151,6 +1174,22 @@ groothandel, plantgids, garantie, voorwaarden, privacy, annuleren, bestellen, be
 - **Как исправить:** «Rhododendron Nova Zembla kopen | Top Rhododendrons»; описания до 155 знаков, важное вперёд. Заголовок главной не
   трогать: его выбрали вы. Тексты покажу до правки. Код: `content/pages/soort.ts` (`meta`), `content/meta.ts` и страницы.
 - **Важность:** средняя. **До запуска:** желательно. **Меняет вид:** нет, текст виден только в поиске и на вкладке.
+- **Статус:** тексты готовы, ждут одобрения. Заголовок сорта: «Rhododendron Nova Zembla kopen | Top Rhododendrons». Описания, 136–155
+  знаков; у bestellen описание не меняем, страница закрыта от поиска:
+  - Nova Zembla: «Rhododendron Nova Zembla: helderrode bloemen boven donkergroen blad, bloei in mei–juni. Vanaf € 19,50, van de
+    kweker, met 3 maanden aangroeigarantie.» У других сортов так же, меняются слова о растении и цена:
+    - Catawbiense Grandiflorum: «lila-roze bloemen, bloei in mei–juni, tot 3 m hoog»
+    - Cunningham’s White: «witte bloemen met een lichtroze tint, bloei in april–mei»
+    - Catawbiense Boursault: «paars-lavendelkleurige bloemen, bloei in mei–juni»
+    - Roseum Elegans: «warmroze tot lavendelroze bloemen, bloei in mei–juni»
+    - Ponticum: «violetpaarse bloemen, snelle groeier, tot 4 m hoog»
+    - Ponticum Roseum: «roze tot lichtpaarse bloemen, snelle groeier, tot 4 m hoog»
+  - главная: «Rhododendrons van de kweker: zeven soorten van 40 tot 225 cm, met kluit en 3 maanden aangroeigarantie. Bezorgd in
+    heel Nederland of af te halen in Wekerom.»
+  - assortiment: «Zeven soorten rhododendrons, alle maten en prijzen per plant, inclusief btw. Vers gerooid met kluit. Bezorgen
+    in Nederland of gratis afhalen in Wekerom.»
+  - substraat: «Tuinturf-substraat voor rhododendrons: € 16,50 per zak van 40 liter, of los in uw aanhanger. Afhalen in Wekerom,
+    of bezorgd samen met uw planten.»
 
 ### Низкая важность
 
@@ -1171,6 +1210,8 @@ groothandel, plantgids, garantie, voorwaarden, privacy, annuleren, bestellen, be
 - **Как исправить:** решаете вы, формулировка ваша (2 декабря). Моё предложение: слова оставить, а рядом с ценой доставки на bestellen
   показать строку «Waddeneilanden alleen in overleg per telefoon.». Она уже есть в `content/shop.ts:13`, но нигде не выводится.
 - **Важность:** низкая. **До запуска:** желательно решить. **Меняет вид:** чуть-чуть, одна строка.
+- **Статус:** сделано 30 дек. Слова «heel Nederland» остались; под выбором «Bezorgen / Afhalen» стоит строка про острова, при
+  самовывозе её нет.
 
 ### A14. Страница 404 называется как главная
 - **Страница:** 404.
@@ -1178,6 +1219,7 @@ groothandel, plantgids, garantie, voorwaarden, privacy, annuleren, bestellen, be
 - **Кому мешает:** тому, кто открыл несколько вкладок, и тем, кому страницу читает программа: непонятно, что адрес неверный.
 - **Как исправить:** свой заголовок «Pagina niet gevonden» в `app/not-found.tsx`.
 - **Важность:** низкая. **До запуска:** можно после. **Меняет вид:** нет.
+- **Статус:** сделано 30 дек: «Pagina niet gevonden | Top Rhododendrons», своё описание.
 
 ### A15. Хостинг: файлы хранятся в браузере 10 секунд, нет защитных заголовков
 - **Страница:** весь сайт на превью.
@@ -1210,6 +1252,7 @@ groothandel, plantgids, garantie, voorwaarden, privacy, annuleren, bestellen, be
 - **Кому мешает:** почти никому: иногда вместо значка будет пустое место.
 - **Как исправить:** добавить `favicon.ico` с размерами 16, 32 и 48 из того же логотипа.
 - **Важность:** низкая. **До запуска:** можно после. **Меняет вид:** нет.
+- **Статус:** сделано 30 дек: `public/favicon.ico`, 16, 32 и 48 px.
 
 ### Что хорошо и что не сломать
 - 0 нарушений axe во всех трёх браузерах, на всех страницах и во всех проверенных состояниях форм.

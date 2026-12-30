@@ -26,11 +26,15 @@ export const addresses = {
   field: {
     label: 'Kwekerij · bezoek en afhalen',
     display: 'Apeldoornseweg, Wekerom',
+    /** the same for search engines (lib/structured-data.ts); the place is the one the route below leads to */
+    parts: { street: 'Apeldoornseweg', city: 'Wekerom' },
+    geo: { latitude: 52.0914891, longitude: 5.7283254 },
     href: 'https://www.google.com/maps/dir/?api=1&destination=52.0914891%2C5.7283254',
   },
   office: {
     label: 'Kantoor',
     display: 'Esserbroekweg 2, 6731 DB Otterlo',
+    parts: { street: 'Esserbroekweg 2', postcode: '6731 DB', city: 'Otterlo' },
     href: 'https://www.google.com/maps/search/?api=1&query=Esserbroekweg%202%2C%206731%20DB%20Otterlo',
   },
 } as const;

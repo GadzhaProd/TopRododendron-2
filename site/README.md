@@ -36,6 +36,10 @@ copy when that is at least 20 % lighter, otherwise the original. SVG files are s
 `content/image-sizes.json` (in git) so a clean checkout typechecks before building.
 Indexing is disabled by `site.indexable` in `content/meta.ts`; flip it to `true` when the public site launches.
 
+For search engines: every page takes its title, description and canonical address from `pageMeta(route, meta)`
+(`lib/page-meta.ts`), the checkout pages from `hiddenMeta(meta)`. A new page also goes into `app/sitemap.ts`. Prices, sizes,
+addresses and opening hours reach the structured data from `content/` (`lib/structured-data.ts`, `components/JsonLd.tsx`).
+
 Rules: components use tokens only (no raw hex), the breakpoints 600 / 861 / 1100 and the listed exceptions, and never
 hard-code copy or prices. `npm run check:tokens` enforces the mechanical part.
 

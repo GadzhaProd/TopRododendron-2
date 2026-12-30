@@ -11,6 +11,8 @@ export const site = {
 
 /** The 404 page has no mockup; its text was written on 20.12.2026 on the owner's instruction. */
 export const notFound = {
+  /** the root layout adds "| Top Rhododendrons" */
+  meta: { title: 'Pagina niet gevonden', description: 'Deze pagina bestaat niet. Alle soorten, maten en prijzen vindt u in het assortiment.' },
   title: 'Deze pagina bestaat niet.',
   lead: 'Misschien is de link verouderd, of staat er een tikfout in het adres. Alle soorten, maten en prijzen vindt u in het assortiment.',
   primary: { label: 'Naar het assortiment', href: '/assortiment' },

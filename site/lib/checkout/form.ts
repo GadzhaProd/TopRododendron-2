@@ -88,6 +88,14 @@ function isPhone(v: string): boolean {
   return digits.length >= 9 && digits.length <= 15;
 }
 
+/** company numbers are copied with their spaces, dots and dashes ("82 48 02 73", "NL0012.34.567.B01") */
+const compact = (v: string) => v.replace(/[\s.-]/g, '').toUpperCase();
+const KVK = /^\d{8}$/;
+const BTW = /^NL\d{9}B\d{2}$/;
+/** the number as it is registered; anything that is not one is left as typed */
+export const formatKvk = (v: string) => (KVK.test(compact(v)) ? compact(v) : v);
+export const formatBtw = (v: string) => (BTW.test(compact(v)) ? compact(v) : v);
+
 const ADDRESS_RULES = {
   postcode: (v: string) => shaped(v, isPostcode(v)),
   huisnr: (v: string) => shaped(v, /^\d+$/.test(v)),
@@ -100,8 +108,8 @@ const RULES: Record<FieldKey, (v: string) => ProblemCode | null> = {
   email: v => shaped(v, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)),
   tel: v => shaped(v, isPhone(v)),
   bedrijf: required,
-  kvk: v => optional(v, /^\d{8}$/.test(v.replace(/\s/g, ''))),
-  btw: v => optional(v, /^NL\d{9}B\d{2}$/i.test(v.replace(/[\s.]/g, ''))),
+  kvk: v => optional(v, KVK.test(compact(v))),
+  btw: v => optional(v, BTW.test(compact(v))),
   ...ADDRESS_RULES,
   'f-postcode': ADDRESS_RULES.postcode,
   'f-huisnr': ADDRESS_RULES.huisnr,
@@ -156,9 +164,9 @@ export function reachableStep(wanted: number, f: CheckoutForm): number {
   return n;
 }
 
-/** postcodes written the Dutch way, a letter moved out of the house number, a house number out of the street */
+/** postcodes and company numbers written the Dutch way, a letter moved out of the house number, a house number out of the street */
 export function tidyForm(f: CheckoutForm): CheckoutForm {
-  const out = { ...f };
+  const out = { ...f, kvk: formatKvk(f.kvk), btw: formatBtw(f.btw) };
   for (const pre of ['', 'f-'] as const) {
     out[`${pre}postcode`] = formatPostcode(out[`${pre}postcode`]);
     const split = splitHouseNumber(out[`${pre}huisnr`], out[`${pre}toev`]);

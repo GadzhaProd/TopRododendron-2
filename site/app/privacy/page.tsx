@@ -4,8 +4,10 @@ import type { Metadata } from 'next';
 import { LegalPage } from '@/components/legal/LegalPage';
 import { articles, foot, head, meta } from '@/content/pages/privacy';
 import { bodyLabel, contentsTitle } from '@/content/pages/voorwaarden';
+import { routes } from '@/content/site';
+import { pageMeta } from '@/lib/page-meta';
 
-export const metadata: Metadata = { title: meta.title, description: meta.description };
+export const metadata: Metadata = pageMeta(routes.privacy, meta);
 
 export default function PrivacyPage() {
   return <LegalPage head={head} bodyLabel={bodyLabel} contentsTitle={contentsTitle} articles={articles} foot={foot} />;

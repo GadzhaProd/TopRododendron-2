@@ -38,8 +38,9 @@ export function DetailsStep({
           <p className={s.businessHint}>{copy.businessHint}</p>
           <div className={s.grid}>
             <TextField {...field('bedrijf')} label={labels.bedrijf} className={s.wide} required autoComplete="organization" />
-            <TextField {...field('kvk')} label={labels.kvk} optional={copy.optional} inputMode="numeric" maxLength={8} />
-            <TextField {...field('btw')} label={labels.btw} optional={copy.optional} maxLength={14} />
+            {/* longer than the numbers themselves: a pasted one may have spaces and dots, they go on leaving the field */}
+            <TextField {...field('kvk')} label={labels.kvk} optional={copy.optional} inputMode="numeric" maxLength={20} />
+            <TextField {...field('btw')} label={labels.btw} optional={copy.optional} maxLength={24} />
           </div>
           {delivered ? (
             <Tick name="factuuradres" label={copy.otherInvoice} checked={form.factuuradres} onChange={on => onTick('factuuradres', on)} />

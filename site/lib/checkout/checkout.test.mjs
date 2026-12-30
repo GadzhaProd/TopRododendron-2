@@ -83,6 +83,22 @@ test('postcodes', () => {
   assert.equal(formatPostcode('nonsense'), 'nonsense');
 });
 
+test('company numbers pasted with spaces, dots and dashes', () => {
+  assert.equal(form.formatKvk('82 48 02 73'), '82480273');
+  assert.equal(form.formatKvk(' 8248.0273 '), '82480273');
+  assert.equal(form.formatKvk('8248027'), '8248027', 'too short: left as typed');
+  assert.equal(form.formatBtw('nl 0012.34.567.b01'), 'NL001234567B01');
+  assert.equal(form.formatBtw('NL-001234567-B01'), 'NL001234567B01');
+  assert.equal(form.formatBtw('NL 001234567 B'), 'NL 001234567 B', 'not complete: left as typed');
+  for (const [key, ok, wrong] of [['kvk', '82.48.02.73', '82 48 02'], ['btw', 'NL 001234567 B01', 'NL 001234567 B']]) {
+    assert.equal(form.checkField(key, ok), null);
+    assert.equal(form.checkField(key, wrong), 'invalid');
+    assert.equal(form.checkField(key, ''), null, 'optional');
+  }
+  const tidy = form.tidyForm({ ...form.EMPTY_FORM, kvk: '82 48 02 73', btw: 'nl001234567b01' });
+  assert.deepEqual([tidy.kvk, tidy.btw], ['82480273', 'NL001234567B01']);
+});
+
 test('the Wadden islands', () => {
   for (const p of ['8881 AB', '1791 AA', '1797 ZZ', '8897 XX', '8899 AA', '9161 AA', '9164 AA', '9166 AA', '8881AB']) assert.ok(isIslandPostcode(p), p);
   for (const p of ['6731 DB', '8880 AA', '8898 AA', '9165 AA', '9167 AA', '1790 AA', '1798 AA', '8881', '']) assert.ok(!isIslandPostcode(p), p);

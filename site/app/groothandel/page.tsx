@@ -8,8 +8,10 @@ import { Get, Steps } from '@/components/groothandel/Info';
 import { Quote } from '@/components/groothandel/Quote';
 import { Sorts } from '@/components/groothandel/Sorts';
 import { meta } from '@/content/pages/groothandel';
+import { routes } from '@/content/site';
+import { pageMeta } from '@/lib/page-meta';
 
-export const metadata: Metadata = { title: meta.title, description: meta.description };
+export const metadata: Metadata = pageMeta(routes.groothandel, meta);
 
 export default function GroothandelPage() {
   return (

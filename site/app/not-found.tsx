@@ -1,6 +1,9 @@
+import type { Metadata } from 'next';
 import { Button } from '@/components/Button';
 import { notFound as copy } from '@/content/meta';
 import s from './not-found.module.css';
+
+export const metadata: Metadata = copy.meta;
 
 export default function NotFound() {
   return (

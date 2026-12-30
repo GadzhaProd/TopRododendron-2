@@ -6,8 +6,10 @@ import { DocArticle, DocSheet, docStyles } from '@/components/doc/DocSheet';
 import { RichText } from '@/components/doc/RichText';
 import { Blocks } from '@/components/plantgids/Blocks';
 import { articles, bodyLabel, contentsBack, contentsTitle, end, head, meta } from '@/content/pages/plantgids';
+import { routes } from '@/content/site';
+import { pageMeta } from '@/lib/page-meta';
 
-export const metadata: Metadata = { title: meta.title, description: meta.description };
+export const metadata: Metadata = pageMeta(routes.plantgids, meta);
 
 const contents = articles.map(({ id, title }) => ({ id, title }));
 
