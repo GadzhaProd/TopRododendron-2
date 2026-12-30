@@ -77,6 +77,15 @@
 .pdf {
   margin-top: 32px;
 }
+/* the pill is as wide as the label's column and its words stand in the middle: a small side room keeps them on one line */
+.pdfButton {
+  padding-inline: 10px;
+}
+@media (max-width: 21.25em) {
+  .pdfButton {
+    font-size: var(--t-small);
+  }
+}
 
 /* between the phone and the desktop: at the left edge of the title, as on the desktop */
 @media (min-width: 37.5em) {
@@ -106,19 +115,13 @@
   .pdf {
     margin-top: 26px;
   }
-  /* the label is 256 px wide here: the pill keeps its label on one line */
   .pdfButton {
-    padding-inline: 12px;
-    font-size: var(--t-small);
+    font-size: clamp(0.875rem, 1.1vw, 1rem); /* the label is 256 to 300 px wide here */
   }
 }
 @media (min-width: 68.75em) {
   .lab {
     transform: rotate(-2.5deg);
-  }
-  .pdfButton {
-    padding-inline: 20px;
-    font-size: var(--t-body);
   }
 }
 /* short laptop screens: the label must fit the window */
