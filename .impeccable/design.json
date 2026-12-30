@@ -564,7 +564,7 @@
       {
         "name": "exception-over",
         "value": "1280px",
-        "purpose": "Variety page: from here the bush stands alone beside the order, below it two photos share the height. Substraat: \"Over\" stands under the order from here."
+        "purpose": "Variety page: from here the bush stands alone beside the order, below it two photos share the height. Variety and substrate page: the truss or the heap rises over its card from here."
       },
       {
         "name": "exception-wide",
@@ -662,7 +662,7 @@
     {
       "name": "Facts List",
       "kind": "custom",
-      "description": "A term and its value on neutral hairlines: delivery terms and plant facts on Groothandel, assortiment and substraat. Variety pages say them in sentences.",
+      "description": "A term and its value on neutral hairlines: delivery terms and plant facts on Groothandel and assortiment. Variety pages and the substrate page say them in sentences.",
       "html": "<dl class=\"ds-facts\"><div><dt>Bezorgen</dt><dd>€ 75 per bestelling, meestal binnen een week</dd></div><div><dt>Afhalen</dt><dd>Gratis, in Wekerom</dd></div></dl>",
       "css": ".ds-facts{max-width:420px;margin:0;font-family:'Nunito Sans', system-ui, sans-serif;color:#141413} .ds-facts div{display:grid;grid-template-columns:34% 1fr;column-gap:16px;align-items:baseline;padding:13px 0;border-top:1px solid rgba(20,20,19,.14)} .ds-facts div:last-child{border-bottom:1px solid rgba(20,20,19,.14)} .ds-facts dt{font-size:14px;font-weight:430;color:#45443f} .ds-facts dd{margin:0;font-size:16px;font-weight:500;line-height:1.6}"
     }

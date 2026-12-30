@@ -23,9 +23,9 @@ export const positionLabel: Record<Position, string> = {
 
 export type Photo = { src: string; width: number; height: number; alt: string };
 
-/** A whole truss of the variety cut out of a photo (transparent WebP): it grows out of the corner of the card on the variety page
-    (components/soort/FlowerCard.tsx). `wide` is its place there from 861 px, in % of the card's width: how wide it is and how
-    far it runs past the right edge. Its height is the same for all seven (FlowerCard.module.css). */
+/** A whole truss of the variety, or a heap of the substrate, cut out of a photo (transparent WebP): it grows out of the corner
+    of the card on its page (components/soort/InfoCard.tsx). `wide` is its place there from 861 px, in % of the card's width: how
+    wide it is and how far it runs past the right edge. Its height is the same for all (InfoCard.module.css). */
 export type Cutout = {
   src: string;
   width: number;
@@ -262,5 +262,9 @@ export const substrate = {
   price: 16.5,
   /** the soft colour of its price tile under the pointer on the catalogue */
   glow: '#ece4cf',
+  /** the same sand a tone deeper, the ground of the card on its page */
+  ground: '#e4d6b9',
   photo: { src: '/img/tuinturf-sm.webp', width: 900, height: 900, alt: 'Tuinturf-substraat van dichtbij' },
+  /** the heap of the photo above; its slope and foot go on a little below the photo's own edge, with pieces of the same heap */
+  cutout: { src: '/img/tuinturf-los.webp', width: 1110, height: 756, wide: { width: 52.9, right: 1.6 }, seen: 0.737 },
 } as const;

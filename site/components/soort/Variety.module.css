@@ -13,7 +13,7 @@
 .info .name {
   font-size: min(var(--t-display), max(34px, 4.6vw));
 }
-/* the plant in two lines, in the voice of the card (FlowerCard.module.css): about 5 % of the column on the phone and beside
+/* the plant in two lines, in the voice of the card (InfoCard.module.css): about 5 % of the column on the phone and beside
    the photos on a tablet, 4 % on the desktop, so that each line stands on one line */
 .facts {
   margin-top: 14px;
@@ -37,22 +37,6 @@
   max-width: 36em;
   margin-top: 36px;
   color: var(--ink-2);
-}
-.links {
-  margin-top: 26px;
-  font-size: var(--t-small);
-  font-weight: var(--w-small);
-  line-height: var(--lh-small);
-  color: var(--ink-2);
-}
-.links span {
-  display: block;
-}
-.links span + span {
-  margin-top: 12px;
-}
-.links a {
-  padding-block: 13px;
 }
 
 /* the order's column is a little the wider one, so that at 768 px each line under the name still stands on one line */
@@ -79,17 +63,5 @@
   }
   .about {
     margin-top: 40px;
-  }
-}
-/* side by side where the three fit on one line */
-@media (min-width: 1100px) {
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 10px 28px;
-  }
-  .links span + span {
-    margin-top: 0;
   }
 }

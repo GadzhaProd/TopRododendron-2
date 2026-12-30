@@ -1,12 +1,11 @@
 // The top of the variety page: breadcrumb, the photos, and beside them the name, the plant in two lines, the order and
 // the description; under both the card with delivery, guarantee and the plant's needs, and three quiet lines.
 // Approved by the owner on 27 Dec (DESIGN.md, Variety page).
-import Link from 'next/link';
 import { Suspense } from 'react';
-import { about, crumb, facts } from '@/content/pages/soort';
+import { about, crumb, facts, info } from '@/content/pages/soort';
 import type { Variety as VarietyData } from '@/content/varieties';
 import { Breadcrumb } from '../Breadcrumb';
-import { FlowerCard } from './FlowerCard';
+import { CardLinks, InfoCard } from './InfoCard';
 import { Order, OrderFromAddress } from './Order';
 import { Photos } from './Photos';
 import { Sentences } from './Sentences';
@@ -29,14 +28,8 @@ export function Variety({ variety: v }: { variety: VarietyData }) {
             <p className={s.about}>{v.about}</p>
           </div>
         </div>
-        <FlowerCard variety={v} />
-        <p className={s.links}>
-          {about.links.map(l => (
-            <span key={l.href}>
-              {l.question} <Link href={l.href}>{l.label}</Link>
-            </span>
-          ))}
-        </p>
+        <InfoCard ground={v.ground ?? v.glow} cutout={v.cutout} voice={info} quiet={{ title: about.title, sentences: about.sentences(v) }} />
+        <CardLinks lines={about.links} />
       </div>
     </div>
   );

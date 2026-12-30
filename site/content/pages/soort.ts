@@ -98,9 +98,9 @@ export const about = {
   ],
   /** quiet lines under the card: a question and where its answer is */
   links: [
-    { question: 'Haag of groep?', label: 'Reken het aantal planten uit', href: routes.calculator },
-    { question: 'Hovenier of grootverbruiker?', label: 'Vraag een prijsopgave aan', href: routes.groothandel },
-    { question: 'Planten en verzorgen?', label: 'Lees de plantgids', href: `${routes.plantgids}#planten` },
+    { question: 'Haag of groep?', value: [{ text: 'Reken het aantal planten uit', href: routes.calculator }] },
+    { question: 'Hovenier of grootverbruiker?', value: [{ text: 'Vraag een prijsopgave aan', href: routes.groothandel }] },
+    { question: 'Planten en verzorgen?', value: [{ text: 'Lees de plantgids', href: `${routes.plantgids}#planten` }] },
   ],
 } as const;
 

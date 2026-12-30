@@ -1,5 +1,5 @@
-// A calm list on hairlines: a term and its value (the substrate page; `columns`: the six facts of assortiment and
-// Groothandel over the whole width). Mockup: .so-ken, .pa-info.
+// A calm list on hairlines: a term and its value (`columns`: the six facts of assortiment and Groothandel over the
+// whole width). Mockup: .so-ken, .pa-info.
 import Link from 'next/link';
 import { Fragment } from 'react';
 import type { Row, ValuePart } from '@/content/pages/soort';

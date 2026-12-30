@@ -336,8 +336,8 @@ capitals labels, no italics for emphasis.
   8 px under its title and the margin note runs beside it. On garantie the title, the label and the help share one left
   edge from 600 to 860 px.
 - **Sticky parts:** from 1100 px the price list's column head stays 16 px under the header on a page-coloured ground, so a
-  price never stands without its size; from 861 px the substrate photo stays beside the order, never taller than the
-  window.
+  price never stands without its size. The substrate photo no longer sticks (30 Dec: the column beside it is as short as the
+  photo); it is still never taller than the window.
 - **Targets:** interactive elements are at least 44 px (cart, phone button, tiles, bin icon), footer links at least 32 px,
   inline phone numbers and the address at least 24 px. Separate phone, WhatsApp and mail links are 44 px high without
   looking it; of two in a row the first reaches up and the second down, so they never cover each other.
@@ -410,10 +410,10 @@ changes ease over .45s cubic-bezier(.22,.61,.36,1).
   padding, text Ink and Ink Two, labels Ink Two. No navy.
 - **Variety card**: photo on Photo Ground, 20 px radius; name in Body 650; "vanaf" in Small; price in Figure; size line in
   Micro. Seven cards, every variety once.
-- **Flower card** (variety pages, one per page): the full width of the frame under the photos and the order, card radius,
+- **Info card** (`InfoCard`; variety pages with a truss, the substrate page with a heap, one per page): the full width of the frame under the photos and the order, card radius,
   moss hairline, paper grain at .42 (overlay). Sage from the top left into the variety's own flower colour at the bottom
-  right (`glow` at 72 % in Paper; Cunningham's White has its own cream, `ground`). No icons, no second card beside it, no
-  table: sentences. See Variety page.
+  right (`glow` at 72 % in Paper; Cunningham's White has its own cream and the substrate its own sand, `ground`). No icons, no second card beside it, no
+  table: sentences. See Variety page and Substrate page.
 - **Legal sheet**: Paper, 10 px radius, Sheet shadow.
 
 ### Choices and fields
@@ -536,8 +536,21 @@ Approved by the owner on 27 Dec, the same for all seven varieties (`site/compone
   arrows; the arrow keys move it. From 600 to 1279 px the two stand one under the other beside the order; from 1280 px
   the bush alone, as tall as the column beside it, because the flower is in the card below.
 
+### Substrate page
+Owner, 30 Dec: the substrate gets the same card as the varieties (`site/components/substraat/`, the card from
+`site/components/soort/InfoCard`). It replaces the two lists of terms.
+- **Order of things**: photo and order side by side from 861 px, with two sentences on why the plant wants this soil under
+  the order; then the card over the full width; then two quiet lines (large amounts by WhatsApp or phone, the Plantgids).
+- **The card**: three large sentences (pick-up is free, delivery only together with plants, 1 bag per plant), two small ones
+  (what is in it and its pH; the condition of the guarantee). The same facts as in the lists, no new promise.
+- **The heap** is cut out of our own photo of the peat (`site/public/img/tuinturf-los.webp`); its left slope and its foot are
+  continued with pieces of the same heap. It lies on the card's foot: on the phone over the whole width, from 600 px at the right
+  side, and from 1280 px its top rises over the edge by the same 2 % as the trusses. Its shadow is Ink, not wine. It widens
+  downwards, so the words take 62 % and 43 % of the card's width; at least 40 px stay between a line and the slope.
+- **Open**: the main photo shows the same heap. The owner will replace that photo; the cut-out stays.
+
 ### Facts list
-One look for every list of a term and its value (Groothandel, assortiment, substraat): label Small in Ink
+One look for every list of a term and its value (Groothandel, assortiment): label Small in Ink
 Two, value Body at 500 in Ink, hairlines Line Neutral. The label stands beside the value in one column and above it where
 the list has two or three (600 and 1100 px). The price list, the receipt and the big facts numbers have their own look.
 
@@ -666,13 +679,8 @@ AA; only visible changes to approved blocks, copy, prices, terms and photos go t
      made the block two and a half screens high at 768. From 600 to 719 px three in a row.
    - **Wide screens 1600** (hero text block, assortment): applies only beyond the 1440 frame; moving it down would change
      the approved 1440 desktop view.
-   - **Variety page 1280** (27 Dec): from here the bush stands alone beside the order and the truss rises over its card (28 Dec). Below it the column is too narrow
+   - **Variety page 1280** (27 Dec): from here the bush stands alone beside the order and the truss, like the heap on the substrate page, rises over its card (28 and 30 Dec). Below it the column is too narrow
      for that, and the photo would be cut to a strip; two photos share the height (8 : 5 from 861, 1 : 1 from 600 px).
-   - **Substraat 1280** (`soort.css`, the "Over" layout; added 20 Dec during the port, until 27 Dec for the variety page too):
-     from 861 to 1279 px the two photos share the height of the order column and "Over" lies under both columns; from 1280 "Over"
-     stands under the order, beside the photos. Moved to 1100, the order column is too narrow there and leaves up to
-     600 px of empty page under the photos. From 600 to 860 px (22 Dec) the two photos stand beside the order, down to
-     its button; the columns are 1 : 1.08, so that each fact stays on one line at 768, and the lists run under both.
    - **Narrow phones 320–420** (the max-width fixes at 340, 350, 360, 375, 380 and 420): small fixes below the first
      breakpoint so names, numbers and buttons fit on the narrowest phones.
 3. **17 px text (20 Dec).** The price list on assortiment goes to 16 px at every width (it is 16 on the phone already),
