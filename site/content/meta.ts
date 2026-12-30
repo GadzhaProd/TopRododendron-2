@@ -6,7 +6,7 @@ export const site = {
   url: 'https://www.toprhododendrons.nl',
   title: 'Top Rhododendrons | Kwekerij in Otterlo, sinds 2001',
   description:
-    'Rhododendrons van de kweker: zeven soorten van 40 tot 225 cm, vers gerooid met kluit, met 3 maanden aangroeigarantie. Familiekwekerij in Otterlo sinds 2001; bezorgd in heel Nederland of af te halen in Wekerom.',
+    'Rhododendrons van de kweker: zeven soorten van 40 tot 225 cm, met kluit en 3 maanden aangroeigarantie. Bezorgd in heel Nederland of af te halen in Wekerom.',
 } as const;
 
 /** The 404 page has no mockup; its text was written on 20.12.2026 on the owner's instruction. */

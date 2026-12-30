@@ -9,12 +9,10 @@ import { fromPrice, plantingTime, positionLabel, sizeSlots, substrate, type Vari
 
 export const meta = {
   /** the root layout adds "| Top Rhododendrons" */
-  title: (name: string) => `${name} kopen`,
-  /** the first half of "Over" (what the plant looks like), the "vanaf" price and what sets the nursery apart */
-  description: (v: Variety) => {
-    const look = v.about.split('. ')[0].split(': ').at(-1)!.replace(/\.$/, '');
-    return `Rhododendron ${v.name}: ${look.charAt(0).toLowerCase()}${look.slice(1)}. Vanaf ${euro(fromPrice(v)).replace('\u00a0', ' ')} per plant, met kluit, rechtstreeks van de kwekerij en met 3 maanden aangroeigarantie.`;
-  },
+  title: (name: string) => `Rhododendron ${name} kopen`,
+  /** what the plant looks like, the "vanaf" price and what sets the nursery apart (owner, 31 Dec) */
+  description: (v: Variety) =>
+    `Rhododendron ${v.name}: ${v.brief}. Vanaf ${euro(fromPrice(v)).replace('\u00a0', ' ')}, van de kweker, met 3 maanden aangroeigarantie.`,
 };
 
 export const crumb = { label: 'Assortiment', href: routes.assortiment } as const;

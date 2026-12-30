@@ -13,7 +13,7 @@ import { buy as varietyBuy, type Sentence } from './soort';
 export const meta = {
   /** the root layout adds "| Top Rhododendrons" */
   title: `${substrate.name} kopen`,
-  description: `${substrate.name} voor rhododendrons: ${euro(substrate.price).replace('\u00a0', ' ')} per zak van 40 liter, of los in uw aanhanger. Af te halen op de kwekerij in Wekerom, ook zonder bestelling; met planten bezorgd.`,
+  description: `${substrate.name} voor rhododendrons: ${euro(substrate.price).replace('\u00a0', ' ')} per zak van 40 liter, of los in uw aanhanger. Afhalen in Wekerom, of bezorgd samen met uw planten.`,
 };
 
 export const crumb = { label: 'Assortiment', href: routes.assortiment } as const;

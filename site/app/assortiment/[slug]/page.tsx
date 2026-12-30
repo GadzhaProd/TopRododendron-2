@@ -8,7 +8,7 @@ import { Variety } from '@/components/soort/Variety';
 import { meta, others } from '@/content/pages/soort';
 import { routes } from '@/content/site';
 import { varieties, varietyBySlug } from '@/content/varieties';
-import { pageMeta } from '@/lib/page-meta';
+import { pageMeta, varietyPicture } from '@/lib/page-meta';
 import { varietyData } from '@/lib/structured-data';
 
 export const dynamicParams = false;
@@ -22,7 +22,7 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const variety = varietyBySlug((await params).slug);
   if (!variety) return {};
-  return pageMeta(routes.variety(variety.slug), { title: meta.title(variety.name), description: meta.description(variety) });
+  return pageMeta(routes.variety(variety.slug), { title: meta.title(variety.name), description: meta.description(variety) }, varietyPicture(variety));
 }
 
 export default async function VarietyPage({ params }: Props) {

@@ -4,6 +4,7 @@ import { CartDrawer } from '@/components/CartDrawer';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { site } from '@/content/meta';
+import { shared } from '@/lib/page-meta';
 import './globals.css';
 
 // Newsreader 500 (optical sizes 6–72) for headings and big figures; Nunito Sans (opsz 6–12, weights 300–800) for
@@ -41,7 +42,8 @@ export const metadata: Metadata = {
     ],
     apple: '/img/logo/apple-touch-icon.png',
   },
-  openGraph: { siteName: site.name, locale: 'nl_NL', type: 'website' },
+  openGraph: shared(),
+  twitter: { card: 'summary_large_image' },
 };
 
 export const viewport: Viewport = {

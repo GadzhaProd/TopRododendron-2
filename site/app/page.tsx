@@ -12,10 +12,10 @@ import { Steps } from '@/components/home/Steps';
 import { Why } from '@/components/home/Why';
 import { JsonLd } from '@/components/JsonLd';
 import { routes } from '@/content/site';
-import { absoluteUrl } from '@/lib/page-meta';
+import { absoluteUrl, shared } from '@/lib/page-meta';
 import { nurseryData } from '@/lib/structured-data';
 
-export const metadata: Metadata = { alternates: { canonical: absoluteUrl(routes.home) } };
+export const metadata: Metadata = { alternates: { canonical: absoluteUrl(routes.home) }, openGraph: shared(routes.home) };
 
 export default function HomePage() {
   return (

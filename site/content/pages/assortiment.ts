@@ -13,7 +13,7 @@ export const meta = {
   /** the root layout adds "| Top Rhododendrons" */
   title: 'Assortiment: alle maten en prijzen',
   description:
-    'De prijslijst van Top Rhododendrons: zeven soorten rhododendrons met alle maten en prijzen per plant, inclusief btw. Vers gerooid met kluit; bezorgen in Nederland of gratis afhalen in Wekerom.',
+    'Zeven soorten rhododendrons, alle maten en prijzen per plant, inclusief btw. Vers gerooid met kluit. Bezorgen in Nederland of gratis afhalen in Wekerom.',
 } as const;
 
 export const head = {

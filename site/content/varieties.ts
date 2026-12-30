@@ -51,6 +51,8 @@ export type Variety = {
   /** hardy to minus this many °C (RHS rating, docs/winterhardheid.md) */
   hardy: number;
   about: string;
+  /** the plant in one line for a search result: with the name and the price it stays under 155 characters */
+  brief: string;
   /** the flower's own soft colour: the tile of a price takes it under the pointer on the catalogue (from 1100 px) */
   glow: string;
   /** object-position of the bush photo on a card */
@@ -92,6 +94,7 @@ export const varieties: Variety[] = [
     about:
       'Een van de bekendste rode rhododendrons: helderrode bloemtrossen boven donkergroen, groenblijvend blad. Als solitair, in een groep of als haag' +
       SUN,
+    brief: 'helderrode bloemen boven donkergroen blad, bloei in mei–juni',
     glow: '#f2adb4',
     focus: '50% 70%',
     photos: {
@@ -114,6 +117,7 @@ export const varieties: Variety[] = [
     about:
       'Een van de grootste soorten die wij kweken, met lila-roze bloemtrossen en groenblijvend blad. Geschikt voor een hoge haag, een afscherming of een grote groep' +
       SUN,
+    brief: 'lila-roze bloemen, bloei in mei–juni, tot 3 m hoog',
     glow: '#e1cff2',
     focus: '50% 50%',
     photos: {
@@ -135,6 +139,7 @@ export const varieties: Variety[] = [
     hardy: 20,
     about:
       'De vroegste bloeier van ons assortiment: witte bloemen met een lichtroze tint. Een volle, compacte, groenblijvende struik; als solitair, in een groep of als haag.',
+    brief: 'witte bloemen met een lichtroze tint, bloei in april–mei',
     glow: '#f8f3e8',
     focus: '50% 40%',
     photos: {
@@ -157,6 +162,7 @@ export const varieties: Variety[] = [
     hardy: 15,
     about:
       'Paars-lavendelkleurige bloemtrossen op een compacte, goed vertakte, groenblijvende struik. Als solitair, in een groep of als haag' + SUN,
+    brief: 'paars-lavendelkleurige bloemen, bloei in mei–juni',
     glow: '#dfb9df',
     focus: '50% 50%',
     photos: {
@@ -178,6 +184,7 @@ export const varieties: Variety[] = [
     hardy: 20,
     about:
       'Warmroze tot lavendelroze bloemtrossen op een brede, krachtige, groenblijvende struik. Als solitair of als haag in een ruimere tuin' + SUN,
+    brief: 'warmroze tot lavendelroze bloemen, bloei in mei–juni',
     glow: '#efc1dc',
     focus: '50% 60%',
     photos: {
@@ -198,6 +205,7 @@ export const varieties: Variety[] = [
     growth: 'Snel',
     hardy: 20,
     about: 'Violetpaarse bloemen op een snelgroeiende, groenblijvende struik. Geschikt voor een grote tuin of een hoge afscherming.',
+    brief: 'violetpaarse bloemen, snelle groeier, tot 4 m hoog',
     glow: '#cec8ed',
     focus: '50% 50%',
     photos: {
@@ -218,6 +226,7 @@ export const varieties: Variety[] = [
     growth: 'Snel',
     hardy: 20,
     about: 'Roze tot lichtpaarse bloemen op een snelgroeiende, groenblijvende struik. Geschikt voor een hoge haag of een afscherming.',
+    brief: 'roze tot lichtpaarse bloemen, snelle groeier, tot 4 m hoog',
     glow: '#f8ccd6',
     focus: '50% 50%',
     photos: {
