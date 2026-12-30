@@ -30,7 +30,7 @@
   line-height: 1.5;
 }
 
-/* an article: below 1100 px the number above the title; from 1100 px in the margin */
+/* an article: below 1100 px the number begins the title; from 1100 px it stands in the margin */
 .art {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -39,26 +39,19 @@
   border-bottom: 1px solid var(--line-neutral);
 }
 .art h3 {
-  display: contents;
-  font-family: var(--font-sans);
-  font-size: var(--t-body);
-  font-weight: var(--w-strong);
-  line-height: 1.5;
-}
-.an {
   grid-column: 1;
-  font-size: var(--t-small);
-  line-height: 1.5;
-  font-weight: var(--w-strong);
-  color: var(--moss);
-  font-variant-numeric: tabular-nums;
 }
-.at {
-  grid-column: 1;
-  font-size: var(--t-body);
-  line-height: 1.5;
-  font-weight: var(--w-strong);
-  color: var(--ink);
+.an::after {
+  content: '.';
+  margin-right: 0.1em;
+}
+.word {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .ab {
   grid-column: 1;
@@ -110,10 +103,30 @@
   .art {
     grid-template-columns: clamp(5.25rem, 8vw, 7rem) minmax(0, 1fr);
   }
+  .art h3 {
+    display: contents;
+  }
   .an {
     grid-column: 1;
     grid-row: 1;
-    line-height: 1.72;
+    /* its line on the line of the title beside it, as on the legal pages */
+    padding-block: 0.185em;
+    font-family: var(--font-sans);
+    font-size: var(--t-small);
+    line-height: var(--lh-micro);
+    font-weight: var(--w-medium);
+    font-variant-numeric: normal;
+    color: var(--moss);
+  }
+  .an::after {
+    content: none;
+  }
+  .word {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
   }
   .at {
     grid-column: 2;

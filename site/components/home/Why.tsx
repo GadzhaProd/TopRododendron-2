@@ -14,7 +14,7 @@ export function Why() {
           <ol className={s.list}>
             {copy.reasons.map(r => (
               <li key={r.title}>
-                <h3 className="t-figure">{r.title}</h3>
+                <h3 className="t-title">{r.title}</h3>
                 <p>
                   {r.text}
                   {r.tail ? (

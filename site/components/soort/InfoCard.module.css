@@ -45,8 +45,7 @@
 .words span {
   display: block;
 }
-/* the nursery's voice: the words in a lighter moss, 4.5:1 or more also where the light is darkest (it is small text on the
-   phone), the facts in ink. Its sizes are steps of the scale: 22 on the phone, 24 on a tablet, 24 to 34 on the desktop */
+/* the nursery's voice: the words in moss (5.7:1 or more also where the light is darkest), the facts and the links in ink. Its sizes are steps of the scale: 22 on the phone, 24 on a tablet, 24 to 34 on the desktop */
 .voice {
   font-family: var(--font-serif);
   font-size: var(--t-sub);
@@ -54,11 +53,14 @@
   line-height: 1.32;
   letter-spacing: var(--tr-h2);
   font-variant-numeric: lining-nums;
-  color: color-mix(in srgb, var(--moss) 92%, var(--paper));
+  color: color-mix(in srgb, var(--moss) 98%, var(--paper));
   text-wrap: pretty;
 }
 .voice b {
   font-weight: inherit;
+  color: var(--ink);
+}
+.voice a {
   color: var(--ink);
 }
 .voice span + span {

@@ -296,11 +296,12 @@ follows the size a visitor has set (Technical decisions 13).
 - **Subhead** (Newsreader 500, 22 px on the phone, clamp(26px, 2.4vw, 34px) from 600 px, line-height 1.05): headings inside
   the flow of a page, such as "Een haag of een groep?" on assortiment. Where it is the first heading of its screen (a step
   of the checkout, the empty cart) it is never under 26 px (`--t-screen`).
-- **Title** (Newsreader 500, 24 / 22 px, line-height 1.2): variety names in the price list, article titles in the legal
-  pages and the Plantgids, step titles. An H2 at this step ("Uw bestelling." on annuleren) keeps the H2 line-height 1.05.
+- **Title** (Newsreader 500, 24 / 22 px, line-height 1.2): every heading of a part of a section: the "Waarom wij" reasons,
+  Gert's two headings, step titles, variety names in the price list, article titles in all documents (the guarantee, the
+  legal pages, the Plantgids). An H2 at this step ("Uw bestelling." on annuleren) keeps the H2 line-height 1.05.
   The legal contents heading "Inhoud" is 22 px.
 - **Figure** (Nunito Sans 650, 24 / 22 px): prices ("€ 19,50", the price per bag on the substrate page), the main phone
-  number, the Waarom wij reasons.
+  number.
 - **Phone numbers** have two looks. The number a page offers (the footer, Gert's card, "Gaat een plant achteruit?" on
   garantie): 650, 17 px on the phone, Figure from 600 px. A number inside a sentence looks like the sentence, underlined.
 - **Lead** (Nunito Sans 400, 18 / 17 px, line-height 1.55): the hero line (at 500, it lies on a photo), section
@@ -517,8 +518,8 @@ Approved by the owner on 27 Dec, the same for all seven varieties (`site/compone
 - **Larger sizes**: one Small line under the height tiles ("**Grotere maten** tot 180 cm, op aanvraag: WhatsApp of bel …",
   `#grotere-maten`, where the price list's "op aanvraag" leads). Ponticum has none and asks "Vragen?" instead.
 - **Flower card**: three sentences in Newsreader 500 (22 px on the phone, 24 px on a tablet, from 861 px 2.4 % of the
-  window's width, 24 to 34 px): delivery, pick-up, guarantee. The words in Moss at 92 % (4.8:1 or more: at 22 px it is small
-  text), the facts in Ink. Under them two Body sentences in Ink Two: growth and soil, planting time;
+  window's width, 24 to 34 px): delivery, pick-up, guarantee. The words in Moss at 98 % (5.7:1 or more: they are
+  terms of the purchase), the facts and the link in Ink. Under them two Body sentences in Ink Two: growth and soil, planting time;
   from 861 px they run on as one text of three lines.
 - **The flower** is a whole truss cut out of the variety's own second photo (`<slug>-los.webp` in `site/public/img/`), never
   drawn, never a single bloom. Ponticum's second photo shows one bloom, so its truss comes from another photo of the
@@ -573,6 +574,7 @@ the list has two or three (600 and 1100 px). The price list, the receipt and the
 - **Do** make every action button Wine (#7b2843) with a Wine Light (#fdf3ee) label, Nunito Sans 650, pill-shaped, in one of three sizes: 54, 56 (hero only) or 40 px.
 - **Do** set H1, H2 and big figures in Newsreader 500 with negative tracking (-0.018em / -0.014em) and everything else in Nunito Sans.
 - **Do** keep the scale (66, 54, 48, 34, 24, 18, 16, 14, 13 on desktop) and 13 px as the minimum.
+- **Do** put a season, a step or a number beside a heading, in it or under it.
 - **Do** give every card a 28 px radius (22 px on the phone) and a 1 px moss hairline at 12 % instead of a drop shadow.
 - **Do** build washes only from the field colours: sage, butter, blush, cream.
 - **Do** use one chosen state everywhere: the sage → butter wash with the moss tick, no outline. Build a new choice from
@@ -590,6 +592,7 @@ the list has two or three (600 and 1100 px). The price list, the receipt and the
 - **Don't** show a pale or disabled wine button: say what is missing instead.
 - **Don't** add a "Bekijk alle planten" card to the assortment, or show any variety twice on a page.
 - **Don't** add a second action colour, a third typeface, or a struck-through price.
+- **Don't** set a small line above a heading.
 - **Don't** show reviews, ratings or testimonials until real ones exist.
 
 ## Resolved
@@ -783,3 +786,15 @@ AA; only visible changes to approved blocks, copy, prices, terms and photos go t
     stays clear. The two short sentences under a variety's name keep Newsreader from 16 px: apart from the text and on one line.
 23. **Seasons beside the Plantgids (30 Dec).** The margin column holds "september–oktober" on one line: 126 px from 720, 140 px
     from 1100 (`seasons` of `DocSheet`; 84 to 112 px on the legal pages). A range of months never breaks at its dash.
+24. **The words of the card (30 Dec).** Delivery, pick-up and guarantee are terms of the purchase and looked like a side
+    remark: their moss went from 92 to 98 %, and the link "aangroeigarantie", the one thing to press there and the palest
+    word around, is Ink like the facts.
+25. **One face for headings of one rank (30 Dec).** The "Waarom wij" reasons, Gert's two headings and the articles of the
+    guarantee were Nunito Sans 650, while the steps beside them and the articles of the other documents were Newsreader.
+    They are all Title now, also in the pdf, which is still one A4 page. Nunito Sans keeps the names on the cards, labels,
+    the questions of the FAQ and the small headings inside an article ("Wanneer", "Zo plant u").
+26. **Nothing small above a heading (30 Dec).** "Ook los te koop" (the substrate on assortiment) is the first sentence under
+    the name, "Stap 1 van 2" (annuleren) stands under its heading, and "Overzicht" and "Voor het planten" (Plantgids) are
+    gone. Articles keep "Artikel 8" in the margin where there is one; without a margin (the legal pages and the Plantgids
+    below 720 px, the guarantee below 1100 px) the number begins the title, "8. Aangroeigarantie", and a season follows under
+    it. A screen reader hears "Artikel 8" at every width.

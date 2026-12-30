@@ -17,7 +17,7 @@ export default function PlantgidsPage() {
       <DocHead crumb={head.crumb} title={head.title} lead={head.lead} />
       <DocSheet label={bodyLabel} contentsTitle={contentsTitle} items={contents} seasons>
         {articles.map(article => (
-          <DocArticle key={article.id} id={article.id} label={article.when} title={article.title} back={contentsBack}>
+          <DocArticle key={article.id} id={article.id} title={article.title} season={article.when} back={contentsBack}>
             <Blocks blocks={article.blocks} />
           </DocArticle>
         ))}

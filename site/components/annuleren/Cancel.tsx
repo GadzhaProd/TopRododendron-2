@@ -115,10 +115,10 @@ export function Cancel({ className }: { className?: string }) {
   return (
     <Card tone="field" className={[s.flow, className ?? ''].join(' ')} data-done={step === 3 || undefined}>
       <form ref={form} className={s.step} noValidate onSubmit={next} hidden={step !== 1} aria-labelledby="h-s1" data-step>
-        <p className={['t-small', s.no].join(' ')}>{c1.no}</p>
         <h2 id="h-s1" className={['t-title', s.heading].join(' ')}>
           {c1.title}
         </h2>
+        <p className={['t-small', s.no].join(' ')}>{c1.no}</p>
         <div className={s.fields}>
           <TextField
             name="nr"
@@ -178,10 +178,10 @@ export function Cancel({ className }: { className?: string }) {
       </form>
 
       <div className={s.step} hidden={step !== 2} aria-labelledby="h-s2" role="group" data-step>
-        <p className={['t-small', s.no].join(' ')}>{c2.no}</p>
         <h2 id="h-s2" ref={el => { heads.current[2] = el; }} tabIndex={-1} className={['t-title', s.heading].join(' ')}>
           {c2.title}
         </h2>
+        <p className={['t-small', s.no].join(' ')}>{c2.no}</p>
         <dl className={s.sum}>
           {c2.rows.map(row => (
             <div key={row.key}>

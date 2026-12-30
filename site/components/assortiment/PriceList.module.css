@@ -65,18 +65,12 @@
   flex: none;
   color: var(--moss);
 }
-.kicker,
 .subline {
+  margin-top: 8px;
   font-size: var(--t-small);
   font-weight: var(--w-small);
   line-height: var(--lh-small);
   color: var(--ink-2);
-}
-.kicker {
-  margin-bottom: 4px;
-}
-.subline {
-  margin-top: 8px;
 }
 
 /* ---- its sizes: the size on the left, the price on the right; the whole row is the link ---- */

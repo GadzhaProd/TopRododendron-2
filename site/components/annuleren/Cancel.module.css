@@ -9,13 +9,16 @@
   background: var(--wash-cancel);
   --tile: var(--white);
 }
-.no {
-  margin-bottom: 6px;
-  font-weight: var(--w-strong);
-  color: var(--ink-2);
-}
 .heading {
   margin-bottom: 21px;
+}
+/* where the visitor is, under the heading */
+.heading:has(+ .no) {
+  margin-bottom: 4px;
+}
+.no {
+  margin-bottom: 21px;
+  color: var(--ink-2);
 }
 .heading:focus-visible {
   outline: none;

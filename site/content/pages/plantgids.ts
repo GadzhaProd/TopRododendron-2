@@ -193,8 +193,8 @@ export type Block =
   | { kind: 'table'; table: Table }
   | { kind: 'figure'; figure: Figure };
 
-/** An article: its id, its title, in the margin when it is due, the blocks. */
-export type Article = { id: string; title: string; when: string; blocks: Block[] };
+/** An article: its id, its title, when it is due (in the margin; under the title on the phone), the blocks. */
+export type Article = { id: string; title: string; when?: string; blocks: Block[] };
 
 const p = (text: Rich): Block => ({ kind: 'p', text });
 const sub = (text: string): Block => ({ kind: 'sub', text });
@@ -204,13 +204,11 @@ export const articles: Article[] = [
   {
     id: 'jaar',
     title: 'Het jaar rond',
-    when: 'Overzicht',
     blocks: [p('Wat u in welke maand doet. De maand waarin we nu zijn, is gemarkeerd.'), { kind: 'calendar' }],
   },
   {
     id: 'plek',
     title: 'De plek',
-    when: 'Voor het planten',
     blocks: [
       p('Een rhododendron staat het liefst in lichte halfschaduw, uit de wind. In diepe schaduw bloeit hij weinig en groeit hij ijl.'),
       p(

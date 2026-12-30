@@ -1,5 +1,5 @@
 // The guarantee conditions as an official document (owner chose Fable's "Document", 21 Nov): a title and a subtitle closed
-// by a double rule, eight articles with a small "Artikel n" in the margin, the issuer in one small line at the foot.
+// by a double rule, eight articles with a small "Artikel n" in the margin (below 1100 px "n." begins the title), the issuer in one small line at the foot.
 // Desktop only (from 861 px); on the phone the conditions are the pdf. The pdf is built from this very markup
 // (scripts/build-garantie-pdf.mjs reads the data-pdf parts), so the page and the file never say different things.
 // Mockup: DOC in tools/build_garantie4.py (div#voorwaarden.gt-stage).
@@ -23,10 +23,11 @@ export function Doc() {
         </header>
         {doc.articles.map((article, i) => (
           <section key={article.title} className={s.art} aria-labelledby={`h-art${i + 1}`} data-pdf="art">
-            <h3 id={`h-art${i + 1}`}>
+            <h3 id={`h-art${i + 1}`} className="t-title">
               <span className={s.an} data-pdf="an">
-                {doc.articleLabel} {i + 1}
-              </span>
+                <span className={s.word}>{doc.articleLabel} </span>
+                {i + 1}
+              </span>{' '}
               <span className={s.at} data-pdf="at">
                 {article.title}
               </span>

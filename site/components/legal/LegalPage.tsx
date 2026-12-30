@@ -53,7 +53,7 @@ export function LegalPage({ head, bodyLabel, contentsTitle, contentsBack, articl
           <DocArticle
             key={article.id}
             id={article.id}
-            label={articleLabel ? `${articleLabel} ${i + 1}` : String(i + 1)}
+            mark={{ word: articleLabel, n: i + 1 }}
             title={article.title}
             back={article.back ? contentsBack : undefined}
           >
@@ -61,7 +61,7 @@ export function LegalPage({ head, bodyLabel, contentsTitle, contentsBack, articl
           </DocArticle>
         ))}
         {appendix ? (
-          <DocArticle id={appendix.id} label={appendix.label} title={appendix.title} back={appendix.back ? contentsBack : undefined}>
+          <DocArticle id={appendix.id} mark={{ word: appendix.label }} title={appendix.title} back={appendix.back ? contentsBack : undefined}>
             <p>{appendix.intro}</p>
             <div className={docStyles.form}>
               {appendix.lines.map(line => (

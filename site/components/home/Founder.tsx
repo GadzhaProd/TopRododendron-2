@@ -36,7 +36,7 @@ export function Founder() {
           <div className={s.panel}>
             <div className={s.lead}>
               <p className="t-lead">
-                <b className={['t-figure', s.strong].join(' ')}>{copy.ask}</b>
+                <b className={['t-title', s.strong].join(' ')}>{copy.ask}</b>
                 {copy.askText}
               </p>
               <dl className={s.phones}>
@@ -54,7 +54,7 @@ export function Founder() {
             </div>
             <div className={s.text}>
               <p className={['t-lead', s.guarantee].join(' ')}>
-                <b className={['t-figure', s.strong].join(' ')}>{copy.guaranteeTitle}</b>
+                <b className={['t-title', s.strong].join(' ')}>{copy.guaranteeTitle}</b>
                 {copy.guaranteeText}
               </p>
               <Link className={s.more} href={copy.more.href}>

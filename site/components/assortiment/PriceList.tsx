@@ -127,7 +127,6 @@ function SubstrateRow() {
     <li className={s.item} style={glow(substrate.glow)}>
       <RowPhoto href={routes.substraat} photo={substrate.photo} focus="50% 70%" />
       <div className={s.id}>
-        <p className={s.kicker}>{substrateRow.kicker}</p>
         <h2 className={['t-title', s.name].join(' ')}>
           <Link href={routes.substraat}>{substrate.name}</Link>
         </h2>

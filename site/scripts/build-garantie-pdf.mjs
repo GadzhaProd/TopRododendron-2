@@ -81,8 +81,9 @@ a{color:inherit;text-decoration:underline;text-decoration-thickness:.5pt;text-un
 .dsub{margin-top:2mm;font-size:10.4pt;line-height:1.45;color:#45443f}
 .art{display:grid;grid-template-columns:19mm minmax(0,1fr);column-gap:5mm;padding:2.15mm 0;border-bottom:.6pt solid rgba(63,74,55,.18);break-inside:avoid}
 .art h2{display:contents;font-weight:inherit;font-size:inherit}
-.an{grid-column:1;grid-row:1;font-size:8pt;line-height:1.82;font-weight:650;color:#3f4a37;font-variant-numeric:tabular-nums}
-.at{grid-column:2;grid-row:1;font-size:9.6pt;line-height:1.5;font-weight:650;color:#141413}
+.an,.at{align-self:baseline}
+.an{grid-column:1;grid-row:1;font-size:8pt;line-height:1.5;font-weight:500;color:#3f4a37}
+.at{grid-column:2;grid-row:1;font:500 11.6pt/1.2 Newsreader,Georgia,serif;font-optical-sizing:auto;letter-spacing:-.014em;color:#141413}
 .ab{grid-column:2;grid-row:2;margin-top:.8mm}
 .ab p,.ab li{text-wrap:pretty}
 .ab ol{margin-top:1.2mm;list-style:none;counter-reset:abc}

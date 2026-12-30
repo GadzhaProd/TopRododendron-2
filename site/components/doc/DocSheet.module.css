@@ -29,21 +29,31 @@
 .heading {
   display: block;
 }
-.label {
+/* the phone: the number begins the title ("8. Aangroeigarantie", "Bijlage: …"); the word before it is for the ear */
+.mark::after {
+  content: '.';
+  margin-right: 0.1em;
+}
+.wordOnly::after {
+  content: ':';
+}
+.word {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.season {
   display: block;
+  margin-top: 4px;
   font-family: var(--font-sans);
   font-size: var(--t-small);
   line-height: var(--lh-micro);
   font-weight: var(--w-medium);
   font-variant-numeric: normal;
-  letter-spacing: var(--tr-h2);
   color: var(--moss);
-  /* its first line on the line of the title beside it */
-  padding-block: 0.185em;
-}
-.title {
-  display: block;
-  margin-top: 2px;
 }
 .text {
   /* the room for a table, a photo or the calendar; the prose in it keeps to the measure */
@@ -149,8 +159,8 @@
   --label: 7.875rem;
 }
 
-/* the label in the margin (DESIGN.md, breakpoint exceptions: the legal pages 720); it runs down beside the text, so the
-   text starts right under the title however many lines the label takes */
+/* the number or the season in the margin (DESIGN.md, breakpoint exceptions: the legal pages 720); it runs down beside the
+   text, so the text starts right under the title however many lines it takes */
 @media (min-width: 45em) {
   .art {
     grid-template-columns: var(--label, clamp(5.25rem, 8vw, 7rem)) minmax(0, 1fr);
@@ -161,11 +171,31 @@
     display: grid;
     grid-template: subgrid / subgrid;
   }
-  .label {
+  .mark,
+  .season {
     grid-area: 1 / 1 / span 2;
+    margin-top: 0;
+    /* its first line on the line of the title beside it */
+    padding-block: 0.185em;
+    font-family: var(--font-sans);
+    font-size: var(--t-small);
+    line-height: var(--lh-micro);
+    font-weight: var(--w-medium);
+    font-variant-numeric: normal;
+    color: var(--moss);
+  }
+  .mark::after {
+    content: none;
+  }
+  .word {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
   }
   .title {
-    margin-top: 0;
+    grid-area: 1 / 2;
   }
   .text {
     grid-area: 2 / 2;

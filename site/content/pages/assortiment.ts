@@ -38,8 +38,7 @@ export const list = {
 
 /** the substrate's row at the end of the list */
 export const substrateRow = {
-  kicker: 'Ook los te koop',
-  line: 'Voor het plantgat, 1\u00a0zak per plant',
+  line: 'Ook los te koop. Voor het plantgat, 1\u00a0zak per plant.',
   unit: 'Zak van 40\u00a0liter',
   priceLabel: (name: string) => `Prijs van ${name}`,
 } as const;
