@@ -9,6 +9,7 @@ npm run dev          # http://localhost:3000
 npm run build && npm start
 npm run lint && npm run typecheck && npm run check:tokens
 npm test             # checkout logic (lib/checkout), Node 22.18 or newer
+node scripts/build-share.mjs          # rebuild public/share/ after a photo of a variety or the field has changed
 node scripts/build-garantie-pdf.mjs   # rebuild public/aangroeigarantie.pdf from /garantie/ of a running site
 ```
 
@@ -22,7 +23,8 @@ node scripts/build-garantie-pdf.mjs   # rebuild public/aangroeigarantie.pdf from
 | `content/` | all copy, prices, terms, image paths; pages in `content/pages/` |
 | `lib/` | `cart.ts` (cart store and drawer), `format.ts` (euro, sizes), `checkout/` (dates, holidays, postcodes, form rules, totals; tested) |
 | `public/img/` | photos and logos from the mockup; `public/aangroeigarantie.pdf` |
-| `public/_img/` | generated responsive WebP variants; ignored by git and rebuilt automatically before dev/build |
+| `public/_img/` | generated responsive WebP and AVIF variants; ignored by git and rebuilt automatically before dev/build |
+| `public/share/` | the pictures beside a shared link, 1200 × 630; made by `scripts/build-share.mjs` |
 | `scripts/` | review tools (below) |
 
 The site uses Next.js static export (`output: 'export'`, `trailingSlash: true`); `npm run build` writes the deployable
@@ -34,6 +36,8 @@ the source width (`lib/image-widths.json`, shared with `next.config.ts`); from t
 copy when that is at least 20 % lighter, otherwise the original. SVG files are served as they are.
 `scripts/build-images.mjs` prepares the copies with `sharp` in `predev` and `prebuild`; source dimensions are kept in
 `content/image-sizes.json` (in git) so a clean checkout typechecks before building.
+The main photo of a page is a `<LeadPhoto>` (`components/LeadPhoto.tsx`), not an `<Image priority>`: AVIF with the WebP
+copies behind it, first in line. Its file has to match `LEAD` in `scripts/build-images.mjs`, which makes the AVIF copies.
 Indexing is disabled by `site.indexable` in `content/meta.ts`; flip it to `true` when the public site launches.
 
 For search engines: every page takes its title, description and canonical address from `pageMeta(route, meta)`

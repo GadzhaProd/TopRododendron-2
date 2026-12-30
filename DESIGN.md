@@ -801,3 +801,9 @@ AA; only visible changes to approved blocks, copy, prices, terms and photos go t
 27. **The islands beside the delivery (30 Dec).** "In heel Nederland" is the owner's wording and stays; its one exception,
     "Waddeneilanden alleen in overleg per telefoon.", is a note right under the two options of step 1, so nobody finds out
     after typing an address. It goes once pick-up is chosen. Step 1 still fits a 390 × 844 screen with its button (781 px).
+28. **The first photo comes first (31 Dec).** The main photo of a page is `LeadPhoto`: AVIF at quality 55, no difference to see
+    beside the WebP it replaced. A 3x phone gets about two pixels per point, not three. On a phone the first screen loads the
+    858 px of the field it shows, not all 2048; the framing is the same. Until the photo is there the first screen shows its
+    own colours, 32 px stretched, instead of black.
+29. **The picture beside a link (31 Dec, owner).** 1200 × 630: the field for every page; for a variety its flower and its bush
+    side by side with 8 px of Page between them; the logo on a white pill at the foot, as in the header.
