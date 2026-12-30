@@ -33,9 +33,6 @@ export type Cutout = {
   wide: { width: number; right: number };
   /** below 861 px: how much of its height shows above the foot of the card (0.8 where not given) */
   seen?: number;
-  /** below 861 px: how far it stands to the right of the middle, in % of its own width, for a truss whose main flower is
-      not in its middle; on a phone its right side then runs past the edge of the card, as it does on the desktop */
-  shift?: number;
 };
 
 export type Variety = {
@@ -101,7 +98,7 @@ export const varieties: Variety[] = [
       flower: photo('nova-zembla', 'flower', 'Nova Zembla', 1024, 1024),
       bush: photo('nova-zembla', 'bush', 'Nova Zembla', 896, 1200),
     },
-    cutout: { ...cutout('nova-zembla', 1200, 1100, { width: 38.5, right: 6.5 }), seen: 0.82, shift: 11 },
+    cutout: { ...cutout('nova-zembla', 1149, 1100, { width: 36.86, right: 4.86 }), seen: 0.82 },
   },
   {
     slug: 'catawbiense-grandiflorum',

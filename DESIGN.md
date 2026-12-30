@@ -518,7 +518,7 @@ Approved by the owner on 27 Dec, the same for all seven varieties (`site/compone
   much as for the cut-out. Nova Zembla's truss (28 Dec) comes from an 800 × 600 px photo the owner supplied
   ("Rhody-Nova-Zembla"), enlarged on our own machine, a crumpled petal and a stem taken out and the pink of the hard sun
   brought back towards red, the burnt petals on the right evened out with one soft curve; the notches
-  in its outline (crown, upper left, two at the lower left) are each closed by one petal of the same photo, set behind
+  in its outline (crown, upper left, two at the lower left, lower right) are each closed by one petal of the same photo, set behind
   the others in their shade, so that the truss reads as a circle (owner, 28 Dec); its maker is unknown, so **the
   right to use it still has to be confirmed**. The project owner reports that the first two photographers agreed to the
   use on the site and chose the white truss as fitting the variety (28 Dec); no credit on the page. It stands on the
@@ -526,10 +526,10 @@ Approved by the owner on 27 Dec, the same for all seven varieties (`site/compone
   edge by the same 2 % of the card's width (24 to 27 px); from 861 to 1279 px every one stays inside. Below 861 px it
   closes the card, centred under the words, and shows as a whole truss: the top 80 % of it is in sight, never only its
   crown (28 Dec, after the owner's remark on Roseum Elegans; that one shows 72 %, so that the dark leaf at its base stays
-  out). The strip for the flower is equally high for all seven, so every card is as high as the next (owner, 28 Dec). Nova
-  Zembla's truss is uneven (its main flower left of the middle, its right side sloping down) and looked crooked there, so
-  below 861 px it stands as on the desktop: 82 % of it, 11 % further right (`shift`), the lower flowers in sight and on a
-  phone the right side past the edge of the card. Its place is set per variety (`cutout` in `content/varieties.ts`: from
+  out). The strip for the flower is equally high for all seven, so every card is as high as the next (owner, 28 Dec), and
+  **every truss stands in the middle, with the same free space left and right of its petals** (owner, 30 Dec: Nova Zembla
+  had stood to the right). So a cut-out has no empty edge beside the petals, and a petal that pulls a truss out of its
+  middle is trimmed: on Nova Zembla the outermost one on the right, with the notch below it closed. Its place is set per variety (`cutout` in `content/varieties.ts`: from
   861 px its width and how far it runs past the right edge, in % of the card's width; below it `seen`). From 861 px at
   least 40 px between a line of text and the petals; below it 18 px of air over them.
 - **Photos**: on the phone a strip with the bush first and 26 px of the flower in sight, one swipe per photo, no dots or
