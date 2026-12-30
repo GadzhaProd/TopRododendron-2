@@ -1,11 +1,13 @@
 // The privacy statement (/privacy): every text of the page, verbatim from the approved mockup (privacy.html,
-// tools/build_legal.py, tools/legal_texts.py). CONCEPT: the owner approves the text. Phone, mail, addresses and the
-// version come from content/site.ts and content/pages/voorwaarden.ts.
+// tools/build_legal.py, tools/legal_texts.py). CONCEPT: the owner approves the text. Phone, mail and
+// addresses come from content/site.ts.
 
 import { nbsp } from '@/lib/format';
 import { addresses, email, nursery, phone } from '../site';
 import type { LegalArticle as Article } from '@/components/legal/LegalPage';
-import { version } from './voorwaarden';
+
+/** the day this text last changed; the general terms have their own */
+export const version = '22 december 2026';
 
 export const meta = {
   /** the root layout adds "| Top Rhododendrons" */

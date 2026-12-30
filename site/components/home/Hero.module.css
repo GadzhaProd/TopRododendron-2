@@ -24,10 +24,11 @@
 .scrim {
   position: absolute;
   inset: auto 0 0;
-  height: 410px;
+  /* in rem: the dark base is as tall as the words over it, also with larger text */
+  height: 25.625rem;
   max-height: 78%;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0, rgba(0, 0, 0, 0.76) 200px, rgba(0, 0, 0, 0.68) 260px,
-    rgba(0, 0, 0, 0.36) 310px, rgba(0, 0, 0, 0.12) 360px, rgba(0, 0, 0, 0) 410px);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0, rgba(0, 0, 0, 0.76) 12.5rem, rgba(0, 0, 0, 0.68) 16.25rem,
+    rgba(0, 0, 0, 0.36) 19.375rem, rgba(0, 0, 0, 0.12) 22.5rem, rgba(0, 0, 0, 0) 25.625rem);
   pointer-events: none;
 }
 .in {
@@ -42,9 +43,11 @@
   align-items: flex-start;
   gap: 12px;
 }
+.column > * {
+  max-width: 100%;
+}
 .last {
   display: block;
-  white-space: nowrap;
 }
 .lead {
   max-width: 36rem;
@@ -85,12 +88,12 @@
   transform: translateX(4px);
 }
 /* 360–374 px: the button and the link stay on one row */
-@media (min-width: 600px) {
+@media (min-width: 37.5em) {
   .media img {
     object-position: 45% 60%;
   }
 }
-@media (max-width: 374.98px) {
+@media (max-width: 23.43625em) {
   .actions .cta {
     padding-inline: 16px;
   }
@@ -100,17 +103,17 @@
   }
 }
 
-@media (min-width: 600px) and (orientation: portrait) {
+@media (min-width: 37.5em) and (orientation: portrait) {
   .hero {
     justify-content: flex-start;
   }
   .scrim {
     inset: 0 0 auto;
-    height: max(62%, 540px);
+    height: max(62%, 33.75rem);
     max-height: none;
     /* the middle stops never rise above the foot of the text, however short the screen */
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.64) max(52%, 400px),
-      rgba(0, 0, 0, 0.25) max(78%, 470px), rgba(0, 0, 0, 0) 100%);
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.64) max(52%, 25rem),
+      rgba(0, 0, 0, 0.25) max(78%, 29.375rem), rgba(0, 0, 0, 0) 100%);
   }
   .in {
     padding-top: 128px;
@@ -121,7 +124,7 @@
   }
 }
 
-@media (min-width: 861px) {
+@media (min-width: 53.8125em) {
   .hero {
     /* the right edge of the text column; the scrim follows it */
     --hc: clamp(36rem, calc(var(--t-display) * 9.75), 40rem);

@@ -10,7 +10,7 @@ const HEADER = 68;
 
 function scrollToSection(section: HTMLElement, behavior: ScrollBehavior) {
   const target = section.querySelector('h2') ?? section;
-  const air = window.innerWidth < 861 ? 24 : 40;
+  const air = window.matchMedia('(min-width: 53.8125em)').matches ? 40 : 24;
   const y = target.getBoundingClientRect().top + window.scrollY - HEADER - air;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.scrollTo({ top: Math.max(0, y), behavior: reduced ? 'instant' : behavior });

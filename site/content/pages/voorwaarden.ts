@@ -8,8 +8,8 @@ import { nbsp } from '@/lib/format';
 import { delivery, transferDetails } from '../shop';
 import { addresses, email, nursery, openingHours, phone, routes } from '../site';
 
-/** the version of both legal texts; the privacy statement closes with it too */
-export const version = '7 december 2026';
+/** the day this text last changed; the privacy statement has its own */
+export const version = '21 december 2026';
 
 export const meta = {
   /** the root layout adds "| Top Rhododendrons" */

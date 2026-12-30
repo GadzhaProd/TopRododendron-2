@@ -19,12 +19,21 @@
   align-items: center;
   gap: 8px;
 }
-/* a 44 px target without moving the line */
+/* a 44 px target without moving the line or its neighbours: "Home" is 38 px wide, so its target reaches a little past it */
 .link {
+  position: relative;
   display: inline-block;
-  min-width: var(--tap);
   margin-block: -13px;
   padding-block: 13px;
+}
+.link::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: 100%;
+  min-width: var(--tap);
+  translate: -50%;
 }
 .current {
   color: var(--ink);

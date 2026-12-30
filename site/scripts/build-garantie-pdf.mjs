@@ -101,7 +101,7 @@ function html(doc) {
     )
     .join('');
   return (
-    `<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>${esc(doc.title)} · Top Rhododendrons</title><style>${CSS}</style></head><body>` +
+    `<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>${esc(doc.title.replace(/\.$/, ''))} · Top Rhododendrons</title><style>${CSS}</style></head><body>` +
     `<header class="top"><span class="brand">${logo}</span><a class="site" href="https://${host}">${host}</a></header>` +
     `<article class="doc"><header class="dtop"><h1>${esc(doc.title)}</h1><p class="dsub">${esc(doc.sub)}</p></header>${arts}` +
     `<footer class="dfoot"><p>${esc(doc.foot)}</p></footer></article></body></html>`

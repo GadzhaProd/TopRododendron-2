@@ -21,6 +21,11 @@
 .rows dd {
   font-weight: var(--w-medium);
 }
+/* words that belong together stay together, unless they are wider than the column */
+.rows :global(.nowrap) {
+  display: inline-block;
+  white-space: normal;
+}
 /* a taller target round a link without moving the line; of two links in a value (WhatsApp, phone) the first reaches up and
    the second down, so they never cover each other when the text breaks between them */
 .rows a {
@@ -33,14 +38,21 @@
 .rows a ~ span a {
   padding-block: 1.6px 20.4px;
 }
-@media (max-width: 359.98px) {
+@media (max-width: 22.49875em) {
   .rows > div {
     grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
   }
 }
+/* larger text on a phone (never at the usual size: 320 px is 20em): the label above its value */
+@media (max-width: 19.99em) {
+  .rows > div {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 4px;
+  }
+}
 
 /* six facts over the whole width: two columns from 600 px, three from 1100, the label above the value */
-@media (min-width: 600px) {
+@media (min-width: 37.5em) {
   .columns {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -61,7 +73,7 @@
     text-wrap: balance;
   }
 }
-@media (min-width: 1100px) {
+@media (min-width: 68.75em) {
   .columns {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

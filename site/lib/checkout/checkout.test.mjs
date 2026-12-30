@@ -17,7 +17,7 @@ const { easter, isHoliday, isOpenDay, isSaturday, calendarWindow, calendarMonths
 const { isPostcode, formatPostcode, isIslandPostcode, splitHouseNumber, splitStreet } = await import('./postcode.ts');
 const form = await import('./form.ts');
 const order = await import('./order.ts');
-const { cityText } = await import('../format.ts');
+const { cityText, streetText } = await import('../format.ts');
 
 const day = (y, m, d) => new Date(y, m - 1, d, 12);
 const iso = (y, m, d) => isoDay(day(y, m, d));
@@ -361,6 +361,12 @@ test('a postcode does not break', () => {
   assert.equal(cityText('3511 LX Den Haag'), '3511\u00a0LX Den Haag');
   assert.equal(cityText('Otterlo'), 'Otterlo');
   assert.equal(cityText(''), '');
+});
+
+test('a house number stays with its street', () => {
+  assert.equal(streetText('Prins Bernhardlaan 124'), 'Prins Bernhardlaan\u00a0124');
+  assert.equal(streetText('Karweg 8 a'), 'Karweg\u00a08 a');
+  assert.equal(streetText('Dorpsstraat'), 'Dorpsstraat');
 });
 
 test('parseOrder refuses what is not an order', () => {

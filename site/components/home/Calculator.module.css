@@ -97,7 +97,7 @@
   min-height: 52px;
   justify-content: flex-start;
 }
-@container (width >= 316px) and (width < 600px) {
+@container (width >= 19.75rem) and (width < 37.5rem) {
   .sizeGrid[data-n='5'] {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
@@ -111,12 +111,12 @@
     padding-inline: 10px;
   }
 }
-@container (width >= 480px) {
+@container (width >= 30rem) {
   .sizeGrid[data-n='4'] {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
-@container (width >= 600px) {
+@container (width >= 37.5rem) {
   .sizeGrid[data-n='5'] {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
@@ -349,38 +349,38 @@
   --rows: 3;
   min-height: calc(var(--rows) * var(--t-small) * 1.5);
 }
-@container (width < 268px) {
+@container (width < 16.75rem) {
   .words {
     --rows: 6;
   }
 }
-@container (width < 240px) {
+@container (width < 15rem) {
   .words {
     --rows: 7;
   }
 }
-@container (width >= 328px) {
+@container (width >= 20.5rem) {
   .words {
     --rows: 4;
   }
 }
-@container (width >= 344px) {
+@container (width >= 21.5rem) {
   .larger {
     --rows: 2;
   }
 }
-@container (width >= 476px) {
+@container (width >= 29.75rem) {
   .words {
     --rows: 3;
   }
 }
-@container (width >= 620px) {
+@container (width >= 38.75rem) {
   .larger {
     --rows: 1;
   }
 }
 /* a narrow sheet: the note under "Totaal" on two lines, so the sum keeps its size */
-@container (width < 300px) {
+@container (width < 18.75rem) {
   .total small {
     max-width: 7em;
   }
@@ -388,8 +388,8 @@
     --note: 114px;
   }
 }
-@media (min-width: 861px) {
-  @container (width < 344px) {
+@media (min-width: 53.8125em) {
+  @container (width < 21.5rem) {
     .total small {
       max-width: 7em;
     }
@@ -453,7 +453,7 @@
   flex: none;
   font-style: normal;
 }
-@media (max-width: 380px) {
+@media (max-width: 23.75em) {
   .mini {
     padding-left: 16px;
   }
@@ -470,7 +470,7 @@
   scroll-margin-bottom: 88px;
 }
 
-@media (min-width: 600px) {
+@media (min-width: 37.5em) {
   .in {
     padding-top: calc(var(--section) - clamp(48px, 5vw, 80px) + clamp(84px, 9vw, 150px) * 0.3);
   }
@@ -478,9 +478,9 @@
     display: flex;
   }
 }
-@media (min-width: 861px) {
+@media (min-width: 53.8125em) {
   .in {
-    grid-template-columns: minmax(0, 1fr) clamp(300px, 36%, 400px);
+    grid-template-columns: minmax(0, 1fr) clamp(18.75rem, 36%, 25rem);
     column-gap: clamp(40px, 5.5vw, 96px);
   }
   .sheet {
@@ -491,8 +491,15 @@
     display: none;
   }
 }
-@media (min-width: 1100px) {
+@media (min-width: 68.75em) {
   .in {
-    grid-template-columns: minmax(0, 1fr) clamp(320px, 33%, 452px);
+    grid-template-columns: minmax(0, 1fr) clamp(20rem, 33%, 28.25rem);
+  }
+}
+
+/* larger text on a phone (never at the usual size: 320 px is 20em): one column, so no word breaks in the middle */
+@media (max-width: 19.99em) {
+  .varieties {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

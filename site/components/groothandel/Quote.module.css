@@ -80,7 +80,6 @@
 }
 .pick .option b {
   font-weight: var(--w-medium);
-  white-space: nowrap;
 }
 /* the round mark on the middle of the pill's one line */
 .pick .option > span > :first-child {
@@ -127,7 +126,7 @@
   white-space: nowrap;
 }
 
-@media (min-width: 600px) {
+@media (min-width: 37.5em) {
   .form {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -145,7 +144,7 @@
     align-items: flex-start;
   }
 }
-@media (min-width: 861px) {
+@media (min-width: 53.8125em) {
   .section {
     padding-block: calc(var(--section) / 2) var(--section);
   }
@@ -153,7 +152,7 @@
     padding: clamp(28px, 3.2vw, 48px) clamp(22px, 3.2vw, 48px);
   }
 }
-@media (min-width: 1100px) {
+@media (min-width: 68.75em) {
   .form {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-areas:

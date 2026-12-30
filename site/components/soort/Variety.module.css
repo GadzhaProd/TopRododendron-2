@@ -11,14 +11,14 @@
    861), so on a tablet they stay on the desktop's line and do not grow with the other H1s. Two classes: the global
    .t-display, loaded after this file, sets the size too */
 .info .name {
-  font-size: min(var(--t-display), max(34px, 4.6vw));
+  font-size: min(var(--t-display), max(2.125rem, 4.6vw));
 }
 /* the plant in two lines, in the voice of the card (InfoCard.module.css): about 5 % of the column on the phone and beside
    the photos on a tablet, 4 % on the desktop, so that each line stands on one line */
 .facts {
   margin-top: 14px;
   font-family: var(--font-serif);
-  font-size: clamp(16px, 4.5vw, 20px);
+  font-size: clamp(1rem, 4.5vw, 1.25rem);
   font-weight: var(--w-serif);
   line-height: 1.42;
   letter-spacing: -0.006em;
@@ -40,25 +40,25 @@
 }
 
 /* the order's column is a little the wider one, so that at 768 px each line under the name still stands on one line */
-@media (min-width: 600px) {
+@media (min-width: 37.5em) {
   .two {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(320px, 1.08fr);
+    grid-template-columns: minmax(0, 1fr) minmax(20rem, 1.08fr);
     column-gap: clamp(24px, 4.2vw, 36px);
     align-items: start;
   }
   .facts {
-    font-size: clamp(16px, 2.28vw, 20px);
+    font-size: clamp(1rem, 2.28vw, 1.25rem);
   }
 }
-@media (min-width: 861px) {
+@media (min-width: 53.8125em) {
   .two {
     grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
     column-gap: clamp(40px, 5.5vw, 96px);
   }
   .facts {
     margin-top: 20px;
-    font-size: clamp(18px, 1.64vw, 24px);
+    font-size: clamp(1.125rem, 1.64vw, 1.5rem);
     line-height: 1.36;
   }
   .about {

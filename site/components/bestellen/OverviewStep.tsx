@@ -7,8 +7,9 @@ import { calendar, overview as copy, payment, summary, thanks } from '@/content/
 import { cartDrawer } from '@/lib/cart';
 import type { CheckoutForm } from '@/lib/checkout/form';
 import { addressOf, businessOf } from '@/lib/checkout/order';
-import { cityText, euro } from '@/lib/format';
+import { cityText, euro, streetText } from '@/lib/format';
 import { Button } from '../Button';
+import { MailText } from '../MailText';
 import { Lines, Terms, Totals } from './Receipt';
 import type { SummaryData } from './Summary';
 import s from './Steps.module.css';
@@ -28,7 +29,7 @@ export function OverviewStep({
   const delivered = form.way === 'bezorgen';
   const address = (pre: '' | 'f-') => {
     const { street, city } = addressOf(form, pre);
-    return [street, cityText(city)];
+    return [streetText(street), cityText(city)];
   };
   const b = businessOf(form);
   const { kvk, btw } = thanks.cards;
@@ -38,7 +39,7 @@ export function OverviewStep({
     </button>
   );
   /** each part on its own line, so it can be checked at a glance; nothing for what was not filled in */
-  const row = (term: string, parts: string[], step: number, label: string) => {
+  const row = (term: string, parts: string[], step: number, label: string, mail?: string) => {
     const lines = parts.map(p => p.trim()).filter(Boolean);
     return lines.length ? (
       <div>
@@ -47,7 +48,7 @@ export function OverviewStep({
           <span>
             {lines.map((line, i) => (
               <span key={i} className={s.line}>
-                {line}
+                {line === mail?.trim() ? <MailText>{line}</MailText> : line}
               </span>
             ))}
           </span>
@@ -61,7 +62,7 @@ export function OverviewStep({
       <dl className={s.readback}>
         {row(delivered ? copy.rows.delivery : copy.rows.pickup, delivered ? address('') : [copy.fieldAddress], 1, copy.editWay)}
         {row(copy.rows.day, [form.day ? dayWords(form.day) : calendar.asSoon], 2, copy.editDay)}
-        {row(copy.rows.details, [form.naam, form.email, form.tel], 3, copy.editDetails)}
+        {row(copy.rows.details, [form.naam, form.email, form.tel], 3, copy.editDetails, form.email)}
         {b ? row(copy.rows.invoice, [b.company, b.kvk && kvk(b.kvk), b.btw && btw(b.btw), ...(b.invoice ? address('f-') : [])], 3, copy.editInvoice) : null}
         {row(copy.rows.note, [form.opmerking], 3, copy.editNote)}
       </dl>

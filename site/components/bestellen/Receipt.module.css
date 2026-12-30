@@ -1,7 +1,7 @@
 /* Mockup: .bs-lines, .bs-tot, .bs-gar (tools/bestellen_a.css). Its 519 px edge is 600 here. */
 
 /* on a low laptop screen the card must fit beside the form: its lines scroll (mockup: max-height 760; 580 = the card's other parts, 463, and the sticky top, 104, at the DESIGN line height) */
-@media (min-width: 1024px) and (max-height: 760px) {
+@media (min-width: 64em) and (max-height: 760px) {
   .lines {
     max-height: calc(100svh - 580px);
     min-height: 84px;
@@ -118,8 +118,18 @@
   border-top: 1px solid var(--line-moss);
 }
 
-@media (min-width: 600px) {
+@media (min-width: 37.5em) {
   .lines li {
     padding: 5px 0;
+  }
+}
+
+/* larger text on a phone (never at the usual size: 320 px is 20em): one column, so no word breaks in the middle */
+@media (max-width: 19.99em) {
+  .lines li {
+    grid-template-columns: 2.4em minmax(0, 1fr);
+  }
+  .amount {
+    grid-column: 2;
   }
 }

@@ -16,7 +16,7 @@
   margin-top: clamp(24px, 3vw, 32px);
 }
 
-@media (min-width: 600px) {
+@media (min-width: 37.5em) {
   .actions {
     flex-direction: row;
     flex-wrap: wrap;

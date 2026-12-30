@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { reachableStep, STEPS, type CheckoutForm } from '@/lib/checkout/form';
 
-const WIDE = '(min-width: 1024px)';
+const WIDE = '(min-width: 64em)'; // 1024 px, as in Checkout.module.css
 export const isPhoneFlow = () => !window.matchMedia(WIDE).matches;
 
 /** the step the address asks for; null for another anchor on the page (the skip link) */

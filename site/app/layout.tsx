@@ -14,6 +14,8 @@ const newsreader = localFont({
   style: 'normal',
   variable: '--font-newsreader',
   display: 'swap',
+  // until it has loaded: Times New Roman stretched to its measure, a serif like it. Without this Next puts Arial first.
+  adjustFontFallback: 'Times New Roman',
   fallback: ['Georgia', 'Times New Roman', 'serif'],
 });
 const nunitoSans = localFont({

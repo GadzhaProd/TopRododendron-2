@@ -7,8 +7,9 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { after, head, thanks as copy, way } from '@/content/pages/bestellen';
 import { parseOrder, type Order } from '@/lib/checkout/order';
-import { cityText, euro, nbsp } from '@/lib/format';
+import { cityText, euro, nbsp, streetText } from '@/lib/format';
 import { ArrowRightIcon } from '../icons';
+import { MailText } from '../MailText';
 import { Head } from './Head';
 import { Hours, RouteLink } from './Pickup';
 import { ORDER_KEY, readTab, useHydrated } from './storage';
@@ -50,7 +51,9 @@ function Receipt({ order }: { order: Order }) {
               {copy.number.before}
               {nr}
               {copy.number.after}
-              <span className={s.email}>{order.email}</span>.
+              <span className={s.email}>
+                <MailText>{order.email}</MailText>
+              </span>.
             </p>
             <p className="t-lead">{after.call}</p>
           </div>
@@ -65,7 +68,7 @@ function Receipt({ order }: { order: Order }) {
                 <p className={s.strong}>{delivered ? order.name : cards.fieldAddress}</p>
                 {order.to ? (
                   <>
-                    <p>{order.to.street}</p>
+                    <p>{streetText(order.to.street)}</p>
                     <p>{cityText(order.to.city)}</p>
                   </>
                 ) : (
@@ -100,7 +103,7 @@ function Receipt({ order }: { order: Order }) {
                   <p className={s.strong}>{b.company}</p>
                   {b.kvk ? <p>{cards.kvk(b.kvk)}</p> : null}
                   {b.btw ? <p>{cards.btw(b.btw)}</p> : null}
-                  <p>{b.invoice ? b.invoice.street : cards.sameAddress}</p>
+                  <p>{b.invoice ? streetText(b.invoice.street) : cards.sameAddress}</p>
                   {b.invoice ? <p>{cityText(b.invoice.city)}</p> : null}
                 </div>
               ) : null}

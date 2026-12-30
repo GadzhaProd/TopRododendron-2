@@ -51,7 +51,7 @@ div.buy {
 }
 
 /* the photo is never taller than a low window shows below the header */
-@media (min-width: 861px) {
+@media (min-width: 53.8125em) {
   .two {
     display: grid;
     grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);

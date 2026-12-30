@@ -80,14 +80,14 @@
   position: absolute;
   top: -5px;
   right: -5px;
-  min-width: 20px;
-  height: 20px;
+  min-width: min(1.25rem, 24px);
+  height: min(1.25rem, 24px);
   padding: 0 5px;
   border-radius: var(--r-pill);
   background: var(--ink);
   box-shadow: 0 0 0 2px var(--paper);
   color: var(--page);
-  font: var(--w-strong) var(--t-micro) / 20px var(--font-sans);
+  font: var(--w-strong) min(var(--t-micro), 16px) / min(1.25rem, 24px) var(--font-sans);
   font-variant-numeric: tabular-nums;
   text-align: center;
 }
@@ -97,7 +97,7 @@
 }
 
 /* the narrowest phones: the bar keeps the whole sum, also a long one */
-@media (max-width: 380px) {
+@media (max-width: 23.75em) {
   .bar {
     padding-left: 16px;
   }
@@ -108,7 +108,7 @@
     padding: 0 12px;
   }
 }
-@media (min-width: 861px) {
+@media (min-width: 53.8125em) {
   .bar {
     display: none;
   }

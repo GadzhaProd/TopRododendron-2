@@ -109,7 +109,7 @@ ol.cal {
   background: color-mix(in srgb, var(--sage) 38%, transparent);
 }
 
-@media (min-width: 560px) {
+@media (min-width: 35em) {
   .cal li {
     grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr);
   }

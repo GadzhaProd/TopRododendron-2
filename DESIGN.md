@@ -32,72 +32,72 @@ colors:
 typography:
   display:
     fontFamily: "Newsreader, Georgia, 'Times New Roman', serif"
-    fontSize: "clamp(34px, max(4.6vw, 2.5vw + 21.5px), 66px)"
+    fontSize: "min(11.5vw, clamp(2.125rem, max(4.6vw, 2.5vw + 1.34375rem), 4.125rem))"
     fontWeight: 500
     lineHeight: 1.02
     letterSpacing: "-0.018em"
     fontFeature: "lnum"
   page-title:
     fontFamily: "Newsreader, Georgia, 'Times New Roman', serif"
-    fontSize: "clamp(34px, 3.6vw, 54px)"
+    fontSize: "min(11.5vw, clamp(2.125rem, 3.6vw, 3.375rem))"
     fontWeight: 500
     lineHeight: 1.02
     letterSpacing: "-0.018em"
     fontFeature: "lnum"
   headline:
     fontFamily: "Newsreader, Georgia, 'Times New Roman', serif"
-    fontSize: "clamp(30px, 3.35vw, 48px)"
+    fontSize: "min(10vw, clamp(1.875rem, 3.35vw, 3rem))"
     fontWeight: 500
     lineHeight: 1.05
     letterSpacing: "-0.014em"
     fontFeature: "lnum"
   subhead:
     fontFamily: "Newsreader, Georgia, 'Times New Roman', serif"
-    fontSize: "clamp(26px, 2.4vw, 34px)"
+    fontSize: "min(8.5vw, clamp(1.625rem, 2.4vw, 2.125rem))"
     fontWeight: 500
     lineHeight: 1.05
     letterSpacing: "-0.014em"
   title:
     fontFamily: "Newsreader, Georgia, 'Times New Roman', serif"
-    fontSize: "clamp(22px, 1.7vw, 24px)"
+    fontSize: "min(7.5vw, clamp(1.375rem, 1.7vw, 1.5rem))"
     fontWeight: 500
     lineHeight: 1.2
     letterSpacing: "-0.014em"
   figure:
     fontFamily: "'Nunito Sans', system-ui, sans-serif"
-    fontSize: "clamp(22px, 1.7vw, 24px)"
+    fontSize: "min(7.5vw, clamp(1.375rem, 1.7vw, 1.5rem))"
     fontWeight: 650
     lineHeight: 1.2
     letterSpacing: "-0.01em"
   lead:
     fontFamily: "'Nunito Sans', system-ui, sans-serif"
-    fontSize: "clamp(17px, 1.25vw, 18px)"
+    fontSize: "clamp(1.0625rem, 1.25vw, 1.125rem)"
     fontWeight: 400
     lineHeight: 1.55
   body:
     fontFamily: "'Nunito Sans', system-ui, sans-serif"
-    fontSize: "16px"
+    fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.6
   label:
     fontFamily: "'Nunito Sans', system-ui, sans-serif"
-    fontSize: "16px"
+    fontSize: "1rem"
     fontWeight: 650
     lineHeight: 1.5
   small:
     fontFamily: "'Nunito Sans', system-ui, sans-serif"
-    fontSize: "14px"
+    fontSize: "0.875rem"
     fontWeight: 430
     lineHeight: 1.45
   nav:
     fontFamily: "'Nunito Sans', system-ui, sans-serif"
-    fontSize: "14px"
+    fontSize: "0.875rem"
     fontWeight: 430
     lineHeight: 1.5
     letterSpacing: "0.01em"
   micro:
     fontFamily: "'Nunito Sans', system-ui, sans-serif"
-    fontSize: "13px"
+    fontSize: "0.8125rem"
     fontWeight: 430
     lineHeight: 1.4
 rounded:
@@ -282,6 +282,8 @@ card names, prices, phone numbers, buttons, navigation.
 
 The scale (desktop / phone): display 66 / 34, page title 54 / 34, heading 48 / 30, subhead 34 / 26, sub 24 / 22, lead
 18 / 17, body 16, small 14, micro 13. 13 px is the minimum. Nunito Sans uses four weights: 400, 430, 500 and 650.
+The sizes in this file are in px at the browser's usual text size; in the code they are in `rem` (px / 16), so the text
+follows the size a visitor has set (Technical decisions 13).
 
 ### Hierarchy
 - **Display** (Newsreader 500, clamp(34px, max(4.6vw, 2.5vw + 21.5px), 66px), line-height 1.02, tracking -0.018em): the
@@ -321,7 +323,9 @@ capitals labels, no italics for emphasis.
 
 - **Breakpoints:** one mobile-first system with three `min-width` breakpoints: 600, 861 and 1100 px. 861 is where page
   blocks change from their phone to their desktop layout (the footer included); the header and the wider page layouts
-  change at 1100. Which block uses which breakpoint, and the few exceptions, are listed under Technical decisions.
+  change at 1100. Which block uses which breakpoint, and the few exceptions, are listed under Technical decisions. In the
+  code they are in `em` (px / 16: 37.5, 53.8125 and 68.75): with a larger text size in the browser the simpler layout
+  comes earlier (Technical decisions 13).
 - **Frame:** content runs across the full width up to a 1440 px frame, with one page gutter everywhere: clamp(20px, 4vw,
   80px) (20 px at 390, 41 px at 1024, 58 px at 1440). The hero text column is measured from the same gutter.
 - **Section rhythm:** clamp(64px, 7vw, 100px) between blocks (about 100 px on desktop, 64 px on phone).
@@ -418,7 +422,7 @@ changes ease over .45s cubic-bezier(.22,.61,.36,1).
 
 ### Choices and fields
 **The One Voice Rule** (owner, 22 Dec, Resolved 21). Everything of which one is chosen looks and answers the same, on every
-page. One class, `.face` in `components/Choice.module.css`, holds the four states; a page never styles them itself.
+page. One class, `.face` in `site/components/Choice.module.css`, holds the four states; a page never styles them itself.
 
 | State | What is seen |
 |---|---|
@@ -508,7 +512,7 @@ Approved by the owner on 27 Dec, the same for all seven varieties (`site/compone
 - **Flower card**: three sentences in Newsreader 500 (24 px on the phone, 28 px on a tablet, 2.83 % of the card's width from
   861 px, 24 to 38 px): delivery, pick-up, guarantee. The words in Moss at 84 % (3.7:1 or more; large text only, never
   below 24 px), the facts in Ink. Under them two Body sentences in Ink Two: growth and soil, planting time.
-- **The flower** is a whole truss cut out of the variety's own second photo (`site/public/img/<slug>-los.webp`), never
+- **The flower** is a whole truss cut out of the variety's own second photo (`<slug>-los.webp` in `site/public/img/`), never
   drawn, never a single bloom. Ponticum's second photo shows one bloom, so its truss comes from another photo of the
   species, by Agnes Monkelbaan (Wikimedia Commons, "Rhododendron ponticum actm 05", CC BY-SA 4.0). Cunningham's White has
   a fuller white truss than its own photo gives, from a photo the owner supplied; the file names Dominicus Johannes
@@ -529,7 +533,7 @@ Approved by the owner on 27 Dec, the same for all seven varieties (`site/compone
   out). The strip for the flower is equally high for all seven, so every card is as high as the next (owner, 28 Dec), and
   **every truss stands in the middle, with the same free space left and right of its petals** (owner, 30 Dec: Nova Zembla
   had stood to the right). So a cut-out has no empty edge beside the petals, and a petal that pulls a truss out of its
-  middle is trimmed: on Nova Zembla the outermost one on the right, with the notch below it closed. Its place is set per variety (`cutout` in `content/varieties.ts`: from
+  middle is trimmed: on Nova Zembla the outermost one on the right, with the notch below it closed. Its place is set per variety (`cutout` in `site/content/varieties.ts`: from
   861 px its width and how far it runs past the right edge, in % of the card's width; below it `seen`). From 861 px at
   least 40 px between a line of text and the petals; below it 18 px of air over them.
 - **Photos**: on the phone a strip with the bush first and 26 px of the flower in sight, one swipe per photo, no dots or
@@ -538,7 +542,7 @@ Approved by the owner on 27 Dec, the same for all seven varieties (`site/compone
 
 ### Substrate page
 Owner, 30 Dec: the substrate gets the same card as the varieties (`site/components/substraat/`, the card from
-`site/components/soort/InfoCard`). It replaces the two lists of terms.
+`site/components/soort/InfoCard.tsx`). It replaces the two lists of terms.
 - **Order of things**: photo and order side by side from 861 px, with two sentences on why the plant wants this soil under
   the order; then the card over the full width; then two quiet lines (large amounts by WhatsApp or phone, the Plantgids).
 - **The card**: three large sentences (pick-up is free, delivery only together with plants, 1 bag per plant), two small ones
@@ -681,7 +685,7 @@ AA; only visible changes to approved blocks, copy, prices, terms and photos go t
      the approved 1440 desktop view.
    - **Variety page 1280** (27 Dec): from here the bush stands alone beside the order and the truss, like the heap on the substrate page, rises over its card (28 and 30 Dec). Below it the column is too narrow
      for that, and the photo would be cut to a strip; two photos share the height (8 : 5 from 861, 1 : 1 from 600 px).
-   - **Narrow phones 320–420** (the max-width fixes at 340, 350, 360, 375, 380 and 420): small fixes below the first
+   - **Narrow phones 320–380** (the max-width fixes at 340, 350, 360, 375 and 380): small fixes below the first
      breakpoint so names, numbers and buttons fit on the narrowest phones.
 3. **17 px text (20 Dec).** The price list on assortiment goes to 16 px at every width (it is 16 on the phone already),
    the body step. The footer's phone numbers stay 17 px on the phone: that is the lead step's phone size, and the Figure
@@ -734,3 +738,18 @@ AA; only visible changes to approved blocks, copy, prices, terms and photos go t
     above it. Below 861 px the strip for the flower is as high as 64.4 % of the window's width, between 192 and 305 px (28
     Dec). The page is about 380 px shorter on the phone and 135 to 160 px shorter at 1440 px, but 135 to 205 px longer on
     a tablet, where the flower stands under the words.
+13. **Text size of the browser (30 Dec).** A visitor who has set 20 or 24 px as the text size in the browser gets it: every
+    font size is in `rem`, and so are the columns, bars and rounds that hold words; the breakpoints are in `em` and the
+    container widths in `rem`, so with larger text the simpler layout comes earlier (a 1440 px window at 24 px behaves like
+    960 px). Nothing changes at the usual 16 px: the page heights were equal to the pixel at 390, 768, 1024 and 1440 px. The
+    five heading sizes stop at a part of the screen's width (11.5, 10, 8.5 and 7.5vw), which counts only with larger text. A
+    phone whose text is so large that it is narrower than 20em (`max-width: 19.99em`, never reached at 16 px from 320 px)
+    gets one column for the calculator's varieties, the facts, the footer, the overview and the receipt. Checked on 29
+    states of the pages with 24 px at 390, 768, 1024 and 1440 px, with 20 px at 320 and with 32 px at 390: no word is cut off
+    or runs over another and no page scrolls sideways. `scripts/check-tokens.mjs` refuses font sizes and breakpoints in px.
+14. **Words that do not fit (30 Dec).** `overflow-wrap: break-word` on the body is the last resort: with the wider letter,
+    word and line spacing of WCAG 1.4.12 nothing is cut off. Buttons and tiles have a least height and no `nowrap`, so a long
+    label takes a second line. An e-mail address breaks after its "@" (`MailText`), a house number stays with its street
+    (`streetText`).
+15. **While Newsreader loads (30 Dec).** The first milliseconds show Times New Roman stretched to Newsreader's measure
+    (`adjustFontFallback`), a serif like it; it was Arial, so every heading changed its face before the visitor's eyes.

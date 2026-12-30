@@ -262,13 +262,13 @@
     padding-bottom: max(14px, env(safe-area-inset-bottom, 0px));
   }
   .total b {
-    font-size: 32px;
+    font-size: 2rem;
   }
   .delivery {
     margin: 6px 0 10px;
   }
 }
-@media (max-height: 720px) and (max-width: 359.98px) {
+@media (max-height: 720px) and (max-width: 22.49875em) {
   .dl {
     display: none;
   }

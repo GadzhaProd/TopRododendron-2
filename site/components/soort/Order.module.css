@@ -46,7 +46,7 @@
   min-height: 52px;
   justify-content: flex-start;
 }
-@container (width >= 316px) and (width < 560px) {
+@container (width >= 19.75rem) and (width < 35rem) {
   .sizeGrid[data-n='5'] {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
@@ -60,12 +60,12 @@
     padding-inline: 10px;
   }
 }
-@container (width >= 480px) {
+@container (width >= 30rem) {
   .sizeGrid[data-n='4'] {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
-@container (width >= 560px) {
+@container (width >= 35rem) {
   .sizeGrid[data-n='5'] {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
@@ -154,7 +154,7 @@
   margin-top: 22px;
 }
 
-@media (max-width: 380px) {
+@media (max-width: 23.75em) {
   .tiles label > span {
     padding-inline: 12px;
   }

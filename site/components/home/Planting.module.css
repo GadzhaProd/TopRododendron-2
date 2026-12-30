@@ -27,7 +27,7 @@
 }
 .cal li {
   display: grid;
-  grid-template-columns: 68px minmax(0, 1fr);
+  grid-template-columns: 4.25rem minmax(0, 1fr);
   align-items: center;
   column-gap: 10px;
   padding-block: 13px;
@@ -67,7 +67,8 @@
 .head .track b {
   grid-row: 1;
   padding: 7px 0 3px;
-  font-size: var(--t-micro);
+  /* a twelfth of the track holds one letter: larger text stops there */
+  font-size: min(var(--t-micro), 4.4vw);
   font-weight: var(--w-strong);
   line-height: 1;
   letter-spacing: 0.02em;
@@ -113,7 +114,7 @@
   padding-block: 2px;
 }
 
-@media (min-width: 861px) {
+@media (min-width: 53.8125em) {
   .grid {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     grid-template-rows: auto auto;
@@ -134,7 +135,7 @@
     margin-top: 14px;
   }
   .cal li {
-    grid-template-columns: 92px minmax(0, 1fr);
+    grid-template-columns: 5.75rem minmax(0, 1fr);
     column-gap: 16px;
   }
   .letter {

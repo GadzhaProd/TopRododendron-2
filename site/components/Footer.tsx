@@ -7,6 +7,7 @@ import { payment } from '@/content/shop';
 import { addresses, email, footer as copy, instagram, logo, nursery, openingHours, phone } from '@/content/site';
 import { CurrentLink } from './CurrentLink';
 import { InstagramIcon, PhoneIcon, WhatsAppIcon } from './icons';
+import { MailText } from './MailText';
 import { nbsp } from '@/lib/format';
 import s from './Footer.module.css';
 
@@ -64,7 +65,9 @@ export function Footer() {
               <div>
                 <dt>{copy.emailLabel}</dt>
                 <dd>
-                  <a href={email.href}>{email.display}</a>
+                  <a href={email.href}>
+                    <MailText>{email.display}</MailText>
+                  </a>
                 </dd>
               </div>
             </dl>

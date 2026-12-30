@@ -129,9 +129,9 @@
 
 /* the label in the margin (DESIGN.md, breakpoint exceptions: the legal pages 720); it runs down beside the text, so the
    text starts right under the title however many lines the label takes */
-@media (min-width: 720px) {
+@media (min-width: 45em) {
   .art {
-    grid-template-columns: clamp(84px, 8vw, 112px) minmax(0, 1fr);
+    grid-template-columns: clamp(5.25rem, 8vw, 7rem) minmax(0, 1fr);
     grid-template-rows: auto 1fr;
   }
   .heading {
@@ -153,9 +153,9 @@
   }
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 68.75em) {
   .grid {
-    grid-template-columns: clamp(220px, 19vw, 280px) minmax(0, 1fr);
+    grid-template-columns: clamp(13.75rem, 19vw, 17.5rem) minmax(0, 1fr);
     column-gap: clamp(36px, 5vw, 88px);
     align-items: start;
   }

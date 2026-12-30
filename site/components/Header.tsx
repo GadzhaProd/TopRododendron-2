@@ -73,7 +73,7 @@ export function Header() {
 
   // the wide layout has no menu: close it when the window grows
   useEffect(() => {
-    const mq = matchMedia('(min-width: 1100px)');
+    const mq = matchMedia('(min-width: 68.75em)');
     const on = () => {
       if (mq.matches) closeMenu();
     };

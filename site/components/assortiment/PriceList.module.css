@@ -40,6 +40,7 @@
 }
 .name a {
   display: inline-block;
+  max-width: 100%;
   margin-block: -10px;
   padding-block: 10px;
   text-decoration: none;
@@ -58,7 +59,6 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  white-space: nowrap;
 }
 .facts svg {
   flex: none;
@@ -136,7 +136,7 @@
   }
 }
 
-@media (min-width: 600px) {
+@media (min-width: 37.5em) {
   .rows {
     border-bottom: 1px solid var(--line-neutral);
   }
@@ -178,7 +178,7 @@
   }
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 68.75em) {
   .list {
     --cw: clamp(92px, 7.6vw, 118px);
     --cb: clamp(112px, 9.4vw, 140px);
@@ -316,7 +316,7 @@
   }
 }
 /* under the pointer a tile takes the flower's own soft colour (the glow of the calculator, as in the mockup) */
-@media (min-width: 1100px) and (hover: hover) {
+@media (min-width: 68.75em) and (hover: hover) {
   .price:hover {
     background: radial-gradient(ellipse 90% 140% at 0% 40%, var(--g) 0%, transparent 78%), var(--paper);
   }
@@ -324,5 +324,16 @@
 @media (prefers-reduced-motion: reduce) {
   .price {
     transition: none;
+  }
+}
+
+/* larger text on a phone (never at the usual size: 320 px is 20em): the price under its size where both do not fit */
+@media (max-width: 19.99em) {
+  .price {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+  .price .chevron {
+    display: none;
   }
 }

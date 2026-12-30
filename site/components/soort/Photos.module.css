@@ -32,7 +32,7 @@
 
 /* the column beside the photos sets their height (they do not size the row). On a tablet two upright photos of the same
    height; from 861 px, where they are wider, the bush takes the larger part */
-@media (min-width: 600px) {
+@media (min-width: 37.5em) {
   .pics {
     display: grid;
     grid-template-rows: repeat(2, minmax(0, 1fr));
@@ -47,12 +47,12 @@
     aspect-ratio: auto;
   }
 }
-@media (min-width: 861px) {
+@media (min-width: 53.8125em) {
   .pics {
     grid-template-rows: minmax(0, 8fr) minmax(0, 5fr);
   }
 }
-@media (min-width: 1280px) {
+@media (min-width: 80em) {
   .pics {
     grid-template-rows: minmax(0, 1fr);
   }

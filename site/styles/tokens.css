@@ -2,16 +2,19 @@
    Every colour, size, radius and shadow a component uses comes from here. Components never write a raw hex value;
    `npm run check:tokens` enforces it.
 
-   Breakpoints cannot be custom properties inside @media, so they are written as numbers, mobile-first, and only these:
-     (min-width: 600px)   phone → large phone / small tablet
-     (min-width: 861px)   page blocks: phone layout → desktop layout (the footer too)
-     (min-width: 1100px)  the header and the wide page layouts
+   Breakpoints cannot be custom properties inside @media, so they are written as numbers, mobile-first, and only these.
+   They are in em (px / 16): a visitor who has set a larger text size in the browser gets the layout that has room for it,
+   not the desktop with its words squeezed (DESIGN.md, Technical decisions 13).
+     37.5em     600 px   phone → large phone / small tablet
+     53.8125em  861 px   page blocks: phone layout → desktop layout (the footer too)
+     68.75em   1100 px   the header and the wide page layouts
    Exceptions kept on purpose (DESIGN.md, Technical decisions 2):
-     (min-width: 1024px)  the two-column checkout only
-     (min-width: 560px), (min-width: 720px)  the Plantgids; (min-width: 720px) the legal pages
-     (min-width: 720px)  the variety cards four in a row (homepage, Groothandel)
-     (min-width: 1600px)  beyond the 1440 frame (hero text block, assortment)
-     (max-width: 340 | 350 | 360 | 375 | 380 | 420px)  narrow-phone fixes below the first breakpoint
+     64em      1024 px   the two-column checkout only
+     35em, 45em  560 and 720 px  the Plantgids; 720 the legal pages
+     45em       720 px   the variety cards four in a row (homepage, Groothandel)
+     80em      1280 px   the variety page and its card
+     100em     1600 px   beyond the 1440 frame (hero text block, assortment)
+     max-width 340 | 350 | 360 | 375 | 380 px (21.25 … 23.75em)  narrow-phone fixes below the first breakpoint
 */
 
 :root {
@@ -72,18 +75,20 @@
   --font-serif: var(--font-newsreader), Georgia, 'Times New Roman', serif;
   --font-sans: var(--font-nunito-sans), system-ui, sans-serif;
 
-  /* from 500 to 1024 px the first size grows from the phone's 34 px to the desktop's line, so on a tablet it stands as
+  /* in rem, so the text follows the size set in the browser (1rem = 16 px unless the visitor chose another). The first
+     five stop at a part of the screen's width: with a text size of 24 a long word still fits a phone, and at the usual
+     size this never counts (at 320 px 11.5vw is 36.8 px). From 500 to 1024 px the first size grows from the phone's 34 px to the desktop's line, so on a tablet it stands as
      clearly above the H2 as on the desktop (40.7 to 30 at 768; Technical decisions 11) */
-  --t-display: clamp(34px, max(4.6vw, 2.5vw + 21.5px), 66px);
-  --t-page-title: clamp(34px, 3.6vw, 54px);
-  --t-h2: clamp(30px, 3.35vw, 48px);
-  --t-subhead: clamp(26px, 2.4vw, 34px);
-  --t-sub: clamp(22px, 1.7vw, 24px);
-  --t-lead: clamp(17px, 1.25vw, 18px);
-  --t-body: 16px;
-  --t-small: 14px;
-  --t-micro: 13px;
-  --t-contents: 22px; /* "Inhoud" of the legal pages and the Plantgids */
+  --t-display: min(11.5vw, clamp(2.125rem, max(4.6vw, 2.5vw + 1.34375rem), 4.125rem));
+  --t-page-title: min(11.5vw, clamp(2.125rem, 3.6vw, 3.375rem));
+  --t-h2: min(10vw, clamp(1.875rem, 3.35vw, 3rem));
+  --t-subhead: min(8.5vw, clamp(1.625rem, 2.4vw, 2.125rem));
+  --t-sub: min(7.5vw, clamp(1.375rem, 1.7vw, 1.5rem));
+  --t-lead: clamp(1.0625rem, 1.25vw, 1.125rem);
+  --t-body: 1rem;
+  --t-small: 0.875rem;
+  --t-micro: 0.8125rem;
+  --t-contents: 1.375rem; /* "Inhoud" of the legal pages and the Plantgids */
 
   --lh-h1: 1.02;
   --lh-h2: 1.05;
@@ -283,7 +288,7 @@
   --z-skip: 100;
 }
 
-@media (min-width: 861px) {
+@media (min-width: 53.8125em) {
   :root {
     --r-card: 28px;
     /* 20 px under the header on a low laptop (720 px high), 36 px from 880, the same on every page: so "Vraag een offerte

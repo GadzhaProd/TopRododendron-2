@@ -53,7 +53,6 @@
 }
 .list h3 {
   margin-bottom: 8px;
-  white-space: nowrap;
 }
 .list p {
   color: var(--ink-2);
@@ -68,7 +67,7 @@
   color: var(--ink);
 }
 
-@media (min-width: 600px) {
+@media (min-width: 37.5em) {
   .list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: clamp(28px, 5vw, 48px);
@@ -87,7 +86,7 @@
     max-width: 36ch;
   }
 }
-@media (min-width: 861px) {
+@media (min-width: 53.8125em) {
   .band {
     height: clamp(300px, min(42vw, 58svh), 640px);
     margin-top: clamp(20px, 2.2vw, 36px);

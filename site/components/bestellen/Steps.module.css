@@ -71,8 +71,12 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 10px;
 }
+/* a label that needs two lines (larger text, wider spacing) keeps the three fields on one line */
+.postcodeRow:not(:has([aria-invalid])) {
+  align-items: end;
+}
 .postcodeRow label {
-  white-space: nowrap;
+  hyphens: auto;
 }
 /* "(optioneel)" is read, not shown, where the row is narrow */
 .postcodeRow label span {
@@ -354,7 +358,7 @@
   margin: 0 0 10px;
 }
 
-@media (max-width: 340px) {
+@media (max-width: 21.25em) {
   .postcodeRow {
     column-gap: 8px;
   }
@@ -362,7 +366,7 @@
     letter-spacing: -0.02em;
   }
 }
-@media (min-width: 600px) {
+@media (min-width: 37.5em) {
   .ways {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
@@ -418,7 +422,7 @@
     padding-block: 12px 4px;
   }
 }
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .send .submit {
     display: inline-flex;
     width: auto;
@@ -447,5 +451,18 @@
     padding-block: 12px;
     font-weight: var(--w-strong);
     color: var(--ink);
+  }
+}
+
+/* larger text on a phone (never at the usual size: 320 px is 20em): one column, so no word breaks in the middle */
+@media (max-width: 19.99em) {
+  .readback > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .postcodeRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .postcodeRow > :first-child {
+    grid-column: 1 / -1;
   }
 }

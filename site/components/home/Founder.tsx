@@ -28,7 +28,7 @@ export function Founder() {
           <figure className={s.figure}>
             <div className={s.photo}>
               <picture>
-                <source media="(min-width: 861px)" srcSet={wideSet} sizes={wideSizes} width={wide.width} height={wide.height} />
+                <source media="(min-width: 53.8125em)" srcSet={wideSet} sizes={wideSizes} width={wide.width} height={wide.height} />
                 <img {...bustImg} alt={alt} />
               </picture>
             </div>

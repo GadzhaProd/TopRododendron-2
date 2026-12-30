@@ -98,7 +98,7 @@
   }
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 68.75em) {
   .toc {
     position: sticky;
     top: calc(var(--header-clear) + 36px);
@@ -131,7 +131,7 @@
   }
 }
 /* a low laptop window: the whole list still fits beside the text, the appendix too */
-@media (min-width: 1100px) and (max-height: 760px) {
+@media (min-width: 68.75em) and (max-height: 760px) {
   .beside .link {
     padding-block: 4px;
   }

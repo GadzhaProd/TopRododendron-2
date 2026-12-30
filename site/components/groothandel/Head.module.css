@@ -39,7 +39,7 @@
   width: 100%;
 }
 
-@media (min-width: 600px) {
+@media (min-width: 37.5em) {
   .title span {
     display: block;
   }
@@ -52,7 +52,7 @@
    the flattest frame that holds it is 7 : 3 with the crop at 67 %: 15 px of sky above the horns, 35 px of road under the
    front wheel. The height is what the screen leaves; where that is less than the full width asks for, the frame gets
    narrower, never flatter. */
-@media (min-width: 861px) {
+@media (min-width: 53.8125em) {
   .head {
     --air: clamp(14px, 3.2svh - 9px, 24px);
     --lead-h: 54px; /* two lines */
@@ -77,7 +77,7 @@
     margin-top: var(--air);
   }
 }
-@media (min-width: 1100px) {
+@media (min-width: 68.75em) {
   .head {
     --air: clamp(14px, 3.2svh - 9px, 20px);
     --lead-h: 28px;

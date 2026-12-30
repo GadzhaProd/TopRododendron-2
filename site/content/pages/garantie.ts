@@ -69,7 +69,7 @@ const field = { text: 'Apeldoornseweg in Wekerom', href: addresses.field.href, e
 /** The document "Garantievoorwaarden": a title, a subtitle, eight articles, the issuer. */
 export const doc = {
   id: 'voorwaarden',
-  title: 'Garantievoorwaarden',
+  title: 'Garantievoorwaarden.',
   sub: 'Aangroeigarantie van drie maanden op rhododendrons',
   articleLabel: 'Artikel',
   articles: [

@@ -115,13 +115,13 @@
 }
 
 /* the narrowest phones: the heading and the total stay on one line */
-@media (max-width: 340px) {
+@media (max-width: 21.25em) {
   .card:not(.receipt) :is(.title h2, .toggle b) {
     font-size: var(--t-sub);
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .card,
   .card.open,
   .card.receipt {

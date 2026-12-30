@@ -147,12 +147,12 @@
   color: var(--ink-muted);
 }
 
-@media (min-width: 600px) {
+@media (min-width: 37.5em) {
   .cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   /* the title runs over both columns: air under it, then the words and the receipt start on one line */
   .flow {
     margin-top: clamp(32px, 2.6vw, 38px);

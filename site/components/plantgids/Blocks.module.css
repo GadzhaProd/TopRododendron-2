@@ -33,7 +33,7 @@ h3.sub + p {
 }
 .steps li {
   position: relative;
-  padding-left: 34px;
+  padding-left: 2.125rem;
   counter-increment: step;
 }
 .steps li + li {
@@ -44,14 +44,14 @@ h3.sub + p {
   position: absolute;
   left: 0;
   top: 0.1em;
-  width: 22px;
-  height: 22px;
+  width: 1.375rem;
+  height: 1.375rem;
   border-radius: 50%;
   background: var(--sage-mist);
   color: var(--moss);
   font-size: var(--t-micro);
   font-weight: var(--w-strong);
-  line-height: 22px;
+  line-height: 1.375rem;
   text-align: center;
 }
 
@@ -147,7 +147,7 @@ p.note {
 }
 
 /* where the reading column is 560 px or wider the photo stands beside the text */
-@container (min-width: 560px) {
+@container (min-width: 35rem) {
   .figure {
     float: right;
     width: 40%;
@@ -190,7 +190,7 @@ p.note {
   padding-top: 0;
   border-top: 0;
 }
-@media (min-width: 720px) {
+@media (min-width: 45em) {
   .stacked {
     display: table;
   }
@@ -212,5 +212,13 @@ p.note {
   }
   .stacked td[data-l]::before {
     content: none;
+  }
+}
+
+/* larger text on a phone (never at the usual size: 320 px is 20em): the words of a table break where they must */
+@media (max-width: 19.99em) {
+  .table {
+    overflow-wrap: anywhere;
+    hyphens: auto;
   }
 }

@@ -10,6 +10,7 @@ import { Button } from '../Button';
 import { Card } from '../Card';
 import { OptionCard } from '../Choice';
 import { TextArea, TextField } from '../Field';
+import { MailText } from '../MailText';
 import { nbsp } from '@/lib/format';
 import s from './Cancel.module.css';
 
@@ -36,7 +37,8 @@ function Filled({ text, values, bold }: { text: string; values: Values; bold?: b
       {line.split(/(\{\w+\})/).map((part, k) => {
         const key = /^\{(\w+)\}$/.exec(part)?.[1] as keyof Values | undefined;
         if (!key) return part;
-        return bold ? <b key={k}>{values[key]}</b> : values[key];
+        const value = key === 'email' ? <MailText key={k}>{values.email}</MailText> : values[key];
+        return bold ? <b key={k}>{value}</b> : value;
       })}
     </span>
   ));
@@ -184,7 +186,7 @@ export function Cancel({ className }: { className?: string }) {
           {c2.rows.map(row => (
             <div key={row.key}>
               <dt className="t-small">{row.label}</dt>
-              <dd>{values[row.key]}</dd>
+              <dd>{row.key === 'email' ? <MailText>{values.email}</MailText> : values[row.key]}</dd>
             </div>
           ))}
         </dl>

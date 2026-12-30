@@ -5,15 +5,16 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 54px;
-  padding: 0 32px;
+  /* one line at every width; larger text or wider spacing makes the pill taller instead of leaving it (WCAG 1.4.12) */
+  min-height: 54px;
+  padding: 4px 32px;
   border: 1px solid transparent;
   border-radius: var(--r-pill);
   font-family: var(--font-sans);
   font-size: var(--t-body);
   font-weight: var(--w-strong);
-  line-height: 1;
-  white-space: nowrap;
+  line-height: 1.25;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
   user-select: none;
@@ -50,8 +51,8 @@
   box-shadow: var(--shadow-cushion);
 }
 .compact {
-  height: 40px;
-  padding: 0 16px;
+  min-height: 40px;
+  padding: 2px 16px;
   font-size: var(--t-small);
   /* the narrow pill keeps its light where the label is */
   background-image:
@@ -82,7 +83,7 @@
 
 /* ---- hero: lighter wine on the home photo, white label, 56 px ---- */
 .hero {
-  height: 56px;
+  min-height: 56px;
   color: var(--white);
   background-color: var(--wine-hero);
   background-image:

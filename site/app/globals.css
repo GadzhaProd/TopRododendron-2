@@ -63,6 +63,8 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  /* the last resort: a word wider than its column breaks and is never cut off (WCAG 1.4.12) */
+  overflow-wrap: break-word;
   overflow-x: clip;
 }
 html.menu-locked,
@@ -175,6 +177,15 @@ dd {
 }
 .nowrap {
   white-space: nowrap;
+}
+/* larger text on a phone (never at the usual size: 320 px is 20em): there is no room to keep words together */
+@media (max-width: 19.99em) {
+  .nowrap {
+    white-space: normal;
+  }
+  main a {
+    max-width: 100%;
+  }
 }
 
 /* ---------- links (DESIGN.md, Links; Technical decision 4) ---------- */
