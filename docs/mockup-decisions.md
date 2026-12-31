@@ -1191,7 +1191,7 @@ Copy (draft): H2 "Van ons veld naar uw tuin, / in vier stappen."
 - APPROVED (owner, 19 Nov): L2 goes into the main mockup.
   - `tools/hoe_werkt.py` now uses `img/gen/veld-L2.webp`: the example photo with one more shrub at the back left, alt "Bloeiende rhododendrons op het veld".
   - Crop and fades are unchanged.
-  - Source of the base photo: Wikimedia Commons, "Rhododendronfeld einer Baumschule in Edewecht (2024)" by JoachimKohler-HB, CC BY-SA 4.0 (a rhododendron nursery in Edewecht, Ammerland, Lower Saxony, Germany). L2 is an AI edit of it, so a derivative under the same licence. For public use it needs the attribution and the same licence, or the nursery's own photo (plan 3.13).
+  - Source of the base photo: Wikimedia Commons, "Rhododendronfeld einer Baumschule in Edewecht (2024)" by JoachimKohler-HB, CC BY-SA 4.0 (a rhododendron nursery in Edewecht, Ammerland, Lower Saxony, Germany). L2 is an AI edit of it, so a derivative under the same licence. For public use it needs the attribution and the same licence, or the nursery's own photo (plan 3.13). Settled 31 Dec: the owner has the author's agreement, the photo stays.
 - Owner (19 Nov): Fable designs the guarantee page with 21st.dev patterns in our palette and blur. Result: `garantie-fable.html` (`tools/build_garantie_fable.py`, CSS `tools/garantie-fable.css`).
   - 21st.dev patterns:
     - 18113 / 34517: a table of contents that follows the reader.

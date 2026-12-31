@@ -435,8 +435,8 @@ Groothandel, фото грузовика (правка владельца, 23 д
 ### Обязательно до запуска
 
 1. **Фото поля** `img/gen/veld-L2.webp` в «Hoe het werkt» (`content/pages/home.ts`, `photo`) — производное от фото
-   Wikimedia Commons под CC BY-SA 4.0 (автор JoachimKohler-HB). До публичного запуска заменить своим фото или добавить
-   подпись автора и лицензию. Неиспользуемый `public/img/voorbeeld/hw-v3-veld.webp` удалён 31 дек.
+   Wikimedia Commons (автор JoachimKohler-HB). **Решено 31 дек:** владелец договорился с автором, снимок остаётся, менять его
+   не нужно. Неиспользуемый `public/img/voorbeeld/hw-v3-veld.webp` удалён 31 дек.
 2. **IBAN** — настоящий номер и имя получателя в письме с платёжными данными (сейчас его нет нигде).
 3. **Заглушки магазина:** убрать «Dit is een voorbeeld…» на bedankt (`content/pages/bestellen.ts`, `thanks.mock`),
    annuleren (`content/pages/annuleren.ts`, `mock`) и groothandel (`content/pages/groothandel.ts`, `done.mock`); подключить оплату (iDEAL | Wero через провайдера), письма
