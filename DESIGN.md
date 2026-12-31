@@ -807,3 +807,12 @@ AA; only visible changes to approved blocks, copy, prices, terms and photos go t
     own colours, 32 px stretched, instead of black.
 29. **The picture beside a link (31 Dec, owner).** 1200 × 630: the field for every page; for a variety its flower and its bush
     side by side with 8 px of Page between them; the logo on a white pill at the foot, as in the header.
+30. **High contrast (31 Dec).** Windows drops every ground and shadow in this mode. What a component draws with those alone it
+    draws there with a line in a system colour, in its own module (`@media (forced-colors: active)`): a choice has a thin edge,
+    the chosen one 3 px of `Highlight` beside its tick, an open day a round, a closed one `GrayText` without it, the best months
+    solid bars, the current month two lines. Icons take the colour of their words; the logo and the signature turn black or
+    white (`globals.css`). A new component with a shape made of a ground needs the same.
+31. **Text at 200 % (31 Dec).** Contacts are never cut. Gert's numbers stand under their names below 20 em, a width no phone has
+    at the usual text size; on garantie the three contacts wrap when they do not fit, also at 600–696 px at the usual size.
+32. **The checkout without JavaScript (31 Dec).** One line with the phone number, at once when scripts are off, after 8 s when
+    they did not load; hidden until then, also for a screen reader.
