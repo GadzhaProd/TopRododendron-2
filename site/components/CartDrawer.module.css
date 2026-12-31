@@ -283,3 +283,10 @@
     transition: none;
   }
 }
+
+/* high contrast drops the shadow: a line shows where the drawer begins */
+@media (forced-colors: active) {
+  .panel {
+    border-left: 1px solid CanvasText;
+  }
+}

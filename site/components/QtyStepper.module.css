@@ -49,3 +49,16 @@
   text-align: center;
   color: var(--ink);
 }
+
+/* high contrast drops grounds and shadows: the stepper gets a line, a button that is off is grey */
+@media (forced-colors: active) {
+  .stepper {
+    border: 1px solid ButtonBorder;
+  }
+  .stepper button:disabled {
+    color: GrayText;
+  }
+  .stepper button:disabled svg {
+    opacity: 1;
+  }
+}

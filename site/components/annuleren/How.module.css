@@ -170,3 +170,14 @@
     margin-top: auto;
   }
 }
+
+/* high contrast drops grounds and shadows: the dots become rounds, the line stays */
+@media (forced-colors: active) {
+  .tl li::before {
+    border: 1px solid CanvasText;
+    background: none;
+  }
+  .tl li:not(:last-child)::after {
+    background: CanvasText;
+  }
+}

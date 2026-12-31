@@ -283,3 +283,20 @@ main:focus {
     scroll-behavior: auto !important;
   }
 }
+
+/* High contrast (forced colours, a setting of Windows): an icon takes the colour of the words beside it instead of its own,
+   which can be dark on black; the logo and the signature are pictures, so they turn black or white with the theme. What a
+   component draws with a ground or a shadow alone, it draws with a line there (DESIGN.md, Technical decisions 30) */
+@media (forced-colors: active) {
+  svg:not([role='img']) {
+    color: inherit !important;
+  }
+  img:is([src*='/logo/'], [src*='handtekening']) {
+    filter: brightness(0);
+  }
+}
+@media (forced-colors: active) and (prefers-color-scheme: dark) {
+  img:is([src*='/logo/'], [src*='handtekening']) {
+    filter: brightness(0) invert(1);
+  }
+}

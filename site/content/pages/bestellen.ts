@@ -34,6 +34,8 @@ export const head = {
   noOrderTitle: 'Er is geen bestelling gevonden.',
   noOrderText: 'Bestellen gaat via de winkelwagen: kies een soort en een maat.',
   flowLabel: 'Bestelling',
+  /** the form needs JavaScript: shown when it is off, or when the form is still not there after some seconds */
+  noForm: { text: 'Laadt het bestelformulier niet? Zet JavaScript aan in uw browser of bestel per telefoon:', call },
 } as const;
 
 export const summary = {

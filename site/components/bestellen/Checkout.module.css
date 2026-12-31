@@ -9,10 +9,34 @@
   min-height: 100svh;
   padding-bottom: var(--section);
 }
+/* the way out when the form does not come: after 8 s (the scripts did not load), at once when they are off. Until then
+   it is hidden, also for a screen reader, so nobody sees it on a normal visit */
+.noForm {
+  margin-top: clamp(12px, 1.2vw, 18px);
+  color: var(--ink-2);
+  visibility: hidden;
+  animation: noForm 0s linear 8s forwards;
+}
+.noForm span {
+  display: block;
+  max-width: var(--measure);
+}
+.noForm a {
+  white-space: nowrap;
+}
+@keyframes noForm {
+  to {
+    visibility: visible;
+  }
+}
 /* without scripts nothing appears, so nothing is kept free */
 @media (scripting: none) {
   .page {
     min-height: 0;
+  }
+  .noForm {
+    visibility: visible;
+    animation: none;
   }
 }
 
@@ -310,5 +334,20 @@
 @media (prefers-reduced-motion: no-preference) {
   .dots i {
     transition: width 0.3s, height 0.3s, background-color 0.3s, box-shadow 0.3s;
+  }
+}
+
+/* high contrast drops grounds and shadows: the segments and the order's path keep theirs */
+@media (forced-colors: active) {
+  .dots i {
+    border: 1px solid CanvasText;
+  }
+  .dots i.dotDone,
+  .path li::before,
+  .path li::after {
+    background: CanvasText;
+  }
+  .dots i.dotNow {
+    background: Highlight;
   }
 }

@@ -459,3 +459,18 @@
     transition: none !important;
   }
 }
+
+/* high contrast drops grounds and shadows: the lines of the menu button and the count keep theirs */
+@media (forced-colors: active) {
+  .line {
+    background: ButtonText;
+  }
+  .count {
+    forced-color-adjust: none;
+    background: CanvasText;
+    color: Canvas;
+  }
+  .onEdge {
+    box-shadow: 0 0 0 2px Canvas;
+  }
+}

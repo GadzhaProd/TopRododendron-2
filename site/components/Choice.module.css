@@ -210,3 +210,29 @@
     height: 36px;
   }
 }
+
+/* High contrast (forced colours) drops every ground and shadow, so a choice gets a line: thin at rest, thick in the
+   colour of a selection when chosen (in the layer of the chosen state, so nothing moves), beside its tick */
+@media (forced-colors: active) {
+  .face,
+  .mark {
+    border: 1px solid ButtonBorder;
+  }
+  .face::before {
+    border: 3px solid Highlight;
+  }
+  .face::after {
+    border: 1px solid Highlight;
+  }
+  .input:checked + .optionFace .mark {
+    border-style: none;
+  }
+  .input:disabled + .face,
+  .input:disabled + .face em {
+    border-color: GrayText;
+    color: GrayText;
+  }
+  .input:disabled + .dayFace {
+    border-style: none;
+  }
+}

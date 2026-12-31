@@ -479,3 +479,11 @@
     grid-column: 1 / -1;
   }
 }
+
+/* high contrast drops grounds and shadows: the tick's box and the note get a line */
+@media (forced-colors: active) {
+  .tick i,
+  .island {
+    border: 1px solid CanvasText;
+  }
+}

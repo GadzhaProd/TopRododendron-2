@@ -125,3 +125,19 @@ ol.cal {
     margin-block: -4px -2px;
   }
 }
+
+/* high contrast drops grounds: the bars of the best months stay solid, the month we are in stands between two lines */
+@media (forced-colors: active) {
+  .track i,
+  .key span::before {
+    background: CanvasText;
+  }
+  .track i.also,
+  .key span.also::before {
+    background: none;
+  }
+  .track .now {
+    border-inline: 1px solid CanvasText;
+    background: none;
+  }
+}

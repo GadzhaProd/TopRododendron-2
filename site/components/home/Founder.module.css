@@ -84,6 +84,20 @@
     column-gap: 10px;
   }
 }
+/* narrower than any phone at the usual text size: here only with the browser's text enlarged. The number goes under its
+   name, or it runs off the screen */
+@media (max-width: 19.99em) {
+  .phones {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2px;
+  }
+  .phones > div + div dt {
+    margin-top: 14px;
+  }
+  .phones dd {
+    white-space: normal;
+  }
+}
 @media (min-width: 37.5em) {
   .phones dd {
     font-size: var(--t-sub);

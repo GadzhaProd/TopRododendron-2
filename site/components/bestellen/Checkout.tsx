@@ -54,11 +54,17 @@ import s from './Checkout.module.css';
 const FORMAT: Record<string, (v: string) => string> = { postcode: formatPostcode, kvk: formatKvk, btw: formatBtw };
 
 export function Checkout() {
-  // the cart and the kept form live in the browser: before that only the head is drawn, and .page keeps the footer down
+  // the cart and the kept form live in the browser: before that only the head is drawn, and .page keeps the footer down;
+  // whoever stays here (no JavaScript) reads how to order without it
   if (!useHydrated())
     return (
       <div className={s.page}>
         <Head title={head.title} crumb />
+        <p className={['frame', s.noForm].join(' ')}>
+          <span>
+            {head.noForm.text} <a href={head.noForm.call.href}>{head.noForm.call.text}</a>.
+          </span>
+        </p>
       </div>
     );
   return <Flow />;

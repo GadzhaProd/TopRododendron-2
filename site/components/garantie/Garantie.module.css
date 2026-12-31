@@ -54,14 +54,19 @@
 
 @media (min-width: 37.5em) {
   .help {
+    max-width: none;
     margin-left: 0;
+  }
+  .help p {
+    max-width: min(var(--measure), 560px);
   }
   .help dd {
     font-size: var(--t-sub);
   }
+  /* side by side while there is room for all three; otherwise the last goes to the next line, not off the screen */
   .help dl {
-    grid-template-columns: repeat(3, auto);
-    justify-content: start;
+    display: flex;
+    flex-wrap: wrap;
   }
 }
 @media (min-width: 53.8125em) {

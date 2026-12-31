@@ -223,3 +223,11 @@
     display: none;
   }
 }
+
+/* high contrast drops grounds: the list keeps its dots */
+@media (forced-colors: active) {
+  .list li::before {
+    background: CanvasText;
+    opacity: 1;
+  }
+}

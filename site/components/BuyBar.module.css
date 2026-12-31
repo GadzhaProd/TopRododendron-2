@@ -116,3 +116,16 @@
     scroll-padding-bottom: 0;
   }
 }
+
+/* high contrast drops grounds and shadows: the bar gets a line, the count keeps its ground */
+@media (forced-colors: active) {
+  .bar {
+    border: 1px solid CanvasText;
+  }
+  .cart span {
+    forced-color-adjust: none;
+    background: CanvasText;
+    box-shadow: 0 0 0 2px Canvas;
+    color: Canvas;
+  }
+}

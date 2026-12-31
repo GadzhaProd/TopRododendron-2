@@ -134,3 +134,16 @@
     transition: background-color 0.2s ease, opacity 0.2s ease;
   }
 }
+
+/* high contrast: a day that cannot be chosen is grey and has no round (../Choice.module.css) */
+@media (forced-colors: active) {
+  .closed,
+  .closed.off,
+  .grid input:disabled + span b,
+  .arrow:disabled {
+    color: GrayText;
+  }
+  .arrow:disabled {
+    opacity: 1;
+  }
+}
