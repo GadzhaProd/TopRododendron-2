@@ -4,10 +4,6 @@
     "height": 1800,
     "avif": true
   },
-  "/img/catawbiense-boursault-2-sm.webp": {
-    "width": 672,
-    "height": 900
-  },
   "/img/catawbiense-boursault-lg.webp": {
     "width": 1344,
     "height": 1800
@@ -17,18 +13,10 @@
     "height": 984,
     "full": true
   },
-  "/img/catawbiense-boursault-sm.webp": {
-    "width": 672,
-    "height": 900
-  },
   "/img/catawbiense-grandiflorum-2-lg.webp": {
     "width": 1344,
     "height": 1800,
     "avif": true
-  },
-  "/img/catawbiense-grandiflorum-2-sm.webp": {
-    "width": 672,
-    "height": 900
   },
   "/img/catawbiense-grandiflorum-lg.webp": {
     "width": 1344,
@@ -39,18 +27,10 @@
     "height": 1192,
     "full": true
   },
-  "/img/catawbiense-grandiflorum-sm.webp": {
-    "width": 672,
-    "height": 900
-  },
   "/img/cunninghams-white-2-lg.webp": {
     "width": 1344,
     "height": 1800,
     "avif": true
-  },
-  "/img/cunninghams-white-2-sm.webp": {
-    "width": 672,
-    "height": 900
   },
   "/img/cunninghams-white-lg.webp": {
     "width": 1344,
@@ -59,10 +39,6 @@
   "/img/cunninghams-white-los.webp": {
     "width": 1100,
     "height": 952
-  },
-  "/img/cunninghams-white-sm.webp": {
-    "width": 672,
-    "height": 900
   },
   "/img/fd-podpis-bust.webp": {
     "width": 1440,
@@ -109,18 +85,10 @@
     "width": 864,
     "height": 1152
   },
-  "/img/nest-wekerom-sm.webp": {
-    "width": 576,
-    "height": 768
-  },
   "/img/nova-zembla-2-lg.webp": {
     "width": 896,
     "height": 1200,
     "avif": true
-  },
-  "/img/nova-zembla-2-sm.webp": {
-    "width": 672,
-    "height": 900
   },
   "/img/nova-zembla-lg.webp": {
     "width": 1024,
@@ -130,10 +98,6 @@
     "width": 1149,
     "height": 1100,
     "full": true
-  },
-  "/img/nova-zembla-sm.webp": {
-    "width": 900,
-    "height": 900
   },
   "/img/owner-portrait-ext.webp": {
     "width": 1580,
@@ -145,18 +109,10 @@
     "height": 1628,
     "full": true
   },
-  "/img/owner-portrait.webp": {
-    "width": 1200,
-    "height": 1418
-  },
   "/img/ponticum-2-lg.webp": {
     "width": 1344,
     "height": 1800,
     "avif": true
-  },
-  "/img/ponticum-2-sm.webp": {
-    "width": 672,
-    "height": 900
   },
   "/img/ponticum-lg.webp": {
     "width": 1024,
@@ -171,10 +127,6 @@
     "height": 1800,
     "avif": true
   },
-  "/img/ponticum-roseum-2-sm.webp": {
-    "width": 672,
-    "height": 900
-  },
   "/img/ponticum-roseum-lg.webp": {
     "width": 1344,
     "height": 1800
@@ -184,22 +136,10 @@
     "height": 1215,
     "full": true
   },
-  "/img/ponticum-roseum-sm.webp": {
-    "width": 672,
-    "height": 900
-  },
-  "/img/ponticum-sm.webp": {
-    "width": 600,
-    "height": 900
-  },
   "/img/roseum-elegans-2-lg.webp": {
     "width": 1024,
     "height": 1024,
     "avif": true
-  },
-  "/img/roseum-elegans-2-sm.webp": {
-    "width": 900,
-    "height": 900
   },
   "/img/roseum-elegans-lg.webp": {
     "width": 1024,
@@ -210,10 +150,6 @@
     "height": 1008,
     "full": true
   },
-  "/img/roseum-elegans-sm.webp": {
-    "width": 900,
-    "height": 900
-  },
   "/img/tuinturf-los.webp": {
     "width": 1110,
     "height": 756
@@ -222,9 +158,5 @@
     "width": 900,
     "height": 900,
     "avif": true
-  },
-  "/img/voorbeeld/hw-v3-veld.webp": {
-    "width": 1920,
-    "height": 1280
   }
 }
