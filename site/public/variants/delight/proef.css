@@ -1,0 +1,28 @@
+/* Shared by the three examples: the site's two typefaces and the bar at the foot, which is not part of the design. */
+@font-face { font-family: Newsreader; src: url(newsreader-500-latin.woff2) format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Nunito Sans'; src: url(nunito-sans-latin.woff2) format('woff2'); font-weight: 300 800; font-display: swap; }
+:root { --font-newsreader: Newsreader; --font-nunito-sans: 'Nunito Sans'; }
+body { padding-bottom: 130px; }
+/* the header is only here for the look of the page */
+.hd-header { position: absolute; pointer-events: none; }
+
+.proef {
+  position: fixed; z-index: 60; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom)); translate: -50% 0;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px; width: max-content; max-width: calc(100% - 16px); padding: 4px;
+  border-radius: 26px; background: #1e231b; color: #e9e8e2;
+  font: 500 14px/1.2 'Nunito Sans', system-ui, sans-serif; white-space: nowrap;
+}
+.proef a, .proef button {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 12px;
+  border: 0; border-radius: 999px; background: none; color: inherit; font: inherit; text-decoration: none; cursor: pointer;
+}
+.proef a svg { flex: none; }
+.proef div { flex: 1 0 100%; display: flex; align-items: center; justify-content: center; gap: 2px; }
+.proef div button { min-width: 44px; padding: 0; }
+.proef span { padding: 0 6px; }
+.proef button[aria-pressed='true'] { background: #b3c39b; color: #1e231b; }
+.proef a:focus-visible, .proef button:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+@media (hover: hover) { .proef a:hover, .proef button:not([aria-pressed='true']):hover { background: rgba(233, 232, 226, .14); } }
+@media (min-width: 760px) { .proef { flex-wrap: nowrap; } .proef div { flex: none; } }
+@media (max-width: 359px) { .proef > span { display: none; } }
+@media (max-width: 379px) { .proef { font-size: 13px; } .proef a, .proef button { padding: 0 9px; } }
