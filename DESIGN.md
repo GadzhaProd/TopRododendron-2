@@ -527,8 +527,8 @@ Approved by the owner on 27 Dec, the same for all seven varieties (`site/compone
   a fuller white truss than its own photo gives, from a photo the owner supplied; the file names Dominicus Johannes
   Bergsma as its maker and rights holder (18 May 2025) and gives no variety. Catawbiense Boursault's truss (28 Dec) is the
   one of its own second photo, cut anew from the lighter file the owner supplied ("AdobeStock 1001951"), because our copy
-  had turned a heavy violet; whether the licence of that stock photo is held still has to be confirmed, for the photo as
-  much as for the cut-out. Nova Zembla's truss (28 Dec) comes from an 800 × 600 px photo the owner supplied
+  had turned a heavy violet. The owner confirmed on 31 Dec that they have permission for these three (Ponticum, Cunningham's
+  White, Boursault, the photo as much as the cut-out). Nova Zembla's truss (28 Dec) comes from an 800 × 600 px photo the owner supplied
   ("Rhody-Nova-Zembla"), enlarged on our own machine, a crumpled petal and a stem taken out and the pink of the hard sun
   brought back towards red, the burnt petals on the right evened out with one soft curve; the notches
   in its outline (crown, upper left, two at the lower left, lower right) are each closed by one petal of the same photo, set behind
